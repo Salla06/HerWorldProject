@@ -1,16 +1,19 @@
-{% load i18n %}<div class="grid three">
+{% load i18n %}{# Topic cards with the learner's progress. Expects `tracks` from learning.progress.tracks_with_progress. #}
+<ul class="topics">
 {% for t in tracks %}
-  <a class="card link-card" href="{% if t.next %}{{ t.next.get_absolute_url }}{% else %}{{ t.track.get_absolute_url }}{% endif %}">
-    <span class="icon">{{ t.track.icon|default:"✨" }}</span>
-    <h3>{{ t.track.title }}</h3>
-    <p class="muted small">{{ t.track.summary }}</p>
+  <li><a class="topic" href="{% if t.next and t.done %}{{ t.next.get_absolute_url }}{% else %}{{ t.track.get_absolute_url }}{% endif %}">
+    <span class="num">{{ forloop.counter|stringformat:"02d" }}{% if user.is_authenticated and t.total and t.done == t.total %}<span class="badge done">✓ {% translate "Done" %}</span>{% endif %}</span>
+    <span class="title">{{ t.track.title }}</span>
+    <span class="summary">{{ t.track.summary }}</span>
     {% if user.is_authenticated %}
-      <div class="progress {% if t.percent == 100 %}leaf{% endif %}" aria-hidden="true"><span style="width:{{ t.percent }}%"></span></div>
-      <span class="small">{% blocktranslate with done=t.done total=t.total %}{{ done }} of {{ total }} done{% endblocktranslate %}</span>
-      {% if t.next %}<span class="small"> · {% translate "Next" %}: <strong>{{ t.next.title }}</strong></span>{% endif %}
-    {% else %}
-      <span class="small">{% blocktranslate count n=t.total %}{{ n }} activity{% plural %}{{ n }} activities{% endblocktranslate %}</span>
+      <span class="progress {% if t.percent == 100 %}leaf{% endif %}" aria-hidden="true"><span style="width:{{ t.percent }}%"></span></span>
     {% endif %}
-  </a>
+    <span class="foot">
+      <span>{% if user.is_authenticated %}{% blocktranslate with done=t.done total=t.total %}{{ done }} of {{ total }} done{% endblocktranslate %}{% else %}{% blocktranslate count n=t.total %}{{ n }} activity{% plural %}{{ n }} activities{% endblocktranslate %}{% endif %}</span>
+      <strong>{% if t.next and t.done %}{% translate "Next" %}{% else %}{% translate "Open" %}{% endif %} →</strong>
+    </span>
+  </a></li>
+{% empty %}
+  <li class="muted">{% translate "No topics yet." %}</li>
 {% endfor %}
-</div>
+</ul>

@@ -4,7 +4,7 @@ from statistics import mean
 from django import forms
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Sum
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
@@ -28,7 +28,11 @@ TARGETS = {"participants": 30, "completion": 90, "referrals": 15, "satisfaction"
 
 def home(request):
     return render(request, "core/home.html", {
-        "tracks": Track.objects.filter(is_published=True)[:6],
+        # Counts shown on the topic cards ("4 activities · 25 min"); only published activities count.
+        "tracks": Track.objects.filter(is_published=True).annotate(
+            n_activities=Count("activities", filter=Q(activities__is_published=True)),
+            n_minutes=Sum("activities__minutes", filter=Q(activities__is_published=True)),
+        )[:6],
         "guides": Guide.objects.filter(is_published=True)[:3],
     })
 

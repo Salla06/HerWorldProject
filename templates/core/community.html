@@ -3,20 +3,20 @@
 {% block content %}
 <section class="section">
   <div class="wrap">
-    <span class="label">{% translate "Community" %}</span>
+    <span class="kicker">{% translate "Community" %}</span>
     <h1>{% translate "Organisations that can help" %}</h1>
-    <p class="muted">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %}</p>
+    <p class="lead" style="max-width:60ch">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %}</p>
     {% for group, items in groups.items %}
-      <h2 style="margin-top:2rem">{{ group }}</h2>
+      <h2 style="margin:2.5rem 0 1.25rem">{{ group }}</h2>
       <div class="grid three">
         {% for r in items %}
         <div class="card">
           <h3>{{ r.name }}</h3>
-          {% if r.city %}<p class="muted small">📍 {{ r.city }}</p>{% endif %}
+          {% if r.city %}<p><span class="chip"><span class="dot" aria-hidden="true"></span>{{ r.city }}</span></p>{% endif %}
           <p>{{ r.description }}</p>
           <div class="btn-row">
             {% if r.url %}<a class="btn small" href="{{ r.url }}" rel="noopener" target="_blank">{% translate "Website" %} ↗</a>{% endif %}
-            {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.phone }}">📞 {{ r.phone }}</a>{% endif %}
+            {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.phone }}">{{ r.phone }}</a>{% endif %}
           </div>
         </div>
         {% endfor %}

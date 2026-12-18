@@ -33,7 +33,7 @@ Open **http://localhost:8000** — the site. Open **http://localhost:8000/admin/
 > certificate shows an error, follow https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows.
 > Everything else works without it.
 
-Run the automatic checks any time with `python manage.py test` (27 tests: the main participant journey,
+Run the automatic checks any time with `python manage.py test` (31 tests: the main participant journey,
 admin permissions, login lockout, survey answers and the pilot exports).
 
 ---
@@ -45,7 +45,7 @@ admin permissions, login lockout, survey answers and the pilot exports).
 | Lessons, quizzes, scenarios, guides, resources, vacancies, team | **The admin** (`/admin/`) — no code needed. Every text has HY / RU / EN tabs. |
 | Page text that is not in the admin (home, about, privacy…) | `templates/core/*.html` |
 | Its Russian / Armenian translation | `scripts/ui_translations.py` then run `python scripts/apply_translations.py` |
-| Colours, fonts, spacing, mobile layout | `static/css/style.css` (colours at the top: blush, plum, berry) |
+| Colours, fonts, spacing, mobile layout | `static/css/style.css` (colours at the top: paper, wine, rose, apricot, ink); rules in `docs/DESIGN.md` |
 | The header, menu and footer (one place for all pages) | `templates/base.html` |
 | Login / registration rules | `accounts/forms.py`, `accounts/views.py` |
 | Pilot dashboard numbers | `core/views.py` → `pilot_metrics()` |
@@ -146,4 +146,4 @@ Detailed documentation is in [`docs/`](docs/):
 [overview](docs/PROJECT_OVERVIEW.md) · [architecture](docs/ARCHITECTURE.md) ·
 [features](docs/FEATURES.md) · [status](docs/PROJECT_STATUS.md) · [decisions](docs/DECISIONS.md) ·
 [database](docs/DATABASE.md) · [security & privacy](docs/SECURITY_AND_PRIVACY.md) ·
-[setup](docs/SETUP.md) · [deployment](docs/DEPLOYMENT.md).
+[setup](docs/SETUP.md) · [deployment](docs/DEPLOYMENT.md) · [design system](docs/DESIGN.md).

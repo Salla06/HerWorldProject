@@ -1,68 +1,80 @@
-{% extends "base.html" %}{% load i18n herworld %}
+{% extends "base.html" %}{% load static i18n herworld %}
 {% block title %}{{ activity.title }} · HERworld{% endblock %}
 {% block description %}{{ activity.intro|default:activity.title }}{% endblock %}
 {% block content %}
-<section class="section">
-  <div class="wrap narrow">
-    <a href="{{ activity.track.get_absolute_url }}">← {{ activity.track.title }}</a>
-    <p class="label" style="margin-top:1rem">{% include "learning/_kind_icon.html" with a=activity %} {{ activity.get_kind_display }} · {{ activity.minutes }} {% translate "min" %}</p>
-    <h1>{{ activity.title }}</h1>
-    {% if activity.intro %}<p class="muted" style="font-size:1.2rem">{{ activity.intro }}</p>{% endif %}
+<section class="section-tight" style="padding-top:2rem">
+  <div class="wrap">
+    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs">
+      <li><a href="{% url 'learning:tracks' %}">{% translate "Learn" %}</a></li>
+      <li><a href="{{ activity.track.get_absolute_url }}">{{ activity.track.title }}</a></li>
+      <li><span aria-current="page">{{ activity.title }}</span></li>
+    </ol></nav>
+    <div class="layout-main-side">
+      <article class="lesson-card">
+        {% include "learning/_lesson_head.html" %}
+        <div class="lesson-body">
+          {% if activity.intro %}<p class="lead" style="max-width:none">{{ activity.intro }}</p>{% endif %}
+          {% if activity.audio %}
+          <div class="listen"><strong>{% translate "Listen" %}</strong><audio controls preload="none" src="{{ activity.audio.url }}"></audio></div>
+          {% endif %}
+          {% if activity.video_url %}<p><a class="btn small" href="{{ activity.video_url }}" target="_blank" rel="noopener">▶ {% translate "Watch the video" %}</a></p>{% endif %}
 
-    {% if activity.audio %}
-    <div class="listen"><strong>🔊 {% translate "Listen" %}</strong><audio controls preload="none" src="{{ activity.audio.url }}"></audio></div>
-    {% endif %}
-    {% if activity.video_url %}<p><a class="btn small" href="{{ activity.video_url }}" target="_blank" rel="noopener">▶ {% translate "Watch the video" %}</a></p>{% endif %}
+          <div class="prose">{{ activity.body|rich }}</div>
 
-    <div class="prose">{{ activity.body|rich }}</div>
-
-    {% if activity.kind == "minecraft" %}
-      {% if script %}
-      <h2>{% translate "The scene you will play" %}</h2>
-      {% for q in script %}
-        <div class="scene">
-          <div class="avatar" aria-hidden="true">🧑</div>
-          <div class="bubble"><span class="who">{{ q.character }}</span><span class="hy" lang="hy">{{ q.character_line }}</span><br><span class="muted">{{ q.prompt }}</span></div>
-        </div>
-        <ul class="choices">{% for c in q.choices.all %}<li class="choice-btn" style="cursor:default"><span class="phrase" lang="hy">{{ c.phrase }}</span>{% if c.text != c.phrase %}<span class="tr">{{ c.text }}</span>{% endif %}</li>{% endfor %}</ul>
-      {% endfor %}
-      {% endif %}
-
-      <h2>📅 {% translate "Upcoming sessions" %}</h2>
-      {% for s in sessions %}
-        <div class="card" style="margin-bottom:1rem">
-          <h3>{{ s.starts_at|date:"l d.m.Y · H:i" }}</h3>
-          <p class="muted">📍 {{ s.place }} · {% blocktranslate count n=s.places_left %}{{ n }} place left{% plural %}{{ n }} places left{% endblocktranslate %}</p>
-          {% if user.is_authenticated %}
-            {% if s.id in my_sessions %}
-              <div class="notice info"><strong>{% translate "How to join" %}</strong><br>{{ s.join_instructions|linebreaksbr }}</div>
+          {% if activity.kind == "minecraft" %}
+            {% if script %}
+            <h2>{% translate "The scene you will play" %}</h2>
+            {% for q in script %}
+              <div class="scene">
+                <div class="avatar" aria-hidden="true"><img src="{% static 'img/pixel-woman.svg' %}" alt=""></div>
+                <div class="bubble"><span class="who">{{ q.character }}</span><span class="hy" lang="hy">{{ q.character_line }}</span><br><span class="muted">{{ q.prompt }}</span></div>
+              </div>
+              <ul class="choices">{% for c in q.choices.all %}<li class="choice-btn" style="cursor:default"><span class="phrase" lang="hy">{{ c.phrase }}</span>{% if c.text != c.phrase %}<span class="tr">{{ c.text }}</span>{% endif %}</li>{% endfor %}</ul>
+            {% endfor %}
             {% endif %}
-            <form method="post" action="{% url 'learning:register_session' s.pk %}">{% csrf_token %}
-              <button class="btn {% if s.id not in my_sessions %}primary{% else %}ghost{% endif %} small" type="submit">{% if s.id in my_sessions %}{% translate "Cancel my place" %}{% else %}{% translate "Book my place" %}{% endif %}</button>
-            </form>
-          {% else %}
-            <a class="btn small" href="{% url 'accounts:login' %}?next={{ request.path }}">{% translate "Log in to book a place" %}</a>
+
+            <h2>{% translate "Upcoming sessions" %}</h2>
+            {% for s in sessions %}
+              <div class="card" style="margin-bottom:1rem">
+                <h3>{{ s.starts_at|date:"l d.m.Y · H:i" }}</h3>
+                <p class="muted">{{ s.place }} · {% blocktranslate count n=s.places_left %}{{ n }} place left{% plural %}{{ n }} places left{% endblocktranslate %}</p>
+                {% if user.is_authenticated %}
+                  {% if s.id in my_sessions %}
+                    <div class="notice info"><strong>{% translate "How to join" %}</strong><br>{{ s.join_instructions|linebreaksbr }}</div>
+                  {% endif %}
+                  <form method="post" action="{% url 'learning:register_session' s.pk %}">{% csrf_token %}
+                    <button class="btn {% if s.id not in my_sessions %}primary{% else %}ghost{% endif %} small" type="submit">{% if s.id in my_sessions %}{% translate "Cancel my place" %}{% else %}{% translate "Book my place" %}{% endif %}</button>
+                  </form>
+                {% else %}
+                  <a class="btn small" href="{% url 'accounts:login' %}?next={{ request.path }}">{% translate "Log in to book a place" %}</a>
+                {% endif %}
+              </div>
+            {% empty %}
+              <div class="notice">{% translate "No session is planned yet. Your facilitator will add the next dates here." %}</div>
+            {% endfor %}
+            {% if done %}<p><span class="badge done">✓ {% translate "You attended this session" %}</span></p>{% endif %}
           {% endif %}
         </div>
-      {% empty %}
-        <div class="notice">{% translate "No session is planned yet. Your facilitator will add the next dates here." %}</div>
-      {% endfor %}
-      {% if done %}<p><span class="badge done">✓ {% translate "You attended this session" %}</span></p>{% endif %}
-    {% endif %}
 
-    {% if activity.kind == "lesson" %}
-      <div class="btn-row" style="margin-top:2rem">
-        {% if user.is_authenticated %}
-          {% if done %}<span class="badge done">✓ {% translate "Done" %}</span>{% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next" %} →</a>{% endif %}
+        {% if activity.kind == "lesson" %}
+        <div class="lesson-foot">
+          {% if user.is_authenticated %}
+            {% if done %}
+              <span class="badge done">✓ {% translate "Done" %}</span>
+              {% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+            {% else %}
+              <span class="muted small">{{ activity.minutes }} {% translate "min" %}</span>
+              <form method="post" action="{% url 'learning:mark_done' activity.slug %}">{% csrf_token %}<button class="btn primary" type="submit">✓ {% translate "I finished this lesson" %}</button></form>
+            {% endif %}
           {% else %}
-          <form method="post" action="{% url 'learning:mark_done' activity.slug %}">{% csrf_token %}<button class="btn primary" type="submit">✓ {% translate "I finished this lesson" %}</button></form>
+            <a class="btn" href="{% url 'accounts:register' %}">{% translate "Save my progress" %}</a>
+            {% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
           {% endif %}
-        {% else %}
-          {% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next" %} →</a>{% endif %}
-          <a class="btn" href="{% url 'accounts:register' %}">{% translate "Save my progress" %}</a>
+        </div>
         {% endif %}
-      </div>
-    {% endif %}
+      </article>
+      {% include "learning/_lesson_side.html" %}
+    </div>
   </div>
 </section>
 {% endblock %}

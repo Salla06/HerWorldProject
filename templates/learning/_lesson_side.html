@@ -1,0 +1,26 @@
+{% load static i18n %}<aside class="side" aria-label="{% translate 'In this topic' %}">
+  <div class="card" style="padding:1.25rem">
+    <span class="kicker">{% translate "In this topic" %}</span>
+    <h2 style="font-size:1.2rem;margin-bottom:.75rem">{{ activity.track.title }}</h2>
+    <ol class="outline">
+      {% for item in outline %}{% with a=item.activity %}
+      <li class="{% if item.done %}done{% endif %}">
+        {% if item.current %}
+          <span class="here" aria-current="step"><span class="mark">{% if item.done %}✓{% else %}{{ forloop.counter }}{% endif %}</span><span>{{ a.title }}</span><span class="mins">{{ a.minutes }} {% translate "min" %}</span></span>
+        {% else %}
+          <a href="{{ a.get_absolute_url }}"><span class="mark">{% if item.done %}✓{% else %}{{ forloop.counter }}{% endif %}</span><span>{{ a.title }}{% if item.done %}<span class="visually-hidden"> ({% translate "Done" %})</span>{% endif %}</span><span class="mins">{{ a.minutes }} {% translate "min" %}</span></a>
+        {% endif %}
+      </li>
+      {% endwith %}{% endfor %}
+    </ol>
+  </div>
+  {% if practise_track %}
+  <div class="practice-card">
+    <span class="kicker">{% translate "Practise" %}</span>
+    <h2 style="font-size:1.3rem">{% translate "Practise in real situations" %}</h2>
+    {% include "learning/_scene.html" with small=True %}
+    <p style="color:#DCCDD3;font-size:1rem">{{ practise_track.summary }}</p>
+    <a class="btn light" href="{{ practise_track.get_absolute_url }}" style="width:100%">{{ practise_track.title }} <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  {% endif %}
+</aside>

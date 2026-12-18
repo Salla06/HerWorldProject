@@ -23,7 +23,7 @@ the terminal. See `.env.example` for production variables.
 
 ## Tests
 ```bash
-python manage.py test                 # 27 tests
+python manage.py test                 # 31 tests
 python manage.py check
 python manage.py makemigrations --check --dry-run
 ```
