@@ -33,6 +33,10 @@ merged).
 - 18 Dec 2026: sign-up is email-only and confirmed by a 6-digit emailed code; approval by the team
   removed (PR #7). 53 automated tests pass after merging main.
 
+- 18 Dec 2026 (v3 step 2): new home page from the approved example (`templates/core/home.html`,
+  "Home page" block in `style.css`); learners who open `/` go to My path; unused hero, tile and
+  trust styles removed; Armenian headings no longer hyphenated by the browser.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,

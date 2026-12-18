@@ -306,20 +306,6 @@ strong, b { font-weight: 700; }
 .scene-panel .cloud { position: absolute; left: 0; width: 72px; height: 16px; background: rgba(255, 255, 255, .55); }
 .scene-panel .cloud::before { content: ""; position: absolute; left: 16px; top: -16px; width: 32px; height: 16px; background: inherit; }
 
-/* ---------- Home hero ---------- */
-.hero { position: relative; }
-/* padding-block only: the grid also carries .wrap, whose side padding must survive (mobile fix). */
-.hero-grid { display: grid; gap: 2.5rem; align-items: center; padding-block: 2.5rem 3.5rem; }
-@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; padding-block: 4.5rem 5rem; } }
-.hero h1 { max-width: 12ch; margin-top: 1rem; }
-.hero .scene-panel { min-height: 300px; }
-@media (min-width: 900px) { .hero .scene-panel { min-height: 440px; } }
-@media (max-width: 899px) { .hero .scene-panel .woman { width: 132px; } }
-.trust { display: grid; gap: 0; margin: 2.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
-@media (min-width: 560px) { .trust { grid-template-columns: repeat(3, auto); justify-content: start; } }
-.trust li { display: flex; align-items: center; gap: .6rem; font-size: .98rem; font-weight: 600; padding: 1rem 1.5rem 0 0; margin-right: 1.5rem; }
-@media (min-width: 560px) { .trust li + li { border-left: 1px solid var(--line-2); padding-left: 1.5rem; } }
-.trust .px { display: none; }
 
 /* ---------- Journey (five steps) ---------- */
 .journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: j; border-top: 2px solid var(--ink); }
@@ -350,19 +336,6 @@ strong, b { font-weight: 700; }
 .topic .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .92rem; color: var(--muted); padding-top: 1rem; border-top: 1px solid var(--line); }
 .topic .foot strong { color: var(--wine); }
 
-/* ---------- Feature columns (guides, help, jobs): a coloured top rule, no box ---------- */
-.tiles { display: grid; gap: 2rem; }
-@media (min-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.tile { display: block; padding: 1.6rem 0 0; border-top: 8px solid var(--wine); text-decoration: none; color: var(--ink); }
-.tile:nth-child(3n+2) { border-top-color: var(--rose); }
-.tile:nth-child(3n) { border-top-color: var(--rose-100); }
-.tile:hover { color: var(--ink); }
-.tile:hover h3 { color: var(--wine); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
-.tile .icon-box { display: none; }
-.tile > * { min-width: 0; overflow-wrap: break-word; }
-.tile h3 { font-size: 1.6rem; margin: 0 0 .5rem; }
-.tile p { margin: 0; color: var(--muted); font-size: 1rem; }
-.tile .text-link { margin-top: 1rem; font-size: .98rem; }
 .icon-box { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; background: var(--rose-50); flex: none; }
 .icon-box.apricot { background: var(--rose-50); }
 .icon-box .px { width: 2.25rem; height: 2.25rem; }
@@ -597,6 +570,69 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 /* Certificate preview */
 .cert-preview { border-top: 6px solid var(--wine); background: var(--white); padding: 2rem 1.5rem; text-align: center; }
 .cert-preview .name { font-family: var(--display); font-size: 2.2rem; font-weight: 400; color: var(--ink); border-bottom: 2px solid var(--line); display: inline-block; padding: 0 1rem .2rem; margin: .5rem 0 1rem; }
+
+/* ---------- Home page (visitors; approved example, 18 Dec 2026) ----------
+   Wine hero, blush facts strip, raspberry survey band and an ink call to action follow the
+   colour-boundary rule below: a light line wherever two dark colours touch. */
+.home-hero { background: var(--wine); color: #F6DCE6; }
+.home-hero-grid { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+@media (min-width: 900px) { .home-hero-grid { grid-template-columns: 1.1fr .9fr; } }
+.home-hero h1 { color: #fff; font-size: clamp(2.6rem, 6.5vw, 5.2rem); max-width: 14ch; margin: 1.25rem 0 1.25rem; }
+/* Browsers' Armenian hyphenation splits words in odd places ("տա-ղանդի"): only break a word
+   when it cannot fit at all (overflow-wrap on h1-h3 above). */
+:lang(hy) :is(h1, h2, h3) { hyphens: manual; }
+.home-hero h1 em { color: var(--rose-100); }
+.home-label { display: inline-block; border: 1.5px solid var(--rose-100); color: var(--rose-100); padding: .35rem .7rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.home-lead { font-size: 1.2rem; max-width: 40ch; margin-bottom: 2rem; }
+.home-outline { border-color: var(--rose-100); color: #fff; }
+.home-outline:hover { background: var(--rose-100); color: var(--wine); }
+/* raspberry scene on wine: dark next to dark, so a light line */
+.home-hero .scene-panel { min-height: 420px; border: 2px solid var(--rose-100); }
+.home-hero .scene-panel .ground { background: var(--wine-2); }
+.home-facts { background: var(--rose-100); }
+.home-facts ul { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); padding-block: 0; }
+.home-facts li { display: flex; gap: .8rem; align-items: center; padding: 1.1rem 1rem 1.1rem 0; color: var(--wine-2); }
+.home-facts li + li { border-left: 1.5px solid var(--wine); padding-left: 1rem; }
+.home-facts .px { width: 32px; height: 32px; flex: none; }
+.home-split { display: grid; gap: 2.5rem; }
+@media (min-width: 960px) { .home-split { grid-template-columns: .8fr 1.2fr; align-items: start; } .home-split > div:first-child { position: sticky; top: 2rem; } }
+.home-split h2 em, .home-voice h2 em { font-style: italic; color: var(--wine); }
+.home-get { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--wine); }
+.home-get li { display: grid; grid-template-columns: 4.5rem 1fr 48px; gap: 1rem; align-items: start; padding: 1.5rem 0; border-bottom: 1.5px solid var(--wine); }
+.home-get .n { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--rose); }
+.home-get h3 { margin: .2rem 0 .35rem; }
+.home-get p { margin: 0; color: var(--muted); max-width: 52ch; }
+.home-get .px { width: 44px; height: 44px; }
+.home-topics { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--wine); }
+.home-topics li { display: grid; grid-template-columns: 3.5rem 1fr auto 11rem; gap: 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1.5px solid var(--wine); }
+.home-topics .n { font-family: var(--display); font-size: 1.8rem; color: var(--rose); }
+.home-topics .t { font-family: var(--display); font-size: 1.6rem; line-height: 1.15; }
+@media (max-width: 700px) { .home-topics li { grid-template-columns: 2.5rem 1fr; } .home-topics .badge, .home-topics .small { grid-column: 2; justify-self: start; } }
+.home-voice { background: var(--rose); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.home-voice .kicker { color: #fff; border-color: #fff; }
+.home-voice h2 { color: #fff; max-width: 18ch; }
+.home-voice h2 em { color: var(--rose-100); }
+.home-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 2.5rem 0 1.5rem; border-top: 1.5px solid var(--rose-100); }
+.home-stats > div { padding: 1.5rem 1.5rem 0 0; }
+.home-stats .big { font-family: var(--display); font-size: clamp(4rem, 9vw, 6.5rem); line-height: 1; color: #fff; }
+.home-stats small { font-size: .35em; color: var(--rose-100); }
+.home-stats p { margin: .5rem 0 0; }
+.home-source { font-size: .95rem; color: #FFE9F1; margin-bottom: 1.75rem; }
+.home-trust { display: grid; gap: 0; border: 1.5px solid var(--wine); }
+@media (min-width: 800px) { .home-trust { grid-template-columns: 1fr 1fr; } .home-trust-b { border-left: 1.5px solid var(--wine); } }
+@media (max-width: 799px) { .home-trust-b { border-top: 1.5px solid var(--wine); } }
+.home-trust > div { padding: clamp(1.75rem, 4vw, 2.75rem); }
+.home-trust-a { background: var(--white); }
+.home-trust-b { background: var(--rose-100); }
+.home-trust .px { width: 44px; height: 44px; margin-bottom: 1rem; }
+.home-trust h2 { font-size: 1.9rem; font-weight: 400; }
+.home-cta { background: var(--ink); color: #fff; padding-block: 3rem; }
+.home-cta .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
+.home-cta h2 { color: #fff; margin: 0; }
+/* ink CTA next to ink footer: dark next to dark, so a light line */
+body:has(.home-cta) .site-footer { margin-top: 0; }
+.home-cta { border-bottom: 2px solid var(--rose-100); }
+@media (max-width: 899px) { .home-facts li + li { border-left: 0; padding-left: 0; border-top: 1.5px solid var(--wine); } .home-get li { grid-template-columns: 3.2rem 1fr; } .home-get .px { display: none; } .home-hero .scene-panel { min-height: 300px; } }
 
 /* ---------- Colour boundaries (owner's rule, 18 Dec 2026) ----------
    Wherever two colours meet:

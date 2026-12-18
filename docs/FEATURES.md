@@ -38,7 +38,8 @@ Updated 18 Dec 2026.
 | Admin (Unfold, three-language content) | COMPLETE | `*/admin.py` | English team area | team area English-only by decision |
 | Admin permission groups and guard rails | COMPLETE | `accounts/admin.py`, `seed_content` | facilitator boundaries | none |
 | SEO basics (titles, hreflang, sitemap, robots, social image) | COMPLETE | `base.html`, `core/sitemaps.py` | hreflang present | none |
-| Visual identity "Studio" (v3) | IN PROGRESS (step 1 of 7 done: colours, fonts, components, header, footer) | `static/css/style.css`, `static/fonts/`, `docs/DESIGN.md` | page render tests, overflow scan of 15 pages × 3 languages × 7 widths (360–1920px) | pages are redesigned one by one (home, learning, guides, others); changed translations need native review |
+| Visual identity "Studio" (v3) | IN PROGRESS (steps 1 and 2 of 7 done: foundations, header, footer, colour-boundary rule, home page) | `static/css/style.css`, `static/fonts/`, `docs/DESIGN.md` | page render tests, overflow scan of 15 pages × 3 languages × 7 widths (360–1920px) | pages are redesigned one by one (home, learning, guides, others); changed translations need native review |
+| Home page (visitors) | COMPLETE | `templates/core/home.html`, `core/views.py` `home` | HomePageTests (content, HY/RU text, learner redirect), overflow scan HY/RU/EN 360–1536px | new HY/RU strings need native review |
 | "Continue where you left off" and topic outline on lessons | COMPLETE | `learning/views.py` (`path`, `_render_activity`), `templates/learning/` | `core/tests.py` RedesignedPagesTests | none |
 | Error pages under HTMX | COMPLETE | `base.html` | config present, browser | none |
 | Inactive account purge | COMPLETE (manual) | `purge_inactive` | none | must be run monthly by hand |

@@ -107,3 +107,11 @@ Wherever two colours meet: two light colours (petal, white, rose-50, blush) get 
 two dark colours (wine, raspberry, ink) get a light line in blush; light against dark needs no line.
 The header ends with a 2px wine line. The rules are in the "Colour boundaries" block near the end of
 `style.css`; every new component must follow them.
+
+## Home page (step 2, approved 18 Dec 2026)
+For visitors only (learners are redirected to My path). Order: wine hero with the Dream For Change
+label and the practice world; blush strip of four facts; "Everything you get, for free" (sticky
+call to join beside a numbered list); topics as a list in a white band; survey figures on raspberry;
+certificate and privacy side by side; ink "Ready for a new start?" band above the footer.
+Styles: the "Home page" block in `style.css` (classes `home-*`). Headings that emphasise a word
+carry `<em>` inside the translated string, so each language places it correctly.
