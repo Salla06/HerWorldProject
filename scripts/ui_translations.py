@@ -450,6 +450,45 @@ UI = {
     "Create a free account to open the lessons, quizzes and guides. Your progress is saved.": (
         "Создайте бесплатный аккаунт, чтобы открыть уроки, викторины и гиды. Ваш прогресс сохраняется.",
         "Ստեղծեք անվճար հաշիվ՝ դասերը, վիկտորինաները և ուղեցույցները բացելու համար։ Ձեր առաջընթացը պահպանվում է։"),
+    # Home page (approved example, 18 Dec 2026)
+    "A new start in <em>your world</em>": ("Новое начало в <em>вашем мире</em>", "Նոր սկիզբ <em>ձեր աշխարհում</em>"),
+    "Short lessons, everyday practice, paperwork guides and a mentor by your side, for women rebuilding their lives in Armenia. Free, in Armenian, Russian and English.": (
+        "Короткие уроки, практика жизненных ситуаций, гиды по документам и наставница рядом: для женщин, которые заново строят жизнь в Армении. Бесплатно, на армянском, русском и английском.",
+        "Կարճ դասեր, առօրյա վարժանքներ, փաստաթղթերի ուղեցույցներ և մենթոր ձեր կողքին՝ Հայաստանում կյանքը վերակառուցող կանանց համար։ Անվճար, հայերեն, ռուսերեն և անգլերեն։"),
+    "HERworld in short": ("HERworld коротко", "HERworld-ը հակիրճ"),
+    "<strong>5 to 10 minutes</strong> a lesson": ("<strong>5–10 минут</strong> на урок", "<strong>5–10 րոպե</strong>՝ մեկ դասի համար"),
+    "<strong>Any phone</strong> is enough": ("Достаточно <strong>любого телефона</strong>", "<strong>Ցանկացած հեռախոս</strong> բավական է"),
+    "<strong>A mentor</strong> by your side": ("<strong>Наставница</strong> рядом с вами", "<strong>Մենթոր</strong> ձեր կողքին"),
+    "<strong>A certificate</strong> employers can check": ("<strong>Сертификат</strong>, который проверят работодатели", "<strong>Վկայական</strong>, որը գործատուները կարող են ստուգել"),
+    "When you join": ("Когда вы присоединитесь", "Երբ միանաք"),
+    "Everything you get, <em>for free</em>": ("Всё, что вы получаете, <em>бесплатно</em>", "Այն ամենը, ինչ ստանում եք՝ <em>անվճար</em>"),
+    "Create your account in 2 minutes with an email address. Then everything below opens for you.": (
+        "Создайте аккаунт за 2 минуты с помощью электронной почты. После этого вам откроется всё, что ниже.",
+        "Ստեղծեք հաշիվ 2 րոպեում՝ էլ. հասցեով։ Դրանից հետո ձեզ համար կբացվի ստորև նշված ամեն ինչ։"),
+    "Short lessons about life in Armenia, staying safe online and finding work. Read them or listen to them.": (
+        "Короткие уроки о жизни в Армении, безопасности в интернете и поиске работы. Их можно читать или слушать.",
+        "Կարճ դասեր Հայաստանում կյանքի, առցանց անվտանգության և աշխատանք գտնելու մասին։ Կարող եք կարդալ կամ լսել դրանք։"),
+    "Check what you learned after each lesson. Try again as often as you like: we keep your best score.": (
+        "Проверьте, что вы узнали, после каждого урока. Пробовать можно сколько угодно раз: мы сохраняем ваш лучший результат.",
+        "Յուրաքանչյուր դասից հետո ստուգեք՝ ինչ եք սովորել։ Կարող եք փորձել այնքան, որքան ցանկանում եք․ մենք պահում ենք ձեր լավագույն արդյունքը։"),
+    "Rehearse real situations in the practice world: the passport office, a first day at work, a shop.": (
+        "Отрабатывайте реальные ситуации в мире практики: паспортный стол, первый рабочий день, магазин.",
+        "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, առաջին աշխատանքային օր, խանութ։"),
+    "Paperwork step by step, organisations near you and job openings, checked by our team.": (
+        "Документы шаг за шагом, организации рядом с вами и вакансии, проверенные нашей командой.",
+        "Փաստաթղթեր՝ քայլ առ քայլ, ձեր մոտակա կազմակերպություններ և աշխատատեղեր՝ ստուգված մեր թիմի կողմից։"),
+    "A mentor": ("Наставница", "Մենթոր"),
+    "One-to-one support from a professional woman, for your paperwork, your job search or your own business.": (
+        "Личная поддержка от женщины-профессионала: с документами, поиском работы или собственным делом.",
+        "Անհատական աջակցություն պրոֆեսիոնալ կնոջից՝ փաստաթղթերի, աշխատանքի որոնման կամ սեփական բիզնեսի հարցում։"),
+    "Topics": ("Темы", "Թեմաներ"),
+    "What you can learn": ("Чему можно научиться", "Ինչ կարող եք սովորել"),
+    "See all topics": ("Все темы", "Բոլոր թեմաները"),
+    "The challenge is not a lack of <em>talent</em>.": ("Дело не в нехватке <em>таланта</em>.", "Խնդիրը <em>տաղանդի</em> պակասը չէ։"),
+    "We only ask for a name and an email address. We never ask for your documents or legal status. You can delete your account at any time.": (
+        "Мы просим только имя и адрес электронной почты. Мы никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить аккаунт в любой момент.",
+        "Մենք խնդրում ենք միայն անուն և էլ. հասցե։ Մենք երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ Կարող եք ջնջել ձեր հաշիվը ցանկացած պահի։"),
+    "Ready for a new start?": ("Готовы к новому началу?", "Պատրա՞ստ եք նոր սկզբի"),
 }
 
 PLURALS = {

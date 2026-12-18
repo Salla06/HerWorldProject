@@ -307,3 +307,30 @@ class MembersOnlyTests(TestCase):
         self.assertIn("/en/about/", body)
         for gated in ["/guides/", "/community/", "/vacancies/", "/learn/civic-basics/"]:
             self.assertNotIn(gated, body)
+
+
+class HomePageTests(TestCase):
+    """The welcome page for visitors (approved example, 18 Dec 2026)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goal="work")
+
+    def test_visitor_sees_join_offer_topics_and_survey(self):
+        r = self.client.get("/en/")
+        self.assertContains(r, "Women@Dior Dream For Change Project")
+        self.assertContains(r, "Everything you get, <em>for free</em>", html=False)
+        self.assertContains(r, "Life in Armenia: the basics")
+        self.assertContains(r, 'href="/en/join/"')
+        self.assertContains(r, "39<small>/49</small>", html=False)
+
+    def test_home_is_translated(self):
+        self.assertContains(self.client.get("/hy/"), "Նոր սկիզբ <em>ձեր աշխարհում</em>", html=False)
+        self.assertContains(self.client.get("/ru/"), "Новое начало в <em>вашем мире</em>", html=False)
+
+    def test_learner_goes_to_her_own_home(self):
+        self.client.force_login(self.user)
+        r = self.client.get("/en/")
+        self.assertRedirects(r, "/en/my-path/")

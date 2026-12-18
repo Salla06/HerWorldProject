@@ -28,6 +28,9 @@ TARGETS = {"participants": 30, "completion": 90, "referrals": 15, "satisfaction"
 
 
 def home(request):
+    """Welcome page for visitors. Learners have their own Home (My path), so they are sent there."""
+    if request.user.is_authenticated:
+        return redirect("learning:path")
     return render(request, "core/home.html", {
         # Counts shown on the topic cards ("4 activities · 25 min"); only published activities count.
         "tracks": Track.objects.filter(is_published=True).annotate(
