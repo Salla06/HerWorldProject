@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 18:41+0400\n"
+"POT-Creation-Date: 2026-12-18 18:56+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1849,8 +1849,8 @@ msgstr ""
 " в Армении."
 
 #: templates/core/home.html:12
-msgid "Free · In Armenian, Russian and English"
-msgstr "Бесплатно · На армянском, русском и английском"
+msgid "Women@Dior Dream For Change Project"
+msgstr "Проект Women@Dior Dream For Change"
 
 #: templates/core/home.html:13
 msgid "A new start in your world"
@@ -1865,7 +1865,6 @@ msgstr ""
 " рядом: для женщин, которые заново строят жизнь в Армении."
 
 #: templates/core/home.html:20
-#| msgid "Already have an account?"
 msgid "I already have an account"
 msgstr "У меня уже есть аккаунт"
 
@@ -1890,8 +1889,6 @@ msgid "Five steps, at your own pace"
 msgstr "Пять шагов в вашем темпе"
 
 #: templates/core/home.html:53
-#| msgid ""
-#| "Create a free account to save your progress and get a certificate."
 msgid ""
 "Create a free account to open the lessons, quizzes and guides. Your progress"
 " is saved."
@@ -2447,7 +2444,6 @@ msgid "very much"
 msgstr "очень"
 
 #: templates/includes/help_tabs.html:3
-#| msgid "Paperwork guides"
 msgid "Paperwork"
 msgstr "Документы"
 
@@ -2713,7 +2709,6 @@ msgid "Finish"
 msgstr "Завершить"
 
 #: templates/learning/quiz_list.html:7
-#| msgid "Check your email"
 msgid "Check what you learned"
 msgstr "Проверьте, что вы узнали"
 
@@ -2728,7 +2723,6 @@ msgstr ""
 
 #: templates/learning/quiz_list.html:17
 #, python-format
-#| msgid "questions"
 msgid "%(n)s question"
 msgid_plural "%(n)s questions"
 msgstr[0] "%(n)s вопрос"
@@ -2754,7 +2748,6 @@ msgid "Read the lesson again"
 msgstr "Прочитать урок ещё раз"
 
 #: templates/learning/quiz_list.html:33
-#| msgid "Our team is preparing this list. Come back soon."
 msgid "There are no quizzes yet. Come back soon."
 msgstr "Викторин пока нет. Загляните позже."
 
@@ -2778,7 +2771,6 @@ msgstr ""
 "викторину,"
 
 #: templates/learning/track_list.html:9
-#| msgid "Create a free account"
 msgid "create a free account"
 msgstr "создайте бесплатный аккаунт"
 

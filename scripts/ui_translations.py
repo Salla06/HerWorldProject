@@ -408,6 +408,7 @@ UI = {
     "In progress": ("В процессе", "Ընթացքի մեջ"),
     "Step 2": ("Шаг 2", "Քայլ 2"),
     "Step 3": ("Шаг 3", "Քայլ 3"),
+    "Women@Dior Dream For Change Project": ("Проект Women@Dior Dream For Change", "Women@Dior Dream For Change նախագիծ"),
     # Members-only access and learner menu (18 Dec 2026)
     "Home": ("Главная", "Գլխավոր"),
     "Guides & help": ("Гиды и помощь", "Ուղեցույցներ և օգնություն"),
