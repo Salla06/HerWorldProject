@@ -22,7 +22,7 @@
 
         {% elif finished %}
           <div class="center">
-            <img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" style="width:4rem;height:4rem;margin-bottom:.5rem">
+            <img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" style="width:4rem;height:4rem;margin-bottom:.5rem" width="24" height="24">
             <h2>{% translate "Well done!" %}</h2>
             {% if activity.kind == "quiz" %}<p class="score">{{ score }} / {{ total }}</p><p>{% translate "correct on the first try" %}</p>{% else %}<p>{% translate "You completed the scenario." %}</p>{% endif %}
             {% if not user.is_authenticated %}<div class="notice info">{% translate "Create a free account to save your progress and get a certificate." %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a></div>{% endif %}

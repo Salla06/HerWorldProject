@@ -45,6 +45,12 @@ from the Instagram pinks.
   Font License (licence files in `static/fonts/`).
 - Kickers: 0.8rem, uppercase, 800, letter-spaced, preceded by an 8px square (the site's mark).
 
+## Header
+Phones and tablets (< 1024px): logo + one "Menu" button. Desktop: logo row with log in / join / language,
+then a second row with the five main sections. Armenian labels are about twice as long as English ones,
+so never put everything on one row again. When `style.css` changes, bump `?v=` on its link in
+`templates/base.html` (development has no hashed file names, so browsers otherwise keep the old file).
+
 ## Components (class names)
 - Layout: `.wrap`, `.section`, `.section-tight`, `.band` (white strip), `.dark` (ink band),
   `.section-head` (kicker + heading + aside), `.layout-main-side` (content + 360px sticky sidebar).

@@ -18,7 +18,8 @@
   <link rel="icon" href="{% static 'img/favicon-48.png' %}" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/manrope-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {# ?v= busts the browser cache in development, where file names are not hashed. Bump it when style.css changes. #}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-18b">
   {# hx-boost loads pages with HTMX, which by default ignores 4xx/5xx answers. Every response here is a  #}
   {# full page (lockout 429, not-found 404, error 500), so show them instead of silently doing nothing. #}
   <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"...","swap":true}]}'>
@@ -34,38 +35,35 @@
         <img src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
       </a>
       {% url 'learning:tracks' as u_learn %}{% url 'guides:list' as u_guides %}{% url 'core:community' as u_comm %}{% url 'core:vacancies' as u_jobs %}{% url 'core:about' as u_about %}
-      <nav class="nav" aria-label="{% translate 'Main menu' %}">
-        <a href="{{ u_learn }}" {% if request.path == u_learn %}aria-current="page"{% endif %}>{% translate "Learn" %}</a>
-        <a href="{{ u_guides }}" {% if request.path == u_guides %}aria-current="page"{% endif %}>{% translate "Paperwork guides" %}</a>
-        <a href="{{ u_comm }}" {% if request.path == u_comm %}aria-current="page"{% endif %}>{% translate "Help near you" %}</a>
-        <a href="{{ u_jobs }}" {% if request.path == u_jobs %}aria-current="page"{% endif %}>{% translate "Jobs" %}</a>
-        <a href="{{ u_about }}" {% if request.path == u_about %}aria-current="page"{% endif %}>{% translate "About" %}</a>
+      {# Desktop: tools on the logo row, main links on a second row, so long Armenian and #}
+      {# Russian labels never push the header off the screen.                          #}
+      <div class="header-tools">
         {% if user.is_authenticated %}
-          <a href="{% url 'learning:path' %}">{% translate "My path" %}</a>
-          <a href="{% url 'accounts:account' %}">{% translate "My account" %}</a>
+          <a class="tool-link" href="{% url 'learning:path' %}">{% translate "My path" %}</a>
+          <a class="tool-link" href="{% url 'accounts:account' %}">{% translate "My account" %}</a>
         {% else %}
-          <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a>
+          <a class="tool-link" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a>
           <a class="btn primary small" href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a>
         {% endif %}
         <span class="lang" role="group" aria-label="{% translate 'Language' %}">
           {% for code, name in LANGUAGES %}<a href="{% alt_url code %}" lang="{{ code }}" hreflang="{{ code }}" hx-boost="false" {% if code == LANG %}aria-current="true"{% endif %} title="{{ name }}">{{ code|upper }}</a>{% endfor %}
         </span>
-      </nav>
+      </div>
       <details class="menu-toggle">
         <summary><span class="bars" aria-hidden="true"></span>{% translate "Menu" %}</summary>
         <div class="mobile-nav">
           {% if user.is_authenticated %}
-            <a href="{% url 'learning:path' %}"><img class="px" src="{% static 'img/icons/path.svg' %}" alt=""> {% translate "My path" %}</a>
+            <a href="{% url 'learning:path' %}"><img class="px" src="{% static 'img/icons/path.svg' %}" alt="" width="24" height="24"> {% translate "My path" %}</a>
           {% endif %}
-          <a href="{{ u_learn }}"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt=""> {% translate "Learn" %}</a>
-          <a href="{{ u_guides }}"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt=""> {% translate "Paperwork guides" %}</a>
-          <a href="{{ u_comm }}"><img class="px" src="{% static 'img/icons/connect.svg' %}" alt=""> {% translate "Help near you" %}</a>
-          <a href="{{ u_jobs }}"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt=""> {% translate "Jobs" %}</a>
-          <a href="{{ u_about }}"><img class="px" src="{% static 'img/icons/heart.svg' %}" alt=""> {% translate "About" %}</a>
+          <a href="{{ u_learn }}"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"> {% translate "Learn" %}</a>
+          <a href="{{ u_guides }}"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"> {% translate "Paperwork guides" %}</a>
+          <a href="{{ u_comm }}"><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="" width="24" height="24"> {% translate "Help near you" %}</a>
+          <a href="{{ u_jobs }}"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24"> {% translate "Jobs" %}</a>
+          <a href="{{ u_about }}"><img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" width="24" height="24"> {% translate "About" %}</a>
           {% if user.is_authenticated %}
-            <a href="{% url 'accounts:account' %}"><img class="px" src="{% static 'img/icons/user.svg' %}" alt=""> {% translate "My account" %}</a>
+            <a href="{% url 'accounts:account' %}"><img class="px" src="{% static 'img/icons/user.svg' %}" alt="" width="24" height="24"> {% translate "My account" %}</a>
           {% else %}
-            <a href="{% url 'accounts:login' %}"><img class="px" src="{% static 'img/icons/key.svg' %}" alt=""> {% translate "Log in" %}</a>
+            <a href="{% url 'accounts:login' %}"><img class="px" src="{% static 'img/icons/key.svg' %}" alt="" width="24" height="24"> {% translate "Log in" %}</a>
             <a class="btn primary" href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a>
           {% endif %}
           <span class="lang" role="group" aria-label="{% translate 'Language' %}">
@@ -74,6 +72,15 @@
         </div>
       </details>
     </div>
+    <nav class="nav" aria-label="{% translate 'Main menu' %}">
+      <div class="wrap nav-row">
+        <a href="{{ u_learn }}" {% if request.path == u_learn %}aria-current="page"{% endif %}>{% translate "Learn" %}</a>
+        <a href="{{ u_guides }}" {% if request.path == u_guides %}aria-current="page"{% endif %}>{% translate "Paperwork guides" %}</a>
+        <a href="{{ u_comm }}" {% if request.path == u_comm %}aria-current="page"{% endif %}>{% translate "Help near you" %}</a>
+        <a href="{{ u_jobs }}" {% if request.path == u_jobs %}aria-current="page"{% endif %}>{% translate "Jobs" %}</a>
+        <a href="{{ u_about }}" {% if request.path == u_about %}aria-current="page"{% endif %}>{% translate "About" %}</a>
+      </div>
+    </nav>
   </header>
 
   {% if messages %}

@@ -21,9 +21,9 @@
         {% endif %}
       </div>
       <ul class="trust">
-        <li><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="">{% translate "Lessons of 5–10 minutes" %}</li>
-        <li><img class="px" src="{% static 'img/icons/phone.svg' %}" alt="">{% translate "Works on any phone" %}</li>
-        <li><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="">{% translate "A mentor by your side" %}</li>
+        <li><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24">{% translate "Lessons of 5–10 minutes" %}</li>
+        <li><img class="px" src="{% static 'img/icons/phone.svg' %}" alt="" width="24" height="24">{% translate "Works on any phone" %}</li>
+        <li><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="" width="24" height="24">{% translate "A mentor by your side" %}</li>
       </ul>
     </div>
     {# Decorative pixel scene: an original learner character among the things HERworld helps with. #}
@@ -32,9 +32,9 @@
       <span class="block a" style="left:calc(12% + 24px);top:calc(14% - 24px)"></span>
       <span class="block" style="right:10%;top:44%"></span>
       <span class="block w" style="right:calc(10% + 24px);top:calc(44% + 24px);width:12px;height:12px"></span>
-      <span class="float" style="left:10%;top:42%"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt=""></span>
-      <span class="float" style="right:12%;top:12%"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt=""></span>
-      <span class="float" style="right:8%;bottom:96px"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt=""></span>
+      <span class="float" style="left:10%;top:42%"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="" width="24" height="24"></span>
+      <span class="float" style="right:12%;top:12%"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24"></span>
+      <span class="float" style="right:8%;bottom:96px"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt="" width="24" height="24"></span>
       <span class="speech" style="left:calc(50% - 170px);top:24%" lang="hy">Բարև՛</span>
       <img class="woman" src="{% static 'img/pixel-woman.svg' %}" alt="" width="200" height="290">
       <span class="ground"></span>
@@ -50,11 +50,11 @@
       <p>{% translate "You can try every lesson without an account. Create one to save your progress." %}</p>
     </div>
     <ol class="journey">
-      <li><div class="top"><img class="px" src="{% static 'img/icons/path.svg' %}" alt=""></div><h3>{% translate "Set your goal" %}</h3><p>{% translate "What do you want to achieve?" %}</p></li>
-      <li><div class="top"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt=""></div><h3>{% translate "Learn" %}</h3><p>{% translate "Short lessons and quizzes." %}</p></li>
-      <li><div class="top"><img class="px" src="{% static 'img/icons/practise.svg' %}" alt=""></div><h3>{% translate "Practise" %}</h3><p>{% translate "Everyday scenarios and Minecraft." %}</p></li>
-      <li><div class="top"><img class="px" src="{% static 'img/icons/connect.svg' %}" alt=""></div><h3>{% translate "Meet a mentor" %}</h3><p>{% translate "One-to-one support." %}</p></li>
-      <li><div class="top"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt=""></div><h3>{% translate "Take the next step" %}</h3><p>{% translate "Work, training or your own business." %}</p></li>
+      <li><div class="top"><img class="px" src="{% static 'img/icons/path.svg' %}" alt="" width="24" height="24"></div><h3>{% translate "Set your goal" %}</h3><p>{% translate "What do you want to achieve?" %}</p></li>
+      <li><div class="top"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"></div><h3>{% translate "Learn" %}</h3><p>{% translate "Short lessons and quizzes." %}</p></li>
+      <li><div class="top"><img class="px" src="{% static 'img/icons/practise.svg' %}" alt="" width="24" height="24"></div><h3>{% translate "Practise" %}</h3><p>{% translate "Everyday scenarios and Minecraft." %}</p></li>
+      <li><div class="top"><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="" width="24" height="24"></div><h3>{% translate "Meet a mentor" %}</h3><p>{% translate "One-to-one support." %}</p></li>
+      <li><div class="top"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24"></div><h3>{% translate "Take the next step" %}</h3><p>{% translate "Work, training or your own business." %}</p></li>
     </ol>
   </div>
 </section>
@@ -88,9 +88,9 @@
       <div><span class="kicker">{% translate "More than lessons" %}</span><h2>{% translate "Everything in one place" %}</h2></div>
     </div>
     <div class="tiles">
-      <a class="tile" href="{% url 'guides:list' %}"><span class="icon-box"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt=""></span><h3>{% translate "Paperwork guides" %}</h3><p>{% translate "Step-by-step paperwork guides, checked by our team, with links to official sources." %}</p><span class="text-link">{% translate "Open" %} →</span></a>
-      <a class="tile" href="{% url 'core:community' %}"><span class="icon-box apricot"><img class="px" src="{% static 'img/icons/home.svg' %}" alt=""></span><h3>{% translate "Help near you" %}</h3><p>{% translate "Organisations that can help" %}</p><span class="text-link">{% translate "Open" %} →</span></a>
-      <a class="tile" href="{% url 'core:vacancies' %}"><span class="icon-box"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt=""></span><h3>{% translate "Jobs" %}</h3><p>{% translate "Introductions to employers, training and support services." %}</p><span class="text-link">{% translate "Open" %} →</span></a>
+      <a class="tile" href="{% url 'guides:list' %}"><span class="icon-box"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"></span><h3>{% translate "Paperwork guides" %}</h3><p>{% translate "Step-by-step paperwork guides, checked by our team, with links to official sources." %}</p><span class="text-link">{% translate "Open" %} →</span></a>
+      <a class="tile" href="{% url 'core:community' %}"><span class="icon-box apricot"><img class="px" src="{% static 'img/icons/home.svg' %}" alt="" width="24" height="24"></span><h3>{% translate "Help near you" %}</h3><p>{% translate "Organisations that can help" %}</p><span class="text-link">{% translate "Open" %} →</span></a>
+      <a class="tile" href="{% url 'core:vacancies' %}"><span class="icon-box"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24"></span><h3>{% translate "Jobs" %}</h3><p>{% translate "Introductions to employers, training and support services." %}</p><span class="text-link">{% translate "Open" %} →</span></a>
     </div>
   </div>
 </section>
@@ -114,13 +114,13 @@
 <section class="section">
   <div class="wrap panel-grid">
     <div class="panel apricot">
-      <span class="icon-box" style="background:var(--white);margin-bottom:1.25rem"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt=""></span>
+      <span class="icon-box" style="background:var(--white);margin-bottom:1.25rem"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt="" width="24" height="24"></span>
       <h2>{% translate "Earn a certificate" %}</h2>
       <p>{% translate "Finish your path and receive a certificate that employers can check online." %}</p>
       <a class="text-link" href="{% url 'certificates:verify_form' %}">{% translate "Check a certificate" %} →</a>
     </div>
     <div class="panel rose">
-      <span class="icon-box" style="background:var(--white);margin-bottom:1.25rem"><img class="px" src="{% static 'img/icons/privacy.svg' %}" alt=""></span>
+      <span class="icon-box" style="background:var(--white);margin-bottom:1.25rem"><img class="px" src="{% static 'img/icons/privacy.svg' %}" alt="" width="24" height="24"></span>
       <h2>{% translate "Your information stays safe" %}</h2>
       <p>{% translate "We only ask for what we need: a name, and an email or phone number to log in. We never ask for your documents or legal status on this website. You can delete your account at any time." %}</p>
       <a class="text-link" href="{% url 'core:privacy' %}">{% translate "How we use your information" %} →</a>

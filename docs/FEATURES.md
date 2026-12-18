@@ -34,7 +34,7 @@ Updated 18 Dec 2026.
 | Admin (Unfold, three-language content) | COMPLETE | `*/admin.py` | English team area | team area English-only by decision |
 | Admin permission groups and guard rails | COMPLETE | `accounts/admin.py`, `seed_content` | facilitator boundaries | — |
 | SEO basics (titles, hreflang, sitemap, robots, social image) | COMPLETE | `base.html`, `core/sitemaps.py` | hreflang present | — |
-| Visual identity and design system | IN PROGRESS (awaiting owner review) | `static/css/style.css`, `static/img/`, `docs/DESIGN.md` | page render tests, screenshots at 390px and 1366px in 3 languages | new interface strings need native review |
+| Visual identity and design system | COMPLETE | `static/css/style.css`, `static/img/`, `docs/DESIGN.md` | page render tests, overflow scan of 15 pages × 3 languages × 7 widths (360–1920px) | new interface strings need native review |
 | "Continue where you left off" and topic outline on lessons | COMPLETE | `learning/views.py` (`path`, `_render_activity`), `templates/learning/` | `core/tests.py` RedesignedPagesTests | — |
 | Error pages under HTMX | COMPLETE | `base.html` | config present, browser | — |
 | Inactive account purge | COMPLETE (manual) | `purge_inactive` | — | must be run monthly by hand |
