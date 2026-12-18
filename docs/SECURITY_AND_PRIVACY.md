@@ -46,7 +46,7 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Language, main goal, cohort | personalise the path, pilot reporting | team | same |
 | Consent and approval dates | proof of consent, programme management | team | same |
 | Progress and quiz scores | save progress, certificate | learner, team | same |
-| Survey answers (optional) | measure the pilot | team (linked to the account); exports are anonymous | same |
+| Survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
 | Mentor request message and contact preference | arrange mentoring | team, assigned mentor | same |
 | Referrals and outcomes (entered by the team) | pilot reporting | team | same |
 | Full name on the certificate | printed on the PDF | learner; team; **first name only** on the public check page | same |

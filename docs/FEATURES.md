@@ -26,7 +26,7 @@ Updated 18 Dec 2026.
 | Feedback form | COMPLETE | `core/views.py` | — | honeypot only, no rate limit |
 | Mentor requests | COMPLETE (not tested) | `mentoring/` | — | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
-| Surveys | PARTIALLY IMPLEMENTED | `surveys/` | baseline answer | team cannot read free-text or yes/no answers anywhere; follow-ups not scheduled |
+| Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |
 | Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | approval, PDF | — |
 | Certificate public check (first name only) | COMPLETE | `certificates/` | valid, invalid, first name only | — |
 | Team dashboard | COMPLETE | `core/views.py` | averages | open to every staff member |
