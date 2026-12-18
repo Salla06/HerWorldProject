@@ -15,7 +15,7 @@ scope for now).
 - **Employers and partners:** can check a certificate with its code.
 
 ## Main use cases
-1. Discover HERworld, try a lesson without an account, read paperwork guides and local resources.
+1. Discover HERworld on the public pages, then create a free account to open lessons, quizzes, paperwork guides, local help and jobs.
 2. Join with an email or a phone number (with an invite code from a facilitator, or wait for approval).
 3. Follow a 5-step path: set a goal → learn (short lessons, quizzes) → practise (everyday scenarios,
    Minecraft sessions) → meet a mentor → take the next step (referrals to employers and services).

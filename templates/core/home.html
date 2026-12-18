@@ -17,7 +17,7 @@
           <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue my path" %} <span class="arrow" aria-hidden="true">→</span></a>
         {% else %}
           <a class="btn primary" href="{% url 'accounts:register' %}">{% translate "Join for free" %} <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="{% url 'learning:tracks' %}">{% translate "Try a lesson first" %}</a>
+          <a class="btn" href="{% url 'accounts:login' %}">{% translate "I already have an account" %}</a>
         {% endif %}
       </div>
       <ul class="trust">
@@ -28,6 +28,9 @@
     </div>
     {# Decorative pixel scene: an original learner character among the things HERworld helps with. #}
     <div class="scene-panel" aria-hidden="true">
+      <span class="cloud" style="top:10%"></span>
+      <span class="spark" style="left:34%;top:20%"></span>
+      <span class="spark" style="right:30%;top:62%"></span>
       <span class="block" style="left:12%;top:14%"></span>
       <span class="block a" style="left:calc(12% + 24px);top:calc(14% - 24px)"></span>
       <span class="block" style="right:10%;top:44%"></span>
@@ -47,7 +50,7 @@
   <div class="wrap">
     <div class="section-head">
       <div><span class="kicker">{% translate "How it works" %}</span><h2>{% translate "Five steps, at your own pace" %}</h2></div>
-      <p>{% translate "You can try every lesson without an account. Create one to save your progress." %}</p>
+      <p>{% translate "Create a free account to open the lessons, quizzes and guides. Your progress is saved." %}</p>
     </div>
     <ol class="journey">
       <li><div class="top"><img class="px" src="{% static 'img/icons/path.svg' %}" alt="" width="24" height="24"></div><h3>{% translate "Set your goal" %}</h3><p>{% translate "What do you want to achieve?" %}</p></li>

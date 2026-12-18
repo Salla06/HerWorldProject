@@ -215,6 +215,23 @@ strong, b { font-weight: 700; }
   .mobile-nav .lang a { border: 0; min-height: 0; padding: .5rem .9rem; font-size: 1rem; }
   .mobile-nav .btn { margin-top: 1.1rem; width: 100%; }
 }
+/* Learner account menu (desktop): initial + first name, opens a small list. */
+.account-menu { position: relative; }
+.account-menu > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: .35rem .75rem .35rem .35rem; border: 1.5px solid var(--ink); font-weight: 600; color: var(--ink); min-height: 44px; max-width: 16rem; }
+.account-menu > summary::-webkit-details-marker { display: none; }
+.account-menu > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: .15rem; flex: none; }
+.account-menu > summary:hover, .account-menu[open] > summary { background: var(--rose-50); color: var(--wine); }
+.account-menu .avatar { width: 32px; height: 32px; display: grid; place-items: center; background: var(--wine); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.05rem; flex: none; }
+.account-menu .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-pop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 15rem; background: var(--white); border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--rose-100); z-index: 60; display: grid; }
+.account-pop a, .account-pop button { display: block; width: 100%; text-align: left; padding: .8rem 1rem; text-decoration: none; color: var(--ink); font: 600 1rem/1.3 var(--font); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.account-pop form { margin: 0; }
+.account-pop form button { border-bottom: 0; color: var(--wine); }
+.account-pop a:hover, .account-pop button:hover { background: var(--rose-50); color: var(--wine); }
+.mobile-nav a[aria-current="page"] { color: var(--wine); box-shadow: inset 4px 0 0 var(--wine); padding-left: .9rem; }
+.mobile-nav .mobile-who { margin: 1.25rem 0 0; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.mobile-nav form { margin: 0; }
+.mobile-nav form .btn { width: 100%; }
 @media (min-width: 1024px) { .mobile-nav { display: none; } }
 /* On desktop the header may hold two rows: keep it in the page flow there, sticky only on small screens. */
 @media (min-width: 1024px) { .site-header { position: static; } }
@@ -260,11 +277,34 @@ strong, b { font-weight: 700; }
 .scene-panel .block.a { background: var(--paper); }
 .scene-panel .block.w { background: var(--wine); }
 .scene-panel .speech { position: absolute; background: var(--white); padding: .55rem .85rem; font-weight: 700; font-size: .95rem; color: var(--wine); }
+/* Practice world: small looping movements, in pixel steps so they match the pixel art.
+   Purely decorative (the panel is aria-hidden) and switched off for people who ask their
+   device for reduced motion. Only transform and opacity move, so they stay cheap on old phones. */
 @media (prefers-reduced-motion: no-preference) {
+  .scene-panel .woman { animation: idle 1.6s steps(2, jump-none) infinite; }
   .scene-panel .float { animation: bob 5s ease-in-out infinite; }
   .scene-panel .float:nth-of-type(2n) { animation-delay: -2.5s; }
+  .scene-panel .block { animation: hop 3.2s steps(4, jump-none) infinite; }
+  .scene-panel .block.a { animation-delay: -1.1s; }
+  .scene-panel .block:nth-of-type(3) { animation-delay: -2s; }
+  .scene-panel .speech { animation: pop 6s steps(1, end) infinite; transform-origin: bottom left; }
+  .scene-panel .spark { animation: twinkle 2.4s steps(2, jump-none) infinite; }
+  .scene-panel .spark:nth-of-type(2n) { animation-delay: -1.2s; }
+  .scene-panel .cloud { animation: drift 28s linear infinite; }
 }
+@keyframes idle { 0% { transform: translateX(-50%) translateY(0); } 100% { transform: translateX(-50%) translateY(-4px); } }
 @keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pop { 0%, 8% { opacity: 0; transform: scale(.85); } 10%, 70% { opacity: 1; transform: scale(1); } 72%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes twinkle { 0% { opacity: .25; } 100% { opacity: 1; } }
+@keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(110cqw); } }
+.scene-panel { container-type: inline-size; }
+.scene-panel .spark { position: absolute; width: 8px; height: 8px; background: #fff; }
+.scene-panel .spark::before, .scene-panel .spark::after { content: ""; position: absolute; background: #fff; }
+.scene-panel .spark::before { left: -8px; top: 0; width: 24px; height: 8px; opacity: .55; }
+.scene-panel .spark::after { left: 0; top: -8px; width: 8px; height: 24px; opacity: .55; }
+.scene-panel .cloud { position: absolute; left: 0; width: 72px; height: 16px; background: rgba(255, 255, 255, .55); }
+.scene-panel .cloud::before { content: ""; position: absolute; left: 16px; top: -16px; width: 32px; height: 16px; background: inherit; }
 
 /* ---------- Home hero ---------- */
 .hero { position: relative; }
@@ -434,6 +474,12 @@ strong, b { font-weight: 700; }
 .practice-card .scene-panel .ground { background: var(--rose-100); }
 .practice-card .scene-panel .woman { width: 84px; bottom: 24px; }
 .practice-card .scene-panel .ground { height: 24px; }
+
+/* Tabs inside "Guides & help" (paperwork, help near you, jobs). They wrap on narrow phones, so all three stay visible. */
+.tabs { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 2.25rem; border-bottom: 2px solid var(--ink); }
+.tabs a { padding: .75rem 1.1rem; overflow-wrap: anywhere; text-decoration: none; color: var(--ink); font-weight: 700; white-space: nowrap; min-height: 48px; display: flex; align-items: center; }
+.tabs a:hover { background: var(--rose-50); color: var(--wine); }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 
 /* Activity list */
 .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }

@@ -17,7 +17,10 @@ Updated 18 Dec 2026.
 | Download my data / delete account | COMPLETE | `accounts/views.py` | yes | none |
 | Learning path (5 steps) | COMPLETE | `learning/views.py`, `templates/learning/path.html` | via journey tests | none |
 | Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | none |
-| Quizzes and scenarios (first-try score) | COMPLETE | `learning/views.py` | scoring, guest mode | none |
+| Quizzes and scenarios (first-try score) | COMPLETE | `learning/views.py` | scoring, members only | none |
+| Quiz page (all quizzes with best score) | COMPLETE | `learning/views.py` `quiz_list`, `templates/learning/quiz_list.html` | best score shown | no pass mark yet (owner to decide) |
+| Members-only access (lessons, quizzes, guides, help, jobs) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
+| Visitor and learner menus, account menu | COMPLETE | `templates/base.html`, `core/templatetags/herworld.py` | menus per role, current item | none |
 | Minecraft sessions (booking, attendance) | PARTIALLY IMPLEMENTED | `learning/` | certificate exclusion | link between website and Minecraft world undecided (out of scope for now); placeholder session only |
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
 | Community resources | COMPLETE | `core/` | none | 4 seed entries; team to complete |

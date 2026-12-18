@@ -1,10 +1,16 @@
-{% load static %}{# Decorative pixel scene (aria-hidden). `small` = compact version for side cards. #}
+{% load static %}{# Decorative pixel scene (aria-hidden), with small looping animations defined in style.css. #}
+{# `small` = compact version for side cards. Motion stops when the device asks for reduced motion. #}
 <div class="scene-panel" aria-hidden="true">
-  <span class="block" style="left:10%;top:14%"></span>
-  <span class="block a" style="left:calc(10% + 24px);top:calc(14% - 24px)"></span>
+  <span class="cloud" style="top:{% if small %}22%{% else %}18%{% endif %}"></span>
+  <span class="block" style="left:10%;top:{% if small %}30%{% else %}22%{% endif %}"></span>
+  <span class="block a" style="left:calc(10% + 24px);top:calc({% if small %}30%{% else %}22%{% endif %} - 24px)"></span>
+  <span class="spark" style="right:22%;top:{% if small %}18%{% else %}30%{% endif %}"></span>
   {% if not small %}
-  <span class="float" style="left:8%;top:44%"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"></span>
+  <span class="block" style="right:12%;top:52%"></span>
+  <span class="spark" style="left:30%;top:58%"></span>
+  <span class="float" style="left:8%;top:48%"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"></span>
   <span class="float" style="right:9%;top:14%"><img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" width="24" height="24"></span>
+  <span class="speech" style="left:calc(50% + 70px);top:30%" lang="hy">Բարև՛</span>
   {% else %}
   <span class="speech" style="right:8%;top:14%" lang="hy">Բարև՛</span>
   {% endif %}

@@ -6,7 +6,9 @@
     <span class="kicker">{% translate "Free account" %}</span>
     <h1>{% translate "Join HERworld" %}</h1>
     <p class="muted">{% translate "It takes 2 minutes. You only need an email address or a phone number." %}</p>
+    {% if next %}<div class="notice info">{% translate "This page is for members. Create your free account and we will take you straight back to it." %}</div>{% endif %}
     <form method="post" class="form form-card" novalidate>{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
       {% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
       {% include "includes/field.html" with field=form.display_name %}
       {% include "includes/field.html" with field=form.identifier %}
@@ -22,7 +24,7 @@
       {% include "includes/field.html" with field=form.is_adult %}
       {% include "includes/field.html" with field=form.consent %}
       <button class="btn primary" type="submit">{% translate "Create my account" %}</button>
-      <p class="small">{% translate "Already have an account?" %} <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></p>
+      <p class="small">{% translate "Already have an account?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Log in" %}</a></p>
     </form>
   </div>
 </section>

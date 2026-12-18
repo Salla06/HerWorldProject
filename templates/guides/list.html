@@ -4,6 +4,7 @@
 {% block content %}
 <section class="section">
   <div class="wrap">
+    {% include "includes/help_tabs.html" with active="guides" %}
     <span class="kicker">{% translate "Paperwork guides" %}</span>
     <h1>{% translate "Get your paperwork done, step by step" %}</h1>
     <p class="lead" style="max-width:60ch">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>

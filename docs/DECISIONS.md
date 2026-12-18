@@ -4,6 +4,26 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-18 · Learning, guides and help are for members only; two menus
+
+- **Context:** the owner asked that visitors see only a welcome site with a 3-item menu, and that
+  lessons, quizzes and everything else open only after sign-up, with a learner menu of Home, Learn,
+  Quiz and About. Asked separately (decision card), she chose to make paperwork guides, help near you
+  and jobs members-only too.
+- **Decision:** `accounts.decorators.members_only` sends visitors to the sign-up page with `?next=`;
+  after joining or logging in they return to the page they wanted (same-host check). Applied to topic
+  pages, lessons, quizzes, scenarios, guides, help near you and jobs. Public: home, About, team,
+  the topic overview (`/learn/`, titles only), privacy, feedback, certificate check, account pages.
+  Visitor menu: Learn, Guides & help, About. Learner menu: Home (`/my-path/`), Learn, Quiz (new page
+  `/quizzes/`), Guides & help, About, plus an account menu (My account, My certificate, Log out).
+  Guides & help is kept in the learner menu as a fifth item, because otherwise learners could not reach
+  those pages; it holds three tabs: Paperwork, Help near you, Jobs.
+- **Alternatives:** guides and help public (rejected by the owner); guest mode for lessons (the old
+  behaviour, rejected).
+- **Consequences:** the sitemap now lists only public pages, so search engines no longer index lessons
+  or guides. Guest quiz mode is gone.
+- **Approval:** required and obtained (owner, 18 Dec 2026).
+
 ## 2026-12-18 · Visual identity v3: "Studio" (replaces the v2 look)
 
 - **Context:** the owner found v2 too pale, generic and "AI-looking", with cheap, childish fonts, and

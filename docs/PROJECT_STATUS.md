@@ -3,7 +3,7 @@
 Updated 18 Dec 2026 (v3 redesign, step 1 of 7). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 31
+Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 39
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -23,6 +23,12 @@ merged).
 - 18 Dec 2026 (v3 redesign, step 1): new visual identity "Studio" (see `docs/DESIGN.md` and DECISIONS.md):
   colours, fonts, buttons, forms, header and footer across all pages; em dashes removed from templates,
   interface translations and documentation.
+- 18 Dec 2026 (still step 1, PR #5): members-only access to lessons, quizzes, guides, help near you
+  and jobs (sign up, then back to the page); visitor menu (Learn, Guides & help, About) and learner menu
+  (Home, Learn, Quiz, Guides & help, About + account menu); new Quiz page; tabs inside Guides & help;
+  small pixel animations in the practice world; sitemap limited to public pages; em dashes removed
+  from seeded lesson content; translation script no longer lets "fuzzy" guesses go live (it had put
+  two wrong admin labels live: "Survey answers", "questions answered").
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

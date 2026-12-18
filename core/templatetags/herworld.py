@@ -49,3 +49,21 @@ def rich(text):
 @register.filter
 def get_item(d, key):
     return d.get(key) if hasattr(d, "get") else None
+
+
+# Which main-menu item a page belongs to, by URL name. Used to mark the current item in the header.
+_NAV_SECTIONS = {
+    "learning:path": "home",
+    "learning:tracks": "learn", "learning:track": "learn", "learning:activity": "learn",
+    "learning:quizzes": "quiz",
+    "guides:list": "help", "guides:detail": "help", "core:community": "help", "core:vacancies": "help",
+    "core:about": "about", "core:team": "about",
+}
+
+
+@register.simple_tag(takes_context=True)
+def nav_section(context):
+    """The header section of the current page ("home", "learn", "quiz", "help", "about" or "")."""
+    request = context.get("request")
+    match = getattr(request, "resolver_match", None)
+    return _NAV_SECTIONS.get(match.view_name, "") if match else ""

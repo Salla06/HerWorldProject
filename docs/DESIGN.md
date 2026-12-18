@@ -61,7 +61,10 @@ markup keeps working. Do not use them in new code.
 - Labels (`.kicker`): 0.8rem capitals in a 1.5px bordered box, in wine (blush on wine fields).
 
 ## Header
-Phones and tablets (< 1024px): logo + one "Menu" button. Desktop: logo row with log in / join /
+Two menus. Visitors: Learn, Guides & help, About, plus Log in and Join. Learners: Home, Learn, Quiz,
+Guides & help, About, plus an account menu (initial in a wine square + first name: My account,
+My certificate, Log out). The current item comes from the `nav_section` template tag (by URL name).
+Phones and tablets (< 1024px): logo + one "Menu" button. Desktop: logo row with account / log in /
 language, then the main sections below it, with the current one in an ink block. Armenian labels are
 about twice as long as English ones: check every header change in Armenian at 1024 to 1536px.
 When `style.css` changes, bump `?v=` on its link in `templates/base.html` (development has no hashed
@@ -92,3 +95,9 @@ file names, so browsers otherwise keep the old file).
 Every text/background pair above meets WCAG AA. Focus ring: 3px raspberry outline (blush on wine
 and on the footer). Animations stop under `prefers-reduced-motion`. Check every page at 390px
 (iPhone 13), 1024px and 1366px, in Armenian as well as English.
+
+## Practice world motion
+The pixel scene (`.scene-panel`, home hero, My path, practice cards) has small loops: the woman bobs
+in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Բարև" bubble pops in and
+out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under
+`prefers-reduced-motion: reduce`. The scene is decorative (`aria-hidden`).

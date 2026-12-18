@@ -20,7 +20,7 @@ urlpatterns = [
     path("team/", include("core.team_urls")),
 ]
 
-# Every public page exists in /hy/, /ru/ and /en/ — good for Google and for sharing links
+# Every public page exists in /hy/, /ru/ and /en/: good for Google and for sharing links
 urlpatterns += i18n_patterns(
     path("", include("core.urls")),
     path("", include("accounts.urls")),

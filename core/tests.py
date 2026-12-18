@@ -82,10 +82,11 @@ class JourneyTests(TestCase):
         self.assertEqual((attempt.score, attempt.total), (2, 3))
         self.assertIsNotNone(attempt.completed_at)
 
-    def test_guest_can_take_a_quiz_without_saving(self):
+    def test_visitor_is_asked_to_join_before_a_quiz(self):
         quiz = Activity.objects.get(slug="civic-basics-quiz")
         r = self.client.get(quiz.get_absolute_url() + "?q=1&restart=1")
-        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(r["Location"].startswith("/en/join/?next="))
         self.assertEqual(Attempt.objects.count(), 0)
 
     def test_certificate_needs_approval_and_completion(self):
@@ -142,7 +143,8 @@ class JourneyTests(TestCase):
             self.assertContains(r, word)
             self.assertContains(r, 'hreflang="ru"')
 
-    def test_draft_guides_are_hidden_from_public(self):
+    def test_draft_guides_are_hidden_from_learners(self):
+        self.register("g@example.org")
         r = self.client.get("/en/guides/replacing-your-passport/")
         self.assertEqual(r.status_code, 404)
 
@@ -213,7 +215,80 @@ class RedesignedPagesTests(TestCase):
         self.assertContains(r, "Continue where you left off")
 
     def test_lesson_page_shows_topic_outline_and_position(self):
+        self.client.force_login(self.user)
         r = self.client.get("/en/activity/civic-basics-quiz/")
         self.assertEqual((r.context["position"], r.context["count"]), (2, 2))
         self.assertContains(r, "Step 2 of 2")
         self.assertContains(r, 'aria-current="step"')
+
+
+class MembersOnlyTests(TestCase):
+    """Owner's decision, 18 Dec 2026: lessons, quizzes, guides, help near you and jobs need an account."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goal="work", is_approved=True)
+
+    MEMBER_PAGES = ["/en/learn/life-in-armenia/", "/en/activity/armenia-at-a-glance/", "/en/quizzes/",
+                    "/en/guides/", "/en/community/", "/en/vacancies/", "/en/my-path/"]
+
+    def test_visitors_are_sent_to_sign_up_or_login(self):
+        for url in self.MEMBER_PAGES:
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 302, url)
+            self.assertTrue(("/join/" in r["Location"]) or ("/login/" in r["Location"]), url)
+            self.assertIn("next=", r["Location"], url)
+
+    def test_public_pages_stay_open(self):
+        for url in ["/en/", "/en/about/", "/en/learn/", "/en/join/", "/en/login/", "/en/privacy/"]:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_learners_can_open_member_pages(self):
+        self.client.force_login(self.user)
+        for url in self.MEMBER_PAGES:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_joining_returns_to_the_chosen_page(self):
+        r = self.client.get("/en/join/?next=/en/guides/")
+        self.assertContains(r, "This page is for members.")
+        r = self.client.post("/en/join/", {
+            "display_name": "Anahit", "identifier": "new@example.org", "password": "apricot-river-7",
+            "preferred_language": "en", "goal": "work", "is_adult": "on", "consent": "on",
+            "next": "/en/guides/"})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r["Location"], "/en/guides/")
+
+    def test_join_ignores_an_off_site_next(self):
+        r = self.client.post("/en/join/", {
+            "display_name": "Anahit", "identifier": "evil@example.org", "password": "apricot-river-7",
+            "preferred_language": "en", "goal": "work", "is_adult": "on", "consent": "on",
+            "next": "https://evil.example.com/"})
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/my-path/", r["Location"])
+
+    def test_menus_for_visitors_and_learners(self):
+        r = self.client.get("/en/")
+        self.assertContains(r, "Guides & help")
+        self.assertNotContains(r, 'href="/en/quizzes/"')
+        self.client.force_login(self.user)
+        r = self.client.get("/en/quizzes/")
+        self.assertContains(r, 'href="/en/quizzes/" aria-current="page"')
+        self.assertContains(r, 'href="/en/my-path/"')
+        self.assertContains(r, "Log out")
+
+    def test_quiz_page_shows_best_score(self):
+        quiz = Activity.objects.get(slug="civic-basics-quiz")
+        Attempt.objects.create(user=self.user, activity=quiz, score=2, total=3,
+                               completed_at="2026-12-18T10:00Z")
+        self.client.force_login(self.user)
+        r = self.client.get("/en/quizzes/")
+        self.assertContains(r, quiz.title)
+        self.assertContains(r, "Best score 2 / 3")
+
+    def test_sitemap_lists_only_public_pages(self):
+        body = self.client.get("/sitemap.xml").content.decode()
+        self.assertIn("/en/about/", body)
+        for gated in ["/guides/", "/community/", "/vacancies/", "/learn/civic-basics/"]:
+            self.assertNotIn(gated, body)

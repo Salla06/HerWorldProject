@@ -65,10 +65,14 @@ def register(request):
                       "place in the programme within 2–3 working days."),
                 )
             lang = user.preferred_language
+            # Back to the lesson or quiz the visitor tried to open before joining, if any.
+            next_url = request.POST.get("next") or request.GET.get("next")
+            if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
+                return _switch_language(request, redirect(next_url), lang)
             return _switch_language(request, redirect(_localized("learning:path", lang)), lang)
     else:
         form = RegisterForm(initial={"preferred_language": translation.get_language()})
-    return render(request, "accounts/register.html", {"form": form})
+    return render(request, "accounts/register.html", {"form": form, "next": request.GET.get("next", "")})
 
 
 def login_view(request):
