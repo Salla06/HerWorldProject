@@ -122,9 +122,9 @@ UI = {
     "Forgot your password?": ("Забыли пароль?", "Մոռացե՞լ եք գաղտնաբառը"),
     "New here?": ("Вы здесь впервые?", "Առաջին անգա՞մ եք այստեղ"),
     "Create a free account": ("Создайте бесплатный аккаунт", "Ստեղծեք անվճար հաշիվ"),
-    "If you signed up with an email address, enter it and we will send you a link to choose a new password.": ("Если вы регистрировались по email, введите его — мы пришлём ссылку для нового пароля.", "Եթե գրանցվել եք էլ. հասցեով, մուտքագրեք այն, և մենք կուղարկենք հղում՝ նոր գաղտնաբառ ընտրելու համար։"),
+    "If you signed up with an email address, enter it and we will send you a link to choose a new password.": ("Если вы регистрировались по email, введите его, и мы пришлём ссылку для нового пароля.", "Եթե գրանցվել եք էլ. հասցեով, մուտքագրեք այն, և մենք կուղարկենք հղում՝ նոր գաղտնաբառ ընտրելու համար։"),
     "Send me a link": ("Прислать ссылку", "Ուղարկել հղումը"),
-    "Signed up with a phone number? Contact your facilitator or write to us on Instagram: the team will help you set a new password.": ("Регистрировались по номеру телефона? Свяжитесь с ведущей или напишите нам в Instagram — команда поможет установить новый пароль.", "Գրանցվե՞լ եք հեռախոսահամարով։ Կապվեք վարողի հետ կամ գրեք մեզ Instagram-ում. թիմը կօգնի նոր գաղտնաբառ սահմանել։"),
+    "Signed up with a phone number? Contact your facilitator or write to us on Instagram: the team will help you set a new password.": ("Регистрировались по номеру телефона? Свяжитесь с ведущей или напишите нам в Instagram: команда поможет установить новый пароль.", "Գրանցվե՞լ եք հեռախոսահամարով։ Կապվեք վարողի հետ կամ գրեք մեզ Instagram-ում. թիմը կօգնի նոր գաղտնաբառ սահմանել։"),
     "Your password is changed": ("Пароль изменён", "Գաղտնաբառը փոխված է"),
     "Choose a new password": ("Выберите новый пароль", "Ընտրեք նոր գաղտնաբառ"),
     "Save my new password": ("Сохранить новый пароль", "Պահպանել նոր գաղտնաբառը"),
@@ -144,7 +144,7 @@ UI = {
     "Already have an account?": ("Уже есть аккаунт?", "Արդեն հաշի՞վ ունեք"),
 
     # --- Layout -------------------------------------------------------------------
-    "HERworld — learning and support for women in Armenia": ("HERworld — обучение и поддержка для женщин в Армении", "HERworld — ուսուցում և աջակցություն կանանց համար Հայաստանում"),
+    "HERworld: learning and support for women in Armenia": ("HERworld: обучение и поддержка для женщин в Армении", "HERworld. ուսուցում և աջակցություն կանանց համար Հայաստանում"),
     "Free, short lessons, everyday practice, paperwork guides and mentors for displaced, refugee and migrant women in Armenia.": ("Бесплатные короткие уроки, практика жизненных ситуаций, гиды по документам и наставницы для перемещённых женщин, беженок и мигранток в Армении.", "Անվճար կարճ դասեր, առօրյա վարժանքներ, փաստաթղթերի ուղեցույցներ և մենթորներ Հայաստանում տեղահանված, փախստական և միգրանտ կանանց համար։"),
     "Learning and support for women rebuilding their lives in Armenia.": ("Обучение и поддержка для женщин, которые заново строят жизнь в Армении.", "Ուսուցում և աջակցություն Հայաստանում կյանքը վերակառուցող կանանց համար։"),
     "Skip to content": ("Перейти к содержанию", "Անցնել բովանդակությանը"),
@@ -195,10 +195,10 @@ UI = {
     "About HERworld": ("О HERworld", "HERworld-ի մասին"),
     "About us": ("О нас", "Մեր մասին"),
     "Why HERworld exists": ("Зачем нужен HERworld", "Ինչու է ստեղծվել HERworld-ը"),
-    "Many women who have moved to Armenia — after displacement from Nagorno-Karabakh, as refugees, or as migrants — bring skills, degrees and work experience. What holds them back is not a lack of talent: it is interrupted networks, unfamiliar paperwork, language, and very little free time between caring for their families.": ("Многие женщины, переехавшие в Армению, — после вынужденного переселения из Нагорного Карабаха, как беженки или как мигрантки, — имеют навыки, дипломы и опыт работы. Их сдерживает не нехватка таланта, а разорванные связи, незнакомые процедуры, язык и очень мало свободного времени из-за заботы о семье.", "Շատ կանայք, ովքեր տեղափոխվել են Հայաստան՝ Լեռնային Ղարաբաղից տեղահանվելուց հետո, որպես փախստական կամ միգրանտ, ունեն հմտություններ, կրթություն և աշխատանքային փորձ։ Նրանց հետ պահում է ոչ թե տաղանդի պակասը, այլ ընդհատված կապերը, անծանոթ ընթացակարգերը, լեզուն և ընտանիքի խնամքի պատճառով շատ քիչ ազատ ժամանակը։"),
+    "Many women who have moved to Armenia (after displacement from Nagorno-Karabakh, as refugees, or as migrants) bring skills, degrees and work experience. What holds them back is not a lack of talent: it is interrupted networks, unfamiliar paperwork, language, and very little free time between caring for their families.": ("Многие женщины, переехавшие в Армению (после вынужденного переселения из Нагорного Карабаха, как беженки или как мигрантки), имеют навыки, дипломы и опыт работы. Их сдерживает не нехватка таланта, а разорванные связи, незнакомые процедуры, язык и очень мало свободного времени из-за заботы о семье.", "Շատ կանայք, ովքեր տեղափոխվել են Հայաստան՝ Լեռնային Ղարաբաղից տեղահանվելուց հետո, որպես փախստական կամ միգրանտ, ունեն հմտություններ, կրթություն և աշխատանքային փորձ։ Նրանց հետ պահում է ոչ թե տաղանդի պակասը, այլ ընդհատված կապերը, անծանոթ ընթացակարգերը, լեզուն և ընտանիքի խնամքի պատճառով շատ քիչ ազատ ժամանակը։"),
     "HERworld creates a clear path from a first lesson to getting your documents done and finding decent work: short self-paced lessons, practice in safe simulations and Minecraft Education, one-to-one mentors, and introductions to employers and services.": ("HERworld выстраивает понятный путь от первого урока до оформленных документов и достойной работы: короткие уроки в своём темпе, практика в безопасных симуляциях и Minecraft Education, личные наставницы и знакомство с работодателями и службами.", "HERworld-ը ստեղծում է հստակ ուղի՝ առաջին դասից մինչև փաստաթղթերի ձևակերպում և արժանապատիվ աշխատանք. կարճ դասեր ձեր տեմպով, վարժանքներ անվտանգ սիմուլյացիաներում և Minecraft Education-ում, անհատական մենթորներ և ծանոթություն գործատուների ու ծառայությունների հետ։"),
     "What women told us": ("Что нам рассказали женщины", "Ինչ պատմեցին մեզ կանայք"),
-    "HERworld discovery survey, 2026 — 49 women answered (exploratory, not representative).": ("Опрос HERworld, 2026 — ответили 49 женщин (поисковый, не репрезентативный).", "HERworld-ի հարցում, 2026 — պատասխանել է 49 կին (հետազոտական, ոչ ներկայացուցչական)։"),
+    "HERworld discovery survey, 2026: 49 women answered (exploratory, not representative).": ("Опрос HERworld, 2026: ответили 49 женщин (поисковый, не репрезентативный).", "HERworld-ի հարցում, 2026. պատասխանել է 49 կին (հետազոտական, ոչ ներկայացուցչական)։"),
     "care for family members": ("ухаживают за членами семьи", "խնամում են ընտանիքի անդամներին"),
     "have very little free time": ("имеют очень мало свободного времени", "ունեն շատ քիչ ազատ ժամանակ"),
     "would like to learn through games": ("хотели бы учиться через игры", "կցանկանային սովորել խաղերի միջոցով"),
@@ -206,7 +206,7 @@ UI = {
     "Lessons take 5–10 minutes, so they fit around care duties.": ("Уроки длятся 5–10 минут, их легко совместить с заботой о семье.", "Դասերը տևում են 5–10 րոպե, որպեսզի համատեղվեն ընտանեկան հոգսերի հետ։"),
     "Everything works on a phone, with large buttons and simple words.": ("Всё работает на телефоне, с крупными кнопками и простыми словами.", "Ամեն ինչ աշխատում է հեռախոսով՝ մեծ կոճակներով և պարզ բառերով։"),
     "Practice is safe: you can make mistakes and try again.": ("Практика безопасна: можно ошибаться и пробовать снова.", "Վարժանքներն անվտանգ են. կարելի է սխալվել և նորից փորձել։"),
-    "Real people — mentors and facilitators — are part of every path.": ("Живые люди — наставницы и ведущие — часть каждого пути.", "Իրական մարդիկ՝ մենթորներ և վարողներ, յուրաքանչյուր ուղու մաս են։"),
+    "Real people (mentors and facilitators) are part of every path.": ("Живые люди (наставницы и ведущие) сопровождают каждый путь.", "Իրական մարդիկ՝ մենթորներ և վարողներ, յուրաքանչյուր ուղու մաս են։"),
     "Who we are": ("Кто мы", "Ովքեր ենք մենք"),
     "HERworld was created by a group of five mentees in the Women@Dior × UNESCO Mentorship Programme (2026–2027 cohort), working with partners in Armenia.": ("HERworld создала группа из пяти участниц менторской программы Women@Dior × UNESCO (поток 2026–2027) вместе с партнёрами в Армении.", "HERworld-ը ստեղծել է Women@Dior × UNESCO մենթորական ծրագրի (2026–2027 հոսք) հինգ մասնակիցներից բաղկացած խումբը՝ Հայաստանի գործընկերների հետ։"),
     "Meet the team": ("Познакомьтесь с командой", "Ծանոթացեք թիմին"),
@@ -222,12 +222,12 @@ UI = {
     "Free learning and support for displaced, refugee and migrant women in Armenia.": ("Бесплатное обучение и поддержка для перемещённых женщин, беженок и мигранток в Армении.", "Անվճար ուսուցում և աջակցություն Հայաստանում տեղահանված, փախստական և միգրանտ կանանց համար։"),
     "Free · In Armenian, Russian and English": ("Бесплатно · На армянском, русском и английском", "Անվճար · Հայերեն, ռուսերեն և անգլերեն"),
     "A new start in your world": ("Новое начало в вашем мире", "Նոր սկիզբ ձեր աշխարհում"),
-    "Short lessons, everyday practice, paperwork guides and a mentor by your side — for women rebuilding their lives in Armenia.": ("Короткие уроки, практика жизненных ситуаций, гиды по документам и наставница рядом — для женщин, которые заново строят жизнь в Армении.", "Կարճ դասեր, առօրյա վարժանքներ, փաստաթղթերի ուղեցույցներ և մենթոր ձեր կողքին՝ Հայաստանում կյանքը վերակառուցող կանանց համար։"),
+    "Short lessons, everyday practice, paperwork guides and a mentor by your side, for women rebuilding their lives in Armenia.": ("Короткие уроки, практика жизненных ситуаций, гиды по документам и наставница рядом: для женщин, которые заново строят жизнь в Армении.", "Կարճ դասեր, առօրյա վարժանքներ, փաստաթղթերի ուղեցույցներ և մենթոր ձեր կողքին՝ Հայաստանում կյանքը վերակառուցող կանանց համար։"),
     "Try a lesson first": ("Сначала попробовать урок", "Նախ փորձել դասը"),
     "How HERworld helps": ("Чем помогает HERworld", "Ինչպես է օգնում HERworld-ը"),
     "Everything in one place": ("Всё в одном месте", "Ամեն ինչ մեկ տեղում"),
-    "5–10 minute lessons on your phone, whenever you have time — even late in the evening.": ("Уроки на 5–10 минут в телефоне, когда есть время — даже поздно вечером.", "5–10 րոպեանոց դասեր ձեր հեռախոսում, երբ ժամանակ ունեք՝ նույնիսկ ուշ երեկոյան։"),
-    "Rehearse real situations — the passport office, a first day at work, the shop — on the website and in Minecraft Education.": ("Отрабатывайте реальные ситуации — паспортный стол, первый рабочий день, магазин — на сайте и в Minecraft Education.", "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, աշխատանքի առաջին օր, խանութ՝ կայքում և Minecraft Education-ում։"),
+    "5–10 minute lessons on your phone, whenever you have time, even late in the evening.": ("Уроки на 5–10 минут в телефоне, когда есть время, даже поздно вечером.", "5–10 րոպեանոց դասեր ձեր հեռախոսում, երբ ժամանակ ունեք՝ նույնիսկ ուշ երեկոյան։"),
+    "Rehearse real situations (the passport office, a first day at work, the shop) on the website and in Minecraft Education.": ("Отрабатывайте реальные ситуации (паспортный стол, первый рабочий день, магазин) на сайте и в Minecraft Education.", "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, աշխատանքի առաջին օր, խանութ՝ կայքում և Minecraft Education-ում։"),
     "Connect": ("Связи", "Կապեր"),
     "A mentor helps with your CV, your documents and your next step.": ("Наставница поможет с резюме, документами и следующим шагом.", "Մենթորն օգնում է ինքնակենսագրության, փաստաթղթերի և հաջորդ քայլի հարցում։"),
     "Get things done": ("Решать вопросы", "Գործերը կարգավորել"),
@@ -290,7 +290,7 @@ UI = {
     "Browse jobs": ("Смотреть вакансии", "Դիտել աշխատանքները"),
     "Want help with your CV or an interview? Ask for a mentor from your path page.": ("Нужна помощь с резюме или собеседованием? Попросите наставницу на странице вашего пути.", "Օգնությո՞ւն է պետք ինքնակենսագրության կամ հարցազրույցի հարցում։ Խնդրեք մենթոր ձեր ուղու էջից։"),
     "All guides": ("Все гиды", "Բոլոր ուղեցույցները"),
-    "Draft — only the team can see this guide until it is checked and published.": ("Черновик — этот гид видит только команда, пока он не проверен и не опубликован.", "Սևագիր — այս ուղեցույցը տեսնում է միայն թիմը, մինչև այն ստուգվի և հրապարակվի։"),
+    "Draft: only the team can see this guide until it is checked and published.": ("Черновик: этот гид видит только команда, пока он не проверен и не опубликован.", "Սևագիր. այս ուղեցույցը տեսնում է միայն թիմը, մինչև այն ստուգվի և հրապարակվի։"),
     "What to bring": ("Что взять с собой", "Ինչ վերցնել"),
     "Cost and time": ("Стоимость и сроки", "Արժեք և ժամկետ"),
     "Where to go": ("Куда обратиться", "Ուր դիմել"),
@@ -299,13 +299,13 @@ UI = {
     "Stuck, or is your situation different? A mentor can help you.": ("Не получается или у вас другая ситуация? Наставница может помочь.", "Չի՞ ստացվում, կամ ձեր իրավիճակն այլ է։ Մենթորը կարող է օգնել։"),
     "Ask for a mentor": ("Попросить наставницу", "Խնդրել մենթոր"),
     "Last checked on": ("Последняя проверка:", "Վերջին ստուգումը՝"),
-    "by": ("—", "—"),
-    "This guide is information, not legal advice. Rules can change — the official source is always right.": ("Этот гид — информация, а не юридическая консультация. Правила могут меняться — прав всегда официальный источник.", "Այս ուղեցույցը տեղեկատվություն է, ոչ թե իրավաբանական խորհրդատվություն։ Կանոնները կարող են փոխվել. պաշտոնական աղբյուրը միշտ ճիշտ է։"),
+    "by": (",", ","),
+    "This guide is information, not legal advice. Rules can change, so the official source is always right.": ("Этот гид содержит информацию, а не юридическую консультацию. Правила могут меняться, поэтому прав всегда официальный источник.", "Այս ուղեցույցը տեղեկատվություն է, ոչ թե իրավաբանական խորհրդատվություն։ Կանոնները կարող են փոխվել. պաշտոնական աղբյուրը միշտ ճիշտ է։"),
     "Step-by-step guides to documents, residence, work and social support in Armenia, checked by the HERworld team.": ("Пошаговые гиды по документам, проживанию, работе и социальной поддержке в Армении, проверенные командой HERworld.", "Քայլ առ քայլ ուղեցույցներ փաստաթղթերի, բնակության, աշխատանքի և սոցիալական աջակցության վերաբերյալ Հայաստանում՝ ստուգված HERworld-ի թիմի կողմից։"),
     "Get your paperwork done, step by step": ("Оформляйте документы шаг за шагом", "Ձևակերպեք փաստաթղթերը քայլ առ քայլ"),
     "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide.": ("Каждый гид проверен командой и ссылается на официальный источник. Правила могут меняться: всегда смотрите дату внизу гида.", "Յուրաքանչյուր ուղեցույց ստուգված է մեր թիմի կողմից և հղում է անում պաշտոնական աղբյուրին։ Կանոնները կարող են փոխվել. միշտ նայեք ուղեցույցի ներքևի ամսաթիվը։"),
     "Checked on": ("Проверено", "Ստուգված է"),
-    "Our team is writing and checking the first guides. Come back soon — or ask a mentor for help now.": ("Команда пишет и проверяет первые гиды. Загляните позже — или попросите помощи у наставницы уже сейчас.", "Մեր թիմը գրում և ստուգում է առաջին ուղեցույցները։ Այցելեք շուտով, կամ հենց հիմա օգնություն խնդրեք մենթորից։"),
+    "Our team is writing and checking the first guides. Come back soon, or ask a mentor for help now.": ("Команда пишет и проверяет первые гиды. Загляните позже или попросите помощи у наставницы уже сейчас.", "Մեր թիմը գրում և ստուգում է առաջին ուղեցույցները։ Այցելեք շուտով, կամ հենց հիմա օգնություն խնդրեք մենթորից։"),
 
     # --- Learning -------------------------------------------------------------------
     "not at all": ("совсем нет", "բոլորովին"),
@@ -362,7 +362,7 @@ UI = {
 
     # --- Mentoring, surveys -------------------------------------------------------
     "Step 4": ("Шаг 4", "Քայլ 4"),
-    "Mentors are professionals who volunteer their time. They can help you with your CV, prepare for an interview, understand your paperwork or think about your business idea.": ("Наставницы — профессионалы, которые помогают добровольно. Они помогут с резюме, подготовкой к собеседованию, документами или бизнес-идеей.", "Մենթորները մասնագետներ են, ովքեր կամավոր տրամադրում են իրենց ժամանակը։ Նրանք կարող են օգնել ինքնակենսագրության, հարցազրույցի նախապատրաստման, փաստաթղթերի կամ բիզնես գաղափարի հարցում։"),
+    "Mentors are professionals who volunteer their time. They can help you with your CV, prepare for an interview, understand your paperwork or think about your business idea.": ("Наставницы являются профессионалами, которые помогают добровольно. Они помогут с резюме, подготовкой к собеседованию, документами или бизнес-идеей.", "Մենթորները մասնագետներ են, ովքեր կամավոր տրամադրում են իրենց ժամանակը։ Նրանք կարող են օգնել ինքնակենսագրության, հարցազրույցի նախապատրաստման, փաստաթղթերի կամ բիզնես գաղափարի հարցում։"),
     "Your mentor": ("Ваша наставница", "Ձեր մենթորը"),
     "A team member will contact you by": ("Сотрудница команды свяжется с вами:", "Թիմի անդամը կկապվի ձեզ հետ՝"),
     "Please do not write your ID number, legal status or address here.": ("Пожалуйста, не пишите здесь номер документа, правовой статус или адрес.", "Խնդրում ենք այստեղ չգրել անձնական համարը, իրավական կարգավիճակը կամ հասցեն։"),
@@ -424,9 +424,39 @@ UI = {
     "No code, or it stopped working?": ("Нет кода или он перестал работать?", "Կոդ չկա՞, թե՞ այն այլևս չի գործում։"),
     "Send me a new code": ("Отправить новый код", "Ուղարկել նոր կոդ"),
     "Wrong email address? Ask the HERworld team for help, or create a new account with the right address.": ("Ошиблись адресом? Обратитесь к команде HERworld или создайте новый аккаунт с правильной почтой.", "Սխա՞լ էլ. հասցե։ Դիմեք HERworld-ի թիմին կամ ստեղծեք նոր հաշիվ ճիշտ հասցեով։"),
+    "Women@Dior Dream For Change Project": ("Проект Women@Dior Dream For Change", "Women@Dior Dream For Change նախագիծ"),
+    # Members-only access and learner menu (18 Dec 2026)
+    "Home": ("Главная", "Գլխավոր"),
+    "Guides & help": ("Гиды и помощь", "Ուղեցույցներ և օգնություն"),
+    "Paperwork": ("Документы", "Փաստաթղթեր"),
+    "Check what you learned": ("Проверьте, что вы узнали", "Ստուգեք՝ ինչ եք սովորել"),
+    "Each topic ends with a short quiz. Read the lesson first, then test yourself. You can try again as often as you like: we keep your best score.": (
+        "Каждая тема заканчивается короткой викториной. Сначала прочитайте урок, потом проверьте себя. Пробовать можно сколько угодно раз: мы сохраняем ваш лучший результат.",
+        "Յուրաքանչյուր թեմա ավարտվում է կարճ վիկտորինայով։ Նախ կարդացեք դասը, հետո ստուգեք ինքներդ ձեզ։ Կարող եք փորձել այնքան, որքան ցանկանում եք․ մենք պահում ենք ձեր լավագույն արդյունքը։"),
+    "%(m)s min": ("%(m)s мин", "%(m)s րոպե"),
+    "Best score %(s)s / %(n)s": ("Лучший результат %(s)s / %(n)s", "Լավագույն արդյունք՝ %(s)s / %(n)s"),
+    "Not started": ("Не начато", "Չսկսված"),
+    "Read the lesson again": ("Прочитать урок ещё раз", "Կրկին կարդալ դասը"),
+    "There are no quizzes yet. Come back soon.": ("Викторин пока нет. Загляните позже.", "Վիկտորինաներ դեռ չկան։ Այցելեք շուտով։"),
+    "This page is for members. Create your free account and we will take you straight back to it.": (
+        "Эта страница для участниц. Создайте бесплатный аккаунт, и мы сразу вернём вас сюда.",
+        "Այս էջը մասնակիցների համար է։ Ստեղծեք անվճար հաշիվ, և մենք անմիջապես կվերադարձնենք ձեզ այստեղ։"),
+    "Here is everything you can learn on HERworld. To open a lesson or a quiz,": (
+        "Здесь всё, чему можно научиться на HERworld. Чтобы открыть урок или викторину,",
+        "Ահա այն ամենը, ինչ կարող եք սովորել HERworld-ում։ Դաս կամ վիկտորինա բացելու համար"),
+    "create a free account": ("создайте бесплатный аккаунт", "ստեղծեք անվճար հաշիվ"),
+    "It takes 2 minutes.": ("Это займёт 2 минуты.", "Դա կտևի 2 րոպե։"),
+    "I already have an account": ("У меня уже есть аккаунт", "Ես արդեն հաշիվ ունեմ"),
+    "Create a free account to open the lessons, quizzes and guides. Your progress is saved.": (
+        "Создайте бесплатный аккаунт, чтобы открыть уроки, викторины и гиды. Ваш прогресс сохраняется.",
+        "Ստեղծեք անվճար հաշիվ՝ դասերը, վիկտորինաները և ուղեցույցները բացելու համար։ Ձեր առաջընթացը պահպանվում է։"),
 }
 
 PLURALS = {
+    ("%(n)s question", "%(n)s questions"): (
+        ["%(n)s вопрос", "%(n)s вопроса", "%(n)s вопросов"],
+        ["%(n)s հարց", "%(n)s հարց"],
+    ),
     # Russian has 3 plural forms, Armenian 2 (as in Django's own Armenian locale)
     ("%(n)s activity", "%(n)s activities"): (
         ["%(n)s задание", "%(n)s задания", "%(n)s заданий"],

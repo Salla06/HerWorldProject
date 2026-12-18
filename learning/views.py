@@ -5,21 +5,24 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from accounts.decorators import members_only
 from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey
 
-from .models import Activity, Choice, MinecraftSession, Track
+from .models import Activity, Attempt, Choice, MinecraftSession, Track
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, record_completion,
                        tracks_with_progress)
 
 
 def track_list(request):
+    """Public overview of the topics. Visitors see titles and summaries only; opening a topic needs an account."""
     return render(request, "learning/track_list.html", {
         "learn_tracks": tracks_with_progress(request.user, Track.Step.LEARN),
         "practise_tracks": tracks_with_progress(request.user, Track.Step.PRACTISE),
     })
 
 
+@members_only
 def track_detail(request, slug):
     track = get_object_or_404(Track, slug=slug, is_published=True)
     done = completed_ids(request.user)
@@ -79,6 +82,7 @@ def path(request):
     })
 
 
+@members_only
 def activity_detail(request, slug):
     activity = get_object_or_404(Activity, slug=slug, is_published=True, track__is_published=True)
     if activity.has_questions:
@@ -92,6 +96,21 @@ def activity_detail(request, slug):
             context["my_sessions"] = set(sessions.filter(registered=request.user).values_list("id", flat=True))
         context["script"] = (activity.script or activity).questions.prefetch_related("choices")
     return _render_activity(request, "learning/activity.html", context)
+
+
+@login_required
+def quiz_list(request):
+    """Every quiz, grouped by topic, with the learner's best score: the "Quiz" item of the learner menu."""
+    attempts = {a.activity_id: a for a in Attempt.objects.filter(user=request.user)}
+    topics = []
+    for track in Track.objects.filter(is_published=True).prefetch_related("activities"):
+        quizzes = [{"activity": a, "attempt": attempts.get(a.id),
+                    "lesson": next((l for l in track.published_activities() if l.kind == Activity.Kind.LESSON
+                                    and l.order <= a.order), None)}
+                   for a in track.published_activities().filter(kind=Activity.Kind.QUIZ)]
+        if quizzes:
+            topics.append({"track": track, "quizzes": quizzes})
+    return render(request, "learning/quiz_list.html", {"topics": topics})
 
 
 @login_required

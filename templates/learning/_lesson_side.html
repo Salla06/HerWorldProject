@@ -19,7 +19,7 @@
     <span class="kicker">{% translate "Practise" %}</span>
     <h2 style="font-size:1.3rem">{% translate "Practise in real situations" %}</h2>
     {% include "learning/_scene.html" with small=True %}
-    <p style="color:#DCCDD3;font-size:1rem">{{ practise_track.summary }}</p>
+    <p style="font-size:1rem">{{ practise_track.summary }}</p>
     <a class="btn light" href="{{ practise_track.get_absolute_url }}" style="width:100%">{{ practise_track.title }} <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   {% endif %}

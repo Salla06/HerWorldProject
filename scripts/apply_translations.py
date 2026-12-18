@@ -28,15 +28,21 @@ for lang, idx in LANGS.items():
     po.metadata["Content-Type"] = "text/plain; charset=UTF-8"
     done = 0
     for entry in po:
-        if entry.msgid_plural:
-            forms = PLURALS.get((entry.msgid, entry.msgid_plural))
-            if forms:
-                entry.msgstr_plural = {i: s for i, s in enumerate(forms[idx])}
-                done += 1
-        elif entry.msgid in UI:
+        forms = PLURALS.get((entry.msgid, entry.msgid_plural)) if entry.msgid_plural else None
+        if forms:
+            entry.msgstr_plural = {i: s for i, s in enumerate(forms[idx])}
+            done += 1
+        elif not entry.msgid_plural and entry.msgid in UI:
             entry.msgstr = UI[entry.msgid][idx]
             done += 1
-        if "fuzzy" in entry.flags and (entry.msgstr or entry.msgstr_plural):
+        else:
+            # Not in the dictionaries: keep it in English. makemessages fills new strings with
+            # "fuzzy" guesses from similar ones (e.g. "Check what you learned" -> "Check your email"),
+            # which must never go live, so clear them instead of just dropping the flag.
+            entry.msgstr = ""
+            if entry.msgstr_plural:
+                entry.msgstr_plural = {i: "" for i in entry.msgstr_plural}
+        if "fuzzy" in entry.flags:
             entry.flags.remove("fuzzy")
     po.save(str(path))
     po.save_as_mofile(str(path.with_suffix(".mo")))

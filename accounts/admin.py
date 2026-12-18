@@ -60,7 +60,7 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     # --- Privilege boundaries ---------------------------------------------------
     # Facilitators need "change user" to help participants (confirm an email by hand, reset a password).
     # In Django's stock UserAdmin that permission also lets them edit is_superuser, groups and
-    # permissions — including on their own account — which is equivalent to full admin access.
+    # permissions (including on their own account), which is equivalent to full admin access.
     # Only superusers may change access rights, team roles, or anything about team accounts.
     ACCESS_FIELDS = ("is_staff", "is_superuser", "groups", "user_permissions")
     # Roles a non-superuser may give: "mentor" is needed for mentor matching. Facilitator/admin

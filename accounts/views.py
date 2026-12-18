@@ -26,6 +26,15 @@ logger = logging.getLogger(__name__)
 # Session key holding the id of the person who proved her email + password but has not entered
 # her code yet. It is the only way to reach the code page, see EmailVerification.
 PENDING_USER_KEY = "pending_verification_user"
+# Where to send her once the code is entered (the members-only page she first tried to open).
+PENDING_NEXT_KEY = "pending_verification_next"
+
+
+def _safe_next(request):
+    next_url = request.POST.get("next") or request.GET.get("next")
+    if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
+        return next_url
+    return None
 
 
 def _switch_language(request, response, lang):
@@ -59,6 +68,11 @@ def _send_code(user):
 def _start_verification(request, user, force_new=False):
     """Remember who is confirming her email and make sure she has a usable code."""
     request.session[PENDING_USER_KEY] = user.pk
+    next_url = _safe_next(request)
+    if next_url:
+        request.session[PENDING_NEXT_KEY] = next_url
+    else:
+        request.session.pop(PENDING_NEXT_KEY, None)
     current = EmailVerification.objects.filter(user=user).first()
     needs_code = (force_new or current is None or current.is_expired or current.is_used_up
                   or current.can_resend)
@@ -104,7 +118,7 @@ def register(request):
             return _switch_language(request, response, lang)
     else:
         form = RegisterForm(initial={"preferred_language": translation.get_language()})
-    return render(request, "accounts/register.html", {"form": form})
+    return render(request, "accounts/register.html", {"form": form, "next": request.GET.get("next", "")})
 
 
 def verify_email(request):
@@ -131,10 +145,13 @@ def verify_email(request):
                 user.mark_email_verified()
                 verification.delete()
             request.session.pop(PENDING_USER_KEY, None)
+            next_url = request.session.pop(PENDING_NEXT_KEY, None)
             login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
             messages.success(request, _("Your email is confirmed. Welcome to HERworld!"))
             lang = user.preferred_language
-            return _switch_language(request, redirect(_localized("learning:path", lang)), lang)
+            # Back to the lesson or quiz she tried to open before joining, if any (checked when stored).
+            target = next_url or _localized("learning:path", lang)
+            return _switch_language(request, redirect(target), lang)
     return render(request, "accounts/verify.html", {"form": form, "email": user.email})
 
 
@@ -163,8 +180,8 @@ def login_view(request):
             # Right password, email not confirmed yet: no session, go to the code page instead.
             return _start_verification(request, user)
         login(request, user)
-        next_url = request.POST.get("next") or request.GET.get("next")
-        if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
+        next_url = _safe_next(request)
+        if next_url:
             return redirect(next_url)
         lang = user.preferred_language
         target = reverse("team:dashboard") if user.is_staff else _localized("learning:path", lang)
