@@ -1,0 +1,6 @@
+{% load i18n %}{# "Guides & help" holds three pages; these tabs move between them. `active` = guides | community | jobs. #}
+<nav class="tabs" aria-label="{% translate 'Guides & help' %}">
+  <a href="{% url 'guides:list' %}" {% if active == "guides" %}aria-current="page"{% endif %}>{% translate "Paperwork" %}</a>
+  <a href="{% url 'core:community' %}" {% if active == "community" %}aria-current="page"{% endif %}>{% translate "Help near you" %}</a>
+  <a href="{% url 'core:vacancies' %}" {% if active == "jobs" %}aria-current="page"{% endif %}>{% translate "Jobs" %}</a>
+</nav>

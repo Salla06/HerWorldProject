@@ -12,6 +12,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_GET
 
+from accounts.decorators import members_only
 from accounts.models import User
 from certificates.models import Certificate
 from guides.models import Guide
@@ -45,6 +46,7 @@ def team(request):
     return render(request, "core/team.html", {"members": TeamMember.objects.all()})
 
 
+@members_only
 def community(request):
     groups = {}
     for r in Resource.objects.filter(is_published=True):
@@ -52,6 +54,7 @@ def community(request):
     return render(request, "core/community.html", {"groups": groups})
 
 
+@members_only
 def vacancies(request):
     today = timezone.localdate()
     items = Vacancy.objects.filter(is_published=True).filter(Q(closes_on__isnull=True) | Q(closes_on__gte=today))

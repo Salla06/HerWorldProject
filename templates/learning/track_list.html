@@ -6,7 +6,7 @@
   <div class="wrap">
     <span class="kicker">{% translate "Learn" %}</span>
     <h1>{% translate "Lessons and practice" %}</h1>
-    {% if not user.is_authenticated %}<div class="notice info">{% translate "You can try everything as a guest." %} <a href="{% url 'accounts:register' %}">{% translate "Create a free account" %}</a> {% translate "to save your progress and get a certificate." %}</div>{% endif %}
+    {% if not user.is_authenticated %}<div class="notice info">{% translate "Here is everything you can learn on HERworld. To open a lesson or a quiz," %} <a href="{% url 'accounts:register' %}">{% translate "create a free account" %}</a>. {% translate "It takes 2 minutes." %}</div>{% endif %}
     <div class="section-head" style="margin:2.5rem 0 1.25rem"><div><span class="kicker">{% translate "Step 2" %}</span><h2>{% translate "Learn" %}</h2></div></div>
     {% include "learning/_track_cards.html" with tracks=learn_tracks %}
     <div class="section-head" style="margin:3rem 0 1.25rem"><div><span class="kicker">{% translate "Step 3" %}</span><h2>{% translate "Practise" %}</h2></div></div>

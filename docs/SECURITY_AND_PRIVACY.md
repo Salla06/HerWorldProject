@@ -18,7 +18,7 @@ Status as of 18 Dec 2026. Only protections that exist in the code are described 
 ## Roles and access
 | Who | How they get it | Can |
 |---|---|---|
-| Visitor | — | public pages, try lessons and quizzes (not saved), check a certificate |
+| Visitor | none | home, About, team, topic overview (titles only), privacy, feedback, check a certificate. Lessons, quizzes, guides, help near you and jobs redirect to sign-up (owner decision, 18 Dec 2026) |
 | Learner (not yet approved) | sign-up without invite code | learning path, progress, surveys, Minecraft booking, own data |
 | Learner (approved) | invite code, or team approval | + request a mentor, get a certificate |
 | Mentor | role set in admin | appears in mentor matching (no admin access by itself) |

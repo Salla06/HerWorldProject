@@ -58,7 +58,7 @@ class AnswerInline(TabularInline):
     @admin.display(description=_("answer"))
     def answer(self, obj):
         if not obj.value:
-            return "—"  # questions are optional
+            return "-"  # questions are optional
         if obj.question.kind == SurveyQuestion.Kind.YESNO:
             return {"yes": _("Yes"), "no": _("No")}.get(obj.value, obj.value)
         return obj.value

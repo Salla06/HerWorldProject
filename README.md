@@ -22,12 +22,12 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 python manage.py migrate          # creates the local database (db.sqlite3)
-python manage.py seed_content     # loads the lessons, quizzes, scenario, surveys — prints the pilot invite code
+python manage.py seed_content     # loads the lessons, quizzes, scenario, surveys and prints the pilot invite code
 python manage.py createsuperuser  # your team account (username, then password)
 python manage.py runserver
 ```
 
-Open **http://localhost:8000** — the site. Open **http://localhost:8000/admin/** — the team area.
+Open **http://localhost:8000**: the site. Open **http://localhost:8000/admin/**: the team area.
 
 > **PDF certificates on Windows:** WeasyPrint needs one extra install (GTK). If downloading a
 > certificate shows an error, follow https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows.
@@ -42,10 +42,10 @@ admin permissions, login lockout, survey answers and the pilot exports).
 
 | I want to change… | File / place |
 |---|---|
-| Lessons, quizzes, scenarios, guides, resources, vacancies, team | **The admin** (`/admin/`) — no code needed. Every text has HY / RU / EN tabs. |
+| Lessons, quizzes, scenarios, guides, resources, vacancies, team | **The admin** (`/admin/`), no code needed. Every text has HY / RU / EN tabs. |
 | Page text that is not in the admin (home, about, privacy…) | `templates/core/*.html` |
 | Its Russian / Armenian translation | `scripts/ui_translations.py` then run `python scripts/apply_translations.py` |
-| Colours, fonts, spacing, mobile layout | `static/css/style.css` (colours at the top: paper, wine, rose, apricot, ink); rules in `docs/DESIGN.md` |
+| Colours, fonts, spacing, mobile layout | `static/css/style.css` (colours at the top: petal, wine, raspberry, blush, ink); rules in `docs/DESIGN.md` |
 | The header, menu and footer (one place for all pages) | `templates/base.html` |
 | Login / registration rules | `accounts/forms.py`, `accounts/views.py` |
 | Pilot dashboard numbers | `core/views.py` → `pilot_metrics()` |
@@ -58,12 +58,12 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
 
 ### How content is organised
 **Track** (a topic) → ordered **activities**. An activity is one of:
-- **Lesson** — text (+ optional audio MP3 per language, video link). In the text, an empty line = new
+- **Lesson**: text (+ optional audio MP3 per language, video link). In the text, an empty line = new
   paragraph, `- ` = bullet, `## ` = subheading.
-- **Quiz** — questions with answer choices; tick *best answer*; write feedback for each choice.
-- **Everyday scenario** — same, plus a *character* and *what the character says (in Armenian)*;
+- **Quiz**: questions with answer choices; tick *best answer*; write feedback for each choice.
+- **Everyday scenario**: same, plus a *character* and *what the character says (in Armenian)*;
   each choice can have an *Armenian phrase to practise*.
-- **Minecraft session** — links to a scenario (*scene script*) so the website and the Minecraft world
+- **Minecraft session**: links to a scenario (*scene script*) so the website and the Minecraft world
   use the same dialogue. Add dates under *Minecraft sessions*; after the workshop tick who attended.
 
 A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
@@ -73,27 +73,27 @@ they depend on attending). Learners also need to be **approved**.
 
 ## 3. Running the pilot (team)
 
-1. **Invite codes** — `seed_content` creates one for "Pilot 1" (30 uses). Give it to participants: they
+1. **Invite codes**: `seed_content` creates one for "Pilot 1" (30 uses). Give it to participants: they
    are approved as soon as they sign up. Without a code, accounts wait for approval
    (*Participants* → tick → *Approve selected participants*).
-2. **Team members** — create the account, tick *staff status*, add to the group **Facilitators**
+2. **Team members**: create the account, tick *staff status*, add to the group **Facilitators**
    (participants, mentoring, referrals, sessions) or **Content editors** (lessons, guides, resources).
    Only a **superuser** can give staff status, groups, permissions or the facilitator/admin role, and
    only a superuser can edit or reset the password of a team account. Facilitators can set a
    participant's role to *Mentor*. The admin and the team dashboard are always in English;
    content is still written in HY / RU / EN tabs.
-3. **Forgotten passwords** — email accounts reset themselves. For phone accounts: open the participant
+3. **Forgotten passwords**: email accounts reset themselves. For phone accounts: open the participant
    in the admin → *Password* → set a temporary one and tell her in person.
-4. **Surveys** — the starting questionnaire appears at step 1. At the end of the pilot, tick
+4. **Surveys**: the starting questionnaire appears at step 1. At the end of the pilot, tick
    *show on learners' page* for the end-of-programme and satisfaction surveys.
    Read the answers under *Survey answers* (open one response to see every answer, including
    free text). To export: filter by survey, tick the responses (or "select all"), then choose
    *Export answers of selected responses (anonymous CSV)*.
-5. **Referrals** — log each introduction under *Referrals*; update the *outcome* later
-   (a referral is not a job — the dashboard counts them separately).
-6. **Dashboard** — `/team/dashboard/` shows the pilot targets (30 participants, 90% completion,
+5. **Referrals**: log each introduction under *Referrals*; update the *outcome* later
+   (a referral is not a job, so the dashboard counts them separately).
+6. **Dashboard**: `/team/dashboard/` shows the pilot targets (30 participants, 90% completion,
    ≥15 referrals, 75% satisfaction), confidence before/after, and an **anonymous CSV export** for reports.
-7. **Monthly** — run `python manage.py purge_inactive` (deletes accounts unused for 2 years, as promised
+7. **Monthly**: run `python manage.py purge_inactive` (deletes accounts unused for 2 years, as promised
    in the privacy notice).
 
 ---
@@ -110,9 +110,9 @@ they depend on attending). Learners also need to be **approved**.
    `TRUSTED_PROXY_COUNT` defaults to 1 (Render's proxy); set it to 2 if you turn on Cloudflare proxying
    (orange cloud), otherwise the login lockout cannot see visitors' real addresses.
 4. Render → *Shell*: run `python manage.py seed_content` and `python manage.py createsuperuser`.
-5. **Domain** — buy one (e.g. `herworld.am` or `.org`), add it in Render → *Settings → Custom domains*.
+5. **Domain**: buy one (e.g. `herworld.am` or `.org`), add it in Render → *Settings → Custom domains*.
    HTTPS is automatic.
-6. **Google** — add the domain in [Google Search Console](https://search.google.com/search-console)
+6. **Google**: add the domain in [Google Search Console](https://search.google.com/search-console)
    and submit `https://YOUR-DOMAIN/sitemap.xml`. Pages already include titles, descriptions,
    language alternates (hreflang) and structured data.
 
@@ -120,7 +120,7 @@ Every time you push to GitHub, Render rebuilds and publishes the site automatica
 
 ---
 
-## 5. Before inviting real participants — checklist
+## 5. Before inviting real participants: checklist
 
 - [ ] **Native speakers review** all Armenian and Russian text (interface: `scripts/ui_translations.py`;
       content: admin HY/RU tabs). These first translations were drafted by AI.

@@ -8,7 +8,7 @@
       <span class="kicker">{% translate "My path" %}</span>
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
       {% if user.goal %}<p class="muted" style="margin:0">{% translate "Your goal" %}: <strong style="color:var(--ink)">{{ user.get_goal_display }}</strong></p>{% endif %}
-      {% if not user.is_approved %}<div class="notice" style="margin-bottom:0">{% translate "The team will confirm your place within 2–3 working days. You can already start learning — your progress is saved." %}</div>{% endif %}
+      {% if not user.is_approved %}<div class="notice" style="margin-bottom:0">{% translate "The team will confirm your place within 2–3 working days. You can already start learning: your progress is saved." %}</div>{% endif %}
       {% if resume %}
       <div class="continue">
         <div>
@@ -73,7 +73,7 @@
             <li><a href="{{ s.activity.get_absolute_url }}" style="color:#fff"><span class="mark" style="background:rgba(255,255,255,.12);color:#fff">{{ s.starts_at|date:"d" }}</span><span>{{ s.activity.title }}<br><span class="small" style="color:#BFAEB6">{{ s.starts_at|date:"l · H:i" }} · {{ s.place }}</span></span></a></li>
           {% endfor %}</ul>
         {% else %}
-          <p style="color:#DCCDD3">{% translate "Rehearse real situations — the passport office, a first day at work, the shop — on the website and in Minecraft Education." %}</p>
+          <p>{% translate "Rehearse real situations (the passport office, a first day at work, the shop) on the website and in Minecraft Education." %}</p>
           {% if practise_tracks %}<a class="btn light" href="{{ practise_tracks.0.track.get_absolute_url }}">{% translate "Practise" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
         {% endif %}
       </div>

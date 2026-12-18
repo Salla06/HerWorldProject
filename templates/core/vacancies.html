@@ -3,6 +3,7 @@
 {% block content %}
 <section class="section">
   <div class="wrap">
+    {% include "includes/help_tabs.html" with active="jobs" %}
     <span class="kicker">{% translate "Jobs" %}</span>
     <h1>{% translate "Explore jobs in Armenia" %}</h1>
     {% if vacancies %}

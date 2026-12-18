@@ -1,9 +1,9 @@
 # Project status
 
-Updated 18 Dec 2026 (survey answers, after the redesign). Keep this file current after every significant task.
+Updated 18 Dec 2026 (v3 redesign, step 1 of 7). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 31
+Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 39
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -18,11 +18,22 @@ merged).
 - 18 Dec 2026 (PR #2): facilitators read every survey answer (including free text) under
   Admin → Survey answers, and export selected responses as an anonymous CSV (one column per question code).
 - 18 Dec 2026 (PR #3): visual redesign on the official logo (see `docs/DESIGN.md`); mobile hero margin fixed.
-- 18 Dec 2026: header fix — in Armenian the one-row desktop menu ran off the screen on laptops (1280–1536px);
+- 18 Dec 2026: header fix: in Armenian the one-row desktop menu ran off the screen on laptops (1280–1536px);
   desktop header now has two rows. Stylesheet link carries a version (`?v=`) so browsers load the new CSS.
+- 18 Dec 2026 (v3 redesign, step 1): new visual identity "Studio" (see `docs/DESIGN.md` and DECISIONS.md):
+  colours, fonts, buttons, forms, header and footer across all pages; em dashes removed from templates,
+  interface translations and documentation.
+- 18 Dec 2026 (still step 1, PR #5): members-only access to lessons, quizzes, guides, help near you
+  and jobs (sign up, then back to the page); visitor menu (Learn, Guides & help, About) and learner menu
+  (Home, Learn, Quiz, Guides & help, About + account menu); new Quiz page; tabs inside Guides & help;
+  small pixel animations in the practice world; sitemap limited to public pages; em dashes removed
+  from seeded lesson content; translation script no longer lets "fuzzy" guesses go live (it had put
+  two wrong admin labels live: "Survey answers", "questions answered").
 
 ## In progress
-- Review and merge of PR #2 (survey answers).
+- v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
+  3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
+  5 Guides & help hub, 6 remaining pages, 7 learning content (goals, checks, scenarios per topic).
 
 ## Remaining work (by priority)
 **HIGH**
@@ -54,19 +65,22 @@ merged).
 - Deployment needs the owner's Render account, domain and SMTP account.
 
 ## Decisions awaiting the owner
+- Navigation: three items (Learn, Guides & help, About) plus an account menu, as proposed in the v3 review.
+- Photos: whether consented photos of the team or workshops exist for the home page.
+- Quizzes: whether the certificate needs a minimum score (proposal: 60 percent per topic check).
+- Learning goals per topic, from the team, to rebuild the checks against them.
 - Whether facilitators should see individual survey answers or only totals.
 - Retention period for feedback and post-pilot survey data.
 - Optional: translate the admin into Armenian/Russian instead of English-only.
 
 ## External actions for the owner
-- Merge PR #2 after review; native speakers to check the ~20 interface strings added for the
-  redesign in `scripts/ui_translations.py`.
+- Native speakers to check the interface strings added for the v2 redesign and the punctuation
+  changed in step 1 of v3 (em dashes removed) in `scripts/ui_translations.py`.
 - Native speakers to review `scripts/ui_translations.py` and the HY/RU content tabs.
 - Partner organisation to review the privacy notice.
 - When ready to deploy: Render account, domain, Brevo account (see DEPLOYMENT.md).
 
 ## Next recommended steps
-1. Merge PR #2.
-2. Owner feedback on the redesign (merged in PR #3).
-3. CI and broader tests.
-4. Deployment preparation.
+1. Owner review of v3 step 1, then step 2 (home page).
+2. CI and broader tests.
+3. Deployment preparation.

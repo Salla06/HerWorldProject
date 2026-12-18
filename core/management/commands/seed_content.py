@@ -50,14 +50,14 @@ CIVICS_BODY = T(
 
 ## Where to find official information
 The Government's official website is gov.am. Many public services can be requested online at e-gov.am.""",
-    ru="""- Столица — Ереван.
-- Государственный язык — армянский. Многие также говорят по-русски.
+    ru="""- Столица: Ереван.
+- Государственный язык: армянский. Многие также говорят по-русски.
 - На флаге три горизонтальные полосы. Сверху вниз: красная, синяя и оранжевая (абрикосовая).
-- Валюта — армянский драм (AMD, ֏).
+- Валюта: армянский драм (AMD, ֏).
 - В экстренной ситуации звоните 112. Звонок бесплатный, круглосуточно. Старые номера (911, 101, 102) перенаправляются на 112.
 
 ## Где найти официальную информацию
-Официальный сайт правительства — gov.am. Многие государственные услуги можно заказать онлайн на e-gov.am.""",
+Официальный сайт правительства: gov.am. Многие государственные услуги можно заказать онлайн на e-gov.am.""",
     hy="""- Մայրաքաղաքը Երևանն է։
 - Պետական լեզուն հայերենն է։ Շատերը խոսում են նաև ռուսերեն։
 - Դրոշն ունի երեք հորիզոնական շերտ։ Վերևից ներքև՝ կարմիր, կապույտ և նարնջագույն (ծիրանագույն)։
@@ -79,7 +79,7 @@ INTERVIEW_BODY = T(
 "At the school canteen, staff were often absent. I made a weekly rota so the canteen was always open. The complaints stopped."
 
 ## A gap in your work history?
-This is normal. Explain it briefly and calmly — for example, that you had to move or care for your family. Then say which skills you used or learned during that time.
+This is normal. Explain it briefly and calmly, for example, that you had to move or care for your family. Then say which skills you used or learned during that time.
 
 ## Ask a question at the end
 Prepare one question about the job, for example: "What would I learn in the first month?\"""",
@@ -93,7 +93,7 @@ Prepare one question about the job, for example: "What would I learn in the firs
 «В школьной столовой сотрудники часто отсутствовали. Я составила недельный график, и столовая всегда работала. Жалобы прекратились».
 
 ## Перерыв в работе?
-Это нормально. Объясните коротко и спокойно — например, что вам пришлось переехать или ухаживать за семьёй. Затем скажите, какие навыки вы использовали или приобрели за это время.
+Это нормально. Объясните коротко и спокойно, например, что вам пришлось переехать или ухаживать за семьёй. Затем скажите, какие навыки вы использовали или приобрели за это время.
 
 ## Задайте вопрос в конце
 Подготовьте один вопрос о работе, например: «Чему я научусь в первый месяц?»""",
@@ -119,11 +119,11 @@ DIGITAL_BODY = T(
 - If a message says you won a prize, or that you must pay or click urgently: stop, and ask someone you trust.
 - Official websites in Armenia often end in .am (gov.am, e-gov.am). But .am alone does not prove that a site is official.
 - A job offer abroad that asks you to pay a fee or send your passport is a warning sign. Check with a trusted organisation first.""",
-    ru="""- Надёжный пароль — длинный. Соедините три случайных слова и цифру, например: abrikos-reka-okno-7.
+    ru="""- Надёжный пароль должен быть длинным. Соедините три случайных слова и цифру, например: abrikos-reka-okno-7.
 - Никогда не сообщайте код из SMS. Банк или госучреждение никогда не попросят его у вас.
-- Если в сообщении говорится, что вы выиграли приз или должны срочно заплатить или нажать на ссылку, — остановитесь и спросите человека, которому доверяете.
+- Если в сообщении говорится, что вы выиграли приз или должны срочно заплатить или нажать на ссылку, остановитесь и спросите человека, которому доверяете.
 - Официальные сайты в Армении часто заканчиваются на .am (gov.am, e-gov.am). Но одно лишь .am не доказывает, что сайт официальный.
-- Предложение работы за границей, где просят оплатить взнос или прислать паспорт, — тревожный сигнал. Сначала проверьте его в надёжной организации.""",
+- Предложение работы за границей, где просят оплатить взнос или прислать паспорт, это тревожный сигнал. Сначала проверьте его в надёжной организации.""",
     hy="""- Ուժեղ գաղտնաբառը երկար է։ Միացրեք երեք պատահական բառ և թիվ, օրինակ՝ tsiran-get-patuhan-7։
 - Երբեք մի՛ փոխանցեք SMS-ով ստացված կոդը։ Բանկը կամ պետական մարմինը երբեք այն չի խնդրի։
 - Եթե հաղորդագրությունում ասվում է, որ մրցանակ եք շահել, կամ պետք է շտապ վճարել կամ սեղմել հղումը, կանգ առեք և հարցրեք մեկին, ում վստահում եք։
@@ -169,7 +169,7 @@ def c(text, correct, feedback, phrase=""):
 
 def reply(hy_line, en, ru):
     """Feedback for a scenario: the character's Armenian reply, with a translation for ru/en learners."""
-    return T(f"«{hy_line}» — {en}", f"«{hy_line}» — {ru}", f"«{hy_line}»")
+    return T(f"«{hy_line}»: {en}", f"«{hy_line}»: {ru}", f"«{hy_line}»")
 
 
 def phrase_choice(hy, en, ru, correct, feedback):
@@ -198,7 +198,7 @@ TRACKS = [
                  q(T("What is the state language of Armenia?", "Какой государственный язык в Армении?",
                      "Ո՞րն է Հայաստանի պետական լեզուն։"), [
                      c(T("Armenian", "Армянский", "Հայերենը"), True,
-                       T("Correct. Armenian is the state language.", "Верно. Армянский — государственный язык.",
+                       T("Correct. Armenian is the state language.", "Верно. Армянский является государственным языком.",
                          "Ճիշտ է։ Հայերենը պետական լեզուն է։")),
                      c(T("Russian", "Русский", "Ռուսերենը"), False,
                        T("Many people speak Russian, but it is not the state language.",
@@ -221,22 +221,22 @@ TRACKS = [
                        T("Not these colours. Try again.", "Не эти цвета. Попробуйте ещё раз.",
                          "Այս գույները չեն։ Փորձեք կրկին։")),
                  ]),
-                 q(T("What is the capital city?", "Какой город — столица?", "Ո՞րն է մայրաքաղաքը։"), [
+                 q(T("What is the capital city?", "Какой город является столицей?", "Ո՞րն է մայրաքաղաքը։"), [
                      c(T("Gyumri", "Гюмри", "Գյումրին"), False,
                        T("Gyumri is the second-largest city, not the capital.",
-                         "Гюмри — второй по величине город, но не столица.",
+                         "Гюмри является вторым по величине городом, но не столицей.",
                          "Գյումրին երկրորդ մեծ քաղաքն է, բայց մայրաքաղաքը չէ։")),
                      c(T("Yerevan", "Ереван", "Երևանը"), True,
-                       T("Correct. Yerevan is the capital.", "Верно. Ереван — столица.", "Ճիշտ է։ Երևանը մայրաքաղաքն է։")),
+                       T("Correct. Yerevan is the capital.", "Верно. Ереван является столицей.", "Ճիշտ է։ Երևանը մայրաքաղաքն է։")),
                      c(T("Vanadzor", "Ванадзор", "Վանաձորը"), False,
                        T("Vanadzor is a city in the north, not the capital.",
-                         "Ванадзор — город на севере, но не столица.",
+                         "Ванадзор находится на севере, но это не столица.",
                          "Վանաձորը հյուսիսում գտնվող քաղաք է, բայց մայրաքաղաքը չէ։")),
                  ]),
                  q(T("Which number do you call in an emergency?", "По какому номеру звонить в экстренной ситуации?",
                      "Ո՞ր համարով զանգահարել արտակարգ իրավիճակում։"), [
                      c(T("112", "112", "112"), True,
-                       T("Yes. 112 is free, day and night.", "Да. 112 — бесплатно и круглосуточно.",
+                       T("Yes. 112 is free, day and night.", "Да. Звонок на 112 бесплатный и круглосуточный.",
                          "Այո։ 112-ն անվճար է, շուրջօրյա։")),
                      c(T("118", "118", "118"), False,
                        T("Not this one. Remember the number from the lesson.", "Не этот. Вспомните номер из урока.",
@@ -312,7 +312,7 @@ TRACKS = [
                      c(T("Pay quickly before the offer ends", "Быстро заплатить, пока предложение действует",
                          "Արագ վճարել, քանի դեռ առաջարկը գործում է"), False,
                        T("Pressure to pay fast is a classic warning sign.",
-                         "Давление «заплатить быстрее» — классический тревожный сигнал.",
+                         "Давление «заплатить быстрее» является классическим тревожным сигналом.",
                          "Շտապ վճարելու ճնշումը վտանգի դասական նշան է։")),
                      c(T("Check with a trusted organisation before paying anything",
                          "Проверить в надёжной организации, прежде чем платить",
@@ -403,14 +403,14 @@ TRACKS = [
     {
         "slug": "a-day-in-herworld", "icon": "💬", "step": "practise", "order": 4, "required": True,
         "title": T("A day in HERworld", "День в HERworld", "Մի օր HERworld-ում"),
-        "summary": T("Practise everyday Armenian at the passport office, at work and in a shop — online and in Minecraft.",
-                     "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине — онлайн и в Minecraft.",
+        "summary": T("Practise everyday Armenian at the passport office, at work and in a shop, online and in Minecraft.",
+                     "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине, онлайн и в Minecraft.",
                      "Վարժվեք առօրյա հայերենում՝ անձնագրային բաժնում, աշխատավայրում և խանութում՝ առցանց և Minecraft-ում։"),
         "activities": [
             {"slug": "everyday-conversations", "kind": "scenario", "minutes": 8,
              "title": T("Everyday conversations", "Повседневные разговоры", "Առօրյա զրույցներ"),
              "intro": T("Choose what to say. Each answer teaches you a useful Armenian phrase. At work and in shops, people often speak informally.",
-                        "Выберите, что сказать. Каждый ответ — полезная фраза на армянском. На работе и в магазинах часто говорят неформально.",
+                        "Выберите, что сказать. Каждый ответ является полезной фразой на армянском. На работе и в магазинах часто говорят неформально.",
                         "Ընտրեք, թե ինչ ասել։ Յուրաքանչյուր պատասխան օգտակար արտահայտություն է։ Աշխատավայրում և խանութներում հաճախ խոսում են խոսակցական լեզվով։"),
              "questions": [
                  q(T("You are at the passport office and want to replace your passport. Which button do you press on the ticket machine?",
@@ -422,7 +422,7 @@ TRACKS = [
                                      "Ճիշտ է։ Ստանում եք A137 կտրոնը։ Մոտեցեք 3-րդ պատուհանին։")),
                      phrase_choice("Պատրաստի անձնագրի ստացում", "Collecting a ready passport", "Получение готового паспорта", False,
                                    T("This queue is for collecting passports that are ready. Choose again.",
-                                     "Эта очередь — для получения готовых паспортов. Выберите ещё раз.",
+                                     "Эта очередь для получения готовых паспортов. Выберите ещё раз.",
                                      "Այստեղ պատրաստի անձնագիր են ստանում։ Կրկին ընտրեք։")),
                      phrase_choice("Հասցեի հաշվառում", "Address registration", "Регистрация по адресу", False,
                                    T("This is the queue for address registration. Choose again.",
@@ -432,7 +432,7 @@ TRACKS = [
                                    "Извините, какую кнопку нажать?", True,
                                    reply("Ընտրեք «Անձնագրի փոխանակում»։",
                                          "Choose 'Passport replacement'. Asking is always a good idea!",
-                                         "Выберите «Замена паспорта». Спросить — всегда хорошая идея!")),
+                                         "Выберите «Замена паспорта». Спрашивать всегда полезно!")),
                  ], character=T("Ticket machine", "Терминал очереди", "Հերթի կտրոն"),
                    line="Անձնագիրդ փոխելու համար հերթի կտրոն վերցրու։"),
                  q(T("The clerk at window 3 greets you. What do you say?",
@@ -456,13 +456,13 @@ TRACKS = [
                                    reply("Իհարկե։ Ասեք՝ ինչ հարցով եք եկել։", "Of course. Tell me why you came.",
                                          "Конечно. Скажите, по какому вопросу вы пришли.")),
                  ], character=T("Window 3", "Окно 3", "Պատուհան 3"), line="Բարև ձեզ, լսում եմ։"),
-                 q(T("First day at work. Your colleague jokes that the printer \"went for coffee again\" — it is not working. What do you say?",
-                     "Первый день на работе. Коллега шутит, что принтер «опять ушёл пить кофе» — он не работает. Что вы скажете?",
+                 q(T("First day at work. Your colleague jokes that the printer \"went for coffee again\": it is not working. What do you say?",
+                     "Первый день на работе. Коллега шутит, что принтер «опять ушёл пить кофе»: он не работает. Что вы скажете?",
                      "Աշխատանքի առաջին օրն է։ Գործընկերը կատակում է, որ տպիչը «էլի սուրճի է գնացել»՝ չի աշխատում։ Ի՞նչ կասեք։"), [
                      phrase_choice("Շաքարով ա՞ խմում։", "Does it take sugar?", "Он пьёт с сахаром?", True,
                                    reply("Առանց շաքարի։ Դու թուղթը տուր։",
                                          "Without sugar. Pass me the paper. (Joking back is a great way to connect!)",
-                                         "Без сахара. Дай-ка бумагу. (Пошутить в ответ — отличный способ сблизиться!)")),
+                                         "Без сахара. Дай-ка бумагу. (Шутка в ответ помогает сблизиться!)")),
                      phrase_choice("Թուղթը պրծե՞լ ա։", "Has the paper run out?", "Бумага закончилась?", True,
                                    reply("Հա, մի քանի թերթ դնենք։", "Yes, let's put a few sheets in.",
                                          "Да, давай положим несколько листов.")),
@@ -470,7 +470,7 @@ TRACKS = [
                                    "Покажешь, как он работает?", True,
                                    reply("Իհարկե։ Սկզբում էս դարակն ենք բացում։",
                                          "Of course. First we open this tray. (Asking for help is always fine.)",
-                                         "Конечно. Сначала открываем этот лоток. (Просить помощи — нормально.)")),
+                                         "Конечно. Сначала открываем этот лоток. (Просить помощи нормально.)")),
                      phrase_choice("Մյուս տպիչից օգտվե՞մ։", "Should I use the other printer?",
                                    "Мне воспользоваться другим принтером?", True,
                                    reply("Հա, պատուհանի մոտին ուղարկի։", "Yes, send it to the one by the window.",
@@ -601,13 +601,13 @@ DRAFT_GUIDES = [
           T("Use the 'Ask for a mentor' button on your path page.", "Нажмите «Попросить наставницу» на странице вашего пути.",
             "Օգտագործեք «Խնդրել մենթոր» կոճակը ձեր ուղու էջում։")),
      ],
-     "sources": [("UNHCR HELP Armenia — Partners and contact information",
+     "sources": [("UNHCR HELP Armenia: Partners and contact information",
                   "https://help.unhcr.org/armenia/partners-and-contact-info/")]},
     {"slug": "replacing-your-passport", "category": "documents", "order": 2,
      "title": T("Replacing your Armenian passport", "Замена армянского паспорта", "Հայաստանի անձնագրի փոխանակում"),
-     "summary": T("[DRAFT — to be written and checked by the team against the official source.]",
-                  "[ЧЕРНОВИК — команде написать и проверить по официальному источнику.]",
-                  "[ՍԵՎԱԳԻՐ — թիմը պետք է գրի և ստուգի պաշտոնական աղբյուրով։]"),
+     "summary": T("[DRAFT: to be written and checked by the team against the official source.]",
+                  "[ЧЕРНОВИК: команде написать и проверить по официальному источнику.]",
+                  "[ՍԵՎԱԳԻՐ: թիմը պետք է գրի և ստուգի պաշտոնական աղբյուրով։]"),
      "steps": [(T("Check which documents you need", "Узнайте, какие документы нужны", "Ստուգեք, թե ինչ փաստաթղթեր են պետք"), T("", "", "")),
                (T("Take a queue ticket at the office", "Возьмите талон очереди", "Վերցրեք հերթի կտրոն"), T("", "", "")),
                (T("Submit your application at the window", "Подайте заявление в окне", "Ներկայացրեք դիմումը պատուհանում"), T("", "", "")),
@@ -649,7 +649,7 @@ class Command(BaseCommand):
         if not mc.sessions.exists():
             MinecraftSession.objects.create(
                 activity=mc, starts_at=timezone.now().replace(hour=15, minute=0, second=0, microsecond=0) + timedelta(days=10),
-                place="EXAMPLE — edit or delete this session in the admin", capacity=10,
+                place="EXAMPLE: edit or delete this session in the admin", capacity=10,
                 **tr("join_instructions", T(
                     "Come 10 minutes early. A facilitator will give you a tablet and an account. Call the facilitator if you are late.",
                     "Приходите за 10 минут. Ведущая выдаст планшет и учётную запись. Если опаздываете, позвоните ведущей.",
