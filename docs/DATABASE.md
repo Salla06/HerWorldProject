@@ -1,0 +1,76 @@
+# Database
+
+- **Production:** PostgreSQL (Render), configured by `DATABASE_URL`.
+- **Local:** SQLite file `db.sqlite3` (git-ignored), used when `DATABASE_URL` is not set.
+- Primary keys: `BigAutoField`. Times stored in UTC, shown in Asia/Yerevan.
+- Translated fields have one column per language (`title_hy`, `title_ru`, `title_en`, …), marked † below.
+
+## Models
+
+### accounts
+**User** (custom, `AUTH_USER_MODEL`)
+- `email` (unique, optional), `phone` (unique, optional, normalised to `+374…`), `display_name`
+  (preferred name), `preferred_language`, `role` (learner / mentor / facilitator / admin),
+  `goal`, `cohort`, `is_approved`, `approved_at`, `consent_at`, `public_id` (UUID used in exports),
+  plus Django's password hash, `username` (generated, never shown), `is_staff`, `is_superuser`,
+  `last_login`, `date_joined`.
+- At least one of email/phone is set by the sign-up form (not enforced by a database constraint).
+
+**InviteCode**: `code` (unique, 6 characters), `cohort`, `uses_left`, `expires_on`, `note`.
+
+### learning
+- **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `order`,
+  `required_for_certificate`, `is_published`.
+- **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
+  `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
+  in a Minecraft session), `counts_for_certificate`, `is_published`.
+- **Question** → Activity: `character`†, `character_line` (Armenian), `prompt`†, `order`.
+- **Choice** → Question: `text`†, `phrase` (Armenian), `is_correct`, `feedback`†, `order`.
+- **MinecraftSession** → Activity: `starts_at`, `place`, `join_instructions`†, `capacity`,
+  `facilitator` → User, `registered` ↔ User, `attended` ↔ User.
+- **Attempt**: User × Activity (unique together), `score`, `total`, `completed_at` (best score kept).
+
+### guides
+- **Guide**: `title`†, `slug`, `category`, `summary`†, `you_need`†, `cost_and_time`†, `where`†,
+  `last_checked`, `checked_by`, `is_published` (default off), `order`.
+- **GuideStep** → Guide: `title`†, `details`†. **GuideSource** → Guide: `label`†, `url`.
+
+### mentoring
+- **MentorRequest** → User: `topic`, `message`, `preferred_contact`, `status`, `mentor` → User
+  (role mentor), `team_notes` (not shown to the learner).
+- **MentorSession** → MentorRequest: `date`, `minutes`, `summary`.
+- **Referral** → User: `kind`, `organisation`, `date`, `outcome`, `outcome_date`, `notes`,
+  `logged_by` → User. A referral is not a job: outcomes are tracked separately.
+
+### surveys
+- **Survey**: `title`†, `slug`, `kind` (baseline, endline, satisfaction, follow-ups, other),
+  `intro`†, `is_active`, `open_to_learners`.
+- **SurveyQuestion** → Survey: `code` (same code in baseline and endline = compared), `text`†,
+  `kind` (scale 1–5 / yes-no / text).
+- **SurveyResponse**: Survey × User (unique together). **SurveyAnswer** → Response, Question: `value`.
+
+### certificates
+**Certificate** → User: `name_on_certificate` (full name), `code` (unique, `HW-XXXXX-XXXXX`),
+`issued_on`, `is_revoked`. `public_name` (property) = first name, shown on the public check page.
+
+### core
+**TeamMember** (`role`†, `bio`†, `location`†, `photo`), **Resource** (`name`†, `description`†,
+`category`, `url`, `phone`, `city`, `is_published`), **Vacancy** (`title`†, `description`†,
+`employer`, `url`, `closes_on`, `is_published`), **Feedback** (`name`, `rating`, `message`, `page`,
+`is_handled`).
+
+Third-party tables: django-axes (`AccessAttempt`, `AccessFailureLog`, `AccessLog`), sessions, auth groups and permissions.
+
+## Deletion behaviour
+Deleting a User cascades to attempts, mentor requests (and their sessions), referrals, survey
+responses and answers, and certificates. Minecraft registrations/attendance rows are removed.
+`facilitator`, `mentor` and `logged_by` links are set to empty.
+
+## Migrations
+`accounts 0001`, `certificates 0001`, `core 0001`, `guides 0001`, `learning 0001–0002`,
+`mentoring 0001`, `surveys 0001`. They run automatically at container start (`Dockerfile`).
+Check with `python manage.py makemigrations --check` before committing model changes.
+
+## Personal data
+See [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md). The model never stores legal status, ID
+numbers, nationality or address.

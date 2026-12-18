@@ -1,0 +1,67 @@
+# Architecture
+
+## Overview
+A single Django 5.2 project (`config/`) with seven apps, server-rendered HTML templates, one CSS file
+and HTMX for smoother navigation. No JavaScript framework, no external API at runtime.
+
+```
+Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
+                                                  ├─ WhiteNoise (static files)
+                                                  ├─ PostgreSQL (production) / SQLite (local)
+                                                  ├─ media disk (/var/data/media: lesson audio, team photos)
+                                                  └─ SMTP (password-reset email, e.g. Brevo)
+```
+
+## Apps and responsibilities
+| App | Responsibility | Main models |
+|---|---|---|
+| `accounts` | sign-up (email or phone), login, approval, invite codes, profile, data download, deletion, lockout helpers | `User`, `InviteCode` |
+| `learning` | tracks, activities (lesson, quiz, scenario, Minecraft session), questions, progress, session booking | `Track`, `Activity`, `Question`, `Choice`, `MinecraftSession`, `Attempt` |
+| `guides` | step-by-step paperwork guides with official sources | `Guide`, `GuideStep`, `GuideSource` |
+| `mentoring` | mentor requests and sessions, referrals and outcomes | `MentorRequest`, `MentorSession`, `Referral` |
+| `surveys` | baseline / endline / satisfaction / follow-up questionnaires | `Survey`, `SurveyQuestion`, `SurveyResponse`, `SurveyAnswer` |
+| `certificates` | claim, PDF (WeasyPrint + QR), public check | `Certificate` |
+| `core` | public pages, resources, vacancies, team, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
+
+Shared logic: `learning/progress.py` (completion, certificate readiness, track progress) is used by
+the learner path, certificates and the dashboard.
+
+## URLs (`config/urls.py`)
+- Not translated: `/admin/`, `/i18n/` (language switch), `/robots.txt`, `/sitemap.xml`, `/team/…`, `/media/…`.
+- Translated (prefix `/hy/`, `/ru/`, `/en/`): `core.urls` (home, about, team, community, vacancies,
+  privacy, feedback), `accounts.urls` (join, login, logout, account, my-data, delete, password-reset),
+  `learning.urls` (my-path, learn, learn/<track>, activity/<slug>, …), `guides/`, `mentor/`,
+  `survey/<slug>/`, `certificate/` (mine, pdf/<code>, check/<code>).
+
+## Request flow and middleware
+`SecurityMiddleware → WhiteNoise → Session → LocaleMiddleware → TeamAreaLanguageMiddleware (admin and
+team pages always English) → Common → CSRF → Auth → Messages → Clickjacking → AxesMiddleware (login lockout)`.
+
+Authentication backends: `AxesStandaloneBackend` (blocks locked accounts) then
+`accounts.backends.EmailOrPhoneBackend` (email, phone in any spelling, or internal admin username).
+
+## Languages
+- Interface text: Django i18n. Russian and Armenian strings are kept in `scripts/ui_translations.py`
+  and written to `locale/*/LC_MESSAGES/django.po|.mo` by `scripts/apply_translations.py`.
+- Content: django-modeltranslation adds `_hy`, `_ru`, `_en` columns to translatable fields
+  (`*/translation.py`); the admin shows HY / RU / EN tabs. Default language Armenian; fallback en → hy → ru.
+
+## Templates and front end
+- `templates/base.html`: header, mobile menu, language switcher, messages, footer, SEO tags
+  (title, description, hreflang, canonical, Open Graph), HTMX with `hx-boost` and an `htmx-config`
+  meta tag so error pages (404, 429, 500) are displayed.
+- One folder per app under `templates/`; `templates/includes/field.html` renders form fields.
+- `static/css/style.css`: design tokens (colours, spacing) at the top, then components.
+- `static/fonts/`: Noto Sans (Latin, Cyrillic, Armenian), self-hosted. `static/js/htmx.min.js` (2.0),
+  `static/vendor/jquery-ui.min.js` (served locally for the admin's language tabs, see `core/apps.py`).
+- Lesson text uses a tiny markup rendered safely by the `rich` filter (`core/templatetags/herworld.py`).
+
+## Dependencies (`requirements.txt`)
+Django, django-modeltranslation, django-unfold, django-axes, dj-database-url, whitenoise, gunicorn,
+pillow, qrcode, weasyprint (needs Pango system libraries, installed in the `Dockerfile`), polib,
+psycopg.
+
+## Management commands
+- `seed_content`: starter tracks, quizzes, scenario, surveys, resources, draft guides, permission
+  groups (Facilitators, Content editors) and a pilot invite code. Safe to re-run.
+- `purge_inactive [--dry-run]`: deletes learner accounts with no login for 2 years (privacy promise).

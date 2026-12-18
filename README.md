@@ -134,3 +134,13 @@ anyone's access rights · HTTPS-only cookies and HSTS in
 production · no legal status, ID numbers or addresses stored · consent recorded at sign-up · the public certificate check shows the first name only · users can
 download and delete their data · anonymous exports · no advertising trackers · all scripts and fonts
 served from the site itself (no Google calls).
+
+---
+
+## Documentation
+
+Detailed documentation is in [`docs/`](docs/):
+[overview](docs/PROJECT_OVERVIEW.md) · [architecture](docs/ARCHITECTURE.md) ·
+[features](docs/FEATURES.md) · [status](docs/PROJECT_STATUS.md) · [decisions](docs/DECISIONS.md) ·
+[database](docs/DATABASE.md) · [security & privacy](docs/SECURITY_AND_PRIVACY.md) ·
+[setup](docs/SETUP.md) · [deployment](docs/DEPLOYMENT.md).

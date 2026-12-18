@@ -1,0 +1,41 @@
+# Feature inventory
+
+Statuses: COMPLETE · IN PROGRESS · PARTIALLY IMPLEMENTED · NOT IMPLEMENTED · BLOCKED · REQUIRES APPROVAL.
+"Tested" names automated tests (`core/tests.py`, `accounts/tests.py`) unless marked "browser" (manual check).
+Updated 18 Dec 2026.
+
+| Feature | Status | Main files | Tested | Limitations / remaining work |
+|---|---|---|---|---|
+| Three languages (hy default, ru, en) | COMPLETE | `config/settings.py`, `locale/`, `scripts/ui_translations.py`, `*/translation.py` | pages in 3 languages | Armenian and Russian drafted by AI: native review needed |
+| Sign-up (email or phone, consent, 18+) | COMPLETE | `accounts/forms.py`, `accounts/views.py` | phone formats, consent, duplicates | — |
+| Invite codes (instant approval) | COMPLETE | `accounts/models.py` | uses decrement | two sign-ups on the last use at once may error |
+| Approval by the team | COMPLETE | `accounts/admin.py` | certificate needs approval | no notification to the team on new sign-ups |
+| Login with email or phone | COMPLETE | `accounts/backends.py` | other phone format | — |
+| Login lockout | COMPLETE | `accounts/security.py`, settings | per account, behind proxy, forged headers, phone spellings, browser | — |
+| Password reset by email | COMPLETE (not tested) | `accounts/urls.py` | — | needs SMTP in production; phone accounts reset by a facilitator |
+| Profile, password change | COMPLETE (not tested) | `accounts/views.py` | — | — |
+| Download my data / delete account | COMPLETE | `accounts/views.py` | yes | — |
+| Learning path (5 steps) | COMPLETE | `learning/views.py`, `templates/learning/path.html` | via journey tests | — |
+| Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | — |
+| Quizzes and scenarios (first-try score) | COMPLETE | `learning/views.py` | scoring, guest mode | — |
+| Minecraft sessions (booking, attendance) | PARTIALLY IMPLEMENTED | `learning/` | certificate exclusion | link between website and Minecraft world undecided (out of scope for now); placeholder session only |
+| Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
+| Community resources | COMPLETE | `core/` | — | 4 seed entries; team to complete |
+| Vacancies | COMPLETE (empty) | `core/` | — | no content |
+| Team page | COMPLETE (empty) | `core/` | — | no team profiles yet |
+| Feedback form | COMPLETE | `core/views.py` | — | honeypot only, no rate limit |
+| Mentor requests | COMPLETE (not tested) | `mentoring/` | — | no notification to the team |
+| Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
+| Surveys | PARTIALLY IMPLEMENTED | `surveys/` | baseline answer | team cannot read free-text or yes/no answers anywhere; follow-ups not scheduled |
+| Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | approval, PDF | — |
+| Certificate public check (first name only) | COMPLETE | `certificates/` | valid, invalid, first name only | — |
+| Team dashboard | COMPLETE | `core/views.py` | averages | open to every staff member |
+| Anonymous CSV export | COMPLETE | `core/views.py` | no email in export, scale-only means | — |
+| Admin (Unfold, three-language content) | COMPLETE | `*/admin.py` | English team area | team area English-only by decision |
+| Admin permission groups and guard rails | COMPLETE | `accounts/admin.py`, `seed_content` | facilitator boundaries | — |
+| SEO basics (titles, hreflang, sitemap, robots) | COMPLETE | `base.html`, `core/sitemaps.py` | hreflang present | social image not set |
+| Error pages under HTMX | COMPLETE | `base.html` | config present, browser | — |
+| Inactive account purge | COMPLETE (manual) | `purge_inactive` | — | must be run monthly by hand |
+| Deployment (Render) | BLOCKED | `Dockerfile`, `render.yaml` | `check --deploy` | needs owner's accounts (see DEPLOYMENT.md) |
+| Error alerting, backups, CI | NOT IMPLEMENTED | — | — | see PROJECT_STATUS.md |
+| Analytics (cookieless) | PARTIALLY IMPLEMENTED | `base.html` | — | Plausible works; Umami needs a website ID attribute fix |
