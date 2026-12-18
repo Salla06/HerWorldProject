@@ -182,8 +182,11 @@ def export_csv(request):
                      "baseline_mean", "endline_mean", "satisfaction_mean"])
 
     def survey_mean(user, kind):
+        # Only 1–5 scale questions, as on the dashboard: yes/no answers (stored as 0/1) would
+        # drag the average down and make baseline and endline incomparable.
         vals = [a.numeric() for a in SurveyAnswer.objects.filter(
-            response__user=user, response__survey__kind=kind).select_related("question")]
+            response__user=user, response__survey__kind=kind,
+            question__kind=SurveyQuestion.Kind.SCALE).select_related("question")]
         vals = [v for v in vals if v is not None]
         return round(mean(vals), 2) if vals else ""
 

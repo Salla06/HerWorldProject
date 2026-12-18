@@ -33,7 +33,8 @@ Open **http://localhost:8000** — the site. Open **http://localhost:8000/admin/
 > certificate shows an error, follow https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows.
 > Everything else works without it.
 
-Run the automatic checks any time with `python manage.py test` (13 tests of the whole journey).
+Run the automatic checks any time with `python manage.py test` (24 tests: the main participant journey,
+admin permissions, login lockout and the pilot export).
 
 ---
 
@@ -77,6 +78,10 @@ they depend on attending). Learners also need to be **approved**.
    (*Participants* → tick → *Approve selected participants*).
 2. **Team members** — create the account, tick *staff status*, add to the group **Facilitators**
    (participants, mentoring, referrals, sessions) or **Content editors** (lessons, guides, resources).
+   Only a **superuser** can give staff status, groups, permissions or the facilitator/admin role, and
+   only a superuser can edit or reset the password of a team account. Facilitators can set a
+   participant's role to *Mentor*. The admin and the team dashboard are always in English;
+   content is still written in HY / RU / EN tabs.
 3. **Forgotten passwords** — email accounts reset themselves. For phone accounts: open the participant
    in the admin → *Password* → set a temporary one and tell her in person.
 4. **Surveys** — the starting questionnaire appears at step 1. At the end of the pilot, tick
@@ -99,6 +104,8 @@ they depend on attending). Learners also need to be **approved**.
    Check current prices on render.com/pricing before confirming.
 3. In Render → *herworld* → *Environment*, fill `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`
    and `SITE_URL` (see `.env.example`), plus the email settings (Brevo free plan works).
+   `TRUSTED_PROXY_COUNT` defaults to 1 (Render's proxy); set it to 2 if you turn on Cloudflare proxying
+   (orange cloud), otherwise the login lockout cannot see visitors' real addresses.
 4. Render → *Shell*: run `python manage.py seed_content` and `python manage.py createsuperuser`.
 5. **Domain** — buy one (e.g. `herworld.am` or `.org`), add it in Render → *Settings → Custom domains*.
    HTTPS is automatic.
@@ -121,7 +128,9 @@ Every time you push to GitHub, Render rebuilds and publishes the site automatica
 - [ ] Test the full journey on 2–3 real phones (cheap Android included) with 3–5 women.
 
 ## Security & privacy built in
-Passwords hashed by Django · lock after 6 wrong passwords (django-axes) · HTTPS-only cookies and HSTS in
-production · no legal status, ID numbers or addresses stored · consent recorded at sign-up · users can
+Passwords hashed by Django · an account is locked for 1 hour after 6 wrong passwords from the same
+address (django-axes; other people on the same Wi-Fi are not affected) · facilitators cannot change
+anyone's access rights · HTTPS-only cookies and HSTS in
+production · no legal status, ID numbers or addresses stored · consent recorded at sign-up · the public certificate check shows the first name only · users can
 download and delete their data · anonymous exports · no advertising trackers · all scripts and fonts
 served from the site itself (no Google calls).

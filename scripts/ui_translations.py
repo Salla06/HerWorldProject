@@ -384,6 +384,9 @@ UI = {
     "Questionnaire": ("Анкета", "Հարցաթերթիկ"),
     "Every question is optional. Your answers are used only in anonymous statistics.": ("Все вопросы необязательны. Ответы используются только в анонимной статистике.", "Բոլոր հարցերը պարտադիր չեն։ Պատասխանները օգտագործվում են միայն անանուն վիճակագրության մեջ։"),
     "Send my answers": ("Отправить ответы", "Ուղարկել պատասխանները"),
+    # --- Certificates: public check page shows the first name only (Dec 2026) -----------
+    "Your full name is printed on the PDF. The public check page shows only your first name.": ("Полное имя будет напечатано в PDF. На публичной странице проверки видно только ваше имя.", "Ձեր անունն ու ազգանունը տպվում են PDF-ում։ Հանրային ստուգման էջում երևում է միայն ձեր անունը։"),
+    "If you get a certificate: the full name you want printed on it. The public page where employers check a certificate shows only your first name.": ("Если вы получаете сертификат: полное имя, которое будет на нём напечатано. На публичной странице, где работодатели проверяют сертификат, видно только ваше имя.", "Եթե վկայական եք ստանում՝ անունն ու ազգանունը, որոնք տպվելու են դրա վրա։ Հանրային էջում, որտեղ գործատուները ստուգում են վկայականը, երևում է միայն ձեր անունը։"),
 }
 
 PLURALS = {

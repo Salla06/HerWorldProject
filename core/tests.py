@@ -104,7 +104,8 @@ class JourneyTests(TestCase):
         self.client.post("/en/logout/")
         r = self.client.get(f"/en/certificate/check/{cert.code}/")
         self.assertContains(r, "Valid certificate")
-        self.assertContains(r, "Anahit Petrosyan")
+        self.assertContains(r, "Anahit completed")
+        self.assertNotContains(r, "Petrosyan")  # public page shows the first name only
         r = self.client.get("/en/certificate/check/HW-FAKE0-FAKE0/")
         self.assertContains(r, "could not find")
 
@@ -144,3 +145,37 @@ class JourneyTests(TestCase):
     def test_draft_guides_are_hidden_from_public(self):
         r = self.client.get("/en/guides/replacing-your-passport/")
         self.assertEqual(r.status_code, 404)
+
+
+class TeamAreaAndReportingTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.admin = User.objects.create_superuser(email="admin@example.org", password="team-pass-123",
+                                                  display_name="Team")
+
+    def test_team_area_is_english_whatever_the_site_language(self):
+        self.client.force_login(self.admin)
+        self.client.cookies["django_language"] = "hy"
+        r = self.client.get("/admin/learning/activity/")
+        self.assertContains(r, "Select activity to change")
+        r = self.client.get("/team/dashboard/")
+        self.assertContains(r, "Pilot dashboard")
+
+    def test_export_averages_only_scale_questions(self):
+        from surveys.models import Survey, SurveyAnswer, SurveyResponse
+        learner = User.objects.create_user(email="g@example.org", password="x-pass-1234", display_name="G")
+        survey = Survey.objects.get(kind=Survey.Kind.BASELINE)
+        self.assertTrue(survey.questions.filter(kind="yesno").exists())
+        response = SurveyResponse.objects.create(survey=survey, user=learner)
+        for q in survey.questions.all():
+            SurveyAnswer.objects.create(response=response, question=q, value="4" if q.kind == "scale" else "no")
+        self.client.force_login(self.admin)
+        rows = self.client.get("/team/export.csv").content.decode("utf-8-sig").splitlines()
+        header, row = rows[0].split(","), rows[-1].split(",")
+        self.assertEqual(row[header.index("baseline_mean")], "4")
+
+    def test_error_pages_are_shown_when_pages_load_with_htmx(self):
+        r = self.client.get("/en/")
+        self.assertContains(r, 'name="htmx-config"')
+        self.assertContains(r, '"code":"...","swap":true')

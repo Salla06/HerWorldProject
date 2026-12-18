@@ -12,7 +12,7 @@
     {% if code %}
       {% if cert and not cert.is_revoked %}
         <div class="feedback good"><strong>✓ {% translate "Valid certificate" %}</strong><br>
-          {% blocktranslate with name=cert.name_on_certificate date=cert.issued_on|date:"d.m.Y" %}{{ name }} completed the HERworld programme on {{ date }}.{% endblocktranslate %}</div>
+          {% blocktranslate with name=cert.public_name date=cert.issued_on|date:"d.m.Y" %}{{ name }} completed the HERworld programme on {{ date }}.{% endblocktranslate %}</div>
         <p>{% translate "The programme includes:" %}</p>
         <ul>{% for t in tracks %}<li>{{ t.title }}</li>{% endfor %}</ul>
       {% else %}

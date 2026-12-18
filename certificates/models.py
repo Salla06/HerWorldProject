@@ -29,5 +29,16 @@ class Certificate(models.Model):
     def __str__(self):
         return f"{self.name_on_certificate} · {self.code}"
 
+    @property
+    def public_name(self):
+        """What the public check page shows: the first name only.
+
+        Anyone holding the code can open the check page, so it confirms the certificate without
+        publishing the holder's full name (decided by the project owner, Dec 2026). The PDF the
+        learner downloads still carries the full name.
+        """
+        parts = self.name_on_certificate.split()
+        return parts[0] if parts else ""
+
     def get_verify_url(self):
         return reverse("certificates:verify", args=[self.code])
