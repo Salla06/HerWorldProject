@@ -25,8 +25,8 @@ project files.
 ## Logo
 - Official file: `LOGO.png` from the team (globe, blocky "HER", script "world"). Exported to
   `static/img/herworld-logo-640.(webp|png)` and `herworld-logo-320.webp` (transparent background).
-- Header: 58px high (48px on small screens). Footer: on a petal-coloured tile, because the logo is
-  not legible on the dark footer. Never recolour, stretch or put it on a busy background.
+- Header: 58px high (48px on small screens). Footer: straight on the dark footer, no tile
+  (owner's choice, 18 Dec 2026, knowing the script "world" is faint there). Never recolour, stretch or put it on a busy background.
 - `favicon-48.png` and `apple-touch-icon.png` are crops of the globe.
 - The older "HerWorld" script logo in the 4-page deck is **not** used.
 

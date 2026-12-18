@@ -589,7 +589,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
 .site-footer h2 { font-family: var(--font); color: var(--rose-100); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-.footer-brand { display: inline-block; background: var(--paper); padding: .5rem .9rem; margin-bottom: 1.1rem; }
+.footer-brand { display: inline-block; margin-bottom: 1.1rem; } /* logo straight on the dark footer, no tile (owner, 18 Dec 2026) */
 .footer-brand img { display: block; height: 64px; width: auto; }
 .partners { font-size: .92rem; margin-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; color: #BFB1B8; }
 .partners strong { letter-spacing: .08em; text-transform: uppercase; color: #fff; font-size: .85rem; }
