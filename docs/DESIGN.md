@@ -105,5 +105,5 @@ out. Steps timing keeps it pixel-like; only transform and opacity animate. Every
 ## Colour boundaries (owner's rule, 18 Dec 2026)
 Wherever two colours meet: two light colours (petal, white, rose-50, blush) get a dark line in wine;
 two dark colours (wine, raspberry, ink) get a light line in blush; light against dark needs no line.
-The header ends with a 2px wine line. The rules are in the "Colour boundaries" block near the end of
+The header bar is wine, with the logo on a petal tile; it gets a blush line only above a wine section. The rules are in the "Colour boundaries" block near the end of
 `style.css`; every new component must follow them.

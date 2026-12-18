@@ -608,8 +608,39 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 :root { --edge: var(--wine); --edge-light: var(--rose-100); --edge-w: 1.5px; }
 
 /* Page level */
-.site-header { border-bottom: 2px solid var(--edge); }
 @media (max-width: 1023px) { .mobile-nav { border-bottom: 2px solid var(--edge); } }
+
+/* Header bar in wine (owner, 18 Dec 2026). The logo sits on a petal tile, as in the footer, because
+   its pink globe and grey letters disappear on wine. Wine header on the petal page: no line.
+   A page that starts with a wine section would put dark against dark, so it gets a blush line. */
+.site-header { background: var(--wine); border-bottom: 0; }
+body:has(#main > .dark:first-child) .site-header { border-bottom: 2px solid var(--edge-light); }
+.brand { background: var(--paper); padding: .35rem .7rem; }
+.brand img { height: 50px; }
+@media (max-width: 1023px) { .brand img { height: 42px; } }
+.tool-link, .nav a { color: #fff; }
+.tool-link:hover { color: var(--rose-100); }
+.nav a:hover { background: var(--wine-2); color: #fff; }
+.nav a[aria-current="page"] { background: var(--rose-100); color: var(--wine-2); }
+.header-tools .btn.primary { background: var(--paper); border-color: var(--paper); color: var(--wine); }
+.header-tools .btn.primary:hover { background: var(--rose-100); border-color: var(--rose-100); color: var(--wine-2); }
+.site-header .lang { border-color: var(--rose-100); }
+.site-header .lang a { color: #fff; }
+.site-header .lang a:hover { background: var(--wine-2); color: #fff; }
+.site-header .lang a[aria-current="true"] { background: var(--rose-100); color: var(--wine-2); }
+.account-menu > summary { border-color: var(--rose-100); color: #fff; }
+.account-menu > summary:hover, .account-menu[open] > summary { background: var(--wine-2); color: #fff; }
+.account-menu .avatar { background: var(--rose-100); color: var(--wine-2); }
+.site-header :focus-visible { outline-color: var(--rose-100); }
+@media (max-width: 1023px) {
+  .menu-toggle > summary { background: var(--wine); color: #fff; border-color: var(--rose-100); }
+  .menu-toggle[open] > summary { background: var(--rose-100); color: var(--wine-2); }
+  /* The dropdown is petal again, so its links and language list keep the dark-on-light colours. */
+  .mobile-nav .lang { border-color: var(--ink); }
+  .mobile-nav .lang a { color: var(--ink); }
+  .mobile-nav .lang a:hover { background: var(--rose-50); color: var(--wine); }
+  .mobile-nav .lang a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+}
 .band { border-block: 2px solid var(--edge); }
 .dark + .band { border-top: 0; }
 .band:has(+ .dark) { border-bottom: 0; }
