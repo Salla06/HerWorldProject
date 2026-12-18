@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Log in" %} · HERworld{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow" style="max-width:560px">
+    <h1>{% translate "Welcome back" %}</h1>
+    <form method="post" class="form form-card">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
+      {% include "includes/field.html" with field=form.identifier %}
+      {% include "includes/field.html" with field=form.password %}
+      <button class="btn primary" type="submit">{% translate "Log in" %}</button>
+      <p class="small"><a href="{% url 'accounts:password_reset' %}">{% translate "Forgot your password?" %}</a></p>
+      <p class="small">{% translate "New here?" %} <a href="{% url 'accounts:register' %}">{% translate "Create a free account" %}</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

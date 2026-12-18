@@ -1,0 +1,17 @@
+{% load i18n %}{% with w=field.field.widget.input_type %}
+<div class="field{% if field.errors %} has-error{% endif %}{% if field.field.scale %} scale{% endif %}">
+  {% if w == "radio" %}
+    <fieldset>
+      <legend>{{ field.label }}</legend>
+      <div class="options">{% for opt in field %}<label>{{ opt.tag }} <span>{{ opt.choice_label }}</span></label>{% endfor %}</div>
+      {% if field.field.scale %}<div class="scale-legend"><span>1 = {% translate "not at all" %}</span><span>5 = {% translate "very much" %}</span></div>{% endif %}
+    </fieldset>
+  {% elif w == "checkbox" %}
+    <div class="check"><label>{{ field }} <span>{{ field.label }}{% if extra %} {{ extra }}{% endif %}</span></label></div>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<span class="help" id="{{ field.auto_id }}_help">{{ field.help_text }}</span>{% endif %}
+  {{ field.errors }}
+</div>{% endwith %}

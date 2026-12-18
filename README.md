@@ -1,0 +1,127 @@
+# HERworld website
+
+Learning and support platform for displaced, refugee and migrant women in Armenia
+(Women@Dior × UNESCO Mentorship Programme, 2026–2027).
+
+Built with **Django** (Python). Pages are HTML templates + one CSS file, so if you know HTML, CSS
+and Python you can change anything here.
+
+---
+
+## 1. Run it on your laptop (about 10 minutes)
+
+You need **Python 3.12 or newer** ([python.org](https://www.python.org/downloads/)).
+Open a terminal in this folder (the one with `manage.py`), then:
+
+```bash
+python -m venv .venv
+# macOS / Linux:
+source .venv/bin/activate
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+python manage.py migrate          # creates the local database (db.sqlite3)
+python manage.py seed_content     # loads the lessons, quizzes, scenario, surveys — prints the pilot invite code
+python manage.py createsuperuser  # your team account (username, then password)
+python manage.py runserver
+```
+
+Open **http://localhost:8000** — the site. Open **http://localhost:8000/admin/** — the team area.
+
+> **PDF certificates on Windows:** WeasyPrint needs one extra install (GTK). If downloading a
+> certificate shows an error, follow https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows.
+> Everything else works without it.
+
+Run the automatic checks any time with `python manage.py test` (13 tests of the whole journey).
+
+---
+
+## 2. Where things are
+
+| I want to change… | File / place |
+|---|---|
+| Lessons, quizzes, scenarios, guides, resources, vacancies, team | **The admin** (`/admin/`) — no code needed. Every text has HY / RU / EN tabs. |
+| Page text that is not in the admin (home, about, privacy…) | `templates/core/*.html` |
+| Its Russian / Armenian translation | `scripts/ui_translations.py` then run `python scripts/apply_translations.py` |
+| Colours, fonts, spacing, mobile layout | `static/css/style.css` (colours at the top: blush, plum, berry) |
+| The header, menu and footer (one place for all pages) | `templates/base.html` |
+| Login / registration rules | `accounts/forms.py`, `accounts/views.py` |
+| Pilot dashboard numbers | `core/views.py` → `pilot_metrics()` |
+| Starter content (used once on a new database) | `core/management/commands/seed_content.py` |
+
+**Apps (folders):** `accounts` (sign-up, login, approval) · `learning` (tracks, activities, quizzes,
+scenarios, Minecraft sessions, progress) · `guides` (paperwork guides) · `mentoring` (mentor
+requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certificates` · `core`
+(public pages, dashboard, resources, vacancies, feedback).
+
+### How content is organised
+**Track** (a topic) → ordered **activities**. An activity is one of:
+- **Lesson** — text (+ optional audio MP3 per language, video link). In the text, an empty line = new
+  paragraph, `- ` = bullet, `## ` = subheading.
+- **Quiz** — questions with answer choices; tick *best answer*; write feedback for each choice.
+- **Everyday scenario** — same, plus a *character* and *what the character says (in Armenian)*;
+  each choice can have an *Armenian phrase to practise*.
+- **Minecraft session** — links to a scenario (*scene script*) so the website and the Minecraft world
+  use the same dialogue. Add dates under *Minecraft sessions*; after the workshop tick who attended.
+
+A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
+they depend on attending). Learners also need to be **approved**.
+
+---
+
+## 3. Running the pilot (team)
+
+1. **Invite codes** — `seed_content` creates one for "Pilot 1" (30 uses). Give it to participants: they
+   are approved as soon as they sign up. Without a code, accounts wait for approval
+   (*Participants* → tick → *Approve selected participants*).
+2. **Team members** — create the account, tick *staff status*, add to the group **Facilitators**
+   (participants, mentoring, referrals, sessions) or **Content editors** (lessons, guides, resources).
+3. **Forgotten passwords** — email accounts reset themselves. For phone accounts: open the participant
+   in the admin → *Password* → set a temporary one and tell her in person.
+4. **Surveys** — the starting questionnaire appears at step 1. At the end of the pilot, tick
+   *show on learners' page* for the end-of-programme and satisfaction surveys.
+5. **Referrals** — log each introduction under *Referrals*; update the *outcome* later
+   (a referral is not a job — the dashboard counts them separately).
+6. **Dashboard** — `/team/dashboard/` shows the pilot targets (30 participants, 90% completion,
+   ≥15 referrals, 75% satisfaction), confidence before/after, and an **anonymous CSV export** for reports.
+7. **Monthly** — run `python manage.py purge_inactive` (deletes accounts unused for 2 years, as promised
+   in the privacy notice).
+
+---
+
+## 4. Put it online (Render)
+
+1. Create a free **GitHub** account and upload this folder as a **private** repository
+   (GitHub Desktop is the easiest way). `.gitignore` already keeps the database and secrets out.
+2. Create a **Render** account → *New* → *Blueprint* → choose the repository. `render.yaml` creates
+   the website (Docker, Frankfurt), a PostgreSQL database and a 1 GB disk for uploaded audio/photos.
+   Check current prices on render.com/pricing before confirming.
+3. In Render → *herworld* → *Environment*, fill `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`
+   and `SITE_URL` (see `.env.example`), plus the email settings (Brevo free plan works).
+4. Render → *Shell*: run `python manage.py seed_content` and `python manage.py createsuperuser`.
+5. **Domain** — buy one (e.g. `herworld.am` or `.org`), add it in Render → *Settings → Custom domains*.
+   HTTPS is automatic.
+6. **Google** — add the domain in [Google Search Console](https://search.google.com/search-console)
+   and submit `https://YOUR-DOMAIN/sitemap.xml`. Pages already include titles, descriptions,
+   language alternates (hreflang) and structured data.
+
+Every time you push to GitHub, Render rebuilds and publishes the site automatically.
+
+---
+
+## 5. Before inviting real participants — checklist
+
+- [ ] **Native speakers review** all Armenian and Russian text (interface: `scripts/ui_translations.py`;
+      content: admin HY/RU tabs). These first translations were drafted by AI.
+- [ ] Team re-checks facts: emergency number (112), civic quiz, resources list, UNHCR hotline hours.
+- [ ] Write and fact-check the paperwork guides, then tick *published* (two drafts are included).
+- [ ] Replace the example Minecraft session with real dates; add team profiles (*Team members*).
+- [ ] Confirm the privacy notice (`templates/core/privacy.html`) with your partner organisation.
+- [ ] Test the full journey on 2–3 real phones (cheap Android included) with 3–5 women.
+
+## Security & privacy built in
+Passwords hashed by Django · lock after 6 wrong passwords (django-axes) · HTTPS-only cookies and HSTS in
+production · no legal status, ID numbers or addresses stored · consent recorded at sign-up · users can
+download and delete their data · anonymous exports · no advertising trackers · all scripts and fonts
+served from the site itself (no Google calls).

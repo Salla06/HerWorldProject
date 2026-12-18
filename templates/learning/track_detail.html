@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ track.title }} · HERworld{% endblock %}
+{% block description %}{{ track.summary|default:track.title }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <a href="{% url 'learning:tracks' %}">← {% translate "All topics" %}</a>
+    <h1 style="margin-top:1rem">{{ track.icon }} {{ track.title }}</h1>
+    <p class="muted">{{ track.summary }}</p>
+    <ol class="activity-list">
+      {% for item in activities %}{% with a=item.activity %}
+      <li><a href="{{ a.get_absolute_url }}">
+        <span class="kind" aria-hidden="true">{% include "learning/_kind_icon.html" %}</span>
+        <span><span class="title">{{ a.title }}</span><span class="small muted">{{ a.get_kind_display }} · {{ a.minutes }} {% translate "min" %}</span></span>
+        <span class="meta">{% if item.done %}<span class="badge done">✓ {% translate "Done" %}</span>{% else %}→{% endif %}</span>
+      </a></li>
+      {% endwith %}{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

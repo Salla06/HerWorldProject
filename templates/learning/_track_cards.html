@@ -1,0 +1,16 @@
+{% load i18n %}<div class="grid three">
+{% for t in tracks %}
+  <a class="card link-card" href="{% if t.next %}{{ t.next.get_absolute_url }}{% else %}{{ t.track.get_absolute_url }}{% endif %}">
+    <span class="icon">{{ t.track.icon|default:"✨" }}</span>
+    <h3>{{ t.track.title }}</h3>
+    <p class="muted small">{{ t.track.summary }}</p>
+    {% if user.is_authenticated %}
+      <div class="progress {% if t.percent == 100 %}leaf{% endif %}" aria-hidden="true"><span style="width:{{ t.percent }}%"></span></div>
+      <span class="small">{% blocktranslate with done=t.done total=t.total %}{{ done }} of {{ total }} done{% endblocktranslate %}</span>
+      {% if t.next %}<span class="small"> · {% translate "Next" %}: <strong>{{ t.next.title }}</strong></span>{% endif %}
+    {% else %}
+      <span class="small">{% blocktranslate count n=t.total %}{{ n }} activity{% plural %}{{ n }} activities{% endblocktranslate %}</span>
+    {% endif %}
+  </a>
+{% endfor %}
+</div>

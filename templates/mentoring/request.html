@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ask for a mentor" %} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <span class="label">{% translate "Step 4" %}</span>
+    <h1>{% translate "Meet a mentor" %}</h1>
+    <p>{% translate "Mentors are professionals who volunteer their time. They can help you with your CV, prepare for an interview, understand your paperwork or think about your business idea." %}</p>
+    {% if open_request %}
+      <div class="card">
+        <h2>{% translate "Your request" %}</h2>
+        <p><strong>{{ open_request.get_topic_display }}</strong> · <span class="badge active">{{ open_request.get_status_display }}</span></p>
+        {% if open_request.mentor %}<p>{% translate "Your mentor" %}: <strong>{{ open_request.mentor.display_name }}</strong></p>{% endif %}
+        <p class="muted">{% translate "A team member will contact you by" %} {{ open_request.get_preferred_contact_display|lower }}.</p>
+      </div>
+    {% elif not user.is_approved %}
+      <div class="notice">{% translate "You can ask for a mentor once the team has confirmed your place in the programme (within 2–3 working days after you join)." %}</div>
+    {% else %}
+      <form method="post" class="form form-card">{% csrf_token %}
+        {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+        <p class="small muted">{% translate "Please do not write your ID number, legal status or address here." %}</p>
+        <button class="btn primary" type="submit">{% translate "Send my request" %}</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

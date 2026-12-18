@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n herworld %}
+{% block title %}{{ guide.title }} · HERworld{% endblock %}
+{% block description %}{{ guide.summary|truncatewords:30 }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"{{ guide.title|escapejs }}","description":"{{ guide.summary|escapejs }}","step":[{% for s in guide.steps.all %}{"@type":"HowToStep","position":{{ forloop.counter }},"name":"{{ s.title|escapejs }}","text":"{{ s.details|default:s.title|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <a href="{% url 'guides:list' %}">← {% translate "All guides" %}</a>
+    {% if not guide.is_published %}<div class="notice">⚠ {% translate "Draft — only the team can see this guide until it is checked and published." %}</div>{% endif %}
+    <p class="label" style="margin-top:1rem">{{ guide.get_category_display }}</p>
+    <h1>{{ guide.title }}</h1>
+    <p style="font-size:1.2rem">{{ guide.summary }}</p>
+
+    <div class="facts" style="margin:1.5rem 0">
+      {% if guide.items_needed %}<div class="card soft"><h3>🎒 {% translate "What to bring" %}</h3><ul style="margin:0;padding-left:1.1rem">{% for i in guide.items_needed %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if guide.cost_and_time %}<div class="card soft"><h3>⏱ {% translate "Cost and time" %}</h3><p style="margin:0">{{ guide.cost_and_time }}</p></div>{% endif %}
+      {% if guide.where %}<div class="card soft"><h3>📍 {% translate "Where to go" %}</h3><div style="margin:0">{{ guide.where|rich }}</div></div>{% endif %}
+    </div>
+
+    <h2>{% translate "Steps" %}</h2>
+    <ol class="guide-steps">{% for s in guide.steps.all %}
+      <li><h3>{{ s.title }}</h3><div class="prose">{{ s.details|rich }}</div></li>
+    {% endfor %}</ol>
+
+    {% if guide.sources.all %}
+    <h2>{% translate "Official sources" %}</h2>
+    <ul>{% for src in guide.sources.all %}<li><a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.label }} ↗</a></li>{% endfor %}</ul>
+    {% endif %}
+
+    <div class="notice info">{% translate "Stuck, or is your situation different? A mentor can help you." %} <a href="{% url 'mentoring:request' %}">{% translate "Ask for a mentor" %}</a></div>
+    <p class="checked">✔ {% translate "Last checked on" %} {{ guide.last_checked|date:"d.m.Y" }}{% if guide.checked_by %} {% translate "by" %} {{ guide.checked_by }}{% endif %}. {% translate "This guide is information, not legal advice. Rules can change — the official source is always right." %}</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Pilot dashboard" %} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section-tight">
+  <div class="wrap">
+    <div class="btn-row" style="justify-content:space-between">
+      <div><span class="label">{% translate "Team only" %}</span><h1 style="margin:0">{% translate "Pilot dashboard" %}</h1></div>
+      <div class="btn-row">
+        <a class="btn small" href="{% url 'team:export_csv' %}" hx-boost="false">⬇ {% translate "Export anonymous CSV" %}</a>
+        <a class="btn small primary" href="{% url 'admin:index' %}" hx-boost="false">{% translate "Open admin" %}</a>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2rem">{% translate "Targets from the pilot plan" %}</h2>
+    <div class="kpis">
+      <div class="kpi {% if n_approved >= targets.participants %}ok{% endif %}"><div class="value">{{ n_approved }}</div><div>{% translate "participants enrolled (approved)" %}</div><div class="target">{% translate "target" %}: {{ targets.participants }} · {{ n_pending }} {% translate "waiting for approval" %}</div></div>
+      <div class="kpi {% if completion_pct >= targets.completion %}ok{% endif %}"><div class="value">{{ completion_pct }}%</div><div>{% translate "completed the path" %} ({{ n_completed }})</div><div class="target">{% translate "target" %}: {{ targets.completion }}%</div></div>
+      <div class="kpi {% if n_referrals >= targets.referrals %}ok{% endif %}"><div class="value">{{ n_referrals }}</div><div>{% translate "opportunity referrals" %}</div><div class="target">{% translate "target" %}: ≥{{ targets.referrals }} · {{ n_interviews }} {% translate "interviews" %} · {{ n_hired }} {% translate "started work" %}</div></div>
+      <div class="kpi {% if satisfaction_pct >= targets.satisfaction %}ok{% endif %}"><div class="value">{{ satisfaction_pct }}%</div><div>{% translate "satisfied (4 or 5 out of 5)" %}</div><div class="target">{% translate "target" %}: {{ targets.satisfaction }}% · {{ n_satisfaction_answers }} {% translate "answers" %}</div></div>
+    </div>
+
+    <div class="kpis" style="margin-top:1rem">
+      <div class="kpi"><div class="value">{{ n_learners }}</div><div>{% translate "accounts in total" %}</div></div>
+      <div class="kpi"><div class="value">{{ n_started }}</div><div>{% translate "started at least one activity" %}</div></div>
+      <div class="kpi"><div class="value">{{ n_certificates }}</div><div>{% translate "certificates issued" %}</div></div>
+      <div class="kpi"><div class="value">{{ minecraft_attendance }}</div><div>{% translate "Minecraft attendances" %}</div></div>
+      <div class="kpi"><div class="value">{{ n_mentor_new }}</div><div>{% translate "new mentor requests" %}</div></div>
+      <div class="kpi"><div class="value">{{ n_feedback_open }}</div><div>{% translate "unread feedback" %}</div></div>
+    </div>
+
+    {% if pending_users %}
+    <h2 style="margin-top:2rem">{% translate "Waiting for approval" %}</h2>
+    <div class="table-scroll"><table class="data">
+      <tr><th>{% translate "Name" %}</th><th>{% translate "Contact" %}</th><th>{% translate "Goal" %}</th><th>{% translate "Joined" %}</th><th></th></tr>
+      {% for u in pending_users %}
+      <tr><td>{{ u.display_name }}</td><td>{{ u.contact }}</td><td>{{ u.get_goal_display }}</td><td>{{ u.date_joined|date:"d.m.Y" }}</td>
+        <td><a href="{% url 'admin:accounts_user_change' u.pk %}" hx-boost="false">{% translate "Review" %}</a></td></tr>
+      {% endfor %}
+    </table></div>
+    {% endif %}
+
+    <h2 style="margin-top:2rem">{% translate "Confidence: start vs end of programme" %}</h2>
+    {% if confidence %}
+    <div class="table-scroll"><table class="data">
+      <tr><th>{% translate "Question" %}</th><th class="num">{% translate "Start (average /5)" %}</th><th class="num">{% translate "End (average /5)" %}</th></tr>
+      {% for c in confidence %}
+      <tr><td>{{ c.text }}</td><td class="num">{{ c.baseline }} <span class="muted small">(n={{ c.n_base }})</span></td><td class="num">{{ c.endline|default:"–" }} <span class="muted small">(n={{ c.n_end }})</span></td></tr>
+      {% endfor %}
+    </table></div>
+    {% else %}<p class="muted">{% translate "No baseline answers yet." %}</p>{% endif %}
+
+    <div class="grid two" style="margin-top:2rem">
+      <div>
+        <h2>{% translate "Referral outcomes" %}</h2>
+        <table class="data">{% for r in referral_outcomes %}<tr><td>{{ r.label }}</td><td class="num">{{ r.n }}</td></tr>{% empty %}<tr><td class="muted">{% translate "No referrals yet." %}</td></tr>{% endfor %}</table>
+        <p class="muted small">{% translate "A referral is not a job: outcomes are recorded separately." %}</p>
+      </div>
+      <div>
+        <h2>{% translate "Mentor requests" %}</h2>
+        <table class="data">{% for r in mentor %}<tr><td>{{ r.label }}</td><td class="num">{{ r.n }}</td></tr>{% empty %}<tr><td class="muted">{% translate "No requests yet." %}</td></tr>{% endfor %}</table>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2rem">{% translate "Activity completion" %}</h2>
+    <div class="table-scroll"><table class="data">
+      <tr><th>{% translate "Track" %}</th><th>{% translate "Activity" %}</th><th class="num">{% translate "Completed by" %}</th></tr>
+      {% for a in activities %}<tr><td>{{ a.track }}</td><td>{{ a.title }}</td><td class="num">{{ a.n_done }}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</section>
+{% endblock %}

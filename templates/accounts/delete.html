@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap narrow">
+  <h1>{% translate "Delete my account" %}</h1>
+  <p>{% translate "This deletes your account, your progress, your answers and your certificate. It cannot be undone." %}</p>
+  <form method="post" class="form form-card">{% csrf_token %}
+    {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+    <div class="btn-row">
+      <button class="btn danger" type="submit">{% translate "Yes, delete everything" %}</button>
+      <a class="btn ghost" href="{% url 'accounts:account' %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div></section>
+{% endblock %}

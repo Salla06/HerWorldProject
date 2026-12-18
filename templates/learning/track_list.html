@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Learn" %} · HERworld{% endblock %}
+{% block description %}{% translate "Free short lessons and everyday practice for women in Armenia: civic life, job interviews, daily conversations." %}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <span class="label">{% translate "Learn" %}</span>
+    <h1>{% translate "Lessons and practice" %}</h1>
+    {% if not user.is_authenticated %}<div class="notice info">{% translate "You can try everything as a guest." %} <a href="{% url 'accounts:register' %}">{% translate "Create a free account" %}</a> {% translate "to save your progress and get a certificate." %}</div>{% endif %}
+    <h2 style="margin-top:2rem">📚 {% translate "Learn" %}</h2>
+    {% include "learning/_track_cards.html" with tracks=learn_tracks %}
+    <h2 style="margin-top:2.5rem">🎮 {% translate "Practise" %}</h2>
+    {% include "learning/_track_cards.html" with tracks=practise_tracks %}
+  </div>
+</section>
+{% endblock %}

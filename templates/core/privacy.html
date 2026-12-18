@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Privacy" %} · HERworld{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow prose">
+    <span class="label">{% translate "Privacy" %}</span>
+    <h1>{% translate "How HERworld uses your information" %}</h1>
+    <p><strong>{% translate "In short: we ask for very little, we use it only to run the programme, and you can delete it at any time." %}</strong></p>
+
+    <h2>{% translate "What we collect" %}</h2>
+    <ul>
+      <li>{% translate "Your preferred name, and an email or phone number so you can log in." %}</li>
+      <li>{% translate "Your language and the goal you choose." %}</li>
+      <li>{% translate "Your progress in lessons and quizzes." %}</li>
+      <li>{% translate "Your answers to short questionnaires. These are optional." %}</li>
+      <li>{% translate "If you ask for a mentor: your message and how you want to be contacted." %}</li>
+    </ul>
+    <h2>{% translate "What we never ask for" %}</h2>
+    <p>{% translate "We do not ask for your passport, ID number, legal status, nationality or home address on this website. Please do not write them in messages." %}</p>
+
+    <h2>{% translate "Why we use it" %}</h2>
+    <ul>
+      <li>{% translate "To save your progress and give you a certificate." %}</li>
+      <li>{% translate "To connect you with a mentor if you ask for one." %}</li>
+      <li>{% translate "To understand if HERworld helps, so we can improve it. In our reports, nobody can be identified: we use numbers, not names." %}</li>
+    </ul>
+
+    <h2>{% translate "Who can see it" %}</h2>
+    <p>{% translate "Only the HERworld team and, if you ask for one, your mentor. We do not sell or share your information with anyone else, and we do not use advertising trackers." %}</p>
+
+    <h2>{% translate "How long we keep it" %}</h2>
+    <p>{% translate "While your account is open. If you do not log in for two years, we delete your account." %}</p>
+
+    <h2>{% translate "Your rights" %}</h2>
+    <p>{% translate "On your account page you can download all your information and delete your account. You can also write to us and ask a question at any time." %}</p>
+    <p>{% translate "This notice follows the Law of the Republic of Armenia on Protection of Personal Data." %}</p>
+    <p><a class="btn" href="{% url 'core:feedback' %}">{% translate "Ask the team a question" %}</a></p>
+  </div>
+</section>
+{% endblock %}

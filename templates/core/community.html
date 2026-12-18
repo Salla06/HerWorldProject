@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Help near you" %} · HERworld{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <span class="label">{% translate "Community" %}</span>
+    <h1>{% translate "Organisations that can help" %}</h1>
+    <p class="muted">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %}</p>
+    {% for group, items in groups.items %}
+      <h2 style="margin-top:2rem">{{ group }}</h2>
+      <div class="grid three">
+        {% for r in items %}
+        <div class="card">
+          <h3>{{ r.name }}</h3>
+          {% if r.city %}<p class="muted small">📍 {{ r.city }}</p>{% endif %}
+          <p>{{ r.description }}</p>
+          <div class="btn-row">
+            {% if r.url %}<a class="btn small" href="{{ r.url }}" rel="noopener" target="_blank">{% translate "Website" %} ↗</a>{% endif %}
+            {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.phone }}">📞 {{ r.phone }}</a>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% empty %}
+      <div class="notice">{% translate "Our team is preparing this list. Come back soon." %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

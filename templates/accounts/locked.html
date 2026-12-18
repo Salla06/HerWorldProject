@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="section"><div class="wrap narrow">
+  <h1>{% translate "Too many attempts" %}</h1>
+  <p>{% translate "For your safety, logging in is paused for one hour after several wrong passwords. Please try again later, or ask your facilitator to help you reset your password." %}</p>
+  <a class="btn" href="{% url 'core:home' %}">{% translate "Back to home" %}</a>
+</div></section>
+{% endblock %}

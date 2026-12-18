@@ -1,0 +1,146 @@
+"""End-to-end checks of the participant journey and the team tools.
+
+Run with:  python manage.py test
+"""
+from django.core.management import call_command
+from django.test import TestCase, override_settings
+
+from accounts.models import InviteCode, User, normalize_phone
+from certificates.models import Certificate
+from learning.models import Activity, Attempt
+from learning.progress import certificate_activities
+
+
+@override_settings(AXES_ENABLED=True)
+class JourneyTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+
+    def register(self, identifier, **extra):
+        data = {"display_name": "Anahit", "identifier": identifier, "password": "apricot-river-7",
+                "preferred_language": "en", "goal": "work", "is_adult": "on", "consent": "on"}
+        data.update(extra)
+        return self.client.post("/en/join/", data)
+
+    def test_phone_normalisation(self):
+        for raw in ["091 23 45 67", "091-23-45-67", "+374 91 234567", "0037491234567", "37491234567"]:
+            self.assertEqual(normalize_phone(raw), "+37491234567", raw)
+
+    def test_register_with_phone_then_login_with_other_format(self):
+        r = self.register("091 23 45 67")
+        self.assertEqual(r.status_code, 302)
+        user = User.objects.get(phone="+37491234567")
+        self.assertFalse(user.is_approved)
+        self.assertIsNotNone(user.consent_at)
+        self.client.post("/en/logout/")
+        r = self.client.post("/en/login/", {"identifier": "+374 91 23 45 67", "password": "apricot-river-7"})
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/my-path/", r["Location"])
+
+    def test_register_requires_consent_and_rejects_duplicates(self):
+        r = self.register("anahit@example.org", consent="")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(User.objects.exists())
+        self.register("anahit@example.org")
+        self.client.post("/en/logout/")
+        r = self.register("Anahit@Example.org")
+        self.assertContains(r, "already exists")
+
+    def test_invite_code_approves_immediately(self):
+        code = InviteCode.objects.get(cohort="Pilot 1")
+        self.register("a@example.org", invite_code=code.code.lower())
+        user = User.objects.get(email="a@example.org")
+        self.assertTrue(user.is_approved)
+        self.assertEqual(user.cohort, "Pilot 1")
+        code.refresh_from_db()
+        self.assertEqual(code.uses_left, 29)
+
+    def test_wrong_passwords_lock_the_account(self):
+        self.register("b@example.org")
+        self.client.post("/en/logout/")
+        for _ in range(6):
+            r = self.client.post("/en/login/", {"identifier": "b@example.org", "password": "wrong-password"})
+        self.assertContains(r, "Too many attempts", status_code=429)
+
+    def test_quiz_scores_first_answer_and_saves_progress(self):
+        self.register("c@example.org")
+        quiz = Activity.objects.get(slug="interview-practice")
+        questions = list(quiz.questions.all())
+        url = quiz.get_absolute_url()
+        self.client.get(url + "?q=1&restart=1")
+        for n, question in enumerate(questions, start=1):
+            wrong = question.choices.filter(is_correct=False).first()
+            right = question.choices.filter(is_correct=True).first()
+            if n == 1:  # first try wrong, then right: should not count
+                self.client.post(f"{url}?q={n}", {"q": n, "choice": wrong.id})
+            r = self.client.post(f"{url}?q={n}", {"q": n, "choice": right.id})
+            self.assertContains(r, "feedback good")
+        r = self.client.get(url + "?done=1")
+        self.assertContains(r, "2 / 3")
+        attempt = Attempt.objects.get(activity=quiz)
+        self.assertEqual((attempt.score, attempt.total), (2, 3))
+        self.assertIsNotNone(attempt.completed_at)
+
+    def test_guest_can_take_a_quiz_without_saving(self):
+        quiz = Activity.objects.get(slug="civic-basics-quiz")
+        r = self.client.get(quiz.get_absolute_url() + "?q=1&restart=1")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(Attempt.objects.count(), 0)
+
+    def test_certificate_needs_approval_and_completion(self):
+        self.register("d@example.org")
+        user = User.objects.get(email="d@example.org")
+        for activity in certificate_activities():
+            Attempt.objects.create(user=user, activity=activity, completed_at="2026-12-01T10:00Z")
+        r = self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
+        self.assertFalse(Certificate.objects.exists())  # not approved yet
+        user.approve()
+        self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
+        cert = Certificate.objects.get(user=user)
+        r = self.client.get(f"/en/certificate/pdf/{cert.code}/")
+        self.assertEqual(r["Content-Type"], "application/pdf")
+        self.assertTrue(r.content.startswith(b"%PDF"))
+        self.client.post("/en/logout/")
+        r = self.client.get(f"/en/certificate/check/{cert.code}/")
+        self.assertContains(r, "Valid certificate")
+        self.assertContains(r, "Anahit Petrosyan")
+        r = self.client.get("/en/certificate/check/HW-FAKE0-FAKE0/")
+        self.assertContains(r, "could not find")
+
+    def test_minecraft_activity_does_not_block_certificate(self):
+        self.assertFalse(certificate_activities().filter(kind="minecraft").exists())
+
+    def test_download_and_delete_my_data(self):
+        self.register("e@example.org")
+        r = self.client.get("/en/account/my-data/")
+        self.assertEqual(r.json()["account"]["email"], "e@example.org")
+        r = self.client.post("/en/account/delete/", {"password": "apricot-river-7"})
+        self.assertEqual(r.status_code, 302)
+        self.assertFalse(User.objects.filter(email="e@example.org").exists())
+
+    def test_survey_and_team_dashboard_and_export(self):
+        self.register("f@example.org")
+        r = self.client.get("/en/survey/starting-questionnaire/")
+        form_fields = [k for k in r.context["form"].fields]
+        self.client.post("/en/survey/starting-questionnaire/", {form_fields[0]: "2", form_fields[1]: "3"})
+        self.client.post("/en/logout/")
+        User.objects.create_superuser(email="admin@example.org", password="team-pass-123", display_name="Team")
+        self.client.post("/en/login/", {"identifier": "admin@example.org", "password": "team-pass-123"})
+        r = self.client.get("/team/dashboard/")
+        self.assertContains(r, "Pilot dashboard")
+        self.assertContains(r, "<td class=\"num\">2 <")  # baseline average of first question
+        r = self.client.get("/team/export.csv")
+        body = r.content.decode("utf-8-sig")
+        self.assertIn("participant_id", body)
+        self.assertNotIn("f@example.org", body)  # anonymous
+
+    def test_pages_exist_in_three_languages(self):
+        for lang, word in [("hy", "Միանալ"), ("ru", "Присоединиться"), ("en", "Join for free")]:
+            r = self.client.get(f"/{lang}/")
+            self.assertContains(r, word)
+            self.assertContains(r, 'hreflang="ru"')
+
+    def test_draft_guides_are_hidden_from_public(self):
+        r = self.client.get("/en/guides/replacing-your-passport/")
+        self.assertEqual(r.status_code, 404)

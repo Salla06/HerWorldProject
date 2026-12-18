@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ survey.title }} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <span class="label">{% translate "Questionnaire" %}</span>
+    <h1>{{ survey.title }}</h1>
+    {% if survey.intro %}<p>{{ survey.intro }}</p>{% endif %}
+    <div class="notice info small">{% translate "Every question is optional. Your answers are used only in anonymous statistics." %}</div>
+    <form method="post" class="form form-card">{% csrf_token %}
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <button class="btn primary" type="submit">{% translate "Send my answers" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

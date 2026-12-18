@@ -1,0 +1,84 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "My path" %} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section-tight" style="background:var(--blush)">
+  <div class="wrap">
+    <h1 style="margin-bottom:.2rem">{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
+    <p class="muted" style="margin:0">{% if user.goal %}{% translate "Your goal" %}: <strong>{{ user.get_goal_display }}</strong>{% endif %}</p>
+    {% if not user.is_approved %}<div class="notice" style="margin-bottom:0">⏳ {% translate "The team will confirm your place within 2–3 working days. You can already start learning — your progress is saved." %}</div>{% endif %}
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2>{% translate "Your 5 steps" %}</h2>
+    <ol class="steps row">
+      {% for s in steps %}
+      <li class="step {{ s.state }}">
+        <span class="num">{% if s.state == "done" %}✓{% else %}{{ s.n }}{% endif %}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if baseline %}
+<section class="section-tight"><div class="wrap">
+  <div class="card soft btn-row" style="justify-content:space-between">
+    <div><h3>📝 {% translate "Step 1: a short starting questionnaire" %}</h3><p style="margin:0">{% translate "3 minutes. It helps us see how HERworld helps you over time." %}</p></div>
+    <a class="btn primary" href="{{ baseline.get_absolute_url }}">{% translate "Start" %}</a>
+  </div>
+</div></section>
+{% endif %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2>📚 {% translate "Learn" %}</h2>
+    {% include "learning/_track_cards.html" with tracks=learn_tracks %}
+    <h2 style="margin-top:2rem">🎮 {% translate "Practise" %}</h2>
+    {% include "learning/_track_cards.html" with tracks=practise_tracks %}
+  </div>
+</section>
+
+{% if upcoming_sessions %}
+<section class="section-tight"><div class="wrap">
+  <h2>📅 {% translate "Your Minecraft sessions" %}</h2>
+  <ul class="activity-list">{% for s in upcoming_sessions %}
+    <li><a href="{{ s.activity.get_absolute_url }}"><span class="kind">🎮</span><span><span class="title">{{ s.activity.title }}</span><span class="small muted">{{ s.starts_at|date:"l d.m · H:i" }} · {{ s.place }}</span></span></a></li>
+  {% endfor %}</ul>
+</div></section>
+{% endif %}
+
+<section class="section-tight">
+  <div class="wrap grid two">
+    <div class="card">
+      <h2>🤝 {% translate "Meet a mentor" %}</h2>
+      {% if mentor_request %}
+        <p>{% translate "Your request" %}: <strong>{{ mentor_request.get_topic_display }}</strong></p>
+        <p><span class="badge active">{{ mentor_request.get_status_display }}</span>{% if mentor_request.mentor %} · {% translate "Mentor" %}: {{ mentor_request.mentor.display_name }}{% endif %}</p>
+      {% else %}
+        <p>{% translate "Get one-to-one help with your CV, an interview, your documents or your business idea." %}</p>
+      {% endif %}
+      <a class="btn" href="{% url 'mentoring:request' %}">{% if mentor_request %}{% translate "See my request" %}{% else %}{% translate "Ask for a mentor" %}{% endif %}</a>
+    </div>
+    <div class="card">
+      <h2>🎓 {% translate "Your certificate" %}</h2>
+      <div class="progress leaf"><span style="width:{% widthratio cert_done cert_needed 100 %}%"></span></div>
+      <p>{% blocktranslate with done=cert_done total=cert_needed %}{{ done }} of {{ total }} activities completed{% endblocktranslate %}</p>
+      <a class="btn {% if cert_ready %}primary{% endif %}" href="{% url 'certificates:mine' %}">{% if cert_ready %}{% translate "Get my certificate" %}{% else %}{% translate "See what is left" %}{% endif %}</a>
+    </div>
+  </div>
+</section>
+
+{% for s in pending_surveys %}
+<section class="section-tight"><div class="wrap">
+  <div class="card soft btn-row" style="justify-content:space-between">
+    <div><h3>📝 {{ s.title }}</h3><p style="margin:0">{{ s.intro }}</p></div>
+    <a class="btn" href="{{ s.get_absolute_url }}">{% translate "Answer" %}</a>
+  </div>
+</div></section>
+{% endfor %}
+{% endblock %}

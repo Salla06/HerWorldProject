@@ -1,0 +1,35 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}"><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "HW"; src: url("{{ fonts_dir }}/noto-sans-latin-400-normal.woff2"); }
+  @font-face { font-family: "HW"; src: url("{{ fonts_dir }}/noto-sans-cyrillic-400-normal.woff2"); unicode-range: U+0400-045F; }
+  @font-face { font-family: "HW"; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-400-normal.woff2"); unicode-range: U+0530-058F; }
+  @font-face { font-family: "HW"; font-weight: 700; src: url("{{ fonts_dir }}/noto-sans-latin-700-normal.woff2"); }
+  @font-face { font-family: "HW"; font-weight: 700; src: url("{{ fonts_dir }}/noto-sans-cyrillic-700-normal.woff2"); unicode-range: U+0400-045F; }
+  @font-face { font-family: "HW"; font-weight: 700; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-700-normal.woff2"); unicode-range: U+0530-058F; }
+  @page { size: A4 landscape; margin: 0; }
+  body { margin: 0; font-family: "HW", sans-serif; color: #2B1E31; }
+  .page { width: 297mm; height: 210mm; box-sizing: border-box; padding: 14mm; background: #FAEAF1; }
+  .frame { height: 100%; box-sizing: border-box; border: 3mm solid #45304F; outline: 1mm solid #A04475; outline-offset: -6mm; background: #fff; padding: 16mm 20mm; position: relative; text-align: center; }
+  .brand { font-size: 20pt; font-weight: 700; color: #45304F; letter-spacing: 1pt; }
+  .brand b { color: #A04475; }
+  h1 { font-size: 30pt; color: #45304F; margin: 8mm 0 4mm; }
+  .to { font-size: 13pt; color: #6A5872; }
+  .name { font-size: 30pt; font-weight: 700; color: #A04475; margin: 4mm auto 5mm; border-bottom: 0.6mm solid #E6D2DC; display: inline-block; padding: 0 10mm 2mm; }
+  .text { font-size: 12.5pt; max-width: 190mm; margin: 0 auto; line-height: 1.5; }
+  .tracks { font-size: 11pt; color: #45304F; margin-top: 3mm; }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; color: #6A5872; text-align: left; }
+  .qr img { width: 26mm; height: 26mm; }
+</style></head>
+<body><div class="page"><div class="frame">
+  <div class="brand">HER<b>world</b></div>
+  <h1>{% translate "Certificate of completion" %}</h1>
+  <div class="to">{% translate "This certificate is awarded to" %}</div>
+  <div class="name">{{ cert.name_on_certificate }}</div>
+  <p class="text">{% translate "for completing the HERworld learning path: short lessons, everyday-life simulations and practice for working life in Armenia." %}</p>
+  <p class="tracks">{% for t in tracks %}{{ t.title }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+  <div class="foot">
+    <div>{% translate "Issued on" %} {{ cert.issued_on|date:"d.m.Y" }}<br>{% translate "Code" %}: <strong>{{ cert.code }}</strong><br>{% translate "Check online" %}: {{ verify_url }}<br><br>{% translate "A project of the Women@Dior × UNESCO Mentorship Programme" %}</div>
+    <div class="qr"><img src="{{ qr }}" alt=""></div>
+  </div>
+</div></div></body></html>

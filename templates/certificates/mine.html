@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "My certificate" %} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow stack">
+    <h1>🎓 {% translate "My certificate" %}</h1>
+    {% if cert %}
+      <div class="cert-preview">
+        <p class="label">{% translate "Certificate of completion" %}</p>
+        <div class="name">{{ cert.name_on_certificate }}</div>
+        <p>{% translate "Issued on" %} {{ cert.issued_on|date:"d.m.Y" }} · {% translate "Code" %} <strong>{{ cert.code }}</strong></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="{% url 'certificates:pdf' cert.code %}" hx-boost="false" target="_blank">⬇ {% translate "Download the PDF" %}</a>
+        <a class="btn" href="{{ cert.get_verify_url }}">{% translate "See the public check page" %}</a>
+      </div>
+      <p class="muted small">{% translate "Employers can check your certificate by scanning the QR code or by entering the code on our website." %}</p>
+    {% else %}
+      <div class="progress leaf"><span style="width:{% widthratio done needed 100 %}%"></span></div>
+      <p>{% blocktranslate %}{{ done }} of {{ needed }} activities completed.{% endblocktranslate %}</p>
+      {% if ready %}
+        <form method="post" class="form form-card">{% csrf_token %}
+          <h2>{% translate "Congratulations! You can get your certificate." %}</h2>
+          {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+          <button class="btn primary" type="submit">{% translate "Create my certificate" %}</button>
+        </form>
+      {% elif not user.is_approved %}
+        <div class="notice">{% translate "Certificates are given once the team has confirmed your place in the programme." %}</div>
+      {% else %}
+        <p>{% translate "Finish the remaining activities on your path to receive your certificate." %}</p>
+        <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue my path" %}</a>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

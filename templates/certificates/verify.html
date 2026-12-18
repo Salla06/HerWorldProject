@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Check a certificate" %} · HERworld{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <span class="label">{% translate "For employers and partners" %}</span>
+    <h1>{% translate "Check a HERworld certificate" %}</h1>
+    <form method="get" action="{% url 'certificates:verify_form' %}" class="form form-card" style="margin-bottom:1.5rem">
+      <div class="field"><label for="code">{% translate "Certificate code" %}</label><input id="code" name="code" value="{{ code }}" placeholder="HW-XXXXX-XXXXX"></div>
+      <button class="btn" type="submit">{% translate "Check" %}</button>
+    </form>
+    {% if code %}
+      {% if cert and not cert.is_revoked %}
+        <div class="feedback good"><strong>✓ {% translate "Valid certificate" %}</strong><br>
+          {% blocktranslate with name=cert.name_on_certificate date=cert.issued_on|date:"d.m.Y" %}{{ name }} completed the HERworld programme on {{ date }}.{% endblocktranslate %}</div>
+        <p>{% translate "The programme includes:" %}</p>
+        <ul>{% for t in tracks %}<li>{{ t.title }}</li>{% endfor %}</ul>
+      {% else %}
+        <div class="feedback try"><strong>✗ {% translate "We could not find a valid certificate with this code." %}</strong></div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

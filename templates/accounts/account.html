@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "My account" %} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow stack">
+    <h1>{% translate "My account" %}</h1>
+    <div class="card soft">
+      <p style="margin:0"><strong>{{ user.display_name }}</strong> · {{ user.contact }}</p>
+      <p style="margin:0">{% if user.is_approved %}<span class="badge done">✓ {% translate "Place in the programme confirmed" %}</span>{% else %}<span class="badge active">⏳ {% translate "Waiting for the team to confirm your place" %}</span>{% endif %}</p>
+    </div>
+
+    <form method="post" class="form form-card">{% csrf_token %}
+      <h2>{% translate "My details" %}</h2>
+      {% for field in profile_form %}{% include "includes/field.html" %}{% endfor %}
+      <button class="btn primary" name="save_profile" type="submit">{% translate "Save" %}</button>
+    </form>
+
+    <form method="post" class="form form-card">{% csrf_token %}
+      <h2>{% translate "Change my password" %}</h2>
+      {% for field in password_form %}{% include "includes/field.html" %}{% endfor %}
+      <button class="btn" name="change_password" type="submit">{% translate "Change password" %}</button>
+    </form>
+
+    <div class="form-card stack">
+      <h2>{% translate "My information" %}</h2>
+      <p>{% translate "Download everything HERworld keeps about you, or delete your account." %}</p>
+      <div class="btn-row">
+        <a class="btn" href="{% url 'accounts:my_data' %}" hx-boost="false">⬇ {% translate "Download my information" %}</a>
+        <a class="btn ghost" href="{% url 'accounts:delete' %}">{% translate "Delete my account" %}</a>
+      </div>
+    </div>
+
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+      <button class="btn ghost" type="submit">{% translate "Log out" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

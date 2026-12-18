@@ -1,0 +1,70 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ activity.title }} · HERworld{% endblock %}
+{% block description %}{{ activity.intro|default:activity.title }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap quiz">
+    <a href="{{ activity.track.get_absolute_url }}">← {{ activity.track.title }}</a>
+
+    {% if intro %}
+      <p class="label" style="margin-top:1rem">{% if activity.kind == "quiz" %}✅{% else %}💬{% endif %} {{ activity.get_kind_display }} · {{ total }} {% translate "questions" %}</p>
+      <h1>{{ activity.title }}</h1>
+      {% if activity.intro %}<p style="font-size:1.2rem">{{ activity.intro }}</p>{% endif %}
+      {% if activity.body %}<div class="prose">{{ activity.body|linebreaks }}</div>{% endif %}
+      <div class="notice info">{% translate "There is no time limit. If you choose a wrong answer, you will see why and you can try again." %}</div>
+      {% if done %}<p><span class="badge done">✓ {% translate "You already completed this. You can practise again." %}</span></p>{% endif %}
+      <a class="btn primary" href="?q=1&restart=1">{% translate "Start" %} →</a>
+
+    {% elif finished %}
+      <div class="center" style="margin-top:1.5rem">
+        <div style="font-size:3rem">🌸</div>
+        <h1>{% translate "Well done!" %}</h1>
+        {% if activity.kind == "quiz" %}<p class="score">{{ score }} / {{ total }}</p><p>{% translate "correct on the first try" %}</p>{% else %}<p>{% translate "You completed the scenario." %}</p>{% endif %}
+        {% if not user.is_authenticated %}<div class="notice info">{% translate "Create a free account to save your progress and get a certificate." %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a></div>{% endif %}
+        <div class="btn-row" style="justify-content:center">
+          {% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next activity" %} →</a>{% endif %}
+          <a class="btn" href="?q=1&restart=1">↻ {% translate "Practise again" %}</a>
+          {% if user.is_authenticated %}<a class="btn ghost" href="{% url 'learning:path' %}">{% translate "My path" %}</a>{% endif %}
+        </div>
+      </div>
+
+    {% else %}
+      <div class="btn-row" style="justify-content:space-between;margin-top:1rem">
+        <span class="label" style="margin:0">{% blocktranslate %}Question {{ n }} of {{ total }}{% endblocktranslate %}</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ progress }}%"></span></div>
+
+      {% if question.character_line %}
+      <div class="scene">
+        <div class="avatar" aria-hidden="true">🧑</div>
+        <div class="bubble"><span class="who">{{ question.character }}</span><span class="hy" lang="hy">«{{ question.character_line }}»</span></div>
+      </div>
+      {% endif %}
+      <h1 style="font-size:1.5rem">{{ question.prompt }}</h1>
+
+      <form method="post" action="?q={{ n }}">{% csrf_token %}
+        <input type="hidden" name="q" value="{{ n }}">
+        <ul class="choices">
+          {% for c in question.choices.all %}
+          <li><button class="choice-btn{% if chosen and c.id == chosen.id %}{% if c.is_correct %} correct{% else %} wrong{% endif %}{% endif %}"
+                      name="choice" value="{{ c.id }}" type="submit" {% if chosen %}disabled{% endif %}>
+            {% if c.phrase %}<span class="phrase" lang="hy">{{ c.phrase }}</span>{% if c.text != c.phrase %}<span class="tr">{{ c.text }}</span>{% endif %}{% else %}<span class="phrase" style="font-weight:600">{{ c.text }}</span>{% endif %}
+          </button></li>
+          {% endfor %}
+        </ul>
+      </form>
+
+      {% if chosen %}
+        <div class="feedback {% if chosen.is_correct %}good{% else %}try{% endif %}" role="status">
+          <strong>{% if chosen.is_correct %}✓ {% translate "Yes!" %}{% else %}↻ {% translate "Not quite." %}{% endif %}</strong>
+          {{ chosen.feedback }}
+        </div>
+        <div class="btn-row">
+          {% if not chosen.is_correct %}<a class="btn" href="?q={{ n }}">↻ {% translate "Try again" %}</a>{% endif %}
+          {% if is_last %}<a class="btn primary" href="?done=1">{% translate "Finish" %} →</a>{% else %}<a class="btn primary" href="?q={{ n|add:1 }}">{% translate "Next" %} →</a>{% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
