@@ -589,7 +589,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
 .site-footer h2 { font-family: var(--font); color: var(--rose-100); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-.footer-brand { display: inline-block; background: var(--paper); padding: .5rem .9rem; margin-bottom: 1.1rem; }
+.footer-brand { display: inline-block; margin-bottom: 1.1rem; } /* logo straight on the dark footer, no tile (owner, 18 Dec 2026) */
 .footer-brand img { display: block; height: 64px; width: auto; }
 .partners { font-size: .92rem; margin-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; color: #BFB1B8; }
 .partners strong { letter-spacing: .08em; text-transform: uppercase; color: #fff; font-size: .85rem; }
@@ -597,6 +597,62 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 /* Certificate preview */
 .cert-preview { border-top: 6px solid var(--wine); background: var(--white); padding: 2rem 1.5rem; text-align: center; }
 .cert-preview .name { font-family: var(--display); font-size: 2.2rem; font-weight: 400; color: var(--ink); border-bottom: 2px solid var(--line); display: inline-block; padding: 0 1rem .2rem; margin: .5rem 0 1rem; }
+
+/* ---------- Colour boundaries (owner's rule, 18 Dec 2026) ----------
+   Wherever two colours meet:
+   - light next to light (petal, white, rose-50, blush): a dark line, in wine (the dark identity pink);
+   - dark next to dark (wine, raspberry, ink): a light line, in blush;
+   - light next to dark: no line, the contrast is enough.
+   This block applies the rule on top of the components above, so they keep their own accents
+   (e.g. the thick wine top rule on cards). New components must follow it too (docs/DESIGN.md). */
+:root { --edge: var(--wine); --edge-light: var(--rose-100); --edge-w: 1.5px; }
+
+/* Page level */
+.site-header { border-bottom: 2px solid var(--edge); }
+@media (max-width: 1023px) { .mobile-nav { border-bottom: 2px solid var(--edge); } }
+.band { border-block: 2px solid var(--edge); }
+.dark + .band { border-top: 0; }
+.band:has(+ .dark) { border-bottom: 0; }
+
+/* Light surfaces on the light page */
+/* Topic grid: the list draws the top and left edges, each item its right and bottom, so lines never double. */
+.topics { border-top: var(--edge-w) solid var(--edge); border-left: var(--edge-w) solid var(--edge); }
+.topics > li, .topics > li:nth-child(odd) { border-right: var(--edge-w) solid var(--edge); border-bottom: var(--edge-w) solid var(--edge); }
+.panel, .card, .card.soft, .lesson-card, .form-card, .cert-preview, .notice, .notice.info,
+.messages li.info, .prose blockquote, .listen, .continue, .kpi {
+  border-right: var(--edge-w) solid var(--edge); border-bottom: var(--edge-w) solid var(--edge);
+}
+.panel, .card, .card.soft, .lesson-card, .form-card, .cert-preview, .kpi { border-left: var(--edge-w) solid var(--edge); }
+.panel:not(.apricot):not(.wine), .notice, .notice.info, .messages li.info, .prose blockquote, .listen, .continue { border-top: var(--edge-w) solid var(--edge); }
+.listen { border-left: var(--edge-w) solid var(--edge); }
+.kpi { border-top-color: var(--edge); }
+.kpi.ok { border-top-color: var(--leaf); }
+.step { border: var(--edge-w) solid var(--edge); }
+.step.done { border-top: 4px solid var(--leaf); }
+.step.active { border-top: 4px solid var(--wine); }
+.lesson-head, .lesson-foot { border-color: var(--edge); }
+.activity-list a, .outline li { border-bottom-color: var(--edge); }
+.activity-list { border-top-color: var(--edge); border-inline: var(--edge-w) solid var(--edge); }
+.scene, .bubble, .scene .avatar { border: var(--edge-w) solid var(--edge); }
+.bubble { box-shadow: none; }
+.icon-box, .activity-list .kind, .step .num, .badge, .avatar-lg { box-shadow: inset 0 0 0 1px var(--edge); }
+.step.active .num { box-shadow: none; }
+.progress { box-shadow: inset 0 0 0 1px var(--edge); }
+.choice-btn, .field .options label, .check label { border-color: var(--edge); }
+.field input[type=text], .field input[type=email], .field input[type=password], .field input[type=tel],
+.field input[type=date], .field select, .field textarea, .field input:not([type]) { border-color: var(--edge); }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--alert); }
+table.data { border: var(--edge-w) solid var(--edge); }
+table.data th, table.data td { border-bottom-color: var(--edge); }
+.account-pop { border-color: var(--edge); }
+.account-pop a, .account-pop button { border-bottom-color: var(--edge); }
+
+/* Dark surfaces next to dark ones */
+.scene-panel .ground { box-shadow: 0 -2px 0 var(--edge-light); }
+.practice-card .scene-panel { border: 2px solid var(--edge-light); }
+.practice-card .scene-panel .ground { box-shadow: none; }
+.scene-panel .block.w { box-shadow: 0 0 0 2px var(--edge-light); }
+.dark .card.wine, .dark .card.plum, .dark .panel.wine { border: var(--edge-w) solid var(--edge-light); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .site-header, .site-footer, .btn { display: none !important; } }

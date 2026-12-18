@@ -25,8 +25,8 @@ project files.
 ## Logo
 - Official file: `LOGO.png` from the team (globe, blocky "HER", script "world"). Exported to
   `static/img/herworld-logo-640.(webp|png)` and `herworld-logo-320.webp` (transparent background).
-- Header: 58px high (48px on small screens). Footer: on a petal-coloured tile, because the logo is
-  not legible on the dark footer. Never recolour, stretch or put it on a busy background.
+- Header: 58px high (48px on small screens). Footer: straight on the dark footer, no tile
+  (owner's choice, 18 Dec 2026, knowing the script "world" is faint there). Never recolour, stretch or put it on a busy background.
 - `favicon-48.png` and `apple-touch-icon.png` are crops of the globe.
 - The older "HerWorld" script logo in the 4-page deck is **not** used.
 
@@ -101,3 +101,9 @@ The pixel scene (`.scene-panel`, home hero, My path, practice cards) has small l
 in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Բարև" bubble pops in and
 out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under
 `prefers-reduced-motion: reduce`. The scene is decorative (`aria-hidden`).
+
+## Colour boundaries (owner's rule, 18 Dec 2026)
+Wherever two colours meet: two light colours (petal, white, rose-50, blush) get a dark line in wine;
+two dark colours (wine, raspberry, ink) get a light line in blush; light against dark needs no line.
+The header ends with a 2px wine line. The rules are in the "Colour boundaries" block near the end of
+`style.css`; every new component must follow them.
