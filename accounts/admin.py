@@ -41,6 +41,53 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
                                                   "password1", "password2")}),
     )
 
+    # --- Privilege boundaries ---------------------------------------------------
+    # Facilitators need "change user" to approve participants and reset phone-only passwords.
+    # In Django's stock UserAdmin that permission also lets them edit is_superuser, groups and
+    # permissions — including on their own account — which is equivalent to full admin access.
+    # Only superusers may change access rights, team roles, or anything about team accounts.
+    ACCESS_FIELDS = ("is_staff", "is_superuser", "groups", "user_permissions")
+    # Roles a non-superuser may give: "mentor" is needed for mentor matching. Facilitator/admin
+    # roles grant team access (draft guides, any certificate), so only superusers assign them.
+    ROLES_FOR_FACILITATORS = (User.Role.LEARNER, User.Role.MENTOR)
+
+    def _is_protected(self, request, obj):
+        """True if `obj` is a team account that `request.user` must not edit."""
+        if request.user.is_superuser or obj is None:
+            return False
+        return obj.is_superuser or obj.is_staff or obj.role not in self.ROLES_FOR_FACILITATORS
+
+    def has_change_permission(self, request, obj=None):
+        # Also guards the admin "change password" view, which calls this with the target user.
+        if obj is not None and obj.pk != request.user.pk and self._is_protected(request, obj):
+            return False
+        return super().has_change_permission(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        if obj is not None and self._is_protected(request, obj):
+            return False
+        return super().has_delete_permission(request, obj)
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = list(super().get_readonly_fields(request, obj))
+        if not request.user.is_superuser:
+            fields += list(self.ACCESS_FIELDS)
+            if obj is not None and obj.role not in self.ROLES_FOR_FACILITATORS:
+                fields.append("role")  # e.g. a facilitator viewing their own account
+        return fields
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        if db_field.name == "role" and not request.user.is_superuser:
+            kwargs["choices"] = [(v, label) for v, label in User.Role.choices
+                                 if v in self.ROLES_FOR_FACILITATORS]
+        return super().formfield_for_choice_field(db_field, request, **kwargs)
+
+    def get_actions(self, request):
+        actions = super().get_actions(request)
+        if not request.user.is_superuser:
+            actions.pop("delete_selected", None)  # bulk delete would bypass has_delete_permission(obj)
+        return actions
+
     @admin.display(description=_("Email / phone"))
     def contact_display(self, obj):
         return obj.contact

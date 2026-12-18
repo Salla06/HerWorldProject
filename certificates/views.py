@@ -10,6 +10,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from learning.models import Track
 from learning.progress import certificate_progress, is_certificate_ready
@@ -19,7 +20,8 @@ from .models import Certificate
 
 class ClaimForm(forms.Form):
     name = forms.CharField(
-        label=_("Your full name, as it should appear on the certificate"), max_length=120,
+        label=gettext_lazy("Your full name, as it should appear on the certificate"), max_length=120,
+        help_text=gettext_lazy("Your full name is printed on the PDF. The public check page shows only your first name."),
     )
 
 

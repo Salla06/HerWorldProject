@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 06:06+0400\n"
+"POT-Creation-Date: 2026-12-18 13:08+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,15 +44,15 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: accounts/admin.py:44
+#: accounts/admin.py:91
 msgid "Email / phone"
 msgstr ""
 
-#: accounts/admin.py:48
+#: accounts/admin.py:95
 msgid "Approve selected participants"
 msgstr ""
 
-#: accounts/admin.py:51
+#: accounts/admin.py:98
 #, python-format
 msgid "%(n)d participant(s) approved."
 msgstr ""
@@ -89,7 +89,7 @@ msgstr "Придумайте пароль"
 msgid "At least 8 characters. Write it down somewhere safe."
 msgstr "Не меньше 8 символов. Запишите его в надёжном месте."
 
-#: accounts/forms.py:38 templates/base.html:45 templates/base.html:66
+#: accounts/forms.py:38 templates/base.html:48 templates/base.html:69
 msgid "Language"
 msgstr "Язык"
 
@@ -307,62 +307,70 @@ msgstr ""
 msgid "certificates"
 msgstr ""
 
-#: certificates/views.py:22
+#: certificates/views.py:23
 msgid "Your full name, as it should appear on the certificate"
 msgstr "Ваше полное имя, как оно будет в сертификате"
 
-#: certificates/views.py:33
+#: certificates/views.py:24
+msgid ""
+"Your full name is printed on the PDF. The public check page shows only your "
+"first name."
+msgstr ""
+"Полное имя будет напечатано в PDF. На публичной странице проверки видно "
+"только ваше имя."
+
+#: certificates/views.py:35
 msgid "Congratulations! Your certificate is ready."
 msgstr "Поздравляем! Ваш сертификат готов."
 
-#: config/settings.py:196
+#: config/settings.py:204
 msgid "Pilot"
 msgstr ""
 
-#: config/settings.py:198 templates/core/team_dashboard.html:2
+#: config/settings.py:206 templates/core/team_dashboard.html:2
 #: templates/core/team_dashboard.html:8
 msgid "Pilot dashboard"
 msgstr ""
 
-#: config/settings.py:199
+#: config/settings.py:207
 msgid "Participants"
 msgstr ""
 
-#: config/settings.py:200
+#: config/settings.py:208
 msgid "Invite codes"
 msgstr ""
 
-#: config/settings.py:201
+#: config/settings.py:209
 msgid "Referrals"
 msgstr ""
 
-#: config/settings.py:202 templates/core/team_dashboard.html:60
+#: config/settings.py:210 templates/core/team_dashboard.html:60
 msgid "Mentor requests"
 msgstr ""
 
-#: config/settings.py:206 learning/admin.py:43
+#: config/settings.py:214 learning/admin.py:43
 msgid "Content"
 msgstr ""
 
-#: config/settings.py:208
+#: config/settings.py:216
 msgid "Tracks"
 msgstr ""
 
-#: config/settings.py:209
+#: config/settings.py:217
 msgid "Activities"
 msgstr ""
 
-#: config/settings.py:210 learning/models.py:162
+#: config/settings.py:218 learning/models.py:162
 msgid "Minecraft sessions"
 msgstr ""
 
-#: config/settings.py:211 templates/base.html:34 templates/base.html:56
-#: templates/base.html:93 templates/guides/list.html:2
+#: config/settings.py:219 templates/base.html:37 templates/base.html:59
+#: templates/base.html:96 templates/guides/list.html:2
 #: templates/guides/list.html:7
 msgid "Paperwork guides"
 msgstr "Гиды по документам"
 
-#: config/settings.py:212
+#: config/settings.py:220
 msgid "Surveys"
 msgstr ""
 
@@ -873,8 +881,8 @@ msgid ""
 "Tell us what you want to achieve and answer a short starting questionnaire."
 msgstr "Расскажите, чего вы хотите достичь, и ответьте на короткую анкету."
 
-#: learning/views.py:50 templates/base.html:33 templates/base.html:55
-#: templates/base.html:92 templates/core/home.html:32
+#: learning/views.py:50 templates/base.html:36 templates/base.html:58
+#: templates/base.html:95 templates/core/home.html:32
 #: templates/core/home.html:48 templates/learning/path.html:39
 #: templates/learning/track_list.html:2 templates/learning/track_list.html:7
 #: templates/learning/track_list.html:10
@@ -1237,7 +1245,7 @@ msgid "Back to home"
 msgstr "На главную"
 
 #: templates/accounts/account.html:2 templates/accounts/account.html:7
-#: templates/base.html:40 templates/base.html:61
+#: templates/base.html:43 templates/base.html:64
 msgid "My account"
 msgstr "Мой аккаунт"
 
@@ -1316,8 +1324,8 @@ msgstr ""
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:12
 #: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:25 templates/base.html:42
-#: templates/base.html:63
+#: templates/accounts/register.html:25 templates/base.html:45
+#: templates/base.html:66
 msgid "Log in"
 msgstr "Войти"
 
@@ -1463,43 +1471,43 @@ msgid "Learning and support for women rebuilding their lives in Armenia."
 msgstr ""
 "Обучение и поддержка для женщин, которые заново строят жизнь в Армении."
 
-#: templates/base.html:25
+#: templates/base.html:28
 msgid "Skip to content"
 msgstr "Перейти к содержанию"
 
-#: templates/base.html:32
+#: templates/base.html:35
 msgid "Main menu"
 msgstr "Главное меню"
 
-#: templates/base.html:35 templates/base.html:57
+#: templates/base.html:38 templates/base.html:60
 #: templates/core/community.html:2
 msgid "Help near you"
 msgstr "Помощь рядом"
 
-#: templates/base.html:36 templates/base.html:58
+#: templates/base.html:39 templates/base.html:61
 #: templates/core/vacancies.html:6
 msgid "Jobs"
 msgstr "Работа"
 
-#: templates/base.html:37 templates/base.html:59
+#: templates/base.html:40 templates/base.html:62
 msgid "About"
 msgstr "О нас"
 
-#: templates/base.html:39 templates/base.html:53
+#: templates/base.html:42 templates/base.html:56
 #: templates/learning/path.html:2 templates/learning/question.html:27
 msgid "My path"
 msgstr "Мой путь"
 
-#: templates/base.html:43 templates/base.html:64 templates/core/home.html:18
+#: templates/base.html:46 templates/base.html:67 templates/core/home.html:18
 #: templates/learning/question.html:23
 msgid "Join for free"
 msgstr "Присоединиться бесплатно"
 
-#: templates/base.html:50
+#: templates/base.html:53
 msgid "Menu"
 msgstr "Меню"
 
-#: templates/base.html:86
+#: templates/base.html:89
 msgid ""
 "a free learning and support space for displaced, refugee and migrant women "
 "in Armenia."
@@ -1507,37 +1515,37 @@ msgstr ""
 "бесплатное пространство обучения и поддержки для перемещённых женщин, "
 "беженок и мигранток в Армении."
 
-#: templates/base.html:87
+#: templates/base.html:90
 msgid "Questions? Write to us through the feedback page or on Instagram."
 msgstr ""
 "Есть вопросы? Напишите нам через страницу обратной связи или в Instagram."
 
-#: templates/base.html:90
+#: templates/base.html:93
 msgid "Explore"
 msgstr "Разделы"
 
-#: templates/base.html:94 templates/core/team.html:2
+#: templates/base.html:97 templates/core/team.html:2
 #: templates/core/team.html:6
 msgid "Our team"
 msgstr "Наша команда"
 
-#: templates/base.html:95 templates/certificates/verify.html:2
+#: templates/base.html:98 templates/certificates/verify.html:2
 msgid "Check a certificate"
 msgstr "Проверить сертификат"
 
-#: templates/base.html:99 templates/core/team_dashboard.html:35
+#: templates/base.html:102 templates/core/team_dashboard.html:35
 msgid "Contact"
 msgstr "Контакты"
 
-#: templates/base.html:101 templates/core/feedback.html:2
+#: templates/base.html:104 templates/core/feedback.html:2
 msgid "Send us a message"
 msgstr "Написать нам"
 
-#: templates/base.html:103
+#: templates/base.html:106
 msgid "Privacy: how we use your information"
 msgstr "Конфиденциальность: как мы используем ваши данные"
 
-#: templates/base.html:107
+#: templates/base.html:110
 msgid ""
 "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
 msgstr "Проект менторской программы Women@Dior × UNESCO, поток 2026–2027."
@@ -1987,11 +1995,20 @@ msgid ""
 "If you ask for a mentor: your message and how you want to be contacted."
 msgstr "Если вы просите наставницу: ваше сообщение и способ связи."
 
-#: templates/core/privacy.html:18
+#: templates/core/privacy.html:17
+msgid ""
+"If you get a certificate: the full name you want printed on it. The public "
+"page where employers check a certificate shows only your first name."
+msgstr ""
+"Если вы получаете сертификат: полное имя, которое будет на нём напечатано. "
+"На публичной странице, где работодатели проверяют сертификат, видно только "
+"ваше имя."
+
+#: templates/core/privacy.html:19
 msgid "What we never ask for"
 msgstr "Что мы никогда не просим"
 
-#: templates/core/privacy.html:19
+#: templates/core/privacy.html:20
 msgid ""
 "We do not ask for your passport, ID number, legal status, nationality or "
 "home address on this website. Please do not write them in messages."
@@ -1999,19 +2016,19 @@ msgstr ""
 "На этом сайте мы не просим паспорт, номер удостоверения, правовой статус, "
 "гражданство или домашний адрес. Пожалуйста, не пишите их в сообщениях."
 
-#: templates/core/privacy.html:21
+#: templates/core/privacy.html:22
 msgid "Why we use it"
 msgstr "Зачем мы это используем"
 
-#: templates/core/privacy.html:23
+#: templates/core/privacy.html:24
 msgid "To save your progress and give you a certificate."
 msgstr "Чтобы сохранять прогресс и выдать сертификат."
 
-#: templates/core/privacy.html:24
+#: templates/core/privacy.html:25
 msgid "To connect you with a mentor if you ask for one."
 msgstr "Чтобы познакомить вас с наставницей, если вы попросите."
 
-#: templates/core/privacy.html:25
+#: templates/core/privacy.html:26
 msgid ""
 "To understand if HERworld helps, so we can improve it. In our reports, "
 "nobody can be identified: we use numbers, not names."
@@ -2019,11 +2036,11 @@ msgstr ""
 "Чтобы понять, помогает ли HERworld, и улучшать его. В отчётах никого нельзя "
 "узнать: мы используем цифры, а не имена."
 
-#: templates/core/privacy.html:28
+#: templates/core/privacy.html:29
 msgid "Who can see it"
 msgstr "Кто это видит"
 
-#: templates/core/privacy.html:29
+#: templates/core/privacy.html:30
 msgid ""
 "Only the HERworld team and, if you ask for one, your mentor. We do not sell "
 "or share your information with anyone else, and we do not use advertising "
@@ -2032,22 +2049,22 @@ msgstr ""
 "Только команда HERworld и, если вы попросите, ваша наставница. Мы не продаём"
 " и не передаём ваши данные никому и не используем рекламные трекеры."
 
-#: templates/core/privacy.html:31
+#: templates/core/privacy.html:32
 msgid "How long we keep it"
 msgstr "Как долго мы храним данные"
 
-#: templates/core/privacy.html:32
+#: templates/core/privacy.html:33
 msgid ""
 "While your account is open. If you do not log in for two years, we delete "
 "your account."
 msgstr ""
 "Пока ваш аккаунт открыт. Если вы не входите два года, мы удаляем аккаунт."
 
-#: templates/core/privacy.html:34
+#: templates/core/privacy.html:35
 msgid "Your rights"
 msgstr "Ваши права"
 
-#: templates/core/privacy.html:35
+#: templates/core/privacy.html:36
 msgid ""
 "On your account page you can download all your information and delete your "
 "account. You can also write to us and ask a question at any time."
@@ -2055,7 +2072,7 @@ msgstr ""
 "На странице аккаунта можно скачать все свои данные и удалить аккаунт. Также "
 "вы можете в любой момент написать нам и задать вопрос."
 
-#: templates/core/privacy.html:36
+#: templates/core/privacy.html:37
 msgid ""
 "This notice follows the Law of the Republic of Armenia on Protection of "
 "Personal Data."
@@ -2063,7 +2080,7 @@ msgstr ""
 "Это уведомление соответствует Закону Республики Армения «О защите "
 "персональных данных»."
 
-#: templates/core/privacy.html:37
+#: templates/core/privacy.html:38
 msgid "Ask the team a question"
 msgstr "Задать вопрос команде"
 
@@ -2661,6 +2678,3 @@ msgstr ""
 #: templates/surveys/take.html:13
 msgid "Send my answers"
 msgstr "Отправить ответы"
-
-#~ msgid "Four parts, one path"
-#~ msgstr "Несколько частей — один путь"

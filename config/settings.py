@@ -111,6 +111,14 @@ LOGOUT_REDIRECT_URL = reverse_lazy("core:home")
 AXES_FAILURE_LIMIT = 6
 AXES_COOLOFF_TIME = 1  # hours
 AXES_USERNAME_FORM_FIELD = "identifier"
+# Lock one account *from one address* after too many wrong passwords. Locking by IP alone would
+# lock out everyone sharing a Wi-Fi (a partner centre) or, behind Render's proxy, the whole site.
+AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
+AXES_USERNAME_CALLABLE = "accounts.security.login_identifier"
+AXES_CLIENT_IP_CALLABLE = "accounts.security.client_ip"
+# Number of proxies in front of the app that append to X-Forwarded-For (Render = 1; add 1 if
+# Cloudflare proxying is switched on). 0 locally: REMOTE_ADDR is the visitor.
+TRUSTED_PROXY_COUNT = int(os.environ.get("TRUSTED_PROXY_COUNT", "0" if DEBUG else "1"))
 AXES_RESET_ON_SUCCESS = True
 AXES_LOCKOUT_TEMPLATE = "accounts/locked.html"
 
@@ -180,7 +188,7 @@ UNFOLD = {
     "SITE_TITLE": "HERworld team",
     "SITE_HEADER": "HERworld",
     "SITE_SYMBOL": "public",
-    "SHOW_LANGUAGES": True,
+    "SHOW_LANGUAGES": False,  # team area is English-only, see core/middleware.py
     "COLORS": {
         "primary": {
             "50": "#fbf2f6", "100": "#f6e3ec", "200": "#edc6d8", "300": "#df9dbb",
