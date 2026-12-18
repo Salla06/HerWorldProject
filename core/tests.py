@@ -5,7 +5,11 @@ Run with:  python manage.py test
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
-from accounts.models import InviteCode, User, normalize_phone
+import re
+
+from django.core import mail
+
+from accounts.models import InviteCode, User
 from certificates.models import Certificate
 from learning.models import Activity, Attempt
 from learning.progress import certificate_activities
@@ -17,54 +21,62 @@ class JourneyTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
 
-    def register(self, identifier, **extra):
-        data = {"display_name": "Anahit", "identifier": identifier, "password": "apricot-river-7",
+    def register(self, email, **extra):
+        """Fill in the sign-up form only (the account is not confirmed yet)."""
+        data = {"display_name": "Anahit", "email": email, "password": "apricot-river-7",
                 "preferred_language": "en", "goal": "work", "is_adult": "on", "consent": "on"}
         data.update(extra)
         return self.client.post("/en/join/", data)
 
-    def test_phone_normalisation(self):
-        for raw in ["091 23 45 67", "091-23-45-67", "+374 91 234567", "0037491234567", "37491234567"]:
-            self.assertEqual(normalize_phone(raw), "+37491234567", raw)
+    def join(self, email, **extra):
+        """Sign up and enter the emailed code, as a participant does. Leaves her logged in."""
+        self.register(email, **extra)
+        code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
+        return self.client.post("/en/join/confirm/", {"code": code})
 
-    def test_register_with_phone_then_login_with_other_format(self):
-        r = self.register("091 23 45 67")
-        self.assertEqual(r.status_code, 302)
-        user = User.objects.get(phone="+37491234567")
-        self.assertFalse(user.is_approved)
+    def test_register_with_email_then_login(self):
+        r = self.join("anahit@example.org")
+        self.assertIn("/my-path/", r["Location"])
+        user = User.objects.get(email="anahit@example.org")
+        self.assertTrue(user.is_email_verified)
         self.assertIsNotNone(user.consent_at)
         self.client.post("/en/logout/")
-        r = self.client.post("/en/login/", {"identifier": "+374 91 23 45 67", "password": "apricot-river-7"})
+        r = self.client.post("/en/login/", {"identifier": "Anahit@Example.org", "password": "apricot-river-7"})
         self.assertEqual(r.status_code, 302)
         self.assertIn("/my-path/", r["Location"])
+
+    def test_sign_up_form_asks_for_email_not_phone(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, 'type="email"')
+        self.assertNotContains(r, "phone number")
 
     def test_register_requires_consent_and_rejects_duplicates(self):
         r = self.register("anahit@example.org", consent="")
         self.assertEqual(r.status_code, 200)
         self.assertFalse(User.objects.exists())
-        self.register("anahit@example.org")
+        self.join("anahit@example.org")
         self.client.post("/en/logout/")
         r = self.register("Anahit@Example.org")
         self.assertContains(r, "already exists")
 
-    def test_invite_code_approves_immediately(self):
+    def test_invite_code_places_her_in_a_cohort(self):
         code = InviteCode.objects.get(cohort="Pilot 1")
         self.register("a@example.org", invite_code=code.code.lower())
         user = User.objects.get(email="a@example.org")
-        self.assertTrue(user.is_approved)
+        self.assertFalse(user.is_email_verified)  # the code is still needed
         self.assertEqual(user.cohort, "Pilot 1")
         code.refresh_from_db()
         self.assertEqual(code.uses_left, 29)
 
     def test_wrong_passwords_lock_the_account(self):
-        self.register("b@example.org")
+        self.join("b@example.org")
         self.client.post("/en/logout/")
         for _ in range(6):
             r = self.client.post("/en/login/", {"identifier": "b@example.org", "password": "wrong-password"})
         self.assertContains(r, "Too many attempts", status_code=429)
 
     def test_quiz_scores_first_answer_and_saves_progress(self):
-        self.register("c@example.org")
+        self.join("c@example.org")
         quiz = Activity.objects.get(slug="interview-practice")
         questions = list(quiz.questions.all())
         url = quiz.get_absolute_url()
@@ -88,14 +100,13 @@ class JourneyTests(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(Attempt.objects.count(), 0)
 
-    def test_certificate_needs_approval_and_completion(self):
-        self.register("d@example.org")
+    def test_certificate_needs_completion(self):
+        self.join("d@example.org")
         user = User.objects.get(email="d@example.org")
+        r = self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
+        self.assertFalse(Certificate.objects.exists())  # activities not done yet
         for activity in certificate_activities():
             Attempt.objects.create(user=user, activity=activity, completed_at="2026-12-01T10:00Z")
-        r = self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
-        self.assertFalse(Certificate.objects.exists())  # not approved yet
-        user.approve()
         self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
         cert = Certificate.objects.get(user=user)
         r = self.client.get(f"/en/certificate/pdf/{cert.code}/")
@@ -113,7 +124,7 @@ class JourneyTests(TestCase):
         self.assertFalse(certificate_activities().filter(kind="minecraft").exists())
 
     def test_download_and_delete_my_data(self):
-        self.register("e@example.org")
+        self.join("e@example.org")
         r = self.client.get("/en/account/my-data/")
         self.assertEqual(r.json()["account"]["email"], "e@example.org")
         r = self.client.post("/en/account/delete/", {"password": "apricot-river-7"})
@@ -121,7 +132,7 @@ class JourneyTests(TestCase):
         self.assertFalse(User.objects.filter(email="e@example.org").exists())
 
     def test_survey_and_team_dashboard_and_export(self):
-        self.register("f@example.org")
+        self.join("f@example.org")
         r = self.client.get("/en/survey/starting-questionnaire/")
         form_fields = [k for k in r.context["form"].fields]
         self.client.post("/en/survey/starting-questionnaire/", {form_fields[0]: "2", form_fields[1]: "3"})
@@ -197,7 +208,7 @@ class RedesignedPagesTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
         cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goal="work", is_approved=True)
+                                            display_name="Ani", goal="work")
 
     def test_home_uses_official_logo_and_topic_counts(self):
         r = self.client.get("/en/")

@@ -5,18 +5,18 @@
   <div class="wrap narrow">
     <span class="kicker">{% translate "Free account" %}</span>
     <h1>{% translate "Join HERworld" %}</h1>
-    <p class="muted">{% translate "It takes 2 minutes. You only need an email address or a phone number." %}</p>
+    <p class="muted">{% translate "It takes 2 minutes. You only need an email address." %}</p>
     <form method="post" class="form form-card" novalidate>{% csrf_token %}
       {% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
       {% include "includes/field.html" with field=form.display_name %}
-      {% include "includes/field.html" with field=form.identifier %}
+      {% include "includes/field.html" with field=form.email %}
       {% include "includes/field.html" with field=form.password %}
       {% include "includes/field.html" with field=form.preferred_language %}
       {% include "includes/field.html" with field=form.goal %}
       {% include "includes/field.html" with field=form.invite_code %}
       <div class="notice info small">
         <strong>{% translate "Your privacy" %}</strong><br>
-        {% translate "We use your name and contact only to run HERworld. We never ask for your documents or legal status. You can delete your account at any time." %}
+        {% translate "We use your name and email only to run HERworld. We never ask for your documents or legal status. You can delete your account at any time." %}
         <a href="{% url 'core:privacy' %}" target="_blank">{% translate "Read more" %}</a>
       </div>
       {% include "includes/field.html" with field=form.is_adult %}

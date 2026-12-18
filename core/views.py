@@ -117,9 +117,11 @@ def _survey_means(kind):
 
 def pilot_metrics():
     learners = User.objects.filter(role=User.Role.LEARNER)
-    approved = learners.filter(is_approved=True)
-    n_approved = approved.count()
-    completed = sum(1 for u in approved if is_certificate_ready(u))
+    # Since email-only sign-up there is no team approval: a learner counts as enrolled once
+    # she has confirmed her email.
+    verified = learners.filter(email_verified_at__isnull=False)
+    n_verified = verified.count()
+    completed = sum(1 for u in verified if is_certificate_ready(u))
     started = learners.filter(attempts__completed_at__isnull=False).distinct().count()
 
     referrals = Referral.objects.all()
@@ -139,11 +141,11 @@ def pilot_metrics():
     return {
         "targets": TARGETS,
         "n_learners": learners.count(),
-        "n_approved": n_approved,
-        "n_pending": learners.filter(is_approved=False).count(),
+        "n_verified": n_verified,
+        "n_unverified": learners.filter(email_verified_at__isnull=True).count(),
         "n_started": started,
         "n_completed": completed,
-        "completion_pct": _pct(completed, n_approved),
+        "completion_pct": _pct(completed, n_verified),
         "n_certificates": Certificate.objects.filter(is_revoked=False).count(),
         "n_referrals": referrals.count(),
         "referral_outcomes": referrals.values("outcome").annotate(n=Count("id")).order_by("-n"),
@@ -168,7 +170,8 @@ def team_dashboard(request):
         row["label"] = outcome_labels.get(row["outcome"], row["outcome"])
     status_labels = dict(MentorRequest.Status.choices)
     m["mentor"] = [{"label": status_labels.get(r["status"]), "n": r["n"]} for r in m["mentor"]]
-    m["pending_users"] = User.objects.filter(role=User.Role.LEARNER, is_approved=False).order_by("date_joined")[:10]
+    m["unverified_users"] = (User.objects.filter(role=User.Role.LEARNER, email_verified_at__isnull=True)
+                             .order_by("date_joined")[:10])
     return render(request, "core/team_dashboard.html", m)
 
 
@@ -180,7 +183,7 @@ def export_csv(request):
     response.write("﻿")  # lets Excel open Armenian/Russian text correctly
     writer = csv.writer(response)
     surveys = {k: Survey.Kind[k.upper()] for k in ("baseline", "endline", "satisfaction")}
-    writer.writerow(["participant_id", "cohort", "goal", "language", "approved", "joined",
+    writer.writerow(["participant_id", "cohort", "goal", "language", "email_confirmed", "joined",
                      "activities_completed", "certificate", "mentor_requests", "referrals",
                      "got_interview", "got_job_or_started", "minecraft_sessions_attended",
                      "baseline_mean", "endline_mean", "satisfaction_mean"])
@@ -197,7 +200,7 @@ def export_csv(request):
     for u in User.objects.filter(role=User.Role.LEARNER).order_by("date_joined"):
         refs = u.referrals.all()
         writer.writerow([
-            u.public_id, u.cohort, u.goal, u.preferred_language, int(u.is_approved), u.date_joined.date(),
+            u.public_id, u.cohort, u.goal, u.preferred_language, int(u.is_email_verified), u.date_joined.date(),
             len(completed_ids(u)), int(u.certificates.filter(is_revoked=False).exists()),
             u.mentor_requests.count(), refs.count(),
             int(refs.filter(outcome__in=["interview", "hired"]).exists()),

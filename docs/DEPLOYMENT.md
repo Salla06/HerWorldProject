@@ -44,7 +44,7 @@ Not set up yet. Decide and document: Render's database backup retention for the 
 periodic `pg_dump` kept outside Render, and a copy of the media disk.
 
 ## Post-deployment checks
-- Home page in `/hy/`, `/ru/`, `/en/`; sign-up with an invite code; login; lesson; quiz; logout.
+- Home page in `/hy/`, `/ru/`, `/en/`; sign-up (the code email arrives, also check the spam folder); login; lesson; quiz; logout.
 - Six wrong passwords lock only that account (another account still logs in from the same network).
 - Password-reset email arrives.
 - Admin login; dashboard; CSV export downloads.

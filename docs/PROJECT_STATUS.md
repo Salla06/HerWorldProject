@@ -8,7 +8,7 @@ automated tests pass. Critical security issues found in the initial assessment a
 merged).
 
 ## Completed
-- Foundation: seven apps, three languages, accounts with approval and invite codes, learning path,
+- Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
   certificates with QR check, team dashboard and anonymous export, admin with permission groups.
 - 18 Dec 2026 (PR #1): facilitators can no longer escalate their access; login lockout per account
@@ -20,6 +20,9 @@ merged).
 - 18 Dec 2026 (PR #3): visual redesign on the official logo (see `docs/DESIGN.md`); mobile hero margin fixed.
 - 18 Dec 2026: header fix — in Armenian the one-row desktop menu ran off the screen on laptops (1280–1536px);
   desktop header now has two rows. Stylesheet link carries a version (`?v=`) so browsers load the new CSS.
+
+- 18 Dec 2026: sign-up is email-only and confirmed by a 6-digit emailed code; approval by the team
+  removed. 45 automated tests pass.
 
 ## In progress
 - Review and merge of PR #2 (survey answers).
@@ -37,6 +40,8 @@ merged).
 - Accessibility review (WCAG 2.2 AA) and tests on a low-cost Android phone with real users.
 - Restrict the dashboard to facilitators and admins.
 
+- Delete accounts that never confirmed their email after a few days (privacy and email squatting).
+
 **LOW**
 - Content-Security-Policy; HSTS preload; Umami attribute; race conditions on last place / last
   invite use; `mark_done` should check the lesson is published; translate admin labels if wanted;
@@ -51,7 +56,8 @@ merged).
 - Test coverage concentrated on the main journey.
 
 ## Blockers
-- Deployment needs the owner's Render account, domain and SMTP account.
+- Deployment needs the owner's Render account, domain and SMTP account. Without SMTP nobody can
+  confirm her email, so nobody can join: the SMTP account is required before launch.
 
 ## Decisions awaiting the owner
 - Whether facilitators should see individual survey answers or only totals.

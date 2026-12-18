@@ -1,9 +1,14 @@
-"""Security tests for accounts: admin privilege boundaries and the login lockout."""
+"""Security tests for accounts: admin privilege boundaries, login lockout, email confirmation."""
+import re
+from datetime import timedelta
+
 from django.contrib.auth.models import Group
+from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.utils import timezone
 
-from accounts.models import User
+from accounts.models import EmailVerification, User
 
 
 class FacilitatorAdminBoundaryTests(TestCase):
@@ -77,8 +82,11 @@ class LoginLockoutTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        User.objects.create_user(email="ani@example.org", password="apricot-river-7", display_name="Ani")
-        User.objects.create_user(phone="091 23 45 67", password="apricot-river-7", display_name="Mariam")
+        now = timezone.now()
+        User.objects.create_user(email="ani@example.org", password="apricot-river-7", display_name="Ani",
+                                 email_verified_at=now)
+        User.objects.create_user(email="mariam@example.org", password="apricot-river-7",
+                                 display_name="Mariam", email_verified_at=now)
 
     def login(self, identifier, password, ip="203.0.113.5", forwarded=None):
         extra = {"REMOTE_ADDR": ip}
@@ -94,12 +102,12 @@ class LoginLockoutTests(TestCase):
     def test_lockout_does_not_spread_to_other_accounts_on_the_same_network(self):
         r = self.fail_six_times("ani@example.org")
         self.assertEqual(r.status_code, 429)
-        r = self.login("091 23 45 67", "apricot-river-7")  # same IP, other person
+        r = self.login("mariam@example.org", "apricot-river-7")  # same IP, other person
         self.assertEqual(r.status_code, 302)
 
-    def test_phone_typed_differently_counts_as_the_same_account(self):
-        for i, typed in enumerate(["091 23 45 67", "+374 91 23 45 67", "091-23-45-67",
-                                   "37491234567", "0037491234567", "091234567"]):
+    def test_email_typed_in_capitals_counts_as_the_same_account(self):
+        for typed in ["ani@example.org", "Ani@example.org", "ANI@EXAMPLE.ORG",
+                      "ani@Example.org", " ani@example.org", "Ani@Example.Org"]:
             r = self.login(typed, "wrong-password")
         self.assertEqual(r.status_code, 429)
 
@@ -119,3 +127,155 @@ class LoginLockoutTests(TestCase):
             r = self.login("ani@example.org", "wrong-password", ip=proxy,
                            forwarded=f"1.2.3.{n}, 198.51.100.7")
         self.assertEqual(r.status_code, 429)
+
+
+class EmailVerificationTests(TestCase):
+    """Sign-up is confirmed with a 6-digit emailed code; no admin approval (decision 2026-12-18)."""
+
+    PASSWORD = "apricot-river-7"
+
+    def sign_up(self, email="nare@example.org", lang="en"):
+        return self.client.post(f"/{lang}/join/", {
+            "display_name": "Nare", "email": email, "password": self.PASSWORD,
+            "preferred_language": lang, "goal": "work", "is_adult": "on", "consent": "on"})
+
+    def last_code(self):
+        return re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
+
+    def wrong(self, code):
+        return f"{(int(code) + 1) % 10**6:06d}"
+
+    def test_sign_up_sends_a_code_and_does_not_log_in(self):
+        r = self.sign_up()
+        self.assertRedirects(r, "/en/join/confirm/")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["nare@example.org"])
+        self.assertIn(self.last_code(), mail.outbox[0].subject)
+        user = User.objects.get(email="nare@example.org")
+        self.assertFalse(user.is_email_verified)
+        # Only a hash is stored, never the code itself.
+        self.assertNotIn(self.last_code(), user.email_verification.code_hash)
+        r = self.client.get("/en/my-path/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/login/", r["Location"])
+
+    def test_right_code_confirms_and_logs_in(self):
+        self.sign_up()
+        r = self.client.post("/en/join/confirm/", {"code": self.last_code()})
+        self.assertRedirects(r, "/en/my-path/", fetch_redirect_response=False)
+        user = User.objects.get(email="nare@example.org")
+        self.assertTrue(user.is_email_verified)
+        self.assertFalse(EmailVerification.objects.filter(user=user).exists())
+        self.assertEqual(self.client.get("/en/my-path/").status_code, 200)
+
+    def test_code_with_spaces_is_accepted(self):
+        self.sign_up()
+        code = self.last_code()
+        r = self.client.post("/en/join/confirm/", {"code": f"{code[:3]} {code[3:]}"})
+        self.assertEqual(r.status_code, 302)
+
+    def test_wrong_code_is_refused_and_blocked_after_five_tries(self):
+        self.sign_up()
+        code = self.last_code()
+        for _ in range(EmailVerification.MAX_ATTEMPTS):
+            r = self.client.post("/en/join/confirm/", {"code": self.wrong(code)})
+            self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "too many tries")
+        r = self.client.post("/en/join/confirm/", {"code": code})  # even the right one now
+        self.assertContains(r, "no longer works")
+        self.assertFalse(User.objects.get(email="nare@example.org").is_email_verified)
+
+    def test_code_expires(self):
+        self.sign_up()
+        code = self.last_code()
+        EmailVerification.objects.update(sent_at=timezone.now() - timedelta(hours=25))
+        r = self.client.post("/en/join/confirm/", {"code": code})
+        self.assertContains(r, "no longer works")
+
+    def test_new_code_needs_a_minute_and_replaces_the_old_one(self):
+        self.sign_up()
+        old = self.last_code()
+        r = self.client.post("/en/join/confirm/new-code/", follow=True)
+        self.assertContains(r, "wait a minute")
+        self.assertEqual(len(mail.outbox), 1)
+        EmailVerification.objects.update(sent_at=timezone.now() - timedelta(minutes=2))
+        self.client.post("/en/join/confirm/new-code/")
+        self.assertEqual(len(mail.outbox), 2)
+        new = self.last_code()
+        if new != old:  # 1 in a million they are equal
+            r = self.client.post("/en/join/confirm/", {"code": old})
+            self.assertContains(r, "not right")
+        r = self.client.post("/en/join/confirm/", {"code": new})
+        self.assertEqual(r.status_code, 302)
+
+    def test_code_page_needs_email_and_password_first(self):
+        r = self.client.get("/en/join/confirm/")
+        self.assertIn("/login/", r["Location"])
+        r = self.client.post("/en/join/confirm/new-code/")
+        self.assertIn("/login/", r["Location"])
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_login_before_confirming_goes_to_the_code_page(self):
+        self.sign_up()
+        self.client.logout()  # e.g. she comes back later on another phone
+        EmailVerification.objects.update(sent_at=timezone.now() - timedelta(minutes=2))
+        r = self.client.post("/en/login/", {"identifier": "nare@example.org", "password": self.PASSWORD})
+        self.assertRedirects(r, "/en/join/confirm/", fetch_redirect_response=False)
+        self.assertNotIn("_auth_user_id", self.client.session)  # not logged in
+        self.assertEqual(len(mail.outbox), 2)  # a fresh code, since the first may be lost
+        r = self.client.post("/en/join/confirm/", {"code": self.last_code()})
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_login_right_after_sign_up_does_not_send_a_second_email(self):
+        self.sign_up()
+        self.client.logout()
+        self.client.post("/en/login/", {"identifier": "nare@example.org", "password": self.PASSWORD})
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_wrong_password_never_reaches_the_code_page(self):
+        self.sign_up()
+        self.client.logout()
+        r = self.client.post("/en/login/", {"identifier": "nare@example.org", "password": "wrong-pass-1"})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(self.client.get("/en/join/confirm/").status_code, 302)
+
+    def test_email_is_written_in_her_language(self):
+        self.sign_up(lang="ru")
+        self.assertIn("HERworld", mail.outbox[0].subject)
+        self.assertRegex(mail.outbox[0].body, "[а-яА-Я]")
+
+    def test_password_reset_also_confirms_the_email(self):
+        user = User.objects.create_user(email="taken@example.org", password="someone-else-1",
+                                        display_name="X")
+        self.client.post("/en/password-reset/", {"email": "taken@example.org"})
+        link = re.search(r"(/en/password-reset/[^/\s]+/[^/\s]+/)", mail.outbox[-1].body).group(1)
+        r = self.client.get(link, follow=True)
+        self.client.post(r.redirect_chain[-1][0], {"new_password1": "my-own-pass-42",
+                                                   "new_password2": "my-own-pass-42"})
+        user.refresh_from_db()
+        self.assertTrue(user.is_email_verified)
+        r = self.client.post("/en/login/", {"identifier": "taken@example.org", "password": "my-own-pass-42"})
+        self.assertIn("/my-path/", r["Location"])
+
+    def test_superuser_and_team_created_accounts_need_no_code(self):
+        boss = User.objects.create_superuser(email="boss@example.org", password="team-pass-123",
+                                             display_name="Boss")
+        self.assertTrue(boss.is_email_verified)
+        self.client.force_login(boss)
+        self.client.post("/admin/accounts/user/add/", {
+            "display_name": "Lilit", "email": "lilit@example.org", "role": "learner",
+            "password1": "lilit-pass-123", "password2": "lilit-pass-123", "usable_password": "true"})
+        self.assertTrue(User.objects.get(email="lilit@example.org").is_email_verified)
+
+    def test_team_can_mark_an_email_confirmed(self):
+        boss = User.objects.create_superuser(email="boss@example.org", password="team-pass-123",
+                                             display_name="Boss")
+        self.sign_up()
+        nare = User.objects.get(email="nare@example.org")
+        self.client.force_login(boss)
+        self.client.post("/admin/accounts/user/", {"action": "mark_email_confirmed",
+                                                   "_selected_action": [nare.pk]})
+        nare.refresh_from_db()
+        self.assertTrue(nare.is_email_verified)
+        self.assertFalse(EmailVerification.objects.filter(user=nare).exists())

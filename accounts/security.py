@@ -8,14 +8,12 @@ Two things matter for a fair lockout on HERworld:
    trusted proxy appended to `X-Forwarded-For`. We count `TRUSTED_PROXY_COUNT` entries from the
    right of that header; anything further left was written by the client and can be forged.
 
-2. **Which account is being tried.** People type the same phone number many ways
-   ("091 23 45 67", "+37491234567"). We normalise it, so attempts count against one account.
+2. **Which account is being tried.** Emails are lower-cased, like the login backend does,
+   so "Ani@Mail.com" and "ani@mail.com" count against one account.
 """
-import re
-
 from django.conf import settings
 
-from .models import looks_like_email, normalize_phone
+from .models import looks_like_email
 
 
 def client_ip(request):
@@ -40,6 +38,4 @@ def login_identifier(request, credentials):
         return None
     if looks_like_email(value):
         return value.lower()
-    if re.fullmatch(r"[\d\s+\-().]+", value):  # a phone number, however it was typed
-        return normalize_phone(value)
     return value  # an internal admin username

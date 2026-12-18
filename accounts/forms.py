@@ -1,34 +1,21 @@
 from django import forms
 from django.conf import settings
 from django.contrib.auth import authenticate, password_validation
-from django.core.validators import validate_email
 from django.utils.translation import gettext_lazy as _
 
-from .models import InviteCode, User, looks_like_email, normalize_phone
+from .models import InviteCode, User
 
 
-class IdentifierMixin:
-    def clean_identifier_value(self, value):
-        value = (value or "").strip()
-        if looks_like_email(value):
-            validate_email(value)
-            return "email", value.lower()
-        phone = normalize_phone(value)
-        if len(phone.lstrip("+")) < 8:
-            raise forms.ValidationError(_("Please enter a valid email address or phone number."))
-        return "phone", phone
-
-
-class RegisterForm(IdentifierMixin, forms.Form):
+class RegisterForm(forms.Form):
     display_name = forms.CharField(
         label=_("What should we call you?"), max_length=80,
         help_text=_("Your first name or a nickname is enough."),
         widget=forms.TextInput(attrs={"autocomplete": "given-name"}),
     )
-    identifier = forms.CharField(
-        label=_("Email or phone number"), max_length=120,
-        help_text=_("You will use this to log in. Example: 091 23 45 67"),
-        widget=forms.TextInput(attrs={"autocomplete": "username", "inputmode": "email"}),
+    email = forms.EmailField(
+        label=_("Email address"), max_length=254,
+        help_text=_("We will send you a code to confirm it. You will use it to log in."),
+        widget=forms.EmailInput(attrs={"autocomplete": "email"}),
     )
     password = forms.CharField(
         label=_("Create a password"), strip=False,
@@ -48,12 +35,12 @@ class RegisterForm(IdentifierMixin, forms.Form):
         label=_("I have read how HERworld uses my information and I agree."),
     )
 
-    def clean_identifier(self):
-        kind, value = self.clean_identifier_value(self.cleaned_data["identifier"])
-        lookup = {"email__iexact": value} if kind == "email" else {"phone": value}
-        if User.objects.filter(**lookup).exists():
-            raise forms.ValidationError(_("An account already exists with this email or phone. Try logging in."))
-        self.identifier_kind = kind
+    def clean_email(self):
+        value = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=value).exists():
+            raise forms.ValidationError(
+                _("An account already exists with this email. Try logging in, or reset your password.")
+            )
         return value
 
     def clean_invite_code(self):
@@ -77,9 +64,11 @@ class RegisterForm(IdentifierMixin, forms.Form):
 
 
 class LoginForm(forms.Form):
+    # Named "identifier" (not "email") because the backend and the lockout also accept the
+    # internal username of team accounts created from the command line.
     identifier = forms.CharField(
-        label=_("Email or phone number"), max_length=120,
-        widget=forms.TextInput(attrs={"autocomplete": "username", "autofocus": True}),
+        label=_("Email address"), max_length=254,
+        widget=forms.EmailInput(attrs={"autocomplete": "email", "autofocus": True}),
     )
     password = forms.CharField(
         label=_("Password"), strip=False,
@@ -98,9 +87,25 @@ class LoginForm(forms.Form):
             self.user = authenticate(self.request, identifier=identifier, password=password)
             if self.user is None:
                 raise forms.ValidationError(
-                    _("We could not find this email/phone and password together. Please try again.")
+                    _("We could not find this email and password together. Please try again.")
                 )
         return cleaned
+
+
+class VerifyCodeForm(forms.Form):
+    code = forms.CharField(
+        label=_("Your 6-digit code"), max_length=12,
+        widget=forms.TextInput(attrs={
+            "autocomplete": "one-time-code", "inputmode": "numeric", "autofocus": True,
+            "pattern": r"[0-9 ]*", "class": "code-input",
+        }),
+    )
+
+    def clean_code(self):
+        code = "".join(ch for ch in self.cleaned_data["code"] if ch.isdigit())
+        if len(code) != 6:
+            raise forms.ValidationError(_("The code has 6 digits. Please check it and try again."))
+        return code
 
 
 class ProfileForm(forms.ModelForm):

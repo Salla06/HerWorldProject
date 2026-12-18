@@ -51,7 +51,7 @@ admin permissions, login lockout, survey answers and the pilot exports).
 | Pilot dashboard numbers | `core/views.py` → `pilot_metrics()` |
 | Starter content (used once on a new database) | `core/management/commands/seed_content.py` |
 
-**Apps (folders):** `accounts` (sign-up, login, approval) · `learning` (tracks, activities, quizzes,
+**Apps (folders):** `accounts` (email sign-up with a confirmation code, login) · `learning` (tracks, activities, quizzes,
 scenarios, Minecraft sessions, progress) · `guides` (paperwork guides) · `mentoring` (mentor
 requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certificates` · `core`
 (public pages, dashboard, resources, vacancies, feedback).
@@ -67,23 +67,27 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
   use the same dialogue. Add dates under *Minecraft sessions*; after the workshop tick who attended.
 
 A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
-they depend on attending). Learners also need to be **approved**.
+they depend on attending). There is no approval step: a learner can
+use the whole site once she has confirmed her email with the 6-digit code.
 
 ---
 
 ## 3. Running the pilot (team)
 
-1. **Invite codes** — `seed_content` creates one for "Pilot 1" (30 uses). Give it to participants: they
-   are approved as soon as they sign up. Without a code, accounts wait for approval
-   (*Participants* → tick → *Approve selected participants*).
+1. **Sign-up** — participants join with their email. HERworld emails them a 6-digit code; once they
+   type it, the account is active (no approval by the team). If a code never arrives, check the
+   address with her, then *Participants* → tick → *Mark email as confirmed*. The dashboard lists
+   accounts whose email is not confirmed yet.
+   **Invite codes** — `seed_content` creates one for "Pilot 1" (30 uses). A code now only places the
+   participant in that cohort.
 2. **Team members** — create the account, tick *staff status*, add to the group **Facilitators**
    (participants, mentoring, referrals, sessions) or **Content editors** (lessons, guides, resources).
    Only a **superuser** can give staff status, groups, permissions or the facilitator/admin role, and
    only a superuser can edit or reset the password of a team account. Facilitators can set a
    participant's role to *Mentor*. The admin and the team dashboard are always in English;
    content is still written in HY / RU / EN tabs.
-3. **Forgotten passwords** — email accounts reset themselves. For phone accounts: open the participant
-   in the admin → *Password* → set a temporary one and tell her in person.
+3. **Forgotten passwords** — participants reset them from the login page (the link is emailed).
+   If that fails: open the participant in the admin → *Password* → set a temporary one.
 4. **Surveys** — the starting questionnaire appears at step 1. At the end of the pilot, tick
    *show on learners' page* for the end-of-programme and satisfaction surveys.
    Read the answers under *Survey answers* (open one response to see every answer, including

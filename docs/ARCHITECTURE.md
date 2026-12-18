@@ -15,7 +15,7 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
 ## Apps and responsibilities
 | App | Responsibility | Main models |
 |---|---|---|
-| `accounts` | sign-up (email or phone), login, approval, invite codes, profile, data download, deletion, lockout helpers | `User`, `InviteCode` |
+| `accounts` | email sign-up with a 6-digit confirmation code, login, invite codes (cohort), profile, data download, deletion, lockout helpers | `User`, `EmailVerification`, `InviteCode` |
 | `learning` | tracks, activities (lesson, quiz, scenario, Minecraft session), questions, progress, session booking | `Track`, `Activity`, `Question`, `Choice`, `MinecraftSession`, `Attempt` |
 | `guides` | step-by-step paperwork guides with official sources | `Guide`, `GuideStep`, `GuideSource` |
 | `mentoring` | mentor requests and sessions, referrals and outcomes | `MentorRequest`, `MentorSession`, `Referral` |
@@ -38,7 +38,13 @@ the learner path, certificates and the dashboard.
 team pages always English) → Common → CSRF → Auth → Messages → Clickjacking → AxesMiddleware (login lockout)`.
 
 Authentication backends: `AxesStandaloneBackend` (blocks locked accounts) then
-`accounts.backends.EmailOrPhoneBackend` (email, phone in any spelling, or internal admin username).
+`accounts.backends.EmailOrPhoneBackend` (email, or internal admin username; the name is historical).
+The backend does not check that the email is confirmed; `accounts.views.login_view` does, and sends an
+unconfirmed person to `/join/confirm/` without logging her in.
+
+Sign-up flow: `/join/` creates the account and emails a code → the account id is kept in the session
+(`pending_verification_user`) → `/join/confirm/` checks the code, marks the email confirmed and logs
+her in → `/my-path/`. `/join/confirm/new-code/` (POST) sends a new code, at most once a minute.
 
 ## Languages
 - Interface text: Django i18n. Russian and Armenian strings are kept in `scripts/ui_translations.py`

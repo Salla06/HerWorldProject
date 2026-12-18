@@ -8,7 +8,6 @@
       <span class="kicker">{% translate "My path" %}</span>
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
       {% if user.goal %}<p class="muted" style="margin:0">{% translate "Your goal" %}: <strong style="color:var(--ink)">{{ user.get_goal_display }}</strong></p>{% endif %}
-      {% if not user.is_approved %}<div class="notice" style="margin-bottom:0">{% translate "The team will confirm your place within 2–3 working days. You can already start learning — your progress is saved." %}</div>{% endif %}
       {% if resume %}
       <div class="continue">
         <div>

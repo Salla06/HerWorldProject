@@ -39,7 +39,7 @@ def certificate_progress(user):
 
 def is_certificate_ready(user):
     done, needed = certificate_progress(user)
-    return user.is_authenticated and user.is_approved and needed > 0 and done >= needed
+    return user.is_authenticated and needed > 0 and done >= needed
 
 
 def tracks_with_progress(user, step=None):

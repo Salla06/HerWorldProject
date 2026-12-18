@@ -9,12 +9,21 @@
 
 ### accounts
 **User** (custom, `AUTH_USER_MODEL`)
-- `email` (unique, optional), `phone` (unique, optional, normalised to `+374…`), `display_name`
+- `email` (unique; required by the sign-up form since 18 Dec 2026, still nullable in the database for
+  old phone accounts), `phone` (unique, optional, normalised to `+374…`; no longer collected, kept so
+  no data is lost), `display_name`
   (preferred name), `preferred_language`, `role` (learner / mentor / facilitator / admin),
-  `goal`, `cohort`, `is_approved`, `approved_at`, `consent_at`, `public_id` (UUID used in exports),
+  `goal`, `cohort`, `email_verified_at` (empty until the emailed code is entered; such accounts cannot
+  log in), `consent_at`, `public_id` (UUID used in exports),
   plus Django's password hash, `username` (generated, never shown), `is_staff`, `is_superuser`,
   `last_login`, `date_joined`.
-- At least one of email/phone is set by the sign-up form (not enforced by a database constraint).
+- `is_approved` and `approved_at` were removed in migration `accounts.0002_email_verification`
+  (no more approval by the team). That migration first sets `email_verified_at = date_joined` on every
+  existing account, so nobody created before the change is locked out.
+
+**EmailVerification**: one row per person waiting to confirm her email. `user` (one-to-one, deleted
+with the user), `code_hash` (HMAC-SHA256 of the 6-digit code, never the code), `sent_at`, `attempts`.
+Deleted once the email is confirmed.
 
 **InviteCode**: `code` (unique, 6 characters), `cohort`, `uses_left`, `expires_on`, `note`.
 

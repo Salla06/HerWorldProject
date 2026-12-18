@@ -14,7 +14,7 @@
 
     <h2 style="margin-top:2rem">{% translate "Targets from the pilot plan" %}</h2>
     <div class="kpis">
-      <div class="kpi {% if n_approved >= targets.participants %}ok{% endif %}"><div class="value">{{ n_approved }}</div><div>{% translate "participants enrolled (approved)" %}</div><div class="target">{% translate "target" %}: {{ targets.participants }} · {{ n_pending }} {% translate "waiting for approval" %}</div></div>
+      <div class="kpi {% if n_verified >= targets.participants %}ok{% endif %}"><div class="value">{{ n_verified }}</div><div>{% translate "participants enrolled (email confirmed)" %}</div><div class="target">{% translate "target" %}: {{ targets.participants }} · {{ n_unverified }} {% translate "email not confirmed yet" %}</div></div>
       <div class="kpi {% if completion_pct >= targets.completion %}ok{% endif %}"><div class="value">{{ completion_pct }}%</div><div>{% translate "completed the path" %} ({{ n_completed }})</div><div class="target">{% translate "target" %}: {{ targets.completion }}%</div></div>
       <div class="kpi {% if n_referrals >= targets.referrals %}ok{% endif %}"><div class="value">{{ n_referrals }}</div><div>{% translate "opportunity referrals" %}</div><div class="target">{% translate "target" %}: ≥{{ targets.referrals }} · {{ n_interviews }} {% translate "interviews" %} · {{ n_hired }} {% translate "started work" %}</div></div>
       <div class="kpi {% if satisfaction_pct >= targets.satisfaction %}ok{% endif %}"><div class="value">{{ satisfaction_pct }}%</div><div>{% translate "satisfied (4 or 5 out of 5)" %}</div><div class="target">{% translate "target" %}: {{ targets.satisfaction }}% · {{ n_satisfaction_answers }} {% translate "answers" %}</div></div>
@@ -29,11 +29,12 @@
       <div class="kpi"><div class="value">{{ n_feedback_open }}</div><div>{% translate "unread feedback" %}</div></div>
     </div>
 
-    {% if pending_users %}
-    <h2 style="margin-top:2rem">{% translate "Waiting for approval" %}</h2>
+    {% if unverified_users %}
+    <h2 style="margin-top:2rem">{% translate "Email not confirmed yet" %}</h2>
+    <p class="muted small">{% translate "These people signed up but have not entered their email code. If one asks for help, check the address with her; you can mark it confirmed in the admin." %}</p>
     <div class="table-scroll"><table class="data">
       <tr><th>{% translate "Name" %}</th><th>{% translate "Contact" %}</th><th>{% translate "Goal" %}</th><th>{% translate "Joined" %}</th><th></th></tr>
-      {% for u in pending_users %}
+      {% for u in unverified_users %}
       <tr><td>{{ u.display_name }}</td><td>{{ u.contact }}</td><td>{{ u.get_goal_display }}</td><td>{{ u.date_joined|date:"d.m.Y" }}</td>
         <td><a href="{% url 'admin:accounts_user_change' u.pk %}" hx-boost="false">{% translate "Review" %}</a></td></tr>
       {% endfor %}

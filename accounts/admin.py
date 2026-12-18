@@ -5,7 +5,22 @@ from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
-from .models import InviteCode, User
+from .models import EmailVerification, InviteCode, User
+
+
+class EmailConfirmedFilter(admin.SimpleListFilter):
+    title = _("email confirmed")
+    parameter_name = "email_confirmed"
+
+    def lookups(self, request, model_admin):
+        return (("yes", _("Yes")), ("no", _("No")))
+
+    def queryset(self, request, queryset):
+        if self.value() == "yes":
+            return queryset.filter(email_verified_at__isnull=False)
+        if self.value() == "no":
+            return queryset.filter(email_verified_at__isnull=True)
+        return queryset
 
 
 @admin.register(User)
@@ -14,21 +29,22 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm
 
-    list_display = ("display_name", "contact_display", "role", "is_approved", "cohort", "goal",
+    list_display = ("display_name", "contact_display", "role", "email_confirmed", "cohort", "goal",
                     "preferred_language", "date_joined")
-    list_filter = ("is_approved", "role", "cohort", "goal", "preferred_language")
+    list_filter = (EmailConfirmedFilter, "role", "cohort", "goal", "preferred_language")
     search_fields = ("display_name", "email", "phone", "cohort")
     ordering = ("-date_joined",)
-    actions = ["approve_selected"]
-    readonly_fields = ("public_id", "date_joined", "last_login", "consent_at", "approved_at")
+    actions = ["mark_email_confirmed"]
+    readonly_fields = ("public_id", "date_joined", "last_login", "consent_at", "email_verified_at")
 
     fieldsets = (
         (_("Person"), {"fields": ("display_name", "email", "phone", "preferred_language", "goal")}),
-        (_("Programme"), {"fields": ("role", "is_approved", "approved_at", "cohort", "consent_at")}),
+        (_("Programme"), {"fields": ("role", "email_verified_at", "cohort", "consent_at")}),
         (_("Password"), {
             "fields": ("password",),
-            "description": _("For phone-only participants who forgot their password: use the "
-                             "'Reset password' link here to set a temporary one and tell them in person."),
+            "description": _("Participants can reset a forgotten password themselves from the login "
+                             "page. If that fails, use the 'Reset password' link here to set a "
+                             "temporary one and tell her in person."),
         }),
         (_("Access to this admin"), {
             "classes": ["collapse"],
@@ -42,7 +58,7 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     )
 
     # --- Privilege boundaries ---------------------------------------------------
-    # Facilitators need "change user" to approve participants and reset phone-only passwords.
+    # Facilitators need "change user" to help participants (confirm an email by hand, reset a password).
     # In Django's stock UserAdmin that permission also lets them edit is_superuser, groups and
     # permissions — including on their own account — which is equivalent to full admin access.
     # Only superusers may change access rights, team roles, or anything about team accounts.
@@ -92,14 +108,24 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     def contact_display(self, obj):
         return obj.contact
 
-    @admin.action(description=_("Approve selected participants"))
-    def approve_selected(self, request, queryset):
-        n = queryset.filter(is_approved=False).update(is_approved=True, approved_at=timezone.now())
-        self.message_user(request, _("%(n)d participant(s) approved.") % {"n": n}, messages.SUCCESS)
+    @admin.display(description=_("Email confirmed"), boolean=True)
+    def email_confirmed(self, obj):
+        return obj.is_email_verified
+
+    @admin.action(description=_("Mark email as confirmed"))
+    def mark_email_confirmed(self, request, queryset):
+        # For support only, e.g. a participant whose code never arrives and whose address the
+        # team has checked with her in person.
+        n = queryset.filter(email_verified_at__isnull=True).update(email_verified_at=timezone.now())
+        EmailVerification.objects.filter(user__in=queryset).delete()
+        self.message_user(request, _("%(n)d email address(es) marked as confirmed.") % {"n": n},
+                          messages.SUCCESS)
 
     def save_model(self, request, obj, form, change):
-        if obj.is_approved and not obj.approved_at:
-            obj.approved_at = timezone.now()
+        # An account the team creates by hand has an address the team entered itself, so it
+        # does not need a code. Without this, the person could not log in.
+        if not change and obj.email and not obj.email_verified_at:
+            obj.email_verified_at = timezone.now()
         super().save_model(request, obj, form, change)
 
 
