@@ -16,9 +16,9 @@
     <p class="lead" style="max-width:none">{{ guide.summary }}</p>
 
     <div class="facts" style="margin:1.5rem 0">
-      {% if guide.items_needed %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="">{% translate "What to bring" %}</h3><ul style="margin:0;padding-left:1.1rem">{% for i in guide.items_needed %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
-      {% if guide.cost_and_time %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="">{% translate "Cost and time" %}</h3><p style="margin:0">{{ guide.cost_and_time }}</p></div>{% endif %}
-      {% if guide.where %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/home.svg' %}" alt="">{% translate "Where to go" %}</h3><div style="margin:0">{{ guide.where|rich }}</div></div>{% endif %}
+      {% if guide.items_needed %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24">{% translate "What to bring" %}</h3><ul style="margin:0;padding-left:1.1rem">{% for i in guide.items_needed %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if guide.cost_and_time %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="" width="24" height="24">{% translate "Cost and time" %}</h3><p style="margin:0">{{ guide.cost_and_time }}</p></div>{% endif %}
+      {% if guide.where %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/home.svg' %}" alt="" width="24" height="24">{% translate "Where to go" %}</h3><div style="margin:0">{{ guide.where|rich }}</div></div>{% endif %}
     </div>
 
     <h2>{% translate "Steps" %}</h2>

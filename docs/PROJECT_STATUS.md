@@ -18,6 +18,8 @@ merged).
 - 18 Dec 2026 (PR #2): facilitators read every survey answer (including free text) under
   Admin → Survey answers, and export selected responses as an anonymous CSV (one column per question code).
 - 18 Dec 2026 (PR #3): visual redesign on the official logo (see `docs/DESIGN.md`); mobile hero margin fixed.
+- 18 Dec 2026: header fix — in Armenian the one-row desktop menu ran off the screen on laptops (1280–1536px);
+  desktop header now has two rows. Stylesheet link carries a version (`?v=`) so browsers load the new CSS.
 
 ## In progress
 - Review and merge of PR #2 (survey answers).
