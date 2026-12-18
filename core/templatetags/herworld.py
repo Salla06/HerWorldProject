@@ -29,6 +29,10 @@ def rich(text):
     html = []
     for block in str(text).replace("\r\n", "\n").split("\n\n"):
         lines = [ln for ln in block.split("\n") if ln.strip()]
+        # A "## " heading may be followed directly by its text, without an empty line.
+        if lines and lines[0].startswith("## "):
+            html.append(f"<h2>{conditional_escape(lines[0][3:].strip())}</h2>")
+            lines = lines[1:]
         if not lines:
             continue
         if all(ln.lstrip().startswith(("- ", "• ")) for ln in lines):
@@ -36,8 +40,6 @@ def rich(text):
                 f"<li>{urlize(conditional_escape(ln.lstrip()[2:].strip()), nofollow=True)}</li>" for ln in lines
             )
             html.append(f"<ul>{items}</ul>")
-        elif len(lines) == 1 and lines[0].startswith("## "):
-            html.append(f"<h2>{conditional_escape(lines[0][3:].strip())}</h2>")
         else:
             body = "<br>".join(urlize(conditional_escape(ln), nofollow=True) for ln in lines)
             html.append(f"<p>{body}</p>")

@@ -4,15 +4,16 @@
 {% block content %}
 <section class="section">
   <div class="wrap narrow">
-    <a href="{% url 'learning:tracks' %}">← {% translate "All topics" %}</a>
-    <h1 style="margin-top:1rem">{{ track.icon }} {{ track.title }}</h1>
-    <p class="muted">{{ track.summary }}</p>
+    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li><a href="{% url 'learning:tracks' %}">{% translate "All topics" %}</a></li><li><span aria-current="page">{{ track.title }}</span></li></ol></nav>
+    <span class="kicker">{{ track.get_step_display }}</span>
+    <h1>{{ track.title }}</h1>
+    <p class="lead" style="margin-bottom:2rem">{{ track.summary }}</p>
     <ol class="activity-list">
       {% for item in activities %}{% with a=item.activity %}
       <li><a href="{{ a.get_absolute_url }}">
         <span class="kind" aria-hidden="true">{% include "learning/_kind_icon.html" %}</span>
         <span><span class="title">{{ a.title }}</span><span class="small muted">{{ a.get_kind_display }} · {{ a.minutes }} {% translate "min" %}</span></span>
-        <span class="meta">{% if item.done %}<span class="badge done">✓ {% translate "Done" %}</span>{% else %}→{% endif %}</span>
+        <span class="meta">{% if item.done %}<span class="badge done">✓ {% translate "Done" %}</span>{% else %}<span class="badge todo">{{ forloop.counter|stringformat:"02d" }}</span> →{% endif %}</span>
       </a></li>
       {% endwith %}{% endfor %}
     </ol>

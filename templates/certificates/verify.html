@@ -3,7 +3,7 @@
 {% block content %}
 <section class="section">
   <div class="wrap narrow">
-    <span class="label">{% translate "For employers and partners" %}</span>
+    <span class="kicker">{% translate "For employers and partners" %}</span>
     <h1>{% translate "Check a HERworld certificate" %}</h1>
     <form method="get" action="{% url 'certificates:verify_form' %}" class="form form-card" style="margin-bottom:1.5rem">
       <div class="field"><label for="code">{% translate "Certificate code" %}</label><input id="code" name="code" value="{{ code }}" placeholder="HW-XXXXX-XXXXX"></div>

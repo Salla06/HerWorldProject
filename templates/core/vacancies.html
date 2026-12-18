@@ -3,7 +3,7 @@
 {% block content %}
 <section class="section">
   <div class="wrap">
-    <span class="label">{% translate "Jobs" %}</span>
+    <span class="kicker">{% translate "Jobs" %}</span>
     <h1>{% translate "Explore jobs in Armenia" %}</h1>
     {% if vacancies %}
       <h2>{% translate "Opportunities checked by our team" %}</h2>
@@ -11,8 +11,8 @@
         {% for v in vacancies %}
         <div class="card">
           <h3>{{ v.title }}</h3>
-          <p class="muted small">🏢 {{ v.employer }}{% if v.city %} · 📍 {{ v.city }}{% endif %}{% if v.closes_on %} · ⏳ {% translate "until" %} {{ v.closes_on|date:"d.m.Y" }}{% endif %}</p>
-          {% if v.languages %}<p class="small">🗣️ {{ v.languages }}</p>{% endif %}
+          <p class="muted small">{{ v.employer }}{% if v.city %} · {{ v.city }}{% endif %}{% if v.closes_on %} · {% translate "until" %} {{ v.closes_on|date:"d.m.Y" }}{% endif %}</p>
+          {% if v.languages %}<p class="small"><span class="chip"><span class="dot" aria-hidden="true"></span>{{ v.languages }}</span></p>{% endif %}
           <p>{{ v.description|truncatewords:40 }}</p>
           <a class="btn small primary" href="{{ v.url }}" rel="noopener" target="_blank">{% translate "See and apply" %} ↗</a>
         </div>

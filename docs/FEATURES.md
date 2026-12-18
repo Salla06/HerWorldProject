@@ -33,7 +33,9 @@ Updated 18 Dec 2026.
 | Anonymous CSV export | COMPLETE | `core/views.py` | no email in export, scale-only means | — |
 | Admin (Unfold, three-language content) | COMPLETE | `*/admin.py` | English team area | team area English-only by decision |
 | Admin permission groups and guard rails | COMPLETE | `accounts/admin.py`, `seed_content` | facilitator boundaries | — |
-| SEO basics (titles, hreflang, sitemap, robots) | COMPLETE | `base.html`, `core/sitemaps.py` | hreflang present | social image not set |
+| SEO basics (titles, hreflang, sitemap, robots, social image) | COMPLETE | `base.html`, `core/sitemaps.py` | hreflang present | — |
+| Visual identity and design system | IN PROGRESS (awaiting owner review) | `static/css/style.css`, `static/img/`, `docs/DESIGN.md` | page render tests, screenshots at 390px and 1366px in 3 languages | new interface strings need native review |
+| "Continue where you left off" and topic outline on lessons | COMPLETE | `learning/views.py` (`path`, `_render_activity`), `templates/learning/` | `core/tests.py` RedesignedPagesTests | — |
 | Error pages under HTMX | COMPLETE | `base.html` | config present, browser | — |
 | Inactive account purge | COMPLETE (manual) | `purge_inactive` | — | must be run monthly by hand |
 | Deployment (Render) | BLOCKED | `Dockerfile`, `render.yaml` | `check --deploy` | needs owner's accounts (see DEPLOYMENT.md) |

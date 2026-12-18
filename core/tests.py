@@ -179,3 +179,41 @@ class TeamAreaAndReportingTests(TestCase):
         r = self.client.get("/en/")
         self.assertContains(r, 'name="htmx-config"')
         self.assertContains(r, '"code":"...","swap":true')
+
+
+class RichTextTests(TestCase):
+    def test_heading_followed_by_text_in_same_block(self):
+        from core.templatetags.herworld import rich
+        html = rich("Intro.\n\n## Where to look\nThe site is gov.am.")
+        self.assertIn("<h2>Where to look</h2>", html)
+        self.assertIn("<p>The site is", html)
+        self.assertNotIn("##", html)
+
+
+class RedesignedPagesTests(TestCase):
+    """The home page, My path and the lesson page render their new building blocks."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goal="work", is_approved=True)
+
+    def test_home_uses_official_logo_and_topic_counts(self):
+        r = self.client.get("/en/")
+        self.assertContains(r, "herworld-logo-320.webp")
+        self.assertContains(r, "2 activities")
+
+    def test_path_offers_to_continue_where_left_off(self):
+        first = Activity.objects.get(slug="armenia-at-a-glance")
+        Attempt.objects.create(user=self.user, activity=first, completed_at="2026-12-18T10:00Z")
+        self.client.force_login(self.user)
+        r = self.client.get("/en/my-path/")
+        self.assertEqual(r.context["resume"]["next"].slug, "civic-basics-quiz")
+        self.assertContains(r, "Continue where you left off")
+
+    def test_lesson_page_shows_topic_outline_and_position(self):
+        r = self.client.get("/en/activity/civic-basics-quiz/")
+        self.assertEqual((r.context["position"], r.context["count"]), (2, 2))
+        self.assertContains(r, "Step 2 of 2")
+        self.assertContains(r, 'aria-current="step"')

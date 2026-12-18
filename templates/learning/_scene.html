@@ -1,0 +1,13 @@
+{% load static %}{# Decorative pixel scene (aria-hidden). `small` = compact version for side cards. #}
+<div class="scene-panel" aria-hidden="true">
+  <span class="block" style="left:10%;top:14%"></span>
+  <span class="block a" style="left:calc(10% + 24px);top:calc(14% - 24px)"></span>
+  {% if not small %}
+  <span class="float" style="left:8%;top:44%"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt=""></span>
+  <span class="float" style="right:9%;top:14%"><img class="px" src="{% static 'img/icons/heart.svg' %}" alt=""></span>
+  {% else %}
+  <span class="speech" style="right:8%;top:14%" lang="hy">Բարև՛</span>
+  {% endif %}
+  <img class="woman" src="{% static 'img/pixel-woman.svg' %}" alt="" width="200" height="290">
+  <span class="ground"></span>
+</div>

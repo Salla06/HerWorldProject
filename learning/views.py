@@ -45,23 +45,28 @@ def path(request):
     referrals = Referral.objects.filter(user=user).count()
     cert_done, cert_needed = certificate_progress(user)
     steps = [
-        {"n": 1, "title": _("Set your goal"), "text": _("Tell us what you want to achieve and answer a short starting questionnaire."),
+        {"n": 1, "icon": "path", "title": _("Set your goal"), "text": _("Tell us what you want to achieve and answer a short starting questionnaire."),
          "state": "done" if (user.goal and (baseline_done or not baseline)) else "active"},
-        {"n": 2, "title": _("Learn"), "text": _("Short lessons you can do in 5–10 minutes, at any time."),
+        {"n": 2, "icon": "learn", "title": _("Learn"), "text": _("Short lessons you can do in 5–10 minutes, at any time."),
          "state": state(learn)},
-        {"n": 3, "title": _("Practise"), "text": _("Everyday scenarios on the website and in Minecraft Education."),
+        {"n": 3, "icon": "practise", "title": _("Practise"), "text": _("Everyday scenarios on the website and in Minecraft Education."),
          "state": state(practise)},
-        {"n": 4, "title": _("Meet a mentor"), "text": _("One-to-one help with your CV, documents and next steps."),
+        {"n": 4, "icon": "connect", "title": _("Meet a mentor"), "text": _("One-to-one help with your CV, documents and next steps."),
          "state": ("done" if mentor_req and mentor_req.status == MentorRequest.Status.DONE
                    else "active" if mentor_req else "todo")},
-        {"n": 5, "title": _("Take the next step"), "text": _("Introductions to employers, services and training."),
+        {"n": 5, "icon": "thrive", "title": _("Take the next step"), "text": _("Introductions to employers, services and training."),
          "state": "done" if referrals else "todo"},
     ]
+    # "Continue where you left off": the first unfinished track the learner has started,
+    # otherwise the first unfinished track in path order (learn tracks before practice).
+    unfinished = [t for t in learn + practise if t["next"]]
+    resume = next((t for t in unfinished if t["done"]), unfinished[0] if unfinished else None)
     upcoming = (MinecraftSession.objects.filter(registered=user, starts_at__gte=timezone.now())
                 .select_related("activity")[:3])
     pending_surveys = Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
     return render(request, "learning/path.html", {
         "steps": steps,
+        "resume": resume,
         "learn_tracks": learn,
         "practise_tracks": practise,
         "baseline": baseline if not baseline_done else None,
@@ -86,7 +91,7 @@ def activity_detail(request, slug):
         if request.user.is_authenticated:
             context["my_sessions"] = set(sessions.filter(registered=request.user).values_list("id", flat=True))
         context["script"] = (activity.script or activity).questions.prefetch_related("choices")
-    return render(request, "learning/activity.html", context)
+    return _render_activity(request, "learning/activity.html", context)
 
 
 @login_required
@@ -114,6 +119,27 @@ def register_session(request, pk):
     return redirect(session.activity.get_absolute_url())
 
 
+def _render_activity(request, template, context):
+    """Render an activity page with its topic outline (sidebar and "Step 2 of 5" progress).
+
+    Called at render time, after any completion was recorded, so the outline is up to date.
+    """
+    activity = context["activity"]
+    done = completed_ids(request.user)
+    acts = list(activity.track.published_activities())
+    position = next((i for i, a in enumerate(acts, 1) if a.id == activity.id), 1)
+    context.update({
+        "outline": [{"activity": a, "done": a.id in done, "current": a.id == activity.id} for a in acts],
+        "position": position,
+        "count": len(acts),
+        "track_percent": round(100 * position / len(acts)) if acts else 0,
+        # After a "learn" topic, point to the first practice topic (the practice world card).
+        "practise_track": (Track.objects.filter(is_published=True, step=Track.Step.PRACTISE).first()
+                           if activity.track.step == Track.Step.LEARN else None),
+    })
+    return render(request, template, context)
+
+
 def _question_flow(request, activity):
     """One question per screen. The first answer to each question is what counts in the score."""
     questions = list(activity.questions.prefetch_related("choices"))
@@ -129,7 +155,7 @@ def _question_flow(request, activity):
             record_completion(request.user, activity, score, total)
         context.update({"finished": True, "score": score, "answered": answered,
                         "next_activity": activity.next_activity()})
-        return render(request, "learning/question.html", context)
+        return _render_activity(request, "learning/question.html", context)
 
     try:
         n = int(request.GET.get("q") or request.POST.get("q") or 0)
@@ -140,7 +166,7 @@ def _question_flow(request, activity):
             state = {"first": {}}
             request.session[key] = state
         context.update({"intro": True, "done": activity.id in completed_ids(request.user)})
-        return render(request, "learning/question.html", context)
+        return _render_activity(request, "learning/question.html", context)
 
     if n == 1 and request.GET.get("restart"):
         state = {"first": {}}
@@ -156,4 +182,4 @@ def _question_flow(request, activity):
             request.session[key] = state
             context["chosen"] = choice
             context["progress"] = round(100 * n / total)
-    return render(request, "learning/question.html", context)
+    return _render_activity(request, "learning/question.html", context)

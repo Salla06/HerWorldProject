@@ -51,8 +51,10 @@ Authentication backends: `AxesStandaloneBackend` (blocks locked accounts) then
   (title, description, hreflang, canonical, Open Graph), HTMX with `hx-boost` and an `htmx-config`
   meta tag so error pages (404, 429, 500) are displayed.
 - One folder per app under `templates/`; `templates/includes/field.html` renders form fields.
-- `static/css/style.css`: design tokens (colours, spacing) at the top, then components.
-- `static/fonts/`: Noto Sans (Latin, Cyrillic, Armenian), self-hosted. `static/js/htmx.min.js` (2.0),
+- `static/css/style.css`: design tokens (colours, spacing) at the top, then components (see `docs/DESIGN.md`).
+- `static/img/`: official logo exports, favicon, pixel-art icons (`icons/`) and learner character.
+- `static/fonts/`: Lora + Manrope (Latin, Cyrillic) and Noto Serif / Sans Armenian, self-hosted; Noto Sans
+  Latin/Cyrillic is still used by the certificate PDF. `static/js/htmx.min.js` (2.0),
   `static/vendor/jquery-ui.min.js` (served locally for the admin's language tabs, see `core/apps.py`).
 - Lesson text uses a tiny markup rendered safely by the `rich` filter (`core/templatetags/herworld.py`).
 
