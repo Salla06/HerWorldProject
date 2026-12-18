@@ -11,7 +11,7 @@
     <div>
       <span class="chip"><span class="dot" aria-hidden="true"></span>{% translate "Free · In Armenian, Russian and English" %}</span>
       <h1>{% translate "A new start in your world" %}</h1>
-      <p class="lead">{% translate "Short lessons, everyday practice, paperwork guides and a mentor by your side — for women rebuilding their lives in Armenia." %}</p>
+      <p class="lead">{% translate "Short lessons, everyday practice, paperwork guides and a mentor by your side, for women rebuilding their lives in Armenia." %}</p>
       <div class="btn-row">
         {% if user.is_authenticated %}
           <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue my path" %} <span class="arrow" aria-hidden="true">→</span></a>
@@ -105,7 +105,7 @@
       <div class="stat"><div class="n">34<small>/49</small></div><p>{% translate "have very little free time" %}</p></div>
       <div class="stat"><div class="n">42<small>/49</small></div><p>{% translate "would like to learn through games" %}</p></div>
     </div>
-    <p class="source">{% translate "HERworld discovery survey, 2026 — 49 women answered (exploratory, not representative)." %}</p>
+    <p class="source">{% translate "HERworld discovery survey, 2026: 49 women answered (exploratory, not representative)." %}</p>
     <a class="btn light" href="{% url 'core:about' %}">{% translate "Read our story" %} <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>

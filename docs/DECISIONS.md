@@ -4,7 +4,29 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
-## 2026-12-18 · Visual identity: the website's own look, built on the official logo
+## 2026-12-18 · Visual identity v3: "Studio" (replaces the v2 look)
+
+- **Context:** the owner found v2 too pale, generic and "AI-looking", with cheap, childish fonts, and
+  asked for a richer, more distinctive and professional identity, a simpler menu and a structured
+  learning flow, worked on one step at a time. A first v3 proposal ("Night and linen": aubergine,
+  saffron, Piazzolla + Golos Text) was rejected: it did not follow the visual identity and had too
+  little pink. The owner asked for Times New Roman or a similar font.
+- **Alternatives:** "Night and linen" (rejected) · B "Studio": colour blocks in wine, raspberry and
+  blush, serif headings, sans text · C "Atelier": light ivory editorial page, wine and pink sections.
+- **Decision:** B "Studio". Petal background (#F7F0F2), wine (#750A38), raspberry (#B83B68) and blush
+  (#F3C4D8) from the logo as real colour fields; square corners and rules instead of rounded cards;
+  no decorative icons; pixel art kept for the practice world. Headings in Tinos (free font drawn like
+  Times New Roman; the real Times New Roman cannot be served on a website and is missing on Android),
+  text in Commissioner, Armenian in Noto Serif / Sans Armenian. No em dashes in interface text,
+  content or documentation. Details in `docs/DESIGN.md`.
+- **Consequences:** fonts swapped (Lora, Manrope and Noto Serif Armenian 600 removed; Tinos,
+  Commissioner, Noto Serif Armenian 400/700 added; about 330 KB of font files in total, loaded per
+  script). No new dependency, no database change. Pages are restyled step by step (foundations and
+  header first, then home, learning, guides and the remaining pages), each reviewed by the owner.
+- **Approval:** direction B chosen by the owner (Mame), 18 Dec 2026, on mockups in the project files
+  (`design/v3-alternatives/`).
+
+## 2026-12-18 · Visual identity v2 (superseded by "Studio" above)
 
 - **Context:** the first site looked generic and did not use the official logo. A first proposal copied
   the Instagram slides (pink and wine blocks, Futura-like type). The owner approved the direction with

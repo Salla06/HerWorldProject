@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% translate "HERworld — learning and support for women in Armenia" %}{% endblock %}</title>
+  <title>{% block title %}{% translate "HERworld: learning and support for women in Armenia" %}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% translate "Free, short lessons, everyday practice, paperwork guides and mentors for displaced, refugee and migrant women in Armenia." %}{% endblock %}">
   {% block robots %}{% endblock %}
   {% for code, name in LANGUAGES %}<link rel="alternate" hreflang="{{ code }}" href="{{ SITE_URL }}{% alt_url code %}">
@@ -17,9 +17,9 @@
   <meta name="theme-color" content="#750A38">
   <link rel="icon" href="{% static 'img/favicon-48.png' %}" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
-  <link rel="preload" href="{% static 'fonts/manrope-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/commissioner-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   {# ?v= busts the browser cache in development, where file names are not hashed. Bump it when style.css changes. #}
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-18b">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-18-studio2">
   {# hx-boost loads pages with HTMX, which by default ignores 4xx/5xx answers. Every response here is a  #}
   {# full page (lockout 429, not-found 404, error 500), so show them instead of silently doing nothing. #}
   <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"...","swap":true}]}'>
@@ -96,7 +96,7 @@
       <div class="footer-grid">
         <div>
           <span class="footer-brand"><img src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211" loading="lazy"></span>
-          <p><strong>HERworld</strong> — {% translate "a free learning and support space for displaced, refugee and migrant women in Armenia." %}</p>
+          <p><strong>HERworld:</strong> {% translate "a free learning and support space for displaced, refugee and migrant women in Armenia." %}</p>
           <p class="small">{% translate "Questions? Write to us through the feedback page or on Instagram." %}</p>
         </div>
         <div>

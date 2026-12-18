@@ -10,7 +10,7 @@
 <section class="section">
   <div class="wrap narrow">
     <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li><a href="{% url 'guides:list' %}">{% translate "All guides" %}</a></li><li><span aria-current="page">{{ guide.title }}</span></li></ol></nav>
-    {% if not guide.is_published %}<div class="notice">⚠ {% translate "Draft — only the team can see this guide until it is checked and published." %}</div>{% endif %}
+    {% if not guide.is_published %}<div class="notice">⚠ {% translate "Draft: only the team can see this guide until it is checked and published." %}</div>{% endif %}
     <span class="kicker">{{ guide.get_category_display }}</span>
     <h1>{{ guide.title }}</h1>
     <p class="lead" style="max-width:none">{{ guide.summary }}</p>
@@ -32,7 +32,7 @@
     {% endif %}
 
     <div class="notice info">{% translate "Stuck, or is your situation different? A mentor can help you." %} <a href="{% url 'mentoring:request' %}">{% translate "Ask for a mentor" %}</a></div>
-    <p class="checked">✔ {% translate "Last checked on" %} {{ guide.last_checked|date:"d.m.Y" }}{% if guide.checked_by %} {% translate "by" %} {{ guide.checked_by }}{% endif %}. {% translate "This guide is information, not legal advice. Rules can change — the official source is always right." %}</p>
+    <p class="checked">✔ {% translate "Last checked on" %} {{ guide.last_checked|date:"d.m.Y" }}{% if guide.checked_by %} {% translate "by" %} {{ guide.checked_by }}{% endif %}. {% translate "This guide is information, not legal advice. Rules can change, so the official source is always right." %}</p>
   </div>
 </section>
 {% endblock %}

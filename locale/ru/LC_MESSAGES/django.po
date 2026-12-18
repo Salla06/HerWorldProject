@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 15:00+0400\n"
+"POT-Creation-Date: 2026-12-18 18:29+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,7 +89,7 @@ msgstr "Придумайте пароль"
 msgid "At least 8 characters. Write it down somewhere safe."
 msgstr "Не меньше 8 символов. Запишите его в надёжном месте."
 
-#: accounts/forms.py:38 templates/base.html:50 templates/base.html:71
+#: accounts/forms.py:38 templates/base.html:48 templates/base.html:69
 msgid "Language"
 msgstr "Язык"
 
@@ -348,29 +348,34 @@ msgstr ""
 msgid "Mentor requests"
 msgstr ""
 
-#: config/settings.py:214 learning/admin.py:43
+#: config/settings.py:211
+#| msgid "Send my answers"
+msgid "Survey answers"
+msgstr "Отправить ответы"
+
+#: config/settings.py:215 learning/admin.py:43
 msgid "Content"
 msgstr ""
 
-#: config/settings.py:216
+#: config/settings.py:217
 msgid "Tracks"
 msgstr ""
 
-#: config/settings.py:217
+#: config/settings.py:218
 msgid "Activities"
 msgstr ""
 
-#: config/settings.py:218 learning/models.py:162
+#: config/settings.py:219 learning/models.py:162
 msgid "Minecraft sessions"
 msgstr ""
 
-#: config/settings.py:219 templates/base.html:39 templates/base.html:61
-#: templates/base.html:99 templates/core/home.html:91
+#: config/settings.py:220 templates/base.html:59 templates/base.html:78
+#: templates/base.html:106 templates/core/home.html:91
 #: templates/guides/list.html:2 templates/guides/list.html:7
 msgid "Paperwork guides"
 msgstr "Гиды по документам"
 
-#: config/settings.py:220
+#: config/settings.py:221
 msgid "Surveys"
 msgstr ""
 
@@ -781,7 +786,7 @@ msgstr ""
 msgid "question or situation"
 msgstr ""
 
-#: learning/models.py:108 surveys/models.py:54
+#: learning/models.py:108 surveys/admin.py:50 surveys/models.py:54
 msgid "question"
 msgstr ""
 
@@ -789,7 +794,7 @@ msgstr ""
 msgid "questions"
 msgstr "вопросов"
 
-#: learning/models.py:118
+#: learning/models.py:118 surveys/admin.py:34 surveys/admin.py:58
 msgid "answer"
 msgstr ""
 
@@ -881,8 +886,8 @@ msgid ""
 "Tell us what you want to achieve and answer a short starting questionnaire."
 msgstr "Расскажите, чего вы хотите достичь, и ответьте на короткую анкету."
 
-#: learning/views.py:50 templates/base.html:38 templates/base.html:60
-#: templates/base.html:98 templates/core/home.html:54
+#: learning/views.py:50 templates/base.html:58 templates/base.html:77
+#: templates/base.html:105 templates/core/home.html:54
 #: templates/core/home.html:73 templates/learning/activity.html:8
 #: templates/learning/path.html:60 templates/learning/question.html:8
 #: templates/learning/track_list.html:2 templates/learning/track_list.html:7
@@ -1130,6 +1135,35 @@ msgstr ""
 msgid "Thank you! A team member will contact you within 3 working days."
 msgstr "Спасибо! Сотрудница команды свяжется с вами в течение 3 рабочих дней."
 
+#: surveys/admin.py:21
+msgid "responses"
+msgstr ""
+
+#: surveys/admin.py:35 templates/core/team_dashboard.html:20
+msgid "answers"
+msgstr ""
+
+#: surveys/admin.py:54 surveys/models.py:55
+msgid "answer type"
+msgstr ""
+
+#: surveys/admin.py:63 surveys/views.py:12
+msgid "Yes"
+msgstr "Да"
+
+#: surveys/admin.py:63 surveys/views.py:12
+msgid "No"
+msgstr "Нет"
+
+#: surveys/admin.py:78
+msgid "Export answers of selected responses (anonymous CSV)"
+msgstr ""
+
+#: surveys/admin.py:92
+#| msgid "questions"
+msgid "questions answered"
+msgstr "вопросов"
+
 #: surveys/models.py:14
 msgid "Baseline (start of programme)"
 msgstr ""
@@ -1198,10 +1232,6 @@ msgid ""
 "'conf_interview'."
 msgstr ""
 
-#: surveys/models.py:55
-msgid "answer type"
-msgstr ""
-
 #: surveys/models.py:59
 msgid "survey question"
 msgstr ""
@@ -1217,14 +1247,6 @@ msgstr ""
 #: surveys/models.py:74
 msgid "survey responses"
 msgstr ""
-
-#: surveys/views.py:12
-msgid "Yes"
-msgstr "Да"
-
-#: surveys/views.py:12
-msgid "No"
-msgstr "Нет"
 
 #: surveys/views.py:36
 msgid "You have already answered this questionnaire. Thank you!"
@@ -1247,7 +1269,7 @@ msgid "Back to home"
 msgstr "На главную"
 
 #: templates/accounts/account.html:2 templates/accounts/account.html:7
-#: templates/base.html:45 templates/base.html:66
+#: templates/base.html:43 templates/base.html:64
 msgid "My account"
 msgstr "Мой аккаунт"
 
@@ -1326,8 +1348,8 @@ msgstr ""
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:12
 #: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:25 templates/base.html:47
-#: templates/base.html:68
+#: templates/accounts/register.html:25 templates/base.html:45
+#: templates/base.html:66
 msgid "Log in"
 msgstr "Войти"
 
@@ -1352,7 +1374,7 @@ msgid ""
 "If you signed up with an email address, enter it and we will send you a link"
 " to choose a new password."
 msgstr ""
-"Если вы регистрировались по email, введите его — мы пришлём ссылку для "
+"Если вы регистрировались по email, введите его, и мы пришлём ссылку для "
 "нового пароля."
 
 #: templates/accounts/password_reset.html:8
@@ -1365,7 +1387,7 @@ msgid ""
 "Instagram: the team will help you set a new password."
 msgstr ""
 "Регистрировались по номеру телефона? Свяжитесь с ведущей или напишите нам в "
-"Instagram — команда поможет установить новый пароль."
+"Instagram: команда поможет установить новый пароль."
 
 #: templates/accounts/password_reset_complete.html:4
 msgid "Your password is changed"
@@ -1457,8 +1479,9 @@ msgid "Already have an account?"
 msgstr "Уже есть аккаунт?"
 
 #: templates/base.html:6
-msgid "HERworld — learning and support for women in Armenia"
-msgstr "HERworld — обучение и поддержка для женщин в Армении"
+#| msgid "HERworld — learning and support for women in Armenia"
+msgid "HERworld: learning and support for women in Armenia"
+msgstr "HERworld: обучение и поддержка для женщин в Армении"
 
 #: templates/base.html:7
 msgid ""
@@ -1473,45 +1496,45 @@ msgid "Learning and support for women rebuilding their lives in Armenia."
 msgstr ""
 "Обучение и поддержка для женщин, которые заново строят жизнь в Армении."
 
-#: templates/base.html:30
+#: templates/base.html:31
 msgid "Skip to content"
 msgstr "Перейти к содержанию"
 
-#: templates/base.html:37
-msgid "Main menu"
-msgstr "Главное меню"
-
-#: templates/base.html:40 templates/base.html:62
-#: templates/core/community.html:2 templates/core/home.html:92
-msgid "Help near you"
-msgstr "Помощь рядом"
-
-#: templates/base.html:41 templates/base.html:63 templates/core/home.html:93
-#: templates/core/vacancies.html:6
-msgid "Jobs"
-msgstr "Работа"
-
-#: templates/base.html:42 templates/base.html:64
-msgid "About"
-msgstr "О нас"
-
-#: templates/base.html:44 templates/base.html:58
+#: templates/base.html:42 templates/base.html:56
 #: templates/certificates/mine.html:7 templates/learning/path.html:2
 #: templates/learning/path.html:8 templates/learning/path.html:66
 #: templates/learning/question.html:32
 msgid "My path"
 msgstr "Мой путь"
 
-#: templates/base.html:48 templates/base.html:69 templates/core/home.html:19
+#: templates/base.html:46 templates/base.html:67 templates/core/home.html:19
 #: templates/learning/question.html:28
 msgid "Join for free"
 msgstr "Присоединиться бесплатно"
 
-#: templates/base.html:55
+#: templates/base.html:53
 msgid "Menu"
 msgstr "Меню"
 
-#: templates/base.html:92
+#: templates/base.html:60 templates/base.html:79
+#: templates/core/community.html:2 templates/core/home.html:92
+msgid "Help near you"
+msgstr "Помощь рядом"
+
+#: templates/base.html:61 templates/base.html:80 templates/core/home.html:93
+#: templates/core/vacancies.html:6
+msgid "Jobs"
+msgstr "Работа"
+
+#: templates/base.html:62 templates/base.html:81
+msgid "About"
+msgstr "О нас"
+
+#: templates/base.html:75
+msgid "Main menu"
+msgstr "Главное меню"
+
+#: templates/base.html:99
 msgid ""
 "a free learning and support space for displaced, refugee and migrant women "
 "in Armenia."
@@ -1519,38 +1542,38 @@ msgstr ""
 "бесплатное пространство обучения и поддержки для перемещённых женщин, "
 "беженок и мигранток в Армении."
 
-#: templates/base.html:93
+#: templates/base.html:100
 msgid "Questions? Write to us through the feedback page or on Instagram."
 msgstr ""
 "Есть вопросы? Напишите нам через страницу обратной связи или в Instagram."
 
-#: templates/base.html:96
+#: templates/base.html:103
 msgid "Explore"
 msgstr "Разделы"
 
-#: templates/base.html:100 templates/core/team.html:2
+#: templates/base.html:107 templates/core/team.html:2
 #: templates/core/team.html:6
 msgid "Our team"
 msgstr "Наша команда"
 
-#: templates/base.html:101 templates/certificates/verify.html:2
+#: templates/base.html:108 templates/certificates/verify.html:2
 #: templates/core/home.html:120
 msgid "Check a certificate"
 msgstr "Проверить сертификат"
 
-#: templates/base.html:105 templates/core/team_dashboard.html:35
+#: templates/base.html:112 templates/core/team_dashboard.html:35
 msgid "Contact"
 msgstr "Контакты"
 
-#: templates/base.html:107 templates/core/feedback.html:2
+#: templates/base.html:114 templates/core/feedback.html:2
 msgid "Send us a message"
 msgstr "Написать нам"
 
-#: templates/base.html:109
+#: templates/base.html:116
 msgid "Privacy: how we use your information"
 msgstr "Конфиденциальность: как мы используем ваши данные"
 
-#: templates/base.html:113
+#: templates/base.html:120
 msgid ""
 "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
 msgstr "Проект менторской программы Women@Dior × UNESCO, поток 2026–2027."
@@ -1683,16 +1706,22 @@ msgid "Why HERworld exists"
 msgstr "Зачем нужен HERworld"
 
 #: templates/core/about.html:8
+#| msgid ""
+#| "Many women who have moved to Armenia — after displacement from Nagorno-"
+#| "Karabakh, as refugees, or as migrants — bring skills, degrees and work "
+#| "experience. What holds them back is not a lack of talent: it is interrupted "
+#| "networks, unfamiliar paperwork, language, and very little free time between "
+#| "caring for their families."
 msgid ""
-"Many women who have moved to Armenia — after displacement from Nagorno-"
-"Karabakh, as refugees, or as migrants — bring skills, degrees and work "
+"Many women who have moved to Armenia (after displacement from Nagorno-"
+"Karabakh, as refugees, or as migrants) bring skills, degrees and work "
 "experience. What holds them back is not a lack of talent: it is interrupted "
 "networks, unfamiliar paperwork, language, and very little free time between "
 "caring for their families."
 msgstr ""
-"Многие женщины, переехавшие в Армению, — после вынужденного переселения из "
-"Нагорного Карабаха, как беженки или как мигрантки, — имеют навыки, дипломы и"
-" опыт работы. Их сдерживает не нехватка таланта, а разорванные связи, "
+"Многие женщины, переехавшие в Армению (после вынужденного переселения из "
+"Нагорного Карабаха, как беженки или как мигрантки), имеют навыки, дипломы и "
+"опыт работы. Их сдерживает не нехватка таланта, а разорванные связи, "
 "незнакомые процедуры, язык и очень мало свободного времени из-за заботы о "
 "семье."
 
@@ -1713,11 +1742,14 @@ msgid "What women told us"
 msgstr "Что нам рассказали женщины"
 
 #: templates/core/about.html:12 templates/core/home.html:108
+#| msgid ""
+#| "HERworld discovery survey, 2026 — 49 women answered (exploratory, not "
+#| "representative)."
 msgid ""
-"HERworld discovery survey, 2026 — 49 women answered (exploratory, not "
+"HERworld discovery survey, 2026: 49 women answered (exploratory, not "
 "representative)."
 msgstr ""
-"Опрос HERworld, 2026 — ответили 49 женщин (поисковый, не репрезентативный)."
+"Опрос HERworld, 2026: ответили 49 женщин (поисковый, не репрезентативный)."
 
 #: templates/core/about.html:16 templates/core/home.html:104
 msgid "care for family members"
@@ -1748,8 +1780,10 @@ msgid "Practice is safe: you can make mistakes and try again."
 msgstr "Практика безопасна: можно ошибаться и пробовать снова."
 
 #: templates/core/about.html:27
-msgid "Real people — mentors and facilitators — are part of every path."
-msgstr "Живые люди — наставницы и ведущие — часть каждого пути."
+#| msgid ""
+#| "Real people — mentors and facilitators — are part of every path."
+msgid "Real people (mentors and facilitators) are part of every path."
+msgstr "Живые люди (наставницы и ведущие) сопровождают каждый путь."
 
 #: templates/core/about.html:29
 msgid "Who we are"
@@ -1824,12 +1858,15 @@ msgid "A new start in your world"
 msgstr "Новое начало в вашем мире"
 
 #: templates/core/home.html:14
+#| msgid ""
+#| "Short lessons, everyday practice, paperwork guides and a mentor by your side"
+#| " — for women rebuilding their lives in Armenia."
 msgid ""
-"Short lessons, everyday practice, paperwork guides and a mentor by your side"
-" — for women rebuilding their lives in Armenia."
+"Short lessons, everyday practice, paperwork guides and a mentor by your "
+"side, for women rebuilding their lives in Armenia."
 msgstr ""
 "Короткие уроки, практика жизненных ситуаций, гиды по документам и наставница"
-" рядом — для женщин, которые заново строят жизнь в Армении."
+" рядом: для женщин, которые заново строят жизнь в Армении."
 
 #: templates/core/home.html:20
 msgid "Try a lesson first"
@@ -1848,7 +1885,6 @@ msgid "A mentor by your side"
 msgstr "Наставница рядом с вами"
 
 #: templates/core/home.html:49
-#| msgid "How to join"
 msgid "How it works"
 msgstr "Как это работает"
 
@@ -1918,7 +1954,6 @@ msgid "Open"
 msgstr "Открыть"
 
 #: templates/core/home.html:88
-#| msgid "Try a lesson first"
 msgid "More than lessons"
 msgstr "Больше, чем уроки"
 
@@ -1943,7 +1978,6 @@ msgid "The challenge is not a lack of talent."
 msgstr "Дело не в нехватке таланта."
 
 #: templates/core/home.html:109
-#| msgid "Read more"
 msgid "Read our story"
 msgstr "Наша история"
 
@@ -2163,10 +2197,6 @@ msgstr ""
 msgid "satisfied (4 or 5 out of 5)"
 msgstr ""
 
-#: templates/core/team_dashboard.html:20
-msgid "answers"
-msgstr ""
-
 #: templates/core/team_dashboard.html:24
 msgid "accounts in total"
 msgstr ""
@@ -2321,10 +2351,12 @@ msgid "All guides"
 msgstr "Все гиды"
 
 #: templates/guides/detail.html:13
+#| msgid ""
+#| "Draft — only the team can see this guide until it is checked and published."
 msgid ""
-"Draft — only the team can see this guide until it is checked and published."
+"Draft: only the team can see this guide until it is checked and published."
 msgstr ""
-"Черновик — этот гид видит только команда, пока он не проверен и не "
+"Черновик: этот гид видит только команда, пока он не проверен и не "
 "опубликован."
 
 #: templates/guides/detail.html:19
@@ -2362,15 +2394,18 @@ msgstr "Последняя проверка:"
 
 #: templates/guides/detail.html:35
 msgid "by"
-msgstr "—"
+msgstr ","
 
 #: templates/guides/detail.html:35
+#| msgid ""
+#| "This guide is information, not legal advice. Rules can change — the official"
+#| " source is always right."
 msgid ""
-"This guide is information, not legal advice. Rules can change — the official"
-" source is always right."
+"This guide is information, not legal advice. Rules can change, so the "
+"official source is always right."
 msgstr ""
-"Этот гид — информация, а не юридическая консультация. Правила могут меняться"
-" — прав всегда официальный источник."
+"Этот гид содержит информацию, а не юридическую консультацию. Правила могут "
+"меняться, поэтому прав всегда официальный источник."
 
 #: templates/guides/list.html:3
 msgid ""
@@ -2397,12 +2432,15 @@ msgid "Checked on"
 msgstr "Проверено"
 
 #: templates/guides/list.html:16
+#| msgid ""
+#| "Our team is writing and checking the first guides. Come back soon — or ask a"
+#| " mentor for help now."
 msgid ""
-"Our team is writing and checking the first guides. Come back soon — or ask a"
-" mentor for help now."
+"Our team is writing and checking the first guides. Come back soon, or ask a "
+"mentor for help now."
 msgstr ""
-"Команда пишет и проверяет первые гиды. Загляните позже — или попросите "
-"помощи у наставницы уже сейчас."
+"Команда пишет и проверяет первые гиды. Загляните позже или попросите помощи "
+"у наставницы уже сейчас."
 
 #: templates/includes/field.html:7
 msgid "not at all"
@@ -2414,7 +2452,6 @@ msgstr "очень"
 
 #: templates/learning/_lesson_head.html:3
 #, python-format
-#| msgid "Question %(n)s of %(total)s"
 msgid "Step %(n)s of %(total)s"
 msgstr "Шаг %(n)s из %(total)s"
 
@@ -2434,7 +2471,6 @@ msgid "Done"
 msgstr "Готово"
 
 #: templates/learning/_lesson_side.html:20
-#| msgid "Practise again"
 msgid "Practise in real situations"
 msgstr "Практикуйтесь в реальных ситуациях"
 
@@ -2519,19 +2555,21 @@ msgid "Your goal"
 msgstr "Ваша цель"
 
 #: templates/learning/path.html:11
+#| msgid ""
+#| "The team will confirm your place within 2–3 working days. You can already "
+#| "start learning — your progress is saved."
 msgid ""
 "The team will confirm your place within 2–3 working days. You can already "
-"start learning — your progress is saved."
+"start learning: your progress is saved."
 msgstr ""
 "Команда подтвердит ваше место в течение 2–3 рабочих дней. Вы уже можете "
-"учиться — прогресс сохраняется."
+"учиться: прогресс сохраняется."
 
 #: templates/learning/path.html:15
 msgid "Continue where you left off"
 msgstr "Продолжите с того места, где остановились"
 
 #: templates/learning/path.html:19
-#| msgid "Continue my path"
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -2558,17 +2596,14 @@ msgid "Your 5 steps"
 msgstr "Ваши 5 шагов"
 
 #: templates/learning/path.html:50
-#| msgid "Save my progress"
 msgid "In progress"
 msgstr "В процессе"
 
 #: templates/learning/path.html:60 templates/learning/track_list.html:10
-#| msgid "Step 4"
 msgid "Step 2"
 msgstr "Шаг 2"
 
 #: templates/learning/path.html:62 templates/learning/track_list.html:12
-#| msgid "Step 4"
 msgid "Step 3"
 msgstr "Шаг 3"
 
@@ -2577,12 +2612,15 @@ msgid "Your Minecraft sessions"
 msgstr "Ваши занятия в Minecraft"
 
 #: templates/learning/path.html:76
+#| msgid ""
+#| "Rehearse real situations — the passport office, a first day at work, the "
+#| "shop — on the website and in Minecraft Education."
 msgid ""
-"Rehearse real situations — the passport office, a first day at work, the "
-"shop — on the website and in Minecraft Education."
+"Rehearse real situations (the passport office, a first day at work, the "
+"shop) on the website and in Minecraft Education."
 msgstr ""
-"Отрабатывайте реальные ситуации — паспортный стол, первый рабочий день, "
-"магазин — на сайте и в Minecraft Education."
+"Отрабатывайте реальные ситуации (паспортный стол, первый рабочий день, "
+"магазин) на сайте и в Minecraft Education."
 
 #: templates/learning/path.html:85 templates/mentoring/request.html:12
 msgid "Your request"
@@ -2709,8 +2747,8 @@ msgid ""
 "your CV, prepare for an interview, understand your paperwork or think about "
 "your business idea."
 msgstr ""
-"Наставницы — профессионалы, которые помогают добровольно. Они помогут с "
-"резюме, подготовкой к собеседованию, документами или бизнес-идеей."
+"Наставницы являются профессионалами, которые помогают добровольно. Они "
+"помогут с резюме, подготовкой к собеседованию, документами или бизнес-идеей."
 
 #: templates/mentoring/request.html:14
 msgid "Your mentor"
@@ -2752,27 +2790,3 @@ msgstr ""
 #: templates/surveys/take.html:13
 msgid "Send my answers"
 msgstr "Отправить ответы"
-
-#~ msgid "How HERworld helps"
-#~ msgstr "Чем помогает HERworld"
-
-#~ msgid ""
-#~ "5–10 minute lessons on your phone, whenever you have time — even late in the"
-#~ " evening."
-#~ msgstr ""
-#~ "Уроки на 5–10 минут в телефоне, когда есть время — даже поздно вечером."
-
-#~ msgid "Connect"
-#~ msgstr "Связи"
-
-#~ msgid "A mentor helps with your CV, your documents and your next step."
-#~ msgstr "Наставница поможет с резюме, документами и следующим шагом."
-
-#~ msgid "Get things done"
-#~ msgstr "Решать вопросы"
-
-#~ msgid "Take part"
-#~ msgstr "Участвовать"
-
-#~ msgid "Your path"
-#~ msgstr "Ваш путь"
