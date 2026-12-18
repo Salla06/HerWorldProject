@@ -4,6 +4,24 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-18 · Visual identity: the website's own look, built on the official logo
+
+- **Context:** the first site looked generic and did not use the official logo. A first proposal copied
+  the Instagram slides (pink and wine blocks, Futura-like type). The owner approved the direction with
+  changes: less pink, and an identity of its own that shares some colours with Instagram without
+  looking made by the same person; better home layout; a learner page inspired by the prototype's
+  lesson screen.
+- **Alternatives:** keep the Instagram style · fully new palette unrelated to the logo · shared
+  wine/rose plus a neutral base and a new accent.
+- **Decision:** paper background and white surfaces, wine (#750A38) for actions, rose only for small
+  accents, apricot as the site's own accent, ink for text and dark bands; Lora + Manrope (Noto Serif /
+  Sans Armenian for Armenian); original pixel-art icons and learner character instead of emoji.
+  Details in `docs/DESIGN.md`.
+- **Consequences:** three new self-hosted font families (~70 KB per language, loaded per script). No new
+  dependencies. ~20 new interface strings need native review.
+- **Approval:** direction approved with changes by the owner (Mame), 18 Dec 2026; final look pending
+  the owner's review of the PR.
+
 ## 2026-12-18 · The public certificate check page shows the first name only
 
 - **Context:** anyone with a certificate code can open `/certificate/check/<code>/`. It showed the

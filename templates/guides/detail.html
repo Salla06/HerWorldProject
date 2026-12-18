@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n herworld %}
+{% extends "base.html" %}{% load static i18n herworld %}
 {% block title %}{{ guide.title }} · HERworld{% endblock %}
 {% block description %}{{ guide.summary|truncatewords:30 }}{% endblock %}
 {% block head %}
@@ -9,16 +9,16 @@
 {% block content %}
 <section class="section">
   <div class="wrap narrow">
-    <a href="{% url 'guides:list' %}">← {% translate "All guides" %}</a>
+    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li><a href="{% url 'guides:list' %}">{% translate "All guides" %}</a></li><li><span aria-current="page">{{ guide.title }}</span></li></ol></nav>
     {% if not guide.is_published %}<div class="notice">⚠ {% translate "Draft — only the team can see this guide until it is checked and published." %}</div>{% endif %}
-    <p class="label" style="margin-top:1rem">{{ guide.get_category_display }}</p>
+    <span class="kicker">{{ guide.get_category_display }}</span>
     <h1>{{ guide.title }}</h1>
-    <p style="font-size:1.2rem">{{ guide.summary }}</p>
+    <p class="lead" style="max-width:none">{{ guide.summary }}</p>
 
     <div class="facts" style="margin:1.5rem 0">
-      {% if guide.items_needed %}<div class="card soft"><h3>🎒 {% translate "What to bring" %}</h3><ul style="margin:0;padding-left:1.1rem">{% for i in guide.items_needed %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
-      {% if guide.cost_and_time %}<div class="card soft"><h3>⏱ {% translate "Cost and time" %}</h3><p style="margin:0">{{ guide.cost_and_time }}</p></div>{% endif %}
-      {% if guide.where %}<div class="card soft"><h3>📍 {% translate "Where to go" %}</h3><div style="margin:0">{{ guide.where|rich }}</div></div>{% endif %}
+      {% if guide.items_needed %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="">{% translate "What to bring" %}</h3><ul style="margin:0;padding-left:1.1rem">{% for i in guide.items_needed %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if guide.cost_and_time %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="">{% translate "Cost and time" %}</h3><p style="margin:0">{{ guide.cost_and_time }}</p></div>{% endif %}
+      {% if guide.where %}<div class="card soft"><h3 style="display:flex;gap:.6rem;align-items:center;font-size:1.1rem"><img class="px" src="{% static 'img/icons/home.svg' %}" alt="">{% translate "Where to go" %}</h3><div style="margin:0">{{ guide.where|rich }}</div></div>{% endif %}
     </div>
 
     <h2>{% translate "Steps" %}</h2>

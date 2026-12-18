@@ -1,17 +1,17 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load static i18n %}
 {% block title %}{% translate "Paperwork guides" %} · HERworld{% endblock %}
 {% block description %}{% translate "Step-by-step guides to documents, residence, work and social support in Armenia, checked by the HERworld team." %}{% endblock %}
 {% block content %}
 <section class="section">
   <div class="wrap">
-    <span class="label">{% translate "Paperwork guides" %}</span>
+    <span class="kicker">{% translate "Paperwork guides" %}</span>
     <h1>{% translate "Get your paperwork done, step by step" %}</h1>
-    <p class="muted">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>
+    <p class="lead" style="max-width:60ch">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>
     {% for group, items in groups.items %}
-      <h2 style="margin-top:2rem">{{ group }}</h2>
-      <div class="grid three">{% for g in items %}
-        <a class="card link-card" href="{{ g.get_absolute_url }}"><h3>📄 {{ g.title }}</h3><p class="muted small">{{ g.summary|truncatewords:25 }}</p><span class="small">{% translate "Checked on" %} {{ g.last_checked|date:"d.m.Y" }}</span></a>
-      {% endfor %}</div>
+      <h2 style="margin:2.5rem 0 1.25rem">{{ group }}</h2>
+      <ul class="topics">{% for g in items %}
+        <li><a class="topic" href="{{ g.get_absolute_url }}"><span class="num"><span class="icon-box" style="width:2.75rem;height:2.75rem"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" style="width:1.75rem;height:1.75rem"></span></span><span class="title">{{ g.title }}</span><span class="summary">{{ g.summary|truncatewords:25 }}</span><span class="foot"><span>{% translate "Checked on" %} {{ g.last_checked|date:"d.m.Y" }}</span><strong>{% translate "Open" %} →</strong></span></a></li>
+      {% endfor %}</ul>
     {% empty %}
       <div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon — or ask a mentor for help now." %}</div>
     {% endfor %}

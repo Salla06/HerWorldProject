@@ -1,1 +1,1 @@
-{% if a.kind == "lesson" %}📖{% elif a.kind == "quiz" %}✅{% elif a.kind == "scenario" %}💬{% elif a.kind == "minecraft" %}🎮{% endif %}
+{% load static %}<img class="px" src="{% static 'img/icons/' %}{% if a.kind == 'lesson' %}learn{% elif a.kind == 'quiz' %}guide{% elif a.kind == 'scenario' %}connect{% else %}practise{% endif %}.svg" alt="">

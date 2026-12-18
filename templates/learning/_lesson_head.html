@@ -1,0 +1,11 @@
+{% load i18n %}{# Header of an activity card: breadcrumbs live outside; this is the title block. #}
+<div class="lesson-head">
+  <span class="kicker">{{ activity.get_kind_display }} · {% blocktranslate with n=position total=count %}Step {{ n }} of {{ total }}{% endblocktranslate %}</span>
+  <h1>{{ activity.title }}</h1>
+  <div class="lesson-meta">
+    <span>{% include "learning/_kind_icon.html" with a=activity %} {{ activity.track.title }}</span>
+    {% if activity.minutes %}<span>{{ activity.minutes }} {% translate "min" %}</span>{% endif %}
+    {% if total %}<span>{{ total }} {% translate "questions" %}</span>{% endif %}
+  </div>
+  <div class="progress" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ track_percent }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:0"><span style="width:{{ track_percent }}%"></span></div>
+</div>
