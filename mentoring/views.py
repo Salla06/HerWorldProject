@@ -23,7 +23,7 @@ def request_mentor(request):
         user=request.user, status__in=[MentorRequest.Status.NEW, MentorRequest.Status.MATCHED]
     ).first()
     form = MentorRequestForm(request.POST or None)
-    if request.method == "POST" and request.user.is_approved and not open_request and form.is_valid():
+    if request.method == "POST" and not open_request and form.is_valid():
         req = form.save(commit=False)
         req.user = request.user
         req.save()

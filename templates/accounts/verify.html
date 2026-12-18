@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Confirm your email" %} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow" style="max-width:560px">
+    <span class="kicker">{% translate "Last step" %}</span>
+    <h1>{% translate "Check your email" %}</h1>
+    <p>{% blocktranslate %}We sent a 6-digit code to <strong>{{ email }}</strong>. Type it below to open your account.{% endblocktranslate %}</p>
+    <p class="muted small">{% translate "It can take a few minutes to arrive. If you do not see it, look in your spam or promotions folder." %}</p>
+    <form method="post" class="form form-card" novalidate>{% csrf_token %}
+      {% include "includes/field.html" with field=form.code %}
+      <button class="btn primary" type="submit">{% translate "Confirm my email" %}</button>
+    </form>
+    <form method="post" action="{% url 'accounts:resend_code' %}" class="btn-row" style="margin-top:1.25rem">{% csrf_token %}
+      <span class="small">{% translate "No code, or it stopped working?" %}</span>
+      <button class="btn ghost" type="submit">{% translate "Send me a new code" %}</button>
+    </form>
+    <p class="small muted" style="margin-top:1rem">{% translate "Wrong email address? Ask the HERworld team for help, or create a new account with the right address." %}</p>
+  </div>
+</section>
+{% endblock %}

@@ -10,19 +10,20 @@ scope for now).
 ## Audience
 - **Learners:** women with different languages (Armenian, Russian, English), education levels and
   levels of digital confidence, often on a phone, sometimes a shared one.
-- **Team:** facilitators (run the pilot, approve participants, log referrals), content editors
+- **Team:** facilitators (run the pilot, help participants, log referrals), content editors
   (lessons, guides, resources), mentors, and administrators.
 - **Employers and partners:** can check a certificate with its code.
 
 ## Main use cases
 1. Discover HERworld on the public pages, then create a free account to open lessons, quizzes, paperwork guides, local help and jobs.
-2. Join with an email or a phone number (with an invite code from a facilitator, or wait for approval).
+2. Join with an email address, then type the 6-digit code HERworld emails her (an invite code from a
+   facilitator, if she has one, places her in her cohort).
 3. Follow a 5-step path: set a goal → learn (short lessons, quizzes) → practise (everyday scenarios,
    Minecraft sessions) → meet a mentor → take the next step (referrals to employers and services).
 4. Answer short baseline / endline / satisfaction questionnaires.
 5. Earn a certificate (PDF with QR code), verifiable online.
 6. Download or delete one's own data.
-7. Team: approve participants, manage content in three languages, match mentors, log referrals and
+7. Team: help participants, manage content in three languages, match mentors, log referrals and
    their outcomes, follow pilot indicators on a dashboard and export anonymous data for reports.
 
 ## Components

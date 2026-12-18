@@ -7,7 +7,6 @@
     <h1>{% translate "My account" %}</h1>
     <div class="card soft">
       <p style="margin:0"><strong>{{ user.display_name }}</strong> · {{ user.contact }}</p>
-      <p style="margin:0">{% if user.is_approved %}<span class="badge done">✓ {% translate "Place in the programme confirmed" %}</span>{% else %}<span class="badge active">{% translate "Waiting for the team to confirm your place" %}</span>{% endif %}</p>
     </div>
 
     <form method="post" class="form form-card">{% csrf_token %}

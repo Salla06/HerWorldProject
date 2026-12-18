@@ -26,8 +26,6 @@
           {% for field in form %}{% include "includes/field.html" %}{% endfor %}
           <button class="btn primary" type="submit">{% translate "Create my certificate" %}</button>
         </form>
-      {% elif not user.is_approved %}
-        <div class="notice">{% translate "Certificates are given once the team has confirmed your place in the programme." %}</div>
       {% else %}
         <p>{% translate "Finish the remaining activities on your path to receive your certificate." %}</p>
         <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue my path" %}</a>

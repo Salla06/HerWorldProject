@@ -3,12 +3,12 @@
 Updated 18 Dec 2026 (v3 redesign, step 1 of 7). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 39
+Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
-- Foundation: seven apps, three languages, accounts with approval and invite codes, learning path,
+- Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
   certificates with QR check, team dashboard and anonymous export, admin with permission groups.
 - 18 Dec 2026 (PR #1): facilitators can no longer escalate their access; login lockout per account
@@ -30,6 +30,9 @@ merged).
   from seeded lesson content; translation script no longer lets "fuzzy" guesses go live (it had put
   two wrong admin labels live: "Survey answers", "questions answered").
 
+- 18 Dec 2026: sign-up is email-only and confirmed by a 6-digit emailed code; approval by the team
+  removed (PR #7). 53 automated tests pass after merging main.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
@@ -48,6 +51,8 @@ merged).
 - Accessibility review (WCAG 2.2 AA) and tests on a low-cost Android phone with real users.
 - Restrict the dashboard to facilitators and admins.
 
+- Delete accounts that never confirmed their email after a few days (privacy and email squatting).
+
 **LOW**
 - Content-Security-Policy; HSTS preload; Umami attribute; race conditions on last place / last
   invite use; `mark_done` should check the lesson is published; translate admin labels if wanted;
@@ -62,7 +67,8 @@ merged).
 - Test coverage concentrated on the main journey.
 
 ## Blockers
-- Deployment needs the owner's Render account, domain and SMTP account.
+- Deployment needs the owner's Render account, domain and SMTP account. Without SMTP nobody can
+  confirm her email, so nobody can join: the SMTP account is required before launch.
 
 ## Decisions awaiting the owner
 - Navigation: three items (Learn, Guides & help, About) plus an account menu, as proposed in the v3 review.

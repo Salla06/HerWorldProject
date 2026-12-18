@@ -7,12 +7,13 @@ Updated 18 Dec 2026.
 | Feature | Status | Main files | Tested | Limitations / remaining work |
 |---|---|---|---|---|
 | Three languages (hy default, ru, en) | COMPLETE | `config/settings.py`, `locale/`, `scripts/ui_translations.py`, `*/translation.py` | pages in 3 languages | Armenian and Russian drafted by AI: native review needed |
-| Sign-up (email or phone, consent, 18+) | COMPLETE | `accounts/forms.py`, `accounts/views.py` | phone formats, consent, duplicates | none |
-| Invite codes (instant approval) | COMPLETE | `accounts/models.py` | uses decrement | two sign-ups on the last use at once may error |
-| Approval by the team | COMPLETE | `accounts/admin.py` | certificate needs approval | no notification to the team on new sign-ups |
-| Login with email or phone | COMPLETE | `accounts/backends.py` | other phone format | none |
-| Login lockout | COMPLETE | `accounts/security.py`, settings | per account, behind proxy, forged headers, phone spellings, browser | none |
-| Password reset by email | COMPLETE (not tested) | `accounts/urls.py` | none | needs SMTP in production; phone accounts reset by a facilitator |
+| Sign-up with email (consent, 18+) | COMPLETE | `accounts/forms.py`, `accounts/views.py` | consent, duplicates, no phone field | none |
+| Email confirmation with a 6-digit code | COMPLETE (real sending BLOCKED until an SMTP account exists) | `accounts/models.py` (`EmailVerification`), `accounts/views.py`, `templates/accounts/verify.html`, `verification_email.txt` | right/wrong code, 5-try block, 24 h expiry, resend once a minute, login before confirming, page needs password first, email in her language, password reset confirms, team-created accounts, admin action; checked in a browser (EN desktop, HY phone) | emails print in the console until SMTP is set; no clean-up of accounts never confirmed |
+| Invite codes (cohort only) | COMPLETE | `accounts/models.py` | uses decrement, cohort set | two sign-ups on the last use at once may error |
+| Approval by the team | REMOVED 18 Dec 2026 (replaced by email confirmation) | none | none | none |
+| Login with email | COMPLETE | `accounts/backends.py` | capitals in email | phone login removed |
+| Login lockout | COMPLETE | `accounts/security.py`, settings | per account, behind proxy, forged headers, email capitals, browser | none |
+| Password reset by email | COMPLETE | `accounts/urls.py`, `accounts/views.py` | full reset also confirms the email | needs SMTP in production |
 | Profile, password change | COMPLETE (not tested) | `accounts/views.py` | none | none |
 | Download my data / delete account | COMPLETE | `accounts/views.py` | yes | none |
 | Learning path (5 steps) | COMPLETE | `learning/views.py`, `templates/learning/path.html` | via journey tests | none |
@@ -30,7 +31,7 @@ Updated 18 Dec 2026.
 | Mentor requests | COMPLETE (not tested) | `mentoring/` | none | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |
-| Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | approval, PDF | none |
+| Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | completion, PDF | none |
 | Certificate public check (first name only) | COMPLETE | `certificates/` | valid, invalid, first name only | none |
 | Team dashboard | COMPLETE | `core/views.py` | averages | open to every staff member |
 | Anonymous CSV export | COMPLETE | `core/views.py` | no email in export, scale-only means | none |

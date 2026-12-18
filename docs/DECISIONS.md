@@ -4,6 +4,26 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-18 · Email-only sign-up confirmed by a 6-digit code; no approval by the team
+
+- **Context:** the owner does not want every participant to wait for an admin to approve her account,
+  and wants sign-up by email only (no phone), with HERworld emailing a code to confirm the account.
+- **Decision:** sign-up asks for an email (phone removed from sign-up and login). A 6-digit code is
+  emailed; the account cannot log in until it is entered. Confirming the email replaces approval
+  everywhere (mentor requests, certificates, dashboard counts). Invite codes only set the cohort.
+- **Alternatives:** a confirmation link instead of / in addition to the code (owner chose code only;
+  a code also works when the email is opened on another device); letting people learn before
+  confirming (owner chose to lock the members area until the code is entered).
+- **Reason:** removes manual work for the team; one simple rule for participants; keeps fake
+  sign-ups out.
+- **Consequences:** `is_approved`/`approved_at` removed (migration `accounts.0002`, which marks all
+  existing accounts as confirmed first). The `phone` column is kept so no data is lost; it can be
+  dropped once confirmed empty. Real emails need an SMTP account (Brevo recommended) before launch.
+  No new dependency.
+- **Approval:** requested and given by the owner (Mame), 18 Dec 2026.
+
+---
+
 ## 2026-12-18 · Learning, guides and help are for members only; two menus
 
 - **Context:** the owner asked that visitors see only a welcome site with a 3-item menu, and that

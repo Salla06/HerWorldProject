@@ -1,0 +1,11 @@
+{% load i18n %}{% blocktranslate with name=user.display_name %}Hello {{ name }},{% endblocktranslate %}
+
+{% translate "Welcome to HERworld! To confirm your email address, type this code on the website:" %}
+
+    {{ code }}
+
+{% blocktranslate count hours=hours %}The code works for {{ hours }} hour.{% plural %}The code works for {{ hours }} hours.{% endblocktranslate %}
+
+{% translate "If you did not create a HERworld account, you can ignore this email." %}
+
+HERworld

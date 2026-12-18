@@ -600,3 +600,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .site-header, .site-footer, .btn { display: none !important; } }
+
+/* Email confirmation code: large, spaced digits that are easy to read and type on a phone */
+.field input.code-input { font-size: 1.6rem; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; max-width: 14rem; }

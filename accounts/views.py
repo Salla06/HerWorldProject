@@ -1,21 +1,40 @@
 import json
+import logging
 
 from django.contrib import messages
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.forms import PasswordChangeForm
+from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import F
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from .forms import DeleteAccountForm, LoginForm, ProfileForm, RegisterForm
-from .models import InviteCode, User
+from .forms import DeleteAccountForm, LoginForm, ProfileForm, RegisterForm, VerifyCodeForm
+from .models import EmailVerification, InviteCode, User
+
+logger = logging.getLogger(__name__)
+
+# Session key holding the id of the person who proved her email + password but has not entered
+# her code yet. It is the only way to reach the code page, see EmailVerification.
+PENDING_USER_KEY = "pending_verification_user"
+# Where to send her once the code is entered (the members-only page she first tried to open).
+PENDING_NEXT_KEY = "pending_verification_next"
+
+
+def _safe_next(request):
+    next_url = request.POST.get("next") or request.GET.get("next")
+    if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
+        return next_url
+    return None
 
 
 def _switch_language(request, response, lang):
@@ -29,6 +48,49 @@ def _localized(url_name, lang, **kwargs):
         return reverse(url_name, kwargs=kwargs or None)
 
 
+def _send_code(user):
+    """Email a new 6-digit code to `user`. Returns False if the email could not be sent."""
+    code = EmailVerification.issue(user)
+    with translation.override(user.preferred_language):
+        context = {"user": user, "code": code,
+                   "hours": int(EmailVerification.CODE_LIFETIME.total_seconds() // 3600)}
+        subject = render_to_string("accounts/verification_subject.txt", context).strip()
+        body = render_to_string("accounts/verification_email.txt", context)
+    try:
+        send_mail(subject, body, None, [user.email])
+    except Exception:  # SMTP down or misconfigured: let her retry with "send a new code"
+        # Never log the address or the code.
+        logger.exception("Could not send the email confirmation code to user %s", user.pk)
+        return False
+    return True
+
+
+def _start_verification(request, user, force_new=False):
+    """Remember who is confirming her email and make sure she has a usable code."""
+    request.session[PENDING_USER_KEY] = user.pk
+    next_url = _safe_next(request)
+    if next_url:
+        request.session[PENDING_NEXT_KEY] = next_url
+    else:
+        request.session.pop(PENDING_NEXT_KEY, None)
+    current = EmailVerification.objects.filter(user=user).first()
+    needs_code = (force_new or current is None or current.is_expired or current.is_used_up
+                  or current.can_resend)
+    if needs_code and not _send_code(user):
+        messages.error(request, _("We could not send the email just now. Please try "
+                                  "\"Send me a new code\" in a minute."))
+    return redirect("accounts:verify")
+
+
+def _pending_user(request):
+    pk = request.session.get(PENDING_USER_KEY)
+    user = User.objects.filter(pk=pk, is_active=True).first() if pk else None
+    if user is None or user.is_email_verified:
+        request.session.pop(PENDING_USER_KEY, None)
+        return None
+    return user
+
+
 def register(request):
     if request.user.is_authenticated:
         return redirect("learning:path")
@@ -38,41 +100,74 @@ def register(request):
             data = form.cleaned_data
             with transaction.atomic():
                 user = User(
+                    email=data["email"],
                     display_name=data["display_name"],
                     preferred_language=data["preferred_language"],
                     goal=data["goal"],
                     consent_at=timezone.now(),
                 )
-                if form.identifier_kind == "email":
-                    user.email = data["identifier"]
-                else:
-                    user.phone = data["identifier"]
                 user.set_password(data["password"])
                 invite = data.get("invite_code")
-                if invite:
-                    user.is_approved = True
-                    user.approved_at = timezone.now()
+                if invite:  # since email-only sign-up, an invite code only places her in a cohort
                     user.cohort = invite.cohort
                     InviteCode.objects.filter(pk=invite.pk).update(uses_left=F("uses_left") - 1)
                 user.save()
-            login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
-            if user.is_approved:
-                messages.success(request, _("Welcome to HERworld! Your account is ready."))
-            else:
-                messages.success(
-                    request,
-                    _("Welcome to HERworld! You can start learning now. The team will confirm your "
-                      "place in the programme within 2–3 working days."),
-                )
             lang = user.preferred_language
-            # Back to the lesson or quiz the visitor tried to open before joining, if any.
-            next_url = request.POST.get("next") or request.GET.get("next")
-            if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
-                return _switch_language(request, redirect(next_url), lang)
-            return _switch_language(request, redirect(_localized("learning:path", lang)), lang)
+            response = _start_verification(request, user, force_new=True)
+            response["Location"] = _localized("accounts:verify", lang)
+            return _switch_language(request, response, lang)
     else:
         form = RegisterForm(initial={"preferred_language": translation.get_language()})
     return render(request, "accounts/register.html", {"form": form, "next": request.GET.get("next", "")})
+
+
+def verify_email(request):
+    """Ask for the 6-digit code; a right code confirms the email and logs her in."""
+    if request.user.is_authenticated:
+        return redirect("learning:path")
+    user = _pending_user(request)
+    if user is None:
+        messages.info(request, _("Log in with your email and password to confirm your account."))
+        return redirect("accounts:login")
+    form = VerifyCodeForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        verification = EmailVerification.objects.filter(user=user).first()
+        if verification is None or verification.is_expired or verification.is_used_up:
+            form.add_error("code", _("This code no longer works. Ask for a new code below."))
+        elif not verification.matches(form.cleaned_data["code"]):
+            if verification.is_used_up:
+                form.add_error("code", _("This code is not right, and it is now blocked after "
+                                         "too many tries. Ask for a new code below."))
+            else:
+                form.add_error("code", _("This code is not right. Please check the email and try again."))
+        else:
+            with transaction.atomic():
+                user.mark_email_verified()
+                verification.delete()
+            request.session.pop(PENDING_USER_KEY, None)
+            next_url = request.session.pop(PENDING_NEXT_KEY, None)
+            login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
+            messages.success(request, _("Your email is confirmed. Welcome to HERworld!"))
+            lang = user.preferred_language
+            # Back to the lesson or quiz she tried to open before joining, if any (checked when stored).
+            target = next_url or _localized("learning:path", lang)
+            return _switch_language(request, redirect(target), lang)
+    return render(request, "accounts/verify.html", {"form": form, "email": user.email})
+
+
+@require_POST
+def resend_code(request):
+    user = _pending_user(request)
+    if user is None:
+        return redirect("accounts:login")
+    current = EmailVerification.objects.filter(user=user).first()
+    if current is not None and not current.can_resend:
+        messages.info(request, _("We just sent you a code. Please wait a minute before asking for another one."))
+    elif _send_code(user):
+        messages.success(request, _("We sent you a new code. Check your inbox and your spam folder."))
+    else:
+        messages.error(request, _("We could not send the email just now. Please try again in a minute."))
+    return redirect("accounts:verify")
 
 
 def login_view(request):
@@ -81,14 +176,31 @@ def login_view(request):
     form = LoginForm(request, data=request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.user
+        if not user.is_email_verified:
+            # Right password, email not confirmed yet: no session, go to the code page instead.
+            return _start_verification(request, user)
         login(request, user)
-        next_url = request.POST.get("next") or request.GET.get("next")
-        if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
+        next_url = _safe_next(request)
+        if next_url:
             return redirect(next_url)
         lang = user.preferred_language
         target = reverse("team:dashboard") if user.is_staff else _localized("learning:path", lang)
         return _switch_language(request, redirect(target), lang)
     return render(request, "accounts/login.html", {"form": form, "next": request.GET.get("next", "")})
+
+
+class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
+    """Setting a new password from the emailed link also proves she owns the address.
+
+    This matters if someone else signed up with her email and never confirmed it: she cannot
+    create a new account (the email is taken), but she can reset the password and get in.
+    """
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        form.user.mark_email_verified()
+        EmailVerification.objects.filter(user=form.user).delete()
+        return response
 
 
 @require_POST
@@ -133,10 +245,10 @@ def download_my_data(request):
             "preferred_name": user.display_name,
             "email": user.email,
             "phone": user.phone,
+            "email_confirmed": user.email_verified_at.isoformat() if user.email_verified_at else None,
             "language": user.preferred_language,
             "goal": user.goal,
             "cohort": user.cohort,
-            "approved": user.is_approved,
             "joined": user.date_joined.isoformat(),
             "privacy_consent": user.consent_at.isoformat() if user.consent_at else None,
         },
