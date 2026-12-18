@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 18:41+0400\n"
+"POT-Creation-Date: 2026-12-18 18:56+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1855,8 +1855,8 @@ msgstr ""
 "կանանց համար։"
 
 #: templates/core/home.html:12
-msgid "Free · In Armenian, Russian and English"
-msgstr "Անվճար · Հայերեն, ռուսերեն և անգլերեն"
+msgid "Women@Dior Dream For Change Project"
+msgstr "Women@Dior Dream For Change նախագիծ"
 
 #: templates/core/home.html:13
 msgid "A new start in your world"
@@ -1871,7 +1871,6 @@ msgstr ""
 " Հայաստանում կյանքը վերակառուցող կանանց համար։"
 
 #: templates/core/home.html:20
-#| msgid "Already have an account?"
 msgid "I already have an account"
 msgstr "Ես արդեն հաշիվ ունեմ"
 
@@ -1896,8 +1895,6 @@ msgid "Five steps, at your own pace"
 msgstr "Հինգ քայլ՝ ձեր տեմպով"
 
 #: templates/core/home.html:53
-#| msgid ""
-#| "Create a free account to save your progress and get a certificate."
 msgid ""
 "Create a free account to open the lessons, quizzes and guides. Your progress"
 " is saved."
@@ -2457,7 +2454,6 @@ msgid "very much"
 msgstr "շատ"
 
 #: templates/includes/help_tabs.html:3
-#| msgid "Paperwork guides"
 msgid "Paperwork"
 msgstr "Փաստաթղթեր"
 
@@ -2723,7 +2719,6 @@ msgid "Finish"
 msgstr "Ավարտել"
 
 #: templates/learning/quiz_list.html:7
-#| msgid "Check your email"
 msgid "Check what you learned"
 msgstr "Ստուգեք՝ ինչ եք սովորել"
 
@@ -2738,7 +2733,6 @@ msgstr ""
 
 #: templates/learning/quiz_list.html:17
 #, python-format
-#| msgid "questions"
 msgid "%(n)s question"
 msgid_plural "%(n)s questions"
 msgstr[0] "%(n)s հարց"
@@ -2763,7 +2757,6 @@ msgid "Read the lesson again"
 msgstr "Կրկին կարդալ դասը"
 
 #: templates/learning/quiz_list.html:33
-#| msgid "Our team is preparing this list. Come back soon."
 msgid "There are no quizzes yet. Come back soon."
 msgstr "Վիկտորինաներ դեռ չկան։ Այցելեք շուտով։"
 
@@ -2787,7 +2780,6 @@ msgstr ""
 "համար"
 
 #: templates/learning/track_list.html:9
-#| msgid "Create a free account"
 msgid "create a free account"
 msgstr "ստեղծեք անվճար հաշիվ"
 
