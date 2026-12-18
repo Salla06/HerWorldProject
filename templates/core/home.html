@@ -1,15 +1,16 @@
 {% extends "base.html" %}{% load static i18n %}
 {% block head %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EducationalOrganization","name":"HERworld","url":"{{ SITE_URL }}","sameAs":["{{ INSTAGRAM_URL }}"],"description":"{% translate "Free learning and support for displaced, refugee and migrant women in Armenia." %}","areaServed":"Armenia"}
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"HERworld","url":"{{ SITE_URL }}","logo":"{{ SITE_URL }}{% static 'img/herworld-logo-640.png' %}","sameAs":["{{ INSTAGRAM_URL }}"],"description":"{% translate "Free learning and support for displaced, refugee and migrant women in Armenia." %}","areaServed":"Armenia"}
 </script>
 {% endblock %}
 {% block content %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">{% translate "Free · In Armenian, Russian and English" %}</span>
+      <span class="eyebrow">Women@Dior × UNESCO · Dream for Change</span>
       <h1>{% translate "A new start in your world" %}</h1>
+      <p class="tagline">{% translate "From learning to earning." %}</p>
       <p class="lead">{% translate "Short lessons, everyday practice, paperwork guides and a mentor by your side — for women rebuilding their lives in Armenia." %}</p>
       <div class="btn-row">
         {% if user.is_authenticated %}
@@ -19,68 +20,61 @@
           <a class="btn" href="{% url 'learning:tracks' %}">{% translate "Try a lesson first" %}</a>
         {% endif %}
       </div>
+      <ul class="hero-meta">
+        <li>{% translate "Free · In Armenian, Russian and English" %}</li>
+      </ul>
     </div>
-    <img class="hero-art" src="{% static 'img/hero-globe.svg' %}" alt="" width="360" height="360">
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <span class="label">{% translate "How HERworld helps" %}</span>
-    <h2>{% translate "Everything in one place" %}</h2>
-    <div class="grid three" style="margin-top:1.25rem">
-      <div class="card"><span class="icon">📚</span><h3>{% translate "Learn" %}</h3><p>{% translate "5–10 minute lessons on your phone, whenever you have time — even late in the evening." %}</p></div>
-      <div class="card"><span class="icon">🎮</span><h3>{% translate "Practise" %}</h3><p>{% translate "Rehearse real situations — the passport office, a first day at work, the shop — on the website and in Minecraft Education." %}</p></div>
-      <div class="card"><span class="icon">🤝</span><h3>{% translate "Connect" %}</h3><p>{% translate "A mentor helps with your CV, your documents and your next step." %}</p></div>
-      <div class="card"><span class="icon">📄</span><h3>{% translate "Get things done" %}</h3><p>{% translate "Step-by-step paperwork guides, checked by our team, with links to official sources." %}</p></div>
-      <div class="card"><span class="icon">💼</span><h3>{% translate "Take part" %}</h3><p>{% translate "Introductions to employers, training and support services." %}</p></div>
-      <div class="card soft"><span class="icon">🎓</span><h3>{% translate "Earn a certificate" %}</h3><p>{% translate "Finish your path and receive a certificate that employers can check online." %}</p></div>
+    <div class="hero-art">
+      {# The official logo, exported with a transparent background from the designer's LOGO.jpeg. #}
+      <img class="logo" src="{% static 'img/herworld-logo-640.webp' %}" alt="" width="640" height="425" fetchpriority="high">
+      <img class="px lg" src="{% static 'img/icons/heart.svg' %}" alt="" style="right:2%;bottom:-2%">
+      <img class="px" src="{% static 'img/icons/sparkle.svg' %}" alt="" style="left:4%;top:6%">
+      <img class="px" src="{% static 'img/icons/sparkle.svg' %}" alt="" style="left:12%;top:0;width:1rem;height:1rem">
     </div>
   </div>
 </section>
 
-<section class="section" style="background:var(--white);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <span class="label">{% translate "Your path" %}</span>
-    <h2>{% translate "Five steps, at your own pace" %}</h2>
-    <ol class="steps row" style="margin-top:1.25rem">
-      <li class="step"><span class="num">1</span><h3>{% translate "Set your goal" %}</h3><p>{% translate "What do you want to achieve?" %}</p></li>
-      <li class="step"><span class="num">2</span><h3>{% translate "Learn" %}</h3><p>{% translate "Short lessons and quizzes." %}</p></li>
-      <li class="step"><span class="num">3</span><h3>{% translate "Practise" %}</h3><p>{% translate "Everyday scenarios and Minecraft." %}</p></li>
-      <li class="step"><span class="num">4</span><h3>{% translate "Meet a mentor" %}</h3><p>{% translate "One-to-one support." %}</p></li>
-      <li class="step"><span class="num">5</span><h3>{% translate "Take the next step" %}</h3><p>{% translate "Work, training or your own business." %}</p></li>
-    </ol>
-  </div>
-</section>
-
-{% if tracks %}
-<section class="section">
-  <div class="wrap">
-    <span class="label">{% translate "Start learning" %}</span>
-    <h2>{% translate "Choose a topic" %}</h2>
-    <p class="muted">{% translate "You can try every lesson without an account. Create one to save your progress." %}</p>
-    <div class="grid three">
-      {% for t in tracks %}
-      <a class="card link-card" href="{{ t.get_absolute_url }}"><span class="icon">{{ t.icon|default:"✨" }}</span><h3>{{ t.title }}</h3><p class="muted">{{ t.summary }}</p></a>
-      {% endfor %}
+<section class="section" style="padding-top:0">
+  <div class="wrap panel-grid">
+    <div class="panel pink">
+      <span class="kicker">{% translate "Your path" %}</span>
+      <h2>{% translate "Five steps, at your own pace" %}</h2>
+      <ol class="verbs">
+        <li><img class="px" src="{% static 'img/icons/learn.svg' %}" alt=""><strong>{% translate "Learn" %}</strong><span>{% translate "5–10 minute lessons on your phone, whenever you have time — even late in the evening." %}</span></li>
+        <li><img class="px" src="{% static 'img/icons/practise.svg' %}" alt=""><strong>{% translate "Practise" %}</strong><span>{% translate "Rehearse real situations — the passport office, a first day at work, the shop — on the website and in Minecraft Education." %}</span></li>
+        <li><img class="px" src="{% static 'img/icons/connect.svg' %}" alt=""><strong>{% translate "Connect" %}</strong><span>{% translate "A mentor helps with your CV, your documents and your next step." %}</span></li>
+        <li><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt=""><strong>{% translate "Get things done" %}</strong><span>{% translate "Step-by-step paperwork guides, checked by our team, with links to official sources." %}</span></li>
+        <li><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt=""><strong>{% translate "Take part" %}</strong><span>{% translate "Introductions to employers, training and support services." %}</span></li>
+      </ol>
     </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="section">
-  <div class="wrap">
-    <div class="card plum">
-      <div class="grid two" style="align-items:center">
-        <div>
-          <h2>{% translate "Your information stays safe" %}</h2>
-          <p>{% translate "We only ask for what we need: a name, and an email or phone number to log in. We never ask for your documents or legal status on this website. You can delete your account at any time." %}</p>
-        </div>
-        <div class="btn-row" style="justify-content:flex-end">
-          <a class="btn" href="{% url 'core:privacy' %}">{% translate "How we use your information" %}</a>
-        </div>
+    <div class="panel wine" style="display:flex;flex-direction:column">
+      <img class="px deco" src="{% static 'img/icons/sparkle.svg' %}" alt="" style="right:2rem;top:2rem;filter:brightness(1.9) saturate(.6)">
+      <span class="icon-tile"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt=""></span>
+      <h2>{% translate "Earn a certificate" %}</h2>
+      <p>{% translate "Finish your path and receive a certificate that employers can check online." %}</p>
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,.25);margin:1.5rem 0;width:100%">
+      <span class="icon-tile"><img class="px" src="{% static 'img/icons/privacy.svg' %}" alt=""></span>
+      <h2>{% translate "Your information stays safe" %}</h2>
+      <p>{% translate "We only ask for what we need: a name, and an email or phone number to log in. We never ask for your documents or legal status on this website. You can delete your account at any time." %}</p>
+      <div class="btn-row" style="margin-top:auto">
+        <a class="btn light" href="{% url 'core:privacy' %}">{% translate "How we use your information" %}</a>
       </div>
     </div>
   </div>
 </section>
+
+{% if tracks %}
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">{% translate "Start learning" %}</span>
+    <h2>{% translate "Choose a topic" %}</h2>
+    <p class="muted">{% translate "You can try every lesson without an account. Create one to save your progress." %}</p>
+    <ol class="topic-list">
+      {% for t in tracks %}
+      <li><a href="{{ t.get_absolute_url }}"><span class="title">{{ t.title }}</span><span class="summary">{{ t.summary }}</span><span class="go">{% translate "Open" %} →</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

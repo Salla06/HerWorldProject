@@ -13,9 +13,11 @@
   <meta property="og:description" content="{% translate "Learning and support for women rebuilding their lives in Armenia." %}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
-  <meta name="theme-color" content="#45304F">
-  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
-  <link rel="preload" href="{% static 'fonts/noto-sans-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'img/herworld-logo-640.png' %}">
+  <meta name="theme-color" content="#750A38">
+  <link rel="icon" href="{% static 'img/favicon-48.png' %}" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/jost-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   {# hx-boost loads pages with HTMX, which by default ignores 4xx/5xx answers. Every response here is a  #}
   {# full page (lockout 429, not-found 404, error 500), so show them instead of silently doing nothing. #}
@@ -29,7 +31,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="{% url 'core:home' %}">
-        <img src="{% static 'img/logo.svg' %}" alt="" width="38" height="38"><span>HER<b>world</b></span>
+        <img src="{% static 'img/herworld-logo-240.webp' %}" alt="HERworld" width="240" height="160">
       </a>
       {% url 'learning:tracks' as u_learn %}{% url 'guides:list' as u_guides %}{% url 'core:community' as u_comm %}{% url 'core:vacancies' as u_jobs %}{% url 'core:about' as u_about %}
       <nav class="nav" aria-label="{% translate 'Main menu' %}">
@@ -50,20 +52,20 @@
         </span>
       </nav>
       <details class="menu-toggle">
-        <summary>☰ {% translate "Menu" %}</summary>
+        <summary><span class="bars" aria-hidden="true"></span>{% translate "Menu" %}</summary>
         <div class="mobile-nav">
           {% if user.is_authenticated %}
-            <a href="{% url 'learning:path' %}">🧭 {% translate "My path" %}</a>
+            <a href="{% url 'learning:path' %}"><img class="px" src="{% static 'img/icons/path.svg' %}" alt=""> {% translate "My path" %}</a>
           {% endif %}
-          <a href="{{ u_learn }}">📚 {% translate "Learn" %}</a>
-          <a href="{{ u_guides }}">📄 {% translate "Paperwork guides" %}</a>
-          <a href="{{ u_comm }}">🤝 {% translate "Help near you" %}</a>
-          <a href="{{ u_jobs }}">💼 {% translate "Jobs" %}</a>
-          <a href="{{ u_about }}">🌸 {% translate "About" %}</a>
+          <a href="{{ u_learn }}"><img class="px" src="{% static 'img/icons/learn.svg' %}" alt=""> {% translate "Learn" %}</a>
+          <a href="{{ u_guides }}"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt=""> {% translate "Paperwork guides" %}</a>
+          <a href="{{ u_comm }}"><img class="px" src="{% static 'img/icons/connect.svg' %}" alt=""> {% translate "Help near you" %}</a>
+          <a href="{{ u_jobs }}"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt=""> {% translate "Jobs" %}</a>
+          <a href="{{ u_about }}"><img class="px" src="{% static 'img/icons/heart.svg' %}" alt=""> {% translate "About" %}</a>
           {% if user.is_authenticated %}
-            <a href="{% url 'accounts:account' %}">👤 {% translate "My account" %}</a>
+            <a href="{% url 'accounts:account' %}"><img class="px" src="{% static 'img/icons/user.svg' %}" alt=""> {% translate "My account" %}</a>
           {% else %}
-            <a href="{% url 'accounts:login' %}">🔑 {% translate "Log in" %}</a>
+            <a href="{% url 'accounts:login' %}"><img class="px" src="{% static 'img/icons/key.svg' %}" alt=""> {% translate "Log in" %}</a>
             <a class="btn primary" href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a>
           {% endif %}
           <span class="lang" role="group" aria-label="{% translate 'Language' %}">
@@ -86,6 +88,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
+          <span class="footer-brand"><img src="{% static 'img/herworld-logo-240.webp' %}" alt="HERworld" width="240" height="160" loading="lazy"></span>
           <p><strong>HERworld</strong> — {% translate "a free learning and support space for displaced, refugee and migrant women in Armenia." %}</p>
           <p class="small">{% translate "Questions? Write to us through the feedback page or on Instagram." %}</p>
         </div>
@@ -107,7 +110,7 @@
           </ul>
         </div>
       </div>
-      <p class="partners">{% translate "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort." %}</p>
+      <p class="partners"><strong>Women@Dior × UNESCO</strong><span>{% translate "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort." %}</span></p>
     </div>
   </footer>
 </body>
