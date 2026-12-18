@@ -208,6 +208,7 @@ UNFOLD = {
                     {"title": _("Invite codes"), "icon": "key", "link": reverse_lazy("admin:accounts_invitecode_changelist")},
                     {"title": _("Referrals"), "icon": "handshake", "link": reverse_lazy("admin:mentoring_referral_changelist")},
                     {"title": _("Mentor requests"), "icon": "support_agent", "link": reverse_lazy("admin:mentoring_mentorrequest_changelist")},
+                    {"title": _("Survey answers"), "icon": "forum", "link": reverse_lazy("admin:surveys_surveyresponse_changelist")},
                 ],
             },
             {

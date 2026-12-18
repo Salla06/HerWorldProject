@@ -82,6 +82,10 @@ class SurveyAnswer(models.Model):
     question = models.ForeignKey(SurveyQuestion, on_delete=models.CASCADE, related_name="answers")
     value = models.TextField(blank=True)
 
+    def __str__(self):
+        # Shown by the admin above each answer row: the question's short code, not the answer.
+        return self.question.code
+
     def numeric(self):
         if self.question.kind == SurveyQuestion.Kind.SCALE:
             try:

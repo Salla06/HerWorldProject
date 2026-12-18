@@ -23,12 +23,12 @@ the terminal. See `.env.example` for production variables.
 
 ## Tests
 ```bash
-python manage.py test                 # 24 tests
+python manage.py test                 # 31 tests
 python manage.py check
 python manage.py makemigrations --check --dry-run
 ```
 Tests live in `core/tests.py` (participant journey, dashboard, export) and `accounts/tests.py`
-(admin permissions, login lockout).
+(admin permissions, login lockout) and `surveys/tests.py` (survey answers for the team).
 
 ## Translations
 1. Wrap new text in `{% translate %}` / `gettext`.

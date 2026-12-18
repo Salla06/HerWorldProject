@@ -33,8 +33,8 @@ Open **http://localhost:8000** — the site. Open **http://localhost:8000/admin/
 > certificate shows an error, follow https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows.
 > Everything else works without it.
 
-Run the automatic checks any time with `python manage.py test` (24 tests: the main participant journey,
-admin permissions, login lockout and the pilot export).
+Run the automatic checks any time with `python manage.py test` (31 tests: the main participant journey,
+admin permissions, login lockout, survey answers and the pilot exports).
 
 ---
 
@@ -86,6 +86,9 @@ they depend on attending). Learners also need to be **approved**.
    in the admin → *Password* → set a temporary one and tell her in person.
 4. **Surveys** — the starting questionnaire appears at step 1. At the end of the pilot, tick
    *show on learners' page* for the end-of-programme and satisfaction surveys.
+   Read the answers under *Survey answers* (open one response to see every answer, including
+   free text). To export: filter by survey, tick the responses (or "select all"), then choose
+   *Export answers of selected responses (anonymous CSV)*.
 5. **Referrals** — log each introduction under *Referrals*; update the *outcome* later
    (a referral is not a job — the dashboard counts them separately).
 6. **Dashboard** — `/team/dashboard/` shows the pilot targets (30 participants, 90% completion,
