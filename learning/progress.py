@@ -5,8 +5,12 @@ from .models import Activity, Attempt, Track
 
 
 def record_completion(user, activity, score=0, total=0):
-    """Mark an activity as done for a learner, keeping their best score."""
-    if not user.is_authenticated:
+    """Mark an activity as done for a learner, keeping their best score.
+
+    Only accepted pilot participants (and team accounts) have progress saved; for anyone else
+    this returns None and the page tells her the result was practice only.
+    """
+    if not user.is_authenticated or not user.is_participant:
         return None
     attempt, created = Attempt.objects.get_or_create(user=user, activity=activity)
     if created or score >= attempt.score or not attempt.completed_at:
@@ -39,7 +43,7 @@ def certificate_progress(user):
 
 def is_certificate_ready(user):
     done, needed = certificate_progress(user)
-    return user.is_authenticated and needed > 0 and done >= needed
+    return user.is_authenticated and user.is_participant and needed > 0 and done >= needed
 
 
 def tracks_with_progress(user, step=None):

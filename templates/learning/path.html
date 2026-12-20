@@ -8,6 +8,19 @@
       <span class="kicker">{% translate "My path" %}</span>
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
       {% if user.goal %}<p class="muted" style="margin:0">{% translate "Your goal" %}: <strong style="color:var(--ink)">{{ user.get_goal_display }}</strong></p>{% endif %}
+      {% if user.application_status == "pending" and not user.is_team %}
+      <div class="notice info application-status" role="status">
+        <strong>{% translate "Your application is with the team" %}</strong><br>
+        {% translate "We will email you when the team has decided whether there is a place for you in the pilot group. Meanwhile you can try the lessons and scenes for practice; your answers are not saved yet." %}
+      </div>
+      {% elif user.application_status == "waitlisted" and not user.is_team %}
+      <div class="notice info application-status" role="status">
+        <strong>{% translate "You are on the waiting list" %}</strong><br>
+        {% translate "The pilot group is full right now. HERworld will open to every woman after the pilot, and we will email you. You can keep practising the lessons and scenes; your answers are not saved yet." %}
+      </div>
+      {% elif user.application_status == "accepted" and not user.is_team %}
+      <p style="margin:.5rem 0 0"><span class="badge done">✓ {% translate "Participation confirmed" %}</span></p>
+      {% endif %}
       {% if resume %}
       <div class="continue">
         <div>

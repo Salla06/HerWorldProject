@@ -13,13 +13,20 @@
   old phone accounts), `phone` (unique, optional, normalised to `+374…`; no longer collected, kept so
   no data is lost), `display_name`
   (preferred name), `preferred_language`, `role` (learner / mentor / facilitator / admin),
-  `goal`, `cohort`, `email_verified_at` (empty until the emailed code is entered; such accounts cannot
+  `goal` (citizenship / work / everyday since 20 Dec 2026; older values kept as stored), `cohort`,
+  `application_status` (pending / accepted / waitlisted, default pending), `application_decided_at`,
+  `application_decided_by` → User (set to null if that team account is deleted), `email_verified_at` (empty until the emailed code is entered; such accounts cannot
   log in), `consent_at`, `public_id` (UUID used in exports),
   plus Django's password hash, `username` (generated, never shown), `is_staff`, `is_superuser`,
   `last_login`, `date_joined`.
 - `is_approved` and `approved_at` were removed in migration `accounts.0002_email_verification`
   (no more approval by the team). That migration first sets `email_verified_at = date_joined` on every
   existing account, so nobody created before the change is locked out.
+
+- Migration `accounts.0003_pilot_application` adds the application fields and marks every account that
+  already existed as accepted, so nobody loses access to saved progress.
+
+**PilotApplication**: a proxy of User (no table) used only for the admin list of applications.
 
 **EmailVerification**: one row per person waiting to confirm her email. `user` (one-to-one, deleted
 with the user), `code_hash` (HMAC-SHA256 of the 6-digit code, never the code), `sent_at`, `attempts`.

@@ -5,7 +5,8 @@ from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
-from .models import EmailVerification, InviteCode, User
+from .models import EmailVerification, InviteCode, PilotApplication, User
+from .notifications import send_application_result
 
 
 class EmailConfirmedFilter(admin.SimpleListFilter):
@@ -29,17 +30,21 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm
 
-    list_display = ("display_name", "contact_display", "role", "email_confirmed", "cohort", "goal",
-                    "preferred_language", "date_joined")
-    list_filter = (EmailConfirmedFilter, "role", "cohort", "goal", "preferred_language")
+    list_display = ("display_name", "contact_display", "role", "email_confirmed", "application_status",
+                    "cohort", "goal", "preferred_language", "date_joined")
+    list_filter = (EmailConfirmedFilter, "application_status", "role", "cohort", "goal", "preferred_language")
     search_fields = ("display_name", "email", "phone", "cohort")
     ordering = ("-date_joined",)
     actions = ["mark_email_confirmed"]
-    readonly_fields = ("public_id", "date_joined", "last_login", "consent_at", "email_verified_at")
+    # The application status changes only through the actions in Pilot applications, which also
+    # email her the result; editing the field here would change it silently.
+    readonly_fields = ("public_id", "date_joined", "last_login", "consent_at", "email_verified_at",
+                       "application_status", "application_decided_at", "application_decided_by")
 
     fieldsets = (
         (_("Person"), {"fields": ("display_name", "email", "phone", "preferred_language", "goal")}),
-        (_("Programme"), {"fields": ("role", "email_verified_at", "cohort", "consent_at")}),
+        (_("Programme"), {"fields": ("role", "email_verified_at", "application_status", "application_decided_at",
+                                     "application_decided_by", "cohort", "consent_at")}),
         (_("Password"), {
             "fields": ("password",),
             "description": _("Participants can reset a forgotten password themselves from the login "
@@ -133,3 +138,87 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
 class InviteCodeAdmin(ModelAdmin):
     list_display = ("code", "cohort", "uses_left", "expires_on", "note", "created_at")
     search_fields = ("code", "cohort")
+
+
+class DecisionFilter(admin.SimpleListFilter):
+    """Opens on the applications still waiting, which is what the team needs most days."""
+    title = _("decision")
+    parameter_name = "decision"
+
+    def lookups(self, request, model_admin):
+        return [(v, label) for v, label in User.Application.choices] + [("all", _("All"))]
+
+    def choices(self, changelist):
+        value = self.value() or User.Application.PENDING
+        for lookup, title in self.lookup_choices:
+            yield {
+                "selected": value == lookup,
+                "query_string": changelist.get_query_string({self.parameter_name: lookup}),
+                "display": title,
+            }
+
+    def queryset(self, request, queryset):
+        value = self.value() or User.Application.PENDING
+        return queryset if value == "all" else queryset.filter(application_status=value)
+
+
+@admin.register(PilotApplication)
+class PilotApplicationAdmin(ModelAdmin):
+    """The team's list of people who applied to join the pilot, with the two decisions.
+
+    Only learners who confirmed their email are listed: an unconfirmed address may not be hers,
+    and the result email would go to a stranger. Nothing here can be edited by hand; the actions
+    record who decided and when, and email her the result in her language.
+    """
+
+    list_display = ("display_name", "email", "goal", "preferred_language", "date_joined",
+                    "application_status", "application_decided_at")
+    list_filter = (DecisionFilter, "goal", "preferred_language")
+    search_fields = ("display_name", "email")
+    ordering = ("date_joined",)  # first come, first seen
+    actions = ["accept", "waitlist"]
+    fields = ("display_name", "email", "goal", "preferred_language", "date_joined",
+              "application_status", "application_decided_at", "application_decided_by")
+    readonly_fields = fields
+
+    def get_queryset(self, request):
+        return (super().get_queryset(request)
+                .filter(role=User.Role.LEARNER, is_staff=False, email_verified_at__isnull=False)
+                .select_related("application_decided_by"))
+
+    def has_add_permission(self, request):
+        return False  # people apply through the sign-up page
+
+    def has_delete_permission(self, request, obj=None):
+        return False  # deleting an account is done from Participants, by a superuser
+
+    def _decide(self, request, queryset, status, done_message):
+        sent = failed = 0
+        now = timezone.now()
+        for user in queryset:
+            user.application_status = status
+            user.application_decided_at = now
+            user.application_decided_by = request.user
+            user.save(update_fields=["application_status", "application_decided_at", "application_decided_by"])
+            if send_application_result(user):
+                sent += 1
+            else:
+                failed += 1
+        self.message_user(request, done_message % {"n": sent + failed}, messages.SUCCESS)
+        if failed:
+            self.message_user(
+                request,
+                _("%(n)d email(s) could not be sent. Check the email settings, then run the same "
+                  "action again on these people to resend.") % {"n": failed},
+                messages.WARNING,
+            )
+
+    @admin.action(description=_("Accept into the pilot and email her"), permissions=["change"])
+    def accept(self, request, queryset):
+        self._decide(request, queryset, User.Application.ACCEPTED,
+                     _("%(n)d application(s) accepted."))
+
+    @admin.action(description=_("Put on the waiting list and email her"), permissions=["change"])
+    def waitlist(self, request, queryset):
+        self._decide(request, queryset, User.Application.WAITLISTED,
+                     _("%(n)d application(s) put on the waiting list."))

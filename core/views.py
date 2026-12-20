@@ -123,9 +123,11 @@ def _survey_means(kind):
 
 def pilot_metrics():
     learners = User.objects.filter(role=User.Role.LEARNER)
-    # Since email-only sign-up there is no team approval: a learner counts as enrolled once
-    # she has confirmed her email.
-    verified = learners.filter(email_verified_at__isnull=False)
+    # A learner counts as enrolled once the team has accepted her pilot application (which is
+    # only possible after she confirmed her email). Pending and waitlisted applicants are not
+    # part of the pilot group, so they are left out of the completion rate.
+    applicants = learners.filter(email_verified_at__isnull=False)
+    verified = applicants.filter(application_status=User.Application.ACCEPTED)
     n_verified = verified.count()
     completed = sum(1 for u in verified if is_certificate_ready(u))
     started = learners.filter(attempts__completed_at__isnull=False).distinct().count()
@@ -149,6 +151,8 @@ def pilot_metrics():
         "n_learners": learners.count(),
         "n_verified": n_verified,
         "n_unverified": learners.filter(email_verified_at__isnull=True).count(),
+        "n_pending": applicants.filter(application_status=User.Application.PENDING).count(),
+        "n_waitlisted": applicants.filter(application_status=User.Application.WAITLISTED).count(),
         "n_started": started,
         "n_completed": completed,
         "completion_pct": _pct(completed, n_verified),

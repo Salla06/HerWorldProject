@@ -147,7 +147,7 @@ def verify_email(request):
             request.session.pop(PENDING_USER_KEY, None)
             next_url = request.session.pop(PENDING_NEXT_KEY, None)
             login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
-            messages.success(request, _("Your email is confirmed. Welcome to HERworld!"))
+            messages.success(request, _("Your email is confirmed. Your application is now with the HERworld team."))
             lang = user.preferred_language
             # Back to the lesson or quiz she tried to open before joining, if any (checked when stored).
             target = next_url or _localized("learning:path", lang)

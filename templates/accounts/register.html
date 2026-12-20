@@ -3,9 +3,14 @@
 {% block content %}
 <section class="section">
   <div class="wrap narrow">
-    <span class="kicker">{% translate "Free account" %}</span>
+    <span class="kicker">{% translate "Pilot application" %}</span>
     <h1>{% translate "Join HERworld" %}</h1>
     <p class="muted">{% translate "It takes 2 minutes. You only need an email address." %}</p>
+    <div class="notice info">
+      <strong>{% translate "HERworld is in its pilot phase" %}</strong><br>
+      {% translate "Right now we are working with a first small group of women. Creating your account sends the team your application to join this group, and we will email you our answer." %}
+      {% translate "If there is no place for you in this pilot, you will be on the waiting list: HERworld will open to every woman after the pilot. While you wait, you can try the lessons and scenes for practice." %}
+    </div>
     {% if next %}<div class="notice info">{% translate "This page is for members. Create your free account and we will take you straight back to it." %}</div>{% endif %}
     <form method="post" class="form form-card" novalidate>{% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
@@ -23,7 +28,7 @@
       </div>
       {% include "includes/field.html" with field=form.is_adult %}
       {% include "includes/field.html" with field=form.consent %}
-      <button class="btn primary" type="submit">{% translate "Create my account" %}</button>
+      <button class="btn primary" type="submit">{% translate "Send my application" %}</button>
       <p class="small">{% translate "Already have an account?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Log in" %}</a></p>
     </form>
   </div>

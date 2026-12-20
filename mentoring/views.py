@@ -19,6 +19,9 @@ class MentorRequestForm(forms.ModelForm):
 
 @login_required
 def request_mentor(request):
+    if not request.user.is_participant:
+        # Mentors are matched with women in the pilot group only (owner's decision, 20 Dec 2026).
+        return render(request, "mentoring/request.html", {"not_in_pilot": True})
     open_request = MentorRequest.objects.filter(
         user=request.user, status__in=[MentorRequest.Status.NEW, MentorRequest.Status.MATCHED]
     ).first()

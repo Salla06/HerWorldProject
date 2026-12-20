@@ -1,0 +1,10 @@
+{% load i18n %}{% blocktranslate with name=user.display_name %}Hello {{ name }},{% endblocktranslate %}
+
+{% translate "Good news: the HERworld team has accepted you into the pilot group." %}
+
+{% translate "From now on, your lessons, quizzes and scenes are saved in your account. When you finish them, you can get your certificate and ask to speak with a mentor." %}
+
+{% translate "Log in here:" %}
+{{ login_url }}
+
+HERworld

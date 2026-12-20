@@ -489,6 +489,63 @@ UI = {
         "Мы просим только имя и адрес электронной почты. Мы никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить аккаунт в любой момент.",
         "Մենք խնդրում ենք միայն անուն և էլ. հասցե։ Մենք երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ Կարող եք ջնջել ձեր հաշիվը ցանկացած պահի։"),
     "Ready for a new start?": ("Готовы к новому началу?", "Պատրա՞ստ եք նոր սկզբի"),
+    # --- Pilot applications (step 1 of the project lead's features, 20 Dec 2026) -----------------
+    # Goal labels in Armenian are the project lead's own wording (HERworld_EN_HY.json).
+    "Preparing for the citizenship test": ("Подготовка к экзамену на гражданство", "Քաղաքացիության թեստի նախապատրաստում"),
+    "Job interviews": ("Собеседования при приёме на работу", "Աշխատանքի հարցազրույցներ"),
+    "Everyday conversations": ("Повседневные разговоры", "Առօրյա զրույցներ"),
+    "Pilot application": ("Заявка на участие в пилотной программе", "Դիմում փորձնական ծրագրին"),
+    "HERworld is in its pilot phase": ("HERworld сейчас работает в пилотном режиме", "HERworld-ը փորձնական փուլում է"),
+    "Right now we are working with a first small group of women. Creating your account sends the team your application to join this group, and we will email you our answer.": (
+        "Сейчас мы работаем с первой небольшой группой женщин. Создавая аккаунт, вы отправляете команде заявку на участие в этой группе. Мы ответим вам по электронной почте.",
+        "Այժմ մենք աշխատում ենք կանանց առաջին փոքր խմբի հետ։ Հաշիվ ստեղծելով՝ դուք թիմին դիմում եք ուղարկում այս խմբին միանալու համար։ Պատասխանը կուղարկենք էլ. փոստով։"),
+    "If there is no place for you in this pilot, you will be on the waiting list: HERworld will open to every woman after the pilot. While you wait, you can try the lessons and scenes for practice.": (
+        "Если в этой пилотной группе для вас не найдётся места, вы попадёте в лист ожидания: после пилота HERworld откроется для всех женщин. Пока вы ждёте, можно пробовать уроки и сценки для практики.",
+        "Եթե այս փորձնական խմբում ձեզ համար տեղ չլինի, դուք կլինեք սպասման ցուցակում. փորձնական փուլից հետո HERworld-ը բաց կլինի բոլոր կանանց համար։ Սպասելու ընթացքում կարող եք փորձել դասերն ու տեսարանները՝ վարժվելու համար։"),
+    "Send my application": ("Отправить заявку", "Ուղարկել դիմումը"),
+    "Your email is confirmed. Your application is now with the HERworld team.": (
+        "Ваш адрес подтверждён. Ваша заявка передана команде HERworld.",
+        "Ձեր էլ. հասցեն հաստատված է։ Ձեր դիմումն այժմ HERworld-ի թիմի մոտ է։"),
+    "Your application is with the team": ("Ваша заявка у команды", "Ձեր դիմումը թիմի մոտ է"),
+    "We will email you when the team has decided whether there is a place for you in the pilot group. Meanwhile you can try the lessons and scenes for practice; your answers are not saved yet.": (
+        "Мы напишем вам, когда команда решит, есть ли для вас место в пилотной группе. А пока можно пробовать уроки и сценки для практики; ваши ответы пока не сохраняются.",
+        "Կգրենք ձեզ էլ. փոստով, երբ թիմը որոշի՝ արդյոք փորձնական խմբում ձեզ համար տեղ կա։ Մինչ այդ կարող եք փորձել դասերն ու տեսարանները՝ վարժվելու համար. ձեր պատասխանները դեռ չեն պահպանվում։"),
+    "You are on the waiting list": ("Вы в листе ожидания", "Դուք սպասման ցուցակում եք"),
+    "The pilot group is full right now. HERworld will open to every woman after the pilot, and we will email you. You can keep practising the lessons and scenes; your answers are not saved yet.": (
+        "Сейчас пилотная группа заполнена. После пилота HERworld откроется для всех женщин, и мы вам напишем. Вы можете продолжать практиковаться в уроках и сценках; ваши ответы пока не сохраняются.",
+        "Փորձնական խումբն այժմ համալրված է։ Փորձնական փուլից հետո HERworld-ը բաց կլինի բոլոր կանանց համար, և մենք ձեզ կգրենք։ Կարող եք շարունակել վարժվել դասերով ու տեսարաններով. ձեր պատասխանները դեռ չեն պահպանվում։"),
+    "Participation confirmed": ("Участие подтверждено", "Մասնակցությունը հաստատված է"),
+    "Practice complete. This result is not saved in your account until the team accepts you into the pilot.": (
+        "Практика завершена. Этот результат не сохранится в вашем аккаунте, пока команда не примет вас в пилотную группу.",
+        "Փորձնական վարժանքն ավարտված է։ Այս արդյունքը չի պահպանվի ձեր հաշվում, քանի դեռ թիմը ձեզ չի ընդունել փորձնական խումբ։"),
+    "Well done! This was practice, so it is not saved in your account.": (
+        "Отлично! Это была практика, поэтому результат не сохранён в вашем аккаунте.",
+        "Հիանալի է։ Սա վարժանք էր, ուստի այն չի պահպանվել ձեր հաշվում։"),
+    "Minecraft sessions are for women in the pilot group.": (
+        "Занятия в Minecraft проводятся для женщин из пилотной группы.",
+        "Minecraft-ի հանդիպումները փորձնական խմբի կանանց համար են։"),
+    "Mentors work with the women in the pilot group. When the team accepts your application, you can ask for a mentor here.": (
+        "Наставницы работают с женщинами из пилотной группы. Когда команда примет вашу заявку, здесь можно будет попросить наставницу.",
+        "Մենթորներն աշխատում են փորձնական խմբի կանանց հետ։ Երբ թիմն ընդունի ձեր դիմումը, այստեղ կկարողանաք մենթոր խնդրել։"),
+    # Result emails
+    "You are in the HERworld pilot": ("Вы в пилотной группе HERworld", "Դուք HERworld-ի փորձնական խմբում եք"),
+    "Good news: the HERworld team has accepted you into the pilot group.": (
+        "Хорошая новость: команда HERworld приняла вас в пилотную группу.",
+        "Ուրախ լուր. HERworld-ի թիմը ձեզ ընդունել է փորձնական խումբ։"),
+    "From now on, your lessons, quizzes and scenes are saved in your account. When you finish them, you can get your certificate and ask to speak with a mentor.": (
+        "Теперь ваши уроки, викторины и сценки сохраняются в аккаунте. Когда вы их закончите, сможете получить сертификат и попросить о встрече с наставницей.",
+        "Այսուհետ ձեր դասերը, թեստերը և տեսարանները պահպանվում են ձեր հաշվում։ Դրանք ավարտելուց հետո կարող եք ստանալ ձեր հավաստագիրը և խնդրել զրուցել մենթորի հետ։"),
+    "Log in here:": ("Войти можно здесь:", "Մուտք գործեք այստեղ՝"),
+    "You are on the HERworld waiting list": ("Вы в листе ожидания HERworld", "Դուք HERworld-ի սպասման ցուցակում եք"),
+    "Thank you for applying to HERworld. Our pilot group is full right now, so you are on the waiting list.": (
+        "Спасибо за заявку в HERworld. Сейчас наша пилотная группа заполнена, поэтому вы в листе ожидания.",
+        "Շնորհակալություն HERworld-ին դիմելու համար։ Մեր փորձնական խումբն այժմ համալրված է, ուստի դուք սպասման ցուցակում եք։"),
+    "After the pilot, HERworld will open to every woman, and we will email you when it does.": (
+        "После пилота HERworld откроется для всех женщин, и мы сообщим вам об этом по электронной почте.",
+        "Փորձնական փուլից հետո HERworld-ը բաց կլինի բոլոր կանանց համար, և մենք ձեզ կտեղեկացնենք էլ. փոստով։"),
+    "While you wait, you can still log in and practise the lessons and scenes. Your answers are not saved until you join a group.": (
+        "Пока вы ждёте, можно входить на сайт и практиковаться в уроках и сценках. Ответы сохраняются, только когда вы присоединитесь к группе.",
+        "Սպասելու ընթացքում կարող եք մուտք գործել և վարժվել դասերով ու տեսարաններով։ Ձեր պատասխանները կպահպանվեն, երբ միանաք խմբին։"),
 }
 
 PLURALS = {
