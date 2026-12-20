@@ -8,6 +8,13 @@ directions were rejected: v2 was too pale and generic, "Night and linen" did not
 identity and had too little pink). Mockups: `/mnt/project-files/design/v3-alternatives/` in the
 project files.
 
+## Design skills for Claude Code
+
+`.claude/skills/` holds two third-party skills (`ui-ux-pro-max`, `design-system`, MIT) that give
+Claude Code general UX, accessibility and token guidance. This file wins over them: their
+palettes, font pairings, style presets and Tailwind/React advice do not apply to HERworld. See
+`.claude/skills/README.md`.
+
 ## Principles
 - **The identity colours, used with confidence.** Wine, raspberry and blush from the logo and the
   team's Instagram are real colour fields (hero, featured blocks, key sections), not small accents.

@@ -46,6 +46,7 @@ admin permissions, login lockout, survey answers and the pilot exports).
 | Page text that is not in the admin (home, about, privacy…) | `templates/core/*.html` |
 | Its Russian / Armenian translation | `scripts/ui_translations.py` then run `python scripts/apply_translations.py` |
 | Colours, fonts, spacing, mobile layout | `static/css/style.css` (colours at the top: petal, wine, raspberry, blush, ink); rules in `docs/DESIGN.md` |
+| Design guidance used by Claude Code (not part of the site) | `.claude/skills/` (see its `README.md`; `docs/DESIGN.md` comes first) |
 | The header, menu and footer (one place for all pages) | `templates/base.html` |
 | Login / registration rules | `accounts/forms.py`, `accounts/views.py` |
 | Pilot dashboard numbers | `core/views.py` → `pilot_metrics()` |
