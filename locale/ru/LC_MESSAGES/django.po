@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 03:44+0400\n"
+"POT-Creation-Date: 2026-12-21 03:55+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: accounts/admin.py:16
-#| msgid "Your goal"
 msgid "goal"
 msgstr ""
 
@@ -47,7 +46,7 @@ msgstr ""
 msgid "Programme"
 msgstr ""
 
-#: accounts/admin.py:74 accounts/forms.py:105
+#: accounts/admin.py:74 accounts/forms.py:119
 msgid "Password"
 msgstr "Пароль"
 
@@ -120,65 +119,62 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: accounts/forms.py:15
-#| msgid "What would you like help with first?"
+#: accounts/forms.py:17
 msgid "What would you like help with?"
 msgstr "С чем вам нужна помощь?"
 
-#: accounts/forms.py:16
-#| msgid "Choose an answer first."
+#: accounts/forms.py:18
 msgid "Choose one or more."
 msgstr "Выберите один или несколько вариантов."
 
-#: accounts/forms.py:17
+#: accounts/forms.py:19
 msgid "Please choose at least one."
 msgstr "Выберите хотя бы один вариант."
 
-#: accounts/forms.py:34
+#: accounts/forms.py:36
 msgid "What should we call you?"
 msgstr "Как к вам обращаться?"
 
-#: accounts/forms.py:35
+#: accounts/forms.py:37
 msgid "Your first name or a nickname is enough."
 msgstr "Достаточно имени или прозвища."
 
-#: accounts/forms.py:39 accounts/forms.py:101
+#: accounts/forms.py:41 accounts/forms.py:115
 msgid "Email address"
 msgstr "Электронная почта"
 
-#: accounts/forms.py:40
+#: accounts/forms.py:42
 msgid "We will send you a code to confirm it. You will use it to log in."
 msgstr ""
 "Мы отправим на неё код для подтверждения. По ней вы будете входить на сайт."
 
-#: accounts/forms.py:44
+#: accounts/forms.py:46
 msgid "Create a password"
 msgstr "Придумайте пароль"
 
-#: accounts/forms.py:45
+#: accounts/forms.py:47
 msgid "At least 8 characters. Write it down somewhere safe."
 msgstr "Не меньше 8 символов. Запишите его в надёжном месте."
 
-#: accounts/forms.py:49
-#| msgid "Forgot your password?"
+#: accounts/forms.py:51
 msgid "Confirm your password"
 msgstr "Повторите пароль"
 
-#: accounts/forms.py:50
+#: accounts/forms.py:52
 msgid ""
 "Type the same password again, so we are sure there is no typing mistake."
 msgstr ""
 "Введите тот же пароль ещё раз, чтобы убедиться, что в нём нет опечатки."
 
-#: accounts/forms.py:53 templates/base.html:58 templates/base.html:85
+#: accounts/forms.py:55 templates/base.html:58 templates/base.html:85
 msgid "Language"
 msgstr "Язык"
 
-#: accounts/forms.py:56
+#: accounts/forms.py:58
 msgid "Invite code (if a facilitator gave you one)"
 msgstr "Код приглашения (если его дала ведущая)"
 
-#: accounts/forms.py:57
+#: accounts/forms.py:59
 msgid ""
 "Optional. Some partner organisations run HERworld with a group of women and "
 "give them a code. The code puts you in your group, so your facilitator can "
@@ -189,47 +185,61 @@ msgstr ""
 "следить за вашим прогрессом. Нет кода? Оставьте поле пустым: подать заявку "
 "можно и без него."
 
-#: accounts/forms.py:61
+#: accounts/forms.py:63
 msgid "I am 18 years old or older."
 msgstr "Мне 18 лет или больше."
 
-#: accounts/forms.py:63
+#: accounts/forms.py:65
 msgid "I have read how HERworld uses my information and I agree."
-msgstr "Я прочитала, как HERworld использует мои данные, и согласна."
+msgstr ""
 
-#: accounts/forms.py:70
+#: accounts/forms.py:75
+msgid "I agree"
+msgstr "согласна"
+
+#: accounts/forms.py:75 templates/learning/quiz.html:32
+msgid "opens in a new tab"
+msgstr "откроется в новой вкладке"
+
+#: accounts/forms.py:78
+#, python-brace-format
+#| msgid "I have read how HERworld uses my information and I agree."
+msgid "I have read how HERworld uses my information and {agree}."
+msgstr "Я прочитала, как HERworld использует мои данные, и {agree}."
+
+#: accounts/forms.py:84
 msgid ""
 "An account already exists with this email. Try logging in, or reset your "
 "password."
 msgstr ""
 "Аккаунт с этой почтой уже есть. Попробуйте войти или восстановите пароль."
 
-#: accounts/forms.py:80
+#: accounts/forms.py:94
 msgid "This invite code is not valid. Check it, or leave it empty."
 msgstr ""
 "Этот код приглашения недействителен. Проверьте его или оставьте поле пустым."
 
-#: accounts/forms.py:93
+#: accounts/forms.py:107
 msgid "The two passwords are not the same. Please type them again."
 msgstr "Пароли не совпадают. Введите их ещё раз."
 
-#: accounts/forms.py:121
+#: accounts/forms.py:135
 msgid "We could not find this email and password together. Please try again."
 msgstr "Мы не нашли такую почту с этим паролем. Попробуйте ещё раз."
 
-#: accounts/forms.py:128
+#: accounts/forms.py:142
 msgid "Your 6-digit code"
 msgstr "Ваш код из 6 цифр"
 
-#: accounts/forms.py:138
+#: accounts/forms.py:152
 msgid "The code has 6 digits. Please check it and try again."
 msgstr "В коде 6 цифр. Проверьте его и попробуйте ещё раз."
 
-#: accounts/forms.py:152
+#: accounts/forms.py:166
 msgid "Type your password to confirm"
 msgstr "Введите пароль для подтверждения"
 
-#: accounts/forms.py:161
+#: accounts/forms.py:175
 msgid "This password is not correct."
 msgstr "Пароль неверный."
 
@@ -1636,7 +1646,7 @@ msgstr ""
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:12
 #: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:33 templates/base.html:55
+#: templates/accounts/register.html:55 templates/base.html:55
 #: templates/base.html:82 templates/learning/quiz.html:24
 #: templates/learning/scenes.html:24
 msgid "Log in"
@@ -1731,23 +1741,23 @@ msgstr "Если вы этого не запрашивали, просто пр�
 msgid "HERworld: choose a new password"
 msgstr "HERworld: выберите новый пароль"
 
-#: templates/accounts/register.html:2 templates/accounts/register.html:7
+#: templates/accounts/register.html:2 templates/accounts/register.html:29
 msgid "Join HERworld"
 msgstr "Присоединяйтесь к HERworld"
 
-#: templates/accounts/register.html:6
+#: templates/accounts/register.html:28
 msgid "Pilot application"
 msgstr "Заявка на участие в пилотной программе"
 
-#: templates/accounts/register.html:8
+#: templates/accounts/register.html:30
 msgid "It takes 2 minutes. You only need an email address."
 msgstr "Это займёт 2 минуты. Нужна только электронная почта."
 
-#: templates/accounts/register.html:10
+#: templates/accounts/register.html:32
 msgid "HERworld is in its pilot phase"
 msgstr "HERworld сейчас работает в пилотном режиме"
 
-#: templates/accounts/register.html:11
+#: templates/accounts/register.html:33
 msgid ""
 "Right now we are working with a first small group of women. Creating your "
 "account sends the team your application to join this group, and we will "
@@ -1757,7 +1767,7 @@ msgstr ""
 "отправляете команде заявку на участие в этой группе. Мы ответим вам по "
 "электронной почте."
 
-#: templates/accounts/register.html:12
+#: templates/accounts/register.html:34
 msgid ""
 "If there is no place for you in this pilot, you will be on the waiting list:"
 " HERworld will open to every woman after the pilot. While you wait, you can "
@@ -1767,7 +1777,7 @@ msgstr ""
 "ожидания: после пилота HERworld откроется для всех женщин. Пока вы ждёте, "
 "можно пробовать уроки и сценки для практики."
 
-#: templates/accounts/register.html:14
+#: templates/accounts/register.html:36
 msgid ""
 "This page is for members. Create your free account and we will take you "
 "straight back to it."
@@ -1775,11 +1785,11 @@ msgstr ""
 "Эта страница для участниц. Создайте бесплатный аккаунт, и мы сразу вернём "
 "вас сюда."
 
-#: templates/accounts/register.html:26
+#: templates/accounts/register.html:48
 msgid "Your privacy"
 msgstr "Ваша конфиденциальность"
 
-#: templates/accounts/register.html:27
+#: templates/accounts/register.html:49
 msgid ""
 "We use your name and email only to run HERworld. We never ask for your "
 "documents or legal status. You can delete your account at any time."
@@ -1788,15 +1798,15 @@ msgstr ""
 "просим ваши документы или правовой статус. Вы можете удалить аккаунт в любой"
 " момент."
 
-#: templates/accounts/register.html:28
+#: templates/accounts/register.html:50
 msgid "Read more"
 msgstr "Подробнее"
 
-#: templates/accounts/register.html:32
+#: templates/accounts/register.html:54
 msgid "Send my application"
 msgstr "Отправить заявку"
 
-#: templates/accounts/register.html:33
+#: templates/accounts/register.html:55
 msgid "Already have an account?"
 msgstr "Уже есть аккаунт?"
 
@@ -2433,7 +2443,6 @@ msgstr ""
 "подтверждения."
 
 #: templates/core/privacy.html:13
-#| msgid "Your language and the goal you choose."
 msgid "Your language and the goals you choose."
 msgstr "Ваш язык и выбранные цели."
 
@@ -2866,12 +2875,10 @@ msgid "very much"
 msgstr "очень"
 
 #: templates/includes/field.html:17 templates/includes/field.html:18
-#| msgid "Change password"
 msgid "Show password"
 msgstr "Показать пароль"
 
 #: templates/includes/field.html:18
-#| msgid "Change password"
 msgid "Hide password"
 msgstr "Скрыть пароль"
 
@@ -2986,7 +2993,6 @@ msgid "Hello, %(name)s!"
 msgstr "Здравствуйте, %(name)s!"
 
 #: templates/learning/path.html:10
-#| msgid "Your goal"
 msgid "Your goals"
 msgstr "Ваши цели"
 
@@ -3140,10 +3146,6 @@ msgstr ""
 #: templates/learning/quiz.html:32
 msgid "Source"
 msgstr "Источник"
-
-#: templates/learning/quiz.html:32
-msgid "opens in a new tab"
-msgstr "откроется в новой вкладке"
 
 #: templates/learning/quiz.html:35
 msgid "Start quiz"

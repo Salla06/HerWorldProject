@@ -106,6 +106,11 @@ and on the footer). Animations stop under `prefers-reduced-motion`. Check every 
 (iPhone 13), 1024px and 1366px, in Armenian as well as English.
 
 ## Practice world motion
+Exception on the join page (owner's request, 21 Dec 2026): small pixel hearts, sparkles and blush,
+raspberry and wine squares float in the empty pink margins on each side of the form
+(`.join-sky` in `templates/accounts/register.html`). Shown from 1100px wide only, decorative
+(`aria-hidden`), still under `prefers-reduced-motion: reduce`.
+
 The pixel scene (`.scene-panel`, home hero, My path, practice cards) has small loops: the woman bobs
 in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Բարև" bubble pops in and
 out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under

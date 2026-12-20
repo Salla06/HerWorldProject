@@ -1,7 +1,9 @@
 from django import forms
 from django.conf import settings
 from django.contrib.auth import authenticate, password_validation
-from django.utils.translation import gettext_lazy as _
+from django.urls import reverse
+from django.utils.html import format_html
+from django.utils.translation import gettext, gettext_lazy as _
 
 from .models import InviteCode, User
 
@@ -62,6 +64,18 @@ class RegisterForm(forms.Form):
     consent = forms.BooleanField(
         label=_("I have read how HERworld uses my information and I agree."),
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # "I agree" links to the privacy notice she is agreeing to (owner's request, 21 Dec 2026).
+        # Built here, per request, so the link and text follow the page's language. It opens in a
+        # new tab so that what she has already typed in the form is not lost.
+        link = format_html(
+            '<a href="{}" target="_blank" rel="noopener">{}<span class="visually-hidden"> ({})</span></a>',
+            reverse("core:privacy"), gettext("I agree"), gettext("opens in a new tab"),
+        )
+        self.fields["consent"].label = format_html(
+            gettext("I have read how HERworld uses my information and {agree}."), agree=link)
 
     def clean_email(self):
         value = self.cleaned_data["email"].strip().lower()

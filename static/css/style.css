@@ -523,6 +523,36 @@ audio { width: 100%; margin: .5rem 0 0; }
 .scale-legend { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-top: .3rem; }
 .errorlist { list-style: none; padding: 0; margin: .4rem 0 0; color: var(--alert); font-weight: 600; font-size: .98rem; }
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--alert); }
+/* Join page: little pixel shapes flying in the empty pink on each side of the form (owner's
+   request, 21 Dec 2026). Each shape gets its place and timing from inline custom properties:
+   --x = 0..1 across its side margin, --y = height in the section, --d = delay, --t = duration.
+   Shown only from 1100px wide, where the margins are empty; decorative (aria-hidden). */
+.join-section { position: relative; overflow: hidden; }
+.join-section > .wrap { position: relative; z-index: 1; }
+.join-sky { display: none; }
+@media (min-width: 1100px) {
+  .join-sky { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .join-sky .fly { position: absolute; top: var(--y); width: 28px; height: 28px; }
+  .join-sky .fly.l { left: calc(var(--x) * (50% - 460px) + 20px); }
+  .join-sky .fly.r { right: calc(var(--x) * (50% - 460px) + 20px); }
+  .join-sky .fly img { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  .join-sky .fly.heart { width: 32px; height: 32px; }
+  .join-sky .block { width: 14px; height: 14px; background: var(--rose-100); }
+  .join-sky .block.w { width: 12px; height: 12px; background: var(--wine); }
+  .join-sky .block.r { width: 18px; height: 18px; background: var(--rose); opacity: .75; }
+  .join-sky .block.b { width: 22px; height: 22px; background: var(--rose-100); }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .join-sky .fly { animation: fly var(--t) ease-in-out var(--d) infinite; }
+  .join-sky .fly.sparkle { animation: fly var(--t) ease-in-out var(--d) infinite, twinkle 1.8s steps(2, jump-none) var(--d) infinite alternate; }
+}
+@keyframes fly {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(14px, -28px) rotate(6deg); }
+  50% { transform: translate(-6px, -52px) rotate(-4deg); }
+  75% { transform: translate(-16px, -22px) rotate(3deg); }
+}
+
 /* Password with a show/hide "eye" button inside the field, on the right. */
 .password-wrap { position: relative; }
 .field .password-wrap input { padding-right: 3.5rem; }
