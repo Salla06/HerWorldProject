@@ -25,7 +25,7 @@ class TrackAdmin(ModelAdmin, TabbedTranslationAdmin):
 
 class QuestionInline(StackedInline, TranslationStackedInline):
     model = Question
-    fields = ("order", "character", "character_line", "prompt", "explanation")
+    fields = ("order", "scene_title", "image", "image_alt", "character", "character_line", "prompt", "explanation")
     extra = 0
     show_change_link = True
 
