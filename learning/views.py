@@ -10,8 +10,8 @@ from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey
 
 from .models import Activity, Attempt, Choice, MinecraftSession, Track
-from .progress import (certificate_progress, completed_ids, is_certificate_ready, record_completion,
-                       tracks_with_progress)
+from .progress import (certificate_progress, completed_ids, is_certificate_ready, programme_activities,
+                       record_completion, record_start, tracks_with_progress)
 
 
 def track_list(request):
@@ -22,8 +22,9 @@ def track_list(request):
     })
 
 
-@members_only
 def track_detail(request, slug):
+    """A topic and its activities. Open to visitors since 20 Dec 2026 so they can reach the
+    practice quizzes and scenes; reading lessons and Minecraft still ask them to join."""
     track = get_object_or_404(Track, slug=slug, is_published=True)
     done = completed_ids(request.user)
     activities = [{"activity": a, "done": a.id in done} for a in track.published_activities()]
@@ -70,7 +71,12 @@ def path(request):
                 .select_related("activity")[:3])
     pending_surveys = (Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
                        if user.is_participant else Survey.objects.none())
+    programme = programme_activities(user)
     return render(request, "learning/path.html", {
+        "programme": programme,
+        "programme_done": sum(1 for row in programme if row["state"] == "done"),
+        # "Continue learning" goes to the first unfinished activity, in path order.
+        "programme_next": next((row["activity"] for row in programme if row["state"] != "done"), None),
         "steps": steps,
         "resume": resume,
         "learn_tracks": learn,
@@ -85,9 +91,21 @@ def path(request):
     })
 
 
-@members_only
+# Quizzes and scenes can be tried by anyone, in practice mode (owner's decision, 20 Dec 2026):
+# only accepted pilot participants have results saved. Lessons and Minecraft stay for members.
+OPEN_TO_VISITORS = {Activity.Kind.QUIZ, Activity.Kind.SCENARIO}
+
+
 def activity_detail(request, slug):
     activity = get_object_or_404(Activity, slug=slug, is_published=True, track__is_published=True)
+    if activity.kind not in OPEN_TO_VISITORS:
+        return members_only(_activity_page)(request, activity)
+    if activity.kind == Activity.Kind.QUIZ and activity.has_questions:
+        return _quiz_flow(request, activity)
+    return _activity_page(request, activity)
+
+
+def _activity_page(request, activity):
     if activity.has_questions:
         return _question_flow(request, activity)
     context = {"activity": activity, "done": activity.id in completed_ids(request.user),
@@ -197,6 +215,7 @@ def _question_flow(request, activity):
     if n == 1 and request.GET.get("restart"):
         state = {"first": {}}
         request.session[key] = state
+        record_start(request.user, activity)
 
     question = questions[n - 1]
     context.update({"question": question, "n": n, "is_last": n == total,
@@ -209,3 +228,70 @@ def _question_flow(request, activity):
             context["chosen"] = choice
             context["progress"] = round(100 * n / total)
     return _render_activity(request, "learning/question.html", context)
+
+
+def _quiz_flow(request, activity):
+    """The project lead's quiz rules (HERworld_EN_HY.json, 19 Dec 2026).
+
+    One question at a time with radio buttons and a "Check answer" button. After a wrong answer
+    the question stays open and she tries another answer; she moves on only after a right one,
+    with unlimited tries, so finishing the quiz means every answer was found. The explanation is
+    shown after either outcome. Which answer is right is only known on the server: the page never
+    sends it before she checks.
+
+    Progress inside the quiz is kept in the session (`solved`), so the address bar cannot skip a
+    question. Her first try per question is also kept and saved as the score, for the team's
+    monitoring only.
+    """
+    questions = list(activity.questions.prefetch_related("choices"))
+    total = len(questions)
+    key = f"quiz-{activity.id}"
+    state = request.session.get(key) or {"solved": [], "first": {}}
+    context = {"activity": activity, "total": total, "is_participant":
+               request.user.is_authenticated and request.user.is_participant}
+
+    def first_unsolved():
+        return next((i for i, q in enumerate(questions, 1) if q.id not in state["solved"]), None)
+
+    if request.GET.get("restart"):
+        state = {"solved": [], "first": {}}
+        request.session[key] = state
+        record_start(request.user, activity)
+
+    if request.GET.get("done"):
+        if first_unsolved():
+            return redirect(f"{activity.get_absolute_url()}?q={first_unsolved()}")
+        score = sum(1 for v in state["first"].values() if v)
+        saved = bool(record_completion(request.user, activity, score, total))
+        context.update({"finished": True, "saved": saved, "next_activity": activity.next_activity()})
+        return _render_activity(request, "learning/quiz.html", context)
+
+    try:
+        n = int(request.GET.get("q") or 0)
+    except ValueError:
+        n = 0
+    if n < 1 or n > total:
+        context.update({"intro": True, "done": activity.id in completed_ids(request.user)})
+        return _render_activity(request, "learning/quiz.html", context)
+    # No skipping ahead: go to the first question she has not answered right yet.
+    limit = first_unsolved() or total
+    if n > limit:
+        return redirect(f"{activity.get_absolute_url()}?q={limit}")
+
+    question = questions[n - 1]
+    solved = question.id in state["solved"]
+    context.update({"question": question, "n": n, "is_last": n == total, "solved": solved,
+                    "progress": round(100 * (n - 1 + solved) / total)})
+    if request.method == "POST":
+        choice = Choice.objects.filter(pk=request.POST.get("choice"), question=question).first()
+        if choice is None:
+            context["required"] = True
+        else:
+            state["first"].setdefault(str(question.id), choice.is_correct)
+            if choice.is_correct and not solved:
+                state["solved"].append(question.id)
+            request.session[key] = state
+            solved = question.id in state["solved"]
+            context.update({"chosen": choice, "solved": solved,
+                            "progress": round(100 * (n - 1 + solved) / total)})
+    return _render_activity(request, "learning/quiz.html", context)

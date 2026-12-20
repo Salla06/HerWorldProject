@@ -21,6 +21,20 @@ def record_completion(user, activity, score=0, total=0):
     return attempt
 
 
+def record_start(user, activity):
+    """Note that an accepted participant opened an activity, so her page can say "In progress"."""
+    if not user.is_authenticated or not user.is_participant:
+        return None
+    attempt, _ = Attempt.objects.get_or_create(user=user, activity=activity)
+    return attempt
+
+
+def started_ids(user):
+    if not user.is_authenticated:
+        return set()
+    return set(user.attempts.values_list("activity_id", flat=True))
+
+
 def completed_ids(user):
     if not user.is_authenticated:
         return set()
@@ -39,6 +53,21 @@ def certificate_progress(user):
     needed = list(certificate_activities().values_list("id", flat=True))
     done = completed_ids(user) & set(needed)
     return len(done), len(needed)
+
+
+def programme_activities(user):
+    """The activities that count for the certificate, in path order, with her status for each.
+
+    This is the project lead's "Completed activities: n of 3" list. The 3 is not hard-coded:
+    it is whatever the team marks as counting for the certificate in the admin.
+    """
+    done, started = completed_ids(user), started_ids(user)
+    rows = []
+    for activity in (certificate_activities().select_related("track")
+                     .order_by("track__order", "track__id", "order", "id")):
+        state = "done" if activity.id in done else "active" if activity.id in started else "todo"
+        rows.append({"activity": activity, "state": state})
+    return rows
 
 
 def is_certificate_ready(user):

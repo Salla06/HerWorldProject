@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 15:43+0400\n"
+"POT-Creation-Date: 2026-12-20 15:55+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -192,7 +192,7 @@ msgstr "Пароль неверный."
 msgid "Learner"
 msgstr ""
 
-#: accounts/models.py:65 templates/learning/path.html:98
+#: accounts/models.py:65 templates/learning/path.html:116
 msgid "Mentor"
 msgstr "Наставница"
 
@@ -492,7 +492,7 @@ msgstr ""
 msgid "Activities"
 msgstr ""
 
-#: config/settings.py:220 learning/models.py:162
+#: config/settings.py:220 learning/models.py:174
 msgid "Minecraft sessions"
 msgstr ""
 
@@ -526,8 +526,8 @@ msgid "photo"
 msgstr ""
 
 #: core/models.py:11 core/models.py:44 guides/models.py:35 guides/models.py:54
-#: learning/models.py:23 learning/models.py:50 learning/models.py:97
-#: learning/models.py:117 surveys/models.py:49
+#: learning/models.py:23 learning/models.py:50 learning/models.py:105
+#: learning/models.py:129 surveys/models.py:49
 msgid "order"
 msgstr ""
 
@@ -580,7 +580,7 @@ msgid "city"
 msgstr ""
 
 #: core/models.py:43 core/models.py:65 guides/models.py:32
-#: learning/models.py:25 learning/models.py:70
+#: learning/models.py:25 learning/models.py:78
 msgid "published"
 msgstr ""
 
@@ -856,227 +856,262 @@ msgid ""
 "Lines starting with '- ' become a list."
 msgstr ""
 
-#: learning/models.py:60
-msgid "audio version"
-msgstr ""
-
 #: learning/models.py:61
-msgid "Optional MP3 of the content being read aloud."
+msgid "notice shown before starting"
 msgstr ""
 
 #: learning/models.py:62
-msgid "video link"
+msgid ""
+"Optional, e.g. 'This is a practice exercise. It does not replace the "
+"official test.'"
 msgstr ""
 
-#: learning/models.py:63
-msgid "minutes needed"
+#: learning/models.py:64
+msgid "source link text"
+msgstr ""
+
+#: learning/models.py:65
+msgid "e.g. 'Read Articles 20-22 of the Constitution'"
 msgstr ""
 
 #: learning/models.py:66
-msgid "scene script"
+#| msgid "Ask for a new link"
+msgid "source link"
 msgstr ""
 
 #: learning/models.py:67
+msgid "An official page that backs up the content. Opens in a new tab."
+msgstr ""
+
+#: learning/models.py:68
+msgid "audio version"
+msgstr ""
+
+#: learning/models.py:69
+msgid "Optional MP3 of the content being read aloud."
+msgstr ""
+
+#: learning/models.py:70
+msgid "video link"
+msgstr ""
+
+#: learning/models.py:71
+msgid "minutes needed"
+msgstr ""
+
+#: learning/models.py:74
+msgid "scene script"
+msgstr ""
+
+#: learning/models.py:75
 msgid ""
 "Minecraft sessions only: the website scenario whose dialogue is played in "
 "Minecraft."
 msgstr ""
 
-#: learning/models.py:69
+#: learning/models.py:77
 msgid "counts for the certificate"
 msgstr ""
 
-#: learning/models.py:74 learning/models.py:140
+#: learning/models.py:82 learning/models.py:152
 msgid "activity"
 msgstr ""
 
-#: learning/models.py:75
+#: learning/models.py:83
 msgid "activities"
 msgstr ""
 
-#: learning/models.py:98
+#: learning/models.py:106
 msgid "character name"
 msgstr ""
 
-#: learning/models.py:99
+#: learning/models.py:107
 msgid "Scenarios only, e.g. 'Cashier'."
 msgstr ""
 
-#: learning/models.py:101
+#: learning/models.py:109
 msgid "what the character says (in Armenian)"
 msgstr ""
 
-#: learning/models.py:102
+#: learning/models.py:110
 msgid "Shown in Armenian to every learner, with the translation below it."
 msgstr ""
 
-#: learning/models.py:104
+#: learning/models.py:112
 msgid "question or situation"
 msgstr ""
 
-#: learning/models.py:108 surveys/admin.py:50 surveys/models.py:54
+#: learning/models.py:114
+msgid "explanation"
+msgstr ""
+
+#: learning/models.py:115
+msgid "Quizzes: shown after every answer, right or wrong, so she learns why."
+msgstr ""
+
+#: learning/models.py:120 surveys/admin.py:50 surveys/models.py:54
 msgid "question"
 msgstr ""
 
-#: learning/models.py:109 templates/learning/_lesson_head.html:8
+#: learning/models.py:121 templates/learning/_lesson_head.html:8
 msgid "questions"
 msgstr "вопросов"
 
-#: learning/models.py:118 surveys/admin.py:34 surveys/admin.py:58
+#: learning/models.py:130 surveys/admin.py:34 surveys/admin.py:58
 msgid "answer"
 msgstr ""
 
-#: learning/models.py:120
+#: learning/models.py:132
 msgid "Armenian phrase to practise"
 msgstr ""
 
-#: learning/models.py:121
+#: learning/models.py:133
 msgid "Optional. Shown above the answer, e.g. «Հա, մի հատ փոքր, խնդրում եմ։»"
 msgstr ""
 
-#: learning/models.py:123
+#: learning/models.py:135
 msgid "best answer"
 msgstr ""
 
-#: learning/models.py:124
+#: learning/models.py:136
 msgid "feedback shown after choosing"
 msgstr ""
 
-#: learning/models.py:128
+#: learning/models.py:140
 msgid "answer choice"
 msgstr ""
 
-#: learning/models.py:129
+#: learning/models.py:141
 msgid "answer choices"
 msgstr ""
 
-#: learning/models.py:142
+#: learning/models.py:154
 msgid "date and time"
 msgstr ""
 
-#: learning/models.py:143
+#: learning/models.py:155
 msgid "place"
 msgstr ""
 
-#: learning/models.py:143
+#: learning/models.py:155
 msgid "e.g. 'Online' or the partner centre address"
 msgstr ""
 
-#: learning/models.py:145
+#: learning/models.py:157
 msgid "how to join"
 msgstr ""
 
-#: learning/models.py:146
+#: learning/models.py:158
 msgid ""
 "Shown only to registered learners: device needed, join-code steps, who to "
 "call."
 msgstr ""
 
-#: learning/models.py:148
+#: learning/models.py:160
 msgid "places"
 msgstr ""
 
-#: learning/models.py:150
+#: learning/models.py:162
 msgid "facilitator"
 msgstr ""
 
-#: learning/models.py:152
+#: learning/models.py:164
 msgid "registered learners"
 msgstr ""
 
-#: learning/models.py:155
+#: learning/models.py:167
 msgid "learners who attended"
 msgstr ""
 
-#: learning/models.py:156
+#: learning/models.py:168
 msgid ""
 "Tick after the session. Attending completes the activity for the learner."
 msgstr ""
 
-#: learning/models.py:161
+#: learning/models.py:173
 msgid "Minecraft session"
 msgstr ""
 
-#: learning/models.py:184
+#: learning/models.py:196
 msgid "progress record"
 msgstr ""
 
-#: learning/models.py:185
+#: learning/models.py:197
 msgid "progress records"
 msgstr ""
 
-#: learning/views.py:53
+#: learning/views.py:54
 msgid "Set your goal"
 msgstr "Поставьте цель"
 
-#: learning/views.py:53
+#: learning/views.py:54
 msgid ""
 "Tell us what you want to achieve and answer a short starting questionnaire."
 msgstr "Расскажите, чего вы хотите достичь, и ответьте на короткую анкету."
 
-#: learning/views.py:55 templates/base.html:69 templates/base.html:93
+#: learning/views.py:56 templates/base.html:69 templates/base.html:93
 #: templates/base.html:120 templates/core/home.html:62
 #: templates/core/home.html:81 templates/learning/activity.html:8
-#: templates/learning/path.html:72 templates/learning/question.html:8
-#: templates/learning/track_list.html:2 templates/learning/track_list.html:7
-#: templates/learning/track_list.html:10
+#: templates/learning/path.html:90 templates/learning/question.html:8
+#: templates/learning/quiz.html:15 templates/learning/track_list.html:2
+#: templates/learning/track_list.html:7 templates/learning/track_list.html:10
 msgid "Learn"
 msgstr "Учиться"
 
-#: learning/views.py:55
+#: learning/views.py:56
 msgid "Short lessons you can do in 5–10 minutes, at any time."
 msgstr "Короткие уроки на 5–10 минут, в любое время."
 
-#: learning/views.py:57 templates/core/home.html:64
+#: learning/views.py:58 templates/core/home.html:64
 #: templates/core/home.html:81 templates/learning/_lesson_side.html:19
-#: templates/learning/path.html:74 templates/learning/path.html:89
+#: templates/learning/path.html:92 templates/learning/path.html:107
 #: templates/learning/track_list.html:12
 msgid "Practise"
 msgstr "Практиковаться"
 
-#: learning/views.py:57
+#: learning/views.py:58
 msgid "Everyday scenarios on the website and in Minecraft Education."
 msgstr "Жизненные ситуации на сайте и в Minecraft Education."
 
-#: learning/views.py:59 templates/learning/path.html:95
+#: learning/views.py:60 templates/learning/path.html:113
 #: templates/mentoring/request.html:8
 msgid "Meet a mentor"
 msgstr "Встреча с наставницей"
 
-#: learning/views.py:59
+#: learning/views.py:60
 msgid "One-to-one help with your CV, documents and next steps."
 msgstr "Личная помощь с резюме, документами и следующими шагами."
 
-#: learning/views.py:62
+#: learning/views.py:63
 msgid "Take the next step"
 msgstr "Следующий шаг"
 
-#: learning/views.py:62
+#: learning/views.py:63
 msgid "Introductions to employers, services and training."
 msgstr "Знакомство с работодателями, службами и обучением."
 
-#: learning/views.py:125
+#: learning/views.py:143
 msgid "Well done! Lesson completed."
 msgstr "Отлично! Урок пройден."
 
-#: learning/views.py:127
+#: learning/views.py:145
 msgid "Well done! This was practice, so it is not saved in your account."
 msgstr ""
 "Отлично! Это была практика, поэтому результат не сохранён в вашем аккаунте."
 
-#: learning/views.py:137
+#: learning/views.py:155
 msgid "Minecraft sessions are for women in the pilot group."
 msgstr "Занятия в Minecraft проводятся для женщин из пилотной группы."
 
-#: learning/views.py:140
+#: learning/views.py:158
 msgid "You are no longer registered for this session."
 msgstr "Вы больше не записаны на это занятие."
 
-#: learning/views.py:143
+#: learning/views.py:161
 msgid "You are registered! The joining instructions are below."
 msgstr "Вы записаны! Инструкции по участию ниже."
 
-#: learning/views.py:145
+#: learning/views.py:163
 msgid "Sorry, this session is full."
 msgstr "К сожалению, мест больше нет."
 
@@ -1112,7 +1147,8 @@ msgstr "Новый"
 msgid "Mentor assigned"
 msgstr "Наставница назначена"
 
-#: mentoring/models.py:18
+#: mentoring/models.py:18 templates/learning/path.html:48
+#: templates/learning/quiz.html:34
 msgid "Completed"
 msgstr "Завершено"
 
@@ -1527,7 +1563,7 @@ msgstr ""
 #: templates/accounts/login.html:2 templates/accounts/login.html:12
 #: templates/accounts/password_reset_complete.html:5
 #: templates/accounts/register.html:32 templates/base.html:54
-#: templates/base.html:81
+#: templates/base.html:81 templates/learning/quiz.html:24
 msgid "Log in"
 msgstr "Войти"
 
@@ -1789,6 +1825,7 @@ msgstr "Мой сертификат"
 
 #: templates/base.html:55 templates/base.html:82 templates/core/home.html:19
 #: templates/core/home.html:125 templates/learning/question.html:29
+#: templates/learning/quiz.html:47
 msgid "Join for free"
 msgstr "Присоединиться бесплатно"
 
@@ -1801,7 +1838,6 @@ msgid "Home"
 msgstr "Главная"
 
 #: templates/base.html:67 templates/base.html:92
-#| msgid "Welcome back"
 msgid "Welcome"
 msgstr "Главная"
 
@@ -1863,7 +1899,7 @@ msgid ""
 msgstr "Проект менторской программы Women@Dior × UNESCO, поток 2026–2027."
 
 #: templates/certificates/mine.html:7 templates/learning/path.html:2
-#: templates/learning/path.html:8 templates/learning/path.html:78
+#: templates/learning/path.html:8 templates/learning/path.html:96
 #: templates/learning/question.html:33 templates/mentoring/request.html:12
 msgid "My path"
 msgstr "Мой путь"
@@ -2648,7 +2684,8 @@ msgstr ""
 "вашего пути."
 
 #: templates/guides/detail.html:12 templates/learning/activity.html:7
-#: templates/learning/question.html:7 templates/learning/track_detail.html:7
+#: templates/learning/question.html:7 templates/learning/quiz.html:14
+#: templates/learning/track_detail.html:7
 msgid "Breadcrumb"
 msgstr "Навигационная цепочка"
 
@@ -2687,7 +2724,7 @@ msgstr "Официальные источники"
 msgid "Stuck, or is your situation different? A mentor can help you."
 msgstr "Не получается или у вас другая ситуация? Наставница может помочь."
 
-#: templates/guides/detail.html:34 templates/learning/path.html:102
+#: templates/guides/detail.html:34 templates/learning/path.html:120
 #: templates/mentoring/request.html:2
 msgid "Ask for a mentor"
 msgstr "Попросить наставницу"
@@ -2761,7 +2798,7 @@ msgstr "Документы"
 msgid "Step %(n)s of %(total)s"
 msgstr "Шаг %(n)s из %(total)s"
 
-#: templates/learning/_lesson_head.html:10
+#: templates/learning/_lesson_head.html:10 templates/learning/quiz.html:58
 msgid "Progress"
 msgstr "Прогресс"
 
@@ -2772,7 +2809,7 @@ msgstr "В этой теме"
 
 #: templates/learning/_lesson_side.html:11
 #: templates/learning/_track_cards.html:5 templates/learning/activity.html:63
-#: templates/learning/path.html:62 templates/learning/track_detail.html:16
+#: templates/learning/path.html:80 templates/learning/track_detail.html:16
 msgid "Done"
 msgstr "Готово"
 
@@ -2900,45 +2937,65 @@ msgstr "Продолжите с того места, где остановили
 msgid "Continue"
 msgstr "Продолжить"
 
-#: templates/learning/path.html:31 templates/learning/path.html:46
+#: templates/learning/path.html:31 templates/learning/path.html:64
 #: templates/learning/question.html:21
 msgid "Start"
 msgstr "Начать"
 
-#: templates/learning/path.html:44
+#: templates/learning/path.html:42
+#| msgid "In progress"
+msgid "Your progress"
+msgstr "Ваш прогресс"
+
+#: templates/learning/path.html:43
+#, python-format
+#| msgid "Step %(n)s of %(total)s"
+msgid "Completed activities: %(count)s of %(total)s"
+msgstr "Выполнено заданий: %(count)s из %(total)s"
+
+#: templates/learning/path.html:48 templates/learning/path.html:80
+msgid "In progress"
+msgstr "В процессе"
+
+#: templates/learning/path.html:48 templates/learning/quiz_list.html:23
+msgid "Not started"
+msgstr "Не начато"
+
+#: templates/learning/path.html:52
+#| msgid "Continue"
+msgid "Continue learning"
+msgstr "Продолжить обучение"
+
+#: templates/learning/path.html:62
 msgid "Step 1: a short starting questionnaire"
 msgstr "Шаг 1: короткая анкета"
 
-#: templates/learning/path.html:44
+#: templates/learning/path.html:62
 msgid "3 minutes. It helps us see how HERworld helps you over time."
 msgstr ""
 "3 минуты. Это поможет нам увидеть, как HERworld помогает вам со временем."
 
-#: templates/learning/path.html:54
+#: templates/learning/path.html:72
 msgid "Your learning journey"
 msgstr "Ваш учебный путь"
 
-#: templates/learning/path.html:54
+#: templates/learning/path.html:72
 msgid "Your 5 steps"
 msgstr "Ваши 5 шагов"
 
-#: templates/learning/path.html:62
-msgid "In progress"
-msgstr "В процессе"
-
-#: templates/learning/path.html:72 templates/learning/track_list.html:10
+#: templates/learning/path.html:90 templates/learning/track_list.html:10
 msgid "Step 2"
 msgstr "Шаг 2"
 
-#: templates/learning/path.html:74 templates/learning/track_list.html:12
+#: templates/learning/path.html:92 templates/learning/track_list.html:12
 msgid "Step 3"
 msgstr "Шаг 3"
 
-#: templates/learning/path.html:81
+#: templates/learning/path.html:99
 msgid "Your Minecraft sessions"
 msgstr "Ваши занятия в Minecraft"
 
-#: templates/learning/path.html:88
+#: templates/learning/path.html:106
 msgid ""
 "Rehearse real situations (the passport office, a first day at work, the "
 "shop) on the website and in Minecraft Education."
@@ -2946,11 +3003,11 @@ msgstr ""
 "Отрабатывайте реальные ситуации (паспортный стол, первый рабочий день, "
 "магазин) на сайте и в Minecraft Education."
 
-#: templates/learning/path.html:97 templates/mentoring/request.html:15
+#: templates/learning/path.html:115 templates/mentoring/request.html:15
 msgid "Your request"
 msgstr "Ваш запрос"
 
-#: templates/learning/path.html:100
+#: templates/learning/path.html:118
 msgid ""
 "Get one-to-one help with your CV, an interview, your documents or your "
 "business idea."
@@ -2958,28 +3015,28 @@ msgstr ""
 "Получите личную помощь с резюме, собеседованием, документами или бизнес-"
 "идеей."
 
-#: templates/learning/path.html:102
+#: templates/learning/path.html:120
 msgid "See my request"
 msgstr "Мой запрос"
 
-#: templates/learning/path.html:107
+#: templates/learning/path.html:125
 msgid "Your certificate"
 msgstr "Ваш сертификат"
 
-#: templates/learning/path.html:109
+#: templates/learning/path.html:127
 #, python-format
 msgid "%(done)s of %(total)s activities completed"
 msgstr "выполнено %(done)s из %(total)s заданий"
 
-#: templates/learning/path.html:110
+#: templates/learning/path.html:128
 msgid "Get my certificate"
 msgstr "Получить сертификат"
 
-#: templates/learning/path.html:110
+#: templates/learning/path.html:128
 msgid "See what is left"
 msgstr "Что осталось"
 
-#: templates/learning/path.html:116
+#: templates/learning/path.html:134
 msgid "Answer"
 msgstr "Ответить"
 
@@ -2995,7 +3052,7 @@ msgstr ""
 msgid "You already completed this. You can practise again."
 msgstr "Вы уже прошли это задание. Можно потренироваться ещё."
 
-#: templates/learning/question.html:26
+#: templates/learning/question.html:26 templates/learning/quiz.html:40
 msgid "Well done!"
 msgstr "Отлично!"
 
@@ -3020,7 +3077,7 @@ msgid "Create a free account to save your progress and get a certificate."
 msgstr ""
 "Создайте бесплатный аккаунт, чтобы сохранять прогресс и получить сертификат."
 
-#: templates/learning/question.html:31
+#: templates/learning/question.html:31 templates/learning/quiz.html:50
 msgid "Next activity"
 msgstr "Следующее задание"
 
@@ -3028,7 +3085,7 @@ msgstr "Следующее задание"
 msgid "Practise again"
 msgstr "Потренироваться ещё"
 
-#: templates/learning/question.html:38
+#: templates/learning/question.html:38 templates/learning/quiz.html:57
 #, python-format
 msgid "Question %(n)s of %(total)s"
 msgstr "Вопрос %(n)s из %(total)s"
@@ -3048,6 +3105,104 @@ msgstr "Попробовать снова"
 #: templates/learning/question.html:68
 msgid "Finish"
 msgstr "Завершить"
+
+#: templates/learning/quiz.html:24
+msgid ""
+"Practice mode. To save progress, log in to an approved account before you "
+"start."
+msgstr ""
+"Режим практики. Чтобы сохранить прогресс, войдите в одобренный аккаунт до "
+"начала."
+
+#: templates/learning/quiz.html:32
+msgid "Source"
+msgstr "Источник"
+
+#: templates/learning/quiz.html:32
+msgid "opens in a new tab"
+msgstr "откроется в новой вкладке"
+
+#: templates/learning/quiz.html:35
+#| msgid "Start"
+msgid "Start quiz"
+msgstr "Начать тест"
+
+#: templates/learning/quiz.html:41
+#, python-format
+msgid "You answered all %(total)s questions correctly."
+msgstr "Вы правильно ответили на все вопросы (%(total)s)."
+
+#: templates/learning/quiz.html:43
+#| msgid "Your details are saved."
+msgid "Your result is saved."
+msgstr "Ваш результат сохранён."
+
+#: templates/learning/quiz.html:45
+#| msgid ""
+#| "Practice complete. This result is not saved in your account until the team "
+#| "accepts you into the pilot."
+msgid ""
+"Practice complete. This result won't appear in your account until the team "
+"accepts you into the pilot."
+msgstr ""
+"Практика завершена. Результат не появится в вашем аккаунте, пока команда не "
+"примет вас в пилотную группу."
+
+#: templates/learning/quiz.html:47
+#| msgid ""
+#| "Practice complete. This result is not saved in your account until the team "
+#| "accepts you into the pilot."
+msgid "Practice complete. This result won't appear in your account."
+msgstr "Практика завершена. Этот результат не появится в вашем аккаунте."
+
+#: templates/learning/quiz.html:51
+msgid "Retake quiz"
+msgstr "Пройти тест снова"
+
+#: templates/learning/quiz.html:52
+#| msgid "Back to home"
+msgid "Back to lessons"
+msgstr "Вернуться к урокам"
+
+#: templates/learning/quiz.html:63
+#| msgid "Choose a new password"
+msgid "Choose an answer first."
+msgstr "Сначала выберите ответ."
+
+#: templates/learning/quiz.html:76
+#| msgid "Check online"
+msgid "Check answer"
+msgstr "Проверить ответ"
+
+#: templates/learning/quiz.html:81
+msgid "That's right!"
+msgstr "Верно!"
+
+#: templates/learning/quiz.html:81
+msgid "Try another answer."
+msgstr "Попробуйте другой ответ."
+
+#: templates/learning/quiz.html:89
+#| msgid "Finish"
+msgid "Finish quiz"
+msgstr "Завершить тест"
+
+#: templates/learning/quiz.html:90
+#| msgid "questions"
+msgid "Next question"
+msgstr "Следующий вопрос"
+
+#: templates/learning/quiz.html:92 templates/learning/quiz.html:99
+msgid "Leave quiz"
+msgstr "Выйти из теста"
+
+#: templates/learning/quiz.html:96
+msgid "Leave the quiz? Your unfinished answers may be lost."
+msgstr "Выйти из теста? Незавершённые ответы могут не сохраниться."
+
+#: templates/learning/quiz.html:98
+msgid "Keep practising"
+msgstr "Продолжить практику"
 
 #: templates/learning/quiz_list.html:7
 msgid "Check what you learned"
@@ -3079,10 +3234,6 @@ msgstr "%(m)s мин"
 #, python-format
 msgid "Best score %(s)s / %(n)s"
 msgstr "Лучший результат %(s)s / %(n)s"
-
-#: templates/learning/quiz_list.html:23
-msgid "Not started"
-msgstr "Не начато"
 
 #: templates/learning/quiz_list.html:31
 msgid "Read the lesson again"

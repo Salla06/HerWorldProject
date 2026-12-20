@@ -11,12 +11,12 @@ class TrackTR(TranslationOptions):
 
 @register(Activity)
 class ActivityTR(TranslationOptions):
-    fields = ("title", "intro", "body", "audio")
+    fields = ("title", "intro", "body", "notice", "source_label", "audio")
 
 
 @register(Question)
 class QuestionTR(TranslationOptions):
-    fields = ("character", "prompt")
+    fields = ("character", "prompt", "explanation")
 
 
 @register(Choice)

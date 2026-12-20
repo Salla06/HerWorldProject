@@ -4,6 +4,30 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-20 · Quizzes follow the project lead's rules and are open to visitors for practice
+
+- **Context:** the project lead's feature document (19 Dec 2026) defines two quizzes (citizenship
+  test, job interview) and their rules, and says visitors may try them without anything being saved.
+- **Decision:** a quiz shows one question at a time with answers A to C as radio buttons and a
+  "Check answer" button. After a wrong answer the question stays open; she moves on only after the
+  right answer, with unlimited tries, so finishing means all answers were found. The explanation
+  (`Question.explanation`) is shown after either outcome. The page never contains which answer is right
+  before she checks, and her place in the quiz is kept in the session so the address bar cannot skip a
+  question. Her first try per question is still saved as the score, for the team's monitoring. Topic
+  pages, quizzes and scenes are now open to visitors in practice mode; lessons, guides, help near you,
+  jobs and Minecraft stay members only. Only accepted participants have results saved, and a retake
+  never removes a completion. The two introductory lessons no longer count for the certificate: the three
+  counted activities are the two quizzes and the simulation, as in the lead's dashboard.
+- **Alternatives:** keep the older flow (any answer moves on, score shown as n / 3); keep quizzes
+  members only.
+- **Consequences:** the certificate now means "all three activities finished". A score threshold is no
+  longer needed (the open question about a 60 percent pass mark is closed). Activities have optional
+  `notice`, `source_label` and `source_url` fields for the lead's "this is practice, not the official
+  test" message and the source link.
+- **Approval:** owner, 20 Dec (guest practice; the lead's versions of the three counted activities).
+
+---
+
 ## 2026-12-20 · Signing up is an application to the pilot; the team accepts or waitlists it
 
 - **Context:** the project lead's feature document (19 Dec 2026) asks for team approval before

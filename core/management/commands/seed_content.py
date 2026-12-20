@@ -159,8 +159,9 @@ Your facilitator will tell you which computer or tablet to use and will give you
 )
 
 
-def q(prompt, choices, character=None, line=""):
-    return {"prompt": prompt, "choices": choices, "character": character, "line": line}
+def q(prompt, choices, character=None, line="", explanation=None):
+    return {"prompt": prompt, "choices": choices, "character": character, "line": line,
+            "explanation": explanation}
 
 
 def c(text, correct, feedback, phrase=""):
@@ -185,75 +186,54 @@ TRACKS = [
                      "Главное о стране, языке и государственных услугах.",
                      "Հիմնական փաստեր երկրի, լեզվի և պետական ծառայությունների մասին։"),
         "activities": [
-            {"slug": "armenia-at-a-glance", "kind": "lesson", "minutes": 5,
+            # Reading lessons stay as background but no longer count for the certificate: the project
+            # lead's programme counts 3 activities (2 quizzes and the conversation scenes).
+            {"slug": "armenia-at-a-glance", "kind": "lesson", "minutes": 5, "counts": False,
              "title": T("Armenia at a glance", "Армения с первого взгляда", "Հայաստանը մի հայացքով"),
              "intro": T("Five facts that help in daily life and in the civic knowledge test.",
                         "Пять фактов, которые помогут в жизни и на экзамене по гражданским знаниям.",
                         "Հինգ փաստ, որոնք օգնում են առօրյայում և քաղաքացիական գիտելիքների թեստում։"),
              "body": CIVICS_BODY},
+            # The project lead's citizenship practice (HERworld_EN_HY.json, 19 Dec 2026): 3 questions, one
+            # explanation each, citing Articles 20-22 of the Constitution. Armenian is her own wording.
             {"slug": "civic-basics-quiz", "kind": "quiz", "minutes": 5,
-             "title": T("Civic basics quiz", "Викторина: основы", "Վիկտորինա. հիմունքներ"),
-             "intro": T("Five questions. Take your time.", "Пять вопросов. Не торопитесь.", "Հինգ հարց։ Մի՛ շտապեք։"),
+             "title": T("Preparing for the Armenian citizenship test", "Подготовка к экзамену на гражданство Армении",
+                        "Նախապատրաստում ՀՀ քաղաքացիության թեստին"),
+             "intro": T("Start with three facts about Armenia. Armenia’s capital is Yerevan. The state language is Armenian. The flag has red, blue and orange stripes.",
+                        "Начните с трёх фактов об Армении. Столица Армении: Ереван. Государственный язык: армянский. На флаге красная, синяя и оранжевая полосы.",
+                        "Սկսեք երեք փաստից։ Հայաստանի մայրաքաղաքը Երևանն է։ Պետական լեզուն հայերենն է։ Դրոշի շերտերը կարմիր, կապույտ և նարնջագույն են։"),
+             "notice": T("This is a practice exercise. It does not replace the official test or cover every topic.",
+                         "Это тренировочное упражнение. Оно не заменяет официальный экзамен и охватывает не все темы.",
+                         "Սա ուսումնական վարժանք է։ Այն չի փոխարինում պաշտոնական թեստին և չի ընդգրկում բոլոր թեմաները։"),
+             "source": (T("Read Articles 20–22 of the Constitution", "Прочитать статьи 20–22 Конституции (на английском)",
+                          "Կարդալ Սահմանադրության 20–22-րդ հոդվածները (անգլերեն)"),
+                        "https://www.concourt.am/en/normative-legal-bases/constitution-of-ra/sahmanadrowt-yown-2015-t-vakani-dektemberi-6-i-hanrak-veov-endownvats-p-op-okhowt-yownnerov"),
              "questions": [
-                 q(T("What is the state language of Armenia?", "Какой государственный язык в Армении?",
-                     "Ո՞րն է Հայաստանի պետական լեզուն։"), [
-                     c(T("Armenian", "Армянский", "Հայերենը"), True,
-                       T("Correct. Armenian is the state language.", "Верно. Армянский является государственным языком.",
-                         "Ճիշտ է։ Հայերենը պետական լեզուն է։")),
-                     c(T("Russian", "Русский", "Ռուսերենը"), False,
-                       T("Many people speak Russian, but it is not the state language.",
-                         "Многие говорят по-русски, но это не государственный язык.",
-                         "Շատերը խոսում են ռուսերեն, բայց այն պետական լեզու չէ։")),
-                     c(T("English", "Английский", "Անգլերենը"), False,
-                       T("English is useful for work, but it is not the state language.",
-                         "Английский полезен для работы, но это не государственный язык.",
-                         "Անգլերենն օգտակար է աշխատանքի համար, բայց պետական լեզու չէ։")),
-                 ]),
-                 q(T("What are the colours of the flag, from top to bottom?",
-                     "Какие цвета у флага сверху вниз?", "Ո՞րոնք են դրոշի գույները՝ վերևից ներքև։"), [
-                     c(T("Blue, red, orange", "Синий, красный, оранжевый", "Կապույտ, կարմիր, նարնջագույն"), False,
-                       T("Close! The order is different. Look again at the lesson.",
-                         "Почти! Порядок другой. Загляните в урок.", "Մոտ է։ Հերթականությունն այլ է։ Նայեք դասին։")),
-                     c(T("Red, blue, orange", "Красный, синий, оранжевый", "Կարմիր, կապույտ, նարնջագույն"), True,
-                       T("Yes: red, blue and orange (apricot).", "Да: красный, синий и оранжевый (абрикосовый).",
-                         "Այո՝ կարմիր, կապույտ և նարնջագույն (ծիրանագույն)։")),
-                     c(T("Red, white, green", "Красный, белый, зелёный", "Կարմիր, սպիտակ, կանաչ"), False,
-                       T("Not these colours. Try again.", "Не эти цвета. Попробуйте ещё раз.",
-                         "Այս գույները չեն։ Փորձեք կրկին։")),
-                 ]),
-                 q(T("What is the capital city?", "Какой город является столицей?", "Ո՞րն է մայրաքաղաքը։"), [
-                     c(T("Gyumri", "Гюмри", "Գյումրին"), False,
-                       T("Gyumri is the second-largest city, not the capital.",
-                         "Гюмри является вторым по величине городом, но не столицей.",
-                         "Գյումրին երկրորդ մեծ քաղաքն է, բայց մայրաքաղաքը չէ։")),
-                     c(T("Yerevan", "Ереван", "Երևանը"), True,
-                       T("Correct. Yerevan is the capital.", "Верно. Ереван является столицей.", "Ճիշտ է։ Երևանը մայրաքաղաքն է։")),
-                     c(T("Vanadzor", "Ванадзор", "Վանաձորը"), False,
-                       T("Vanadzor is a city in the north, not the capital.",
-                         "Ванадзор находится на севере, но это не столица.",
-                         "Վանաձորը հյուսիսում գտնվող քաղաք է, բայց մայրաքաղաքը չէ։")),
-                 ]),
-                 q(T("Which number do you call in an emergency?", "По какому номеру звонить в экстренной ситуации?",
-                     "Ո՞ր համարով զանգահարել արտակարգ իրավիճակում։"), [
-                     c(T("112", "112", "112"), True,
-                       T("Yes. 112 is free, day and night.", "Да. Звонок на 112 бесплатный и круглосуточный.",
-                         "Այո։ 112-ն անվճար է, շուրջօրյա։")),
-                     c(T("118", "118", "118"), False,
-                       T("Not this one. Remember the number from the lesson.", "Не этот. Вспомните номер из урока.",
-                         "Այս մեկը չէ։ Հիշեք դասի համարը։")),
-                     c(T("100", "100", "100"), False,
-                       T("Not this one. Remember the number from the lesson.", "Не этот. Вспомните номер из урока.",
-                         "Այս մեկը չէ։ Հիշեք դասի համարը։")),
-                 ]),
-                 q(T("What is the currency of Armenia?", "Какая валюта в Армении?", "Ո՞րն է Հայաստանի արժույթը։"), [
-                     c(T("The lari", "Лари", "Լարին"), False,
-                       T("The lari is used in Georgia.", "Лари используют в Грузии.", "Լարին օգտագործվում է Վրաստանում։")),
-                     c(T("The ruble", "Рубль", "Ռուբլին"), False,
-                       T("Not in Armenia. Try again.", "Не в Армении. Попробуйте ещё раз.", "Հայաստանում՝ ոչ։ Փորձեք կրկին։")),
-                     c(T("The dram", "Драм", "Դրամը"), True,
-                       T("Correct: the Armenian dram (AMD, ֏).", "Верно: армянский драм (AMD, ֏).",
-                         "Ճիշտ է՝ հայկական դրամ (AMD, ֏)։")),
-                 ]),
+                 q(T("What is the state language of Armenia?", "Какой язык является государственным в Армении?",
+                     "Ո՞րն է Հայաստանի Հանրապետության պետական լեզուն։"), [
+                     c(T("Russian", "Русский", "Ռուսերենը"), False, None),
+                     c(T("Armenian", "Армянский", "Հայերենը"), True, None),
+                     c(T("English", "Английский", "Անգլերենը"), False, None),
+                 ], explanation=T("Article 20 identifies Armenian as the state language.",
+                                  "Статья 20 называет армянский государственным языком.",
+                                  "Հոդված 20-ի համաձայն՝ պետական լեզուն հայերենն է։")),
+                 q(T("Which colours appear on the Armenian flag, from top to bottom?",
+                     "Какие цвета на флаге Армении, сверху вниз?",
+                     "Ի՞նչ հերթականությամբ են դասավորված Հայաստանի դրոշի գույները՝ վերևից ներքև։"), [
+                     c(T("Blue, red, orange", "Синий, красный, оранжевый", "Կապույտ, կարմիր, նարնջագույն"), False, None),
+                     c(T("Red, white, blue", "Красный, белый, синий", "Կարմիր, սպիտակ, կապույտ"), False, None),
+                     c(T("Red, blue, orange", "Красный, синий, оранжевый", "Կարմիր, կապույտ, նարնջագույն"), True, None),
+                 ], explanation=T("Article 21 describes three equal horizontal stripes. The blue stripe is in the middle.",
+                                  "Статья 21 описывает три равные горизонтальные полосы. Синяя полоса находится посередине.",
+                                  "Հոդված 21-ում նկարագրված են երեք հավասար հորիզոնական շերտերը։ Կապույտ շերտը մեջտեղում է։")),
+                 q(T("Which city is Armenia’s capital?", "Какой город является столицей Армении?",
+                     "Ո՞ր քաղաքն է Հայաստանի մայրաքաղաքը։"), [
+                     c(T("Yerevan", "Ереван", "Երևան"), True, None),
+                     c(T("Gyumri", "Гюмри", "Գյումրի"), False, None),
+                     c(T("Vanadzor", "Ванадзор", "Վանաձոր"), False, None),
+                 ], explanation=T("Article 22 names Yerevan as the capital.",
+                                  "Статья 22 называет столицей Ереван.",
+                                  "Հոդված 22-ի համաձայն՝ մայրաքաղաքը Երևանն է։")),
              ]},
         ],
     },
@@ -337,66 +317,59 @@ TRACKS = [
                      "Уверенно рассказывайте о своём опыте, даже после перерыва в работе.",
                      "Վստահ պատմեք ձեր փորձի մասին, նույնիսկ աշխատանքում ընդմիջումից հետո։"),
         "activities": [
-            {"slug": "your-story-with-examples", "kind": "lesson", "minutes": 7,
+            {"slug": "your-story-with-examples", "kind": "lesson", "minutes": 7, "counts": False,
              "title": T("Tell your story with examples", "Расскажите о себе на примерах", "Պատմեք ձեր մասին օրինակներով"),
              "intro": T("A simple method to answer the most common interview questions.",
                         "Простой способ отвечать на самые частые вопросы на собеседовании.",
                         "Պարզ մեթոդ՝ հարցազրույցի ամենատարածված հարցերին պատասխանելու համար։"),
              "body": INTERVIEW_BODY},
+            # The project lead's job interview practice (HERworld_EN_HY.json, 19 Dec 2026). Each question
+            # asks which option best meets a goal; no voice recording, no personal history asked.
             {"slug": "interview-practice", "kind": "quiz", "minutes": 5,
-             "title": T("Interview practice", "Тренировка собеседования", "Հարցազրույցի փորձ"),
-             "intro": T("Choose the strongest answer.", "Выберите самый сильный ответ.", "Ընտրեք ամենաուժեղ պատասխանը։"),
+             "title": T("Practise a job interview", "Потренируйтесь перед собеседованием",
+                        "Պատրաստվեք աշխատանքի հարցազրույցին"),
+             "intro": T("Think of a time you solved a problem at work, at home or while volunteering. What happened? What did you do? What changed?",
+                        "Вспомните случай, когда вы решили проблему на работе, дома или в волонтёрстве. Что произошло? Что вы сделали? Что изменилось?",
+                        "Հիշեք մի դեպք, երբ աշխատանքում, տանը կամ կամավորություն անելիս խնդիր եք լուծել։ Ի՞նչ էր պատահել։ Ի՞նչ արեցիք։ Ի՞նչ փոխվեց։"),
+             "body": T("“Two volunteers arrived for the same shift. I made a shared calendar. After that, everyone could check their hours before coming in.”",
+                       "«Две волонтёрки пришли на одну и ту же смену. Я сделала общий календарь. После этого каждая могла заранее проверить свои часы.»",
+                       "«Երկու կամավոր նույն հերթափոխին էին եկել։ Բոլորի համար ընդհանուր օրացույց կազմեցի։ Դրանից հետո յուրաքանչյուրը կարող էր նախապես ստուգել իր հերթափոխի ժամերը»։"),
              "questions": [
-                 q(T("The interviewer asks: \"Tell me about a problem you solved.\" Which answer is strongest?",
-                     "Вас спрашивают: «Расскажите о проблеме, которую вы решили». Какой ответ самый сильный?",
-                     "Ձեզ հարցնում են. «Պատմեք մի խնդրի մասին, որը լուծել եք»։ Ո՞ր պատասխանն է ամենաուժեղը։"), [
-                     c(T("I am a team player.", "Я командный игрок.", "Ես թիմային խաղացող եմ։"), False,
-                       T("Nice to hear, but it is not an example. What did you do?",
-                         "Приятно слышать, но это не пример. Что вы сделали?",
-                         "Լավ է լսել, բայց սա օրինակ չէ։ Ի՞նչ արեցիք դուք։")),
-                     c(T("I organised the shifts so the front desk was always staffed.",
-                         "Я составила график смен, и на ресепшене всегда кто-то был.",
-                         "Կազմակերպեցի հերթափոխերը, և ընդունարանում միշտ մարդ կար։"), True,
-                       T("Yes! A concrete action and a visible result.", "Да! Конкретное действие и видимый результат.",
-                         "Այո։ Կոնկրետ գործողություն և տեսանելի արդյունք։")),
-                     c(T("I always do my best.", "Я всегда стараюсь.", "Ես միշտ ջանք եմ թափում։"), False,
-                       T("Good attitude, but give an example of what you did.",
-                         "Хороший настрой, но приведите пример того, что вы сделали.",
-                         "Լավ մոտեցում է, բայց բերեք օրինակ, թե ինչ արեցիք։")),
-                 ]),
-                 q(T("How do you explain a two-year gap in your work history?",
-                     "Как объяснить двухлетний перерыв в работе?", "Ինչպե՞ս բացատրել աշխատանքում երկու տարվա ընդմիջումը։"), [
-                     c(T("I don't want to talk about it.", "Я не хочу об этом говорить.", "Չեմ ուզում խոսել այդ մասին։"), False,
-                       T("You don't have to share details, but one calm sentence helps.",
-                         "Подробности не обязательны, но одно спокойное предложение поможет.",
-                         "Մանրամասներ պետք չեն, բայց մեկ հանգիստ նախադասությունն օգնում է։")),
-                     c(T("We had to move and I cared for my family. I managed the household budget and learned to use online services.",
-                         "Нам пришлось переехать, и я ухаживала за семьёй. Я вела семейный бюджет и научилась пользоваться онлайн-услугами.",
-                         "Ստիպված տեղափոխվեցինք, և ես խնամում էի ընտանիքս։ Կառավարում էի ընտանեկան բյուջեն և սովորեցի օգտվել առցանց ծառայություններից։"), True,
-                       T("Excellent: short, honest, and it shows real skills.",
-                         "Отлично: коротко, честно и показывает реальные навыки.",
-                         "Հիանալի է՝ կարճ, անկեղծ և ցույց է տալիս իրական հմտություններ։")),
-                     c(T("Nothing happened.", "Ничего не происходило.", "Ոչինչ չէր կատարվում։"), False,
-                       T("This may worry the employer. Say briefly what happened and what you learned.",
-                         "Это может насторожить работодателя. Коротко скажите, что произошло и чему вы научились.",
-                         "Սա կարող է անհանգստացնել գործատուին։ Կարճ ասեք, թե ինչ եղավ և ինչ սովորեցիք։")),
-                 ]),
-                 q(T("At the end, the interviewer asks: \"Do you have any questions?\" What do you say?",
-                     "В конце вас спрашивают: «У вас есть вопросы?» Что вы ответите?",
-                     "Վերջում հարցնում են. «Հարցեր ունե՞ք»։ Ի՞նչ կասեք։"), [
-                     c(T("No, thank you.", "Нет, спасибо.", "Ոչ, շնորհակալություն։"), False,
-                       T("It is better to show interest with one question.", "Лучше проявить интерес одним вопросом.",
-                         "Ավելի լավ է հետաքրքրություն ցույց տալ մեկ հարցով։")),
-                     c(T("What would I learn in the first month?", "Чему я научусь в первый месяц?",
-                         "Ի՞նչ կսովորեմ առաջին ամսում։"), True,
-                       T("Great: it shows you want to learn and plan ahead.",
-                         "Отлично: это показывает, что вы хотите учиться и планируете.",
-                         "Հիանալի է՝ ցույց է տալիս, որ ուզում եք սովորել և պլանավորել։")),
-                     c(T("When can I take a holiday?", "Когда можно пойти в отпуск?", "Ե՞րբ կարող եմ արձակուրդ վերցնել։"), False,
-                       T("Better to ask this later, once you receive an offer.",
-                         "Лучше спросить об этом позже, когда получите предложение.",
-                         "Ավելի լավ է սա հարցնել ավելի ուշ, երբ առաջարկ ստանաք։")),
-                 ]),
+                 q(T("Which answer shows how you organised a task?",
+                     "Какой ответ показывает, как вы организовали работу?",
+                     "Ո՞ր պատասխանից է պարզ դառնում, թե ինչպես եք կազմակերպել աշխատանքը։"), [
+                     c(T("I enjoy organising things.", "Мне нравится всё организовывать.", "Սիրում եմ կազմակերպչական աշխատանքը։"), False, None),
+                     c(T("I worked in a busy office.", "Я работала в очень загруженном офисе.", "Աշխատել եմ շատ զբաղված գրասենյակում։"), False, None),
+                     c(T("I sorted orders by date so we could send the urgent ones first.",
+                         "Я разложила заказы по датам, чтобы сначала отправлять срочные.",
+                         "Պատվերները դասավորեցի ըստ ամսաթվի, որպեսզի նախ ուղարկենք հրատապները։"), True, None),
+                 ], explanation=T("The example names your action and explains its purpose.",
+                                  "В этом примере названо ваше действие и объяснена его цель.",
+                                  "Օրինակից պարզ է՝ ինչ եք արել և ինչ նպատակով։")),
+                 q(T("How could you explain a career break while keeping personal details private?",
+                     "Как объяснить перерыв в работе, не раскрывая личных подробностей?",
+                     "Ինչպե՞ս ներկայացնել աշխատանքային դադարը՝ առանց անձնական մանրամասներ հայտնելու։"), [
+                     c(T("I took time away for family reasons. I’m ready to return to customer service.",
+                         "Я сделала перерыв по семейным обстоятельствам. Я готова вернуться к работе с клиентами.",
+                         "Ընտանեկան պատճառներով որոշ ժամանակ չեմ աշխատել։ Պատրաստ եմ վերադառնալ հաճախորդների սպասարկման ոլորտ։"), True, None),
+                     c(T("I’ll describe every family issue in detail.", "Я подробно расскажу обо всех семейных проблемах.",
+                         "Մանրամասն կպատմեմ ընտանեկան բոլոր խնդիրների մասին։"), False, None),
+                     c(T("I’ll say I was employed throughout, even though I wasn’t.",
+                         "Я скажу, что всё это время работала, хотя это не так.",
+                         "Կասեմ, որ ամբողջ ընթացքում աշխատել եմ, թեև այդպես չէ։"), False, None),
+                 ], explanation=T("A brief, truthful answer can lead back to the work you are ready to do. Use only details that fit your situation.",
+                                  "Короткий и честный ответ помогает вернуться к разговору о работе, к которой вы готовы. Используйте только то, что подходит к вашей ситуации.",
+                                  "Կարճ ու անկեղծ պատասխանով կարող եք կրկին անցնել այն աշխատանքին, որին պատրաստ եք։ Նշեք միայն ձեր իրավիճակին համապատասխանող փաստերը։")),
+                 q(T("Which question helps you understand the first month in the role?",
+                     "Какой вопрос поможет понять, что ждёт вас в первый месяц работы?",
+                     "Ո՞ր հարցը կօգնի հասկանալ՝ ինչ է սպասվում աշխատանքի առաջին ամսում։"), [
+                     c(T("When was the company founded?", "Когда была основана компания?", "Ե՞րբ է հիմնադրվել ընկերությունը։"), False, None),
+                     c(T("What would you expect me to do in my first month?", "Чего вы ждёте от меня в первый месяц?",
+                         "Ի՞նչ եք ակնկալում ինձանից առաջին ամսում։"), True, None),
+                     c(T("How many offices do you have?", "Сколько у вас офисов?", "Քանի՞ գրասենյակ ունեք։"), False, None),
+                 ], explanation=T("Asking about expectations helps you picture the first tasks.",
+                                  "Вопрос об ожиданиях помогает представить первые задачи.",
+                                  "Ակնկալիքների մասին հարցն օգնում է պատկերացնել առաջին առաջադրանքները։")),
              ]},
         ],
     },
@@ -629,7 +602,9 @@ class Command(BaseCommand):
             for i, a in enumerate(t["activities"], start=1):
                 act, _ = Activity.objects.update_or_create(slug=a["slug"], defaults=fields(
                     track=track, order=i, kind=a["kind"], title=a["title"], intro=a.get("intro", T("", "", "")),
-                    body=a.get("body", T("", "", "")), minutes=a["minutes"],
+                    body=a.get("body", T("", "", "")), notice=a.get("notice", T("", "", "")),
+                    source_label=a["source"][0] if a.get("source") else T("", "", ""),
+                    source_url=a["source"][1] if a.get("source") else "", minutes=a["minutes"],
                     counts_for_certificate=a.get("counts", True), is_published=True))
                 slugs[a["slug"]] = act
                 if "questions" in a:
@@ -637,10 +612,10 @@ class Command(BaseCommand):
                     for qi, qd in enumerate(a["questions"], start=1):
                         question = Question.objects.create(activity=act, order=qi, **fields(
                             prompt=qd["prompt"], character=qd["character"] or T("", "", ""),
-                            character_line=qd["line"]))
+                            explanation=qd.get("explanation") or T("", "", ""), character_line=qd["line"]))
                         for ci, cd in enumerate(qd["choices"], start=1):
                             Choice.objects.create(question=question, order=ci, **fields(
-                                text=cd["text"], feedback=cd["feedback"], phrase=cd["phrase"], is_correct=cd["correct"]))
+                                text=cd["text"], feedback=cd["feedback"] or T("", "", ""), phrase=cd["phrase"], is_correct=cd["correct"]))
                 if a.get("script"):
                     act.script = slugs[a["script"]]
                     act.save(update_fields=["script"])

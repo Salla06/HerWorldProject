@@ -95,17 +95,29 @@ class JourneyTests(TestCase):
             r = self.client.post(f"{url}?q={n}", {"q": n, "choice": right.id})
             self.assertContains(r, "feedback good")
         r = self.client.get(url + "?done=1")
-        self.assertContains(r, "2 / 3")
+        self.assertContains(r, "You answered all 3 questions correctly.")
+        self.assertContains(r, "Your result is saved.")
         attempt = Attempt.objects.get(activity=quiz)
         self.assertEqual((attempt.score, attempt.total), (2, 3))
         self.assertIsNotNone(attempt.completed_at)
 
-    def test_visitor_is_asked_to_join_before_a_quiz(self):
+    def test_visitor_can_practise_a_quiz_without_saving(self):
+        """Owner's decision, 20 Dec 2026: visitors try quizzes in practice mode; nothing is saved."""
         quiz = Activity.objects.get(slug="civic-basics-quiz")
-        r = self.client.get(quiz.get_absolute_url() + "?q=1&restart=1")
+        url = quiz.get_absolute_url()
+        r = self.client.get(url + "?q=1&restart=1")
+        self.assertContains(r, "Practice mode.")
+        for n, question in enumerate(quiz.questions.all(), start=1):
+            self.client.post(f"{url}?q={n}", {"choice": question.choices.get(is_correct=True).id})
+        r = self.client.get(url + "?done=1")
+        self.assertContains(r, "Practice complete. This result won")
+        self.assertEqual(Attempt.objects.count(), 0)
+
+    def test_visitor_is_asked_to_join_before_a_lesson(self):
+        lesson = Activity.objects.get(slug="armenia-at-a-glance")
+        r = self.client.get(lesson.get_absolute_url())
         self.assertEqual(r.status_code, 302)
         self.assertTrue(r["Location"].startswith("/en/join/?next="))
-        self.assertEqual(Attempt.objects.count(), 0)
 
     def test_certificate_needs_completion(self):
         self.join_accepted("d@example.org")
@@ -248,7 +260,8 @@ class MembersOnlyTests(TestCase):
         cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
                                             display_name="Ani", goal="work")
 
-    MEMBER_PAGES = ["/en/learn/life-in-armenia/", "/en/activity/armenia-at-a-glance/", "/en/quizzes/",
+    # Topic pages, quizzes and scenes opened to visitors in practice mode on 20 Dec 2026.
+    MEMBER_PAGES = ["/en/activity/armenia-at-a-glance/", "/en/quizzes/",
                     "/en/guides/", "/en/community/", "/en/vacancies/", "/en/my-path/"]
 
     def test_visitors_are_sent_to_sign_up_or_login(self):
@@ -259,7 +272,8 @@ class MembersOnlyTests(TestCase):
             self.assertIn("next=", r["Location"], url)
 
     def test_public_pages_stay_open(self):
-        for url in ["/en/", "/en/about/", "/en/learn/", "/en/join/", "/en/login/", "/en/privacy/"]:
+        for url in ["/en/", "/en/about/", "/en/learn/", "/en/join/", "/en/login/", "/en/privacy/",
+                    "/en/learn/life-in-armenia/", "/en/activity/civic-basics-quiz/"]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
     def test_learners_can_open_member_pages(self):

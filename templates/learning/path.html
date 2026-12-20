@@ -36,6 +36,24 @@
   </div>
 </section>
 
+{% if programme %}
+<section class="section-tight" style="padding-top:0" aria-labelledby="programme-title"><div class="wrap">
+  <div class="panel">
+    <span class="kicker">{% translate "Your progress" %}</span>
+    <h2 id="programme-title" style="font-size:1.4rem">{% blocktranslate with count=programme_done total=programme|length %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</h2>
+    <ol class="programme">
+      {% for row in programme %}{% with a=row.activity %}
+      <li>
+        <span><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><span class="where">{{ a.track.title }}</span></span>
+        {% if row.state == "done" %}<span class="badge done">✓ {% translate "Completed" %}</span>{% elif row.state == "active" %}<span class="badge active">{% translate "In progress" %}</span>{% else %}<span class="badge todo">{% translate "Not started" %}</span>{% endif %}
+      </li>
+      {% endwith %}{% endfor %}
+    </ol>
+    {% if programme_next %}<a class="btn primary" href="{{ programme_next.get_absolute_url }}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+  </div>
+</div></section>
+{% endif %}
+
 {% if baseline %}
 <section class="section-tight" style="padding-top:0"><div class="wrap">
   <div class="panel apricot" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1.4rem 1.6rem">

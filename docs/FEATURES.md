@@ -19,9 +19,12 @@ Updated 20 Dec 2026.
 | Download my data / delete account | COMPLETE | `accounts/views.py` | yes | none |
 | Learning path (5 steps) | COMPLETE | `learning/views.py`, `templates/learning/path.html` | via journey tests | none |
 | Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | none |
-| Quizzes and scenarios (first-try score) | COMPLETE | `learning/views.py` | scoring, members only | none |
+| Quizzes (lead's rules: must be right to move on, explanations, no skipping) | COMPLETE | `learning/views.py` `_quiz_flow`, `templates/learning/quiz.html`, `static/js/quiz.js` | `learning/tests.py` (11 tests), browser in Armenian on desktop and phone | RU quiz text drafted by AI, to review |
+| Practice mode for visitors and applicants (quizzes and scenes, nothing saved) | COMPLETE | `learning/views.py` `activity_detail` | visitor, pending and accepted cases | none |
+| My path: "Completed activities: n of 3" with Not started / In progress / Completed | COMPLETE | `learning/progress.py` `programme_activities`, `templates/learning/path.html` | states and count tested | none |
+| Scenarios (first-try score) | COMPLETE | `learning/views.py` `_question_flow` | journey tests | lead's 4 scenes and their rules come in step 3 |
 | Quiz page (all quizzes with best score) | COMPLETE | `learning/views.py` `quiz_list`, `templates/learning/quiz_list.html` | best score shown | no pass mark yet (owner to decide) |
-| Members-only access (lessons, quizzes, guides, help, jobs) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
+| Members-only access (lessons, guides, help, jobs; quizzes and scenes open for practice since 20 Dec) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
 | Visitor and learner menus, account menu | COMPLETE | `templates/base.html`, `core/templatetags/herworld.py` | menus per role, current item | none |
 | Minecraft sessions (booking, attendance) | PARTIALLY IMPLEMENTED | `learning/` | certificate exclusion | link between website and Minecraft world undecided (out of scope for now); placeholder session only |
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
