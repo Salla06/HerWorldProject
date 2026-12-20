@@ -36,6 +36,8 @@ merged).
 - 18 Dec 2026 (v3 step 2): new home page from the approved example (`templates/core/home.html`,
   "Home page" block in `style.css`); learners who open `/` go to My path; unused hero, tile and
   trust styles removed; Armenian headings no longer hyphenated by the browser.
+- 20 Dec 2026: design skills `ui-ux-pro-max` and `design-system` added to `.claude/skills/` for
+  Claude Code (not part of the site; `docs/DESIGN.md` takes precedence). 56 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

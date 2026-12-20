@@ -4,6 +4,29 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-20 · Two design skills for Claude Code are kept in the repository
+
+- **Context:** before the next redesign steps the owner wanted design skills available to every
+  Claude Code session on the project. The skills in `.claude/skills/` of the repository travel with
+  the code, so every session and any future developer using Claude Code gets the same ones.
+- **Decision:** add `ui-ux-pro-max` and `design-system` from
+  [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+  (MIT, commit `8509e35`), copied unchanged with their scripts, data, references and licence.
+  `docs/DESIGN.md` (Studio) takes precedence over their generic palettes and fonts; the rule is
+  written in `.claude/skills/README.md` and `docs/DESIGN.md`.
+- **Alternatives:** the same repository's other five skills were left out: `ui-styling` targets
+  Tailwind and shadcn/React, `design` generates logos through paid AI services with API keys, and
+  `brand`, `banner-design` and `slides` are for marketing material, not the website.
+- **Checks:** the scripts use only the Python and Node standard libraries, have no install step and
+  make no network requests (search ran with networking disabled). Some generated preview and slide
+  HTML links Google Fonts. The folder is not a Django app and is not picked up by
+  `python manage.py test`; 5 of the upstream test modules need files that live elsewhere in the
+  upstream repository and cannot run here, which does not affect the skills.
+- **Consequences:** about 4.3 MB of text files in the repository (also copied into the Docker image
+  by `COPY . .`; harmless, could be excluded with a `.dockerignore` later). Updating means copying
+  a newer upstream version over the two folders.
+- **Approval:** approved by the owner on 20 Dec 2026.
+
 ## 2026-12-18 · Email-only sign-up confirmed by a 6-digit code; no approval by the team
 
 - **Context:** the owner does not want every participant to wait for an admin to approve her account,
