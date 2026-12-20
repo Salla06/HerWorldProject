@@ -470,6 +470,14 @@ class JoinFormTests(TestCase):
         user.refresh_from_db()
         self.assertEqual(user.goals, "work,everyday")
 
+    def test_i_agree_links_to_the_privacy_notice_in_her_language(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, 'and <a href="/en/privacy/" target="_blank" rel="noopener">I agree')
+        r = self.client.get("/ru/join/")
+        self.assertContains(r, '<a href="/ru/privacy/" target="_blank" rel="noopener">согласна')
+        r = self.client.get("/hy/join/")
+        self.assertContains(r, 'href="/hy/privacy/"')
+
     def test_flying_shapes_are_decorative_only(self):
         r = self.client.get("/en/join/")
         self.assertContains(r, '<div class="join-sky" aria-hidden="true">')
