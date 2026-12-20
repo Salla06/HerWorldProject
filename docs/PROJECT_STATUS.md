@@ -42,6 +42,9 @@ merged).
   trust styles removed; Armenian headings no longer hyphenated by the browser.
 - 20 Dec 2026: design skills `ui-ux-pro-max` and `design-system` added to `.claude/skills/` for
   Claude Code (not part of the site; `docs/DESIGN.md` takes precedence). 56 automated tests pass.
+- 20 Dec 2026: survey figures on the About page were white on the light background and unreadable;
+  `.stats` now uses wine numbers and ink labels on light backgrounds (AA, 8:1 or more) and keeps
+  white only inside wine bands. 65 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
