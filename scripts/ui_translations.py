@@ -427,6 +427,8 @@ UI = {
     "Women@Dior Dream For Change Project": ("Проект Women@Dior Dream For Change", "Women@Dior Dream For Change նախագիծ"),
     # Members-only access and learner menu (18 Dec 2026)
     "Home": ("Главная", "Գլխավոր"),
+    # Visitors' menu item for the welcome page (learners see "Home", their own page, instead).
+    "Welcome": ("Главная", "Գլխավոր"),
     "Guides & help": ("Гиды и помощь", "Ուղեցույցներ և օգնություն"),
     "Paperwork": ("Документы", "Փաստաթղթեր"),
     "Check what you learned": ("Проверьте, что вы узнали", "Ստուգեք՝ ինչ եք սովորել"),

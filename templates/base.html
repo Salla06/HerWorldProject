@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/commissioner-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   {# ?v= busts the browser cache in development, where file names are not hashed. Bump it when style.css changes. #}
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-18-edges1">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-20-menu1">
   {# hx-boost loads pages with HTMX, which by default ignores 4xx/5xx answers. Every response here is a  #}
   {# full page (lockout 429, not-found 404, error 500), so show them instead of silently doing nothing. #}
   <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"...","swap":true}]}'>
@@ -34,8 +34,9 @@
       <a class="brand" href="{% url 'core:home' %}">
         <img src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
       </a>
-      {% url 'learning:path' as u_home %}{% url 'learning:tracks' as u_learn %}{% url 'learning:quizzes' as u_quiz %}{% url 'guides:list' as u_guides %}{% url 'core:about' as u_about %}{% nav_section as section %}
-      {# Two menus (owner's decision, 18 Dec 2026). Visitors: Learn, Guides & help, About; everything  #}
+      {% url 'core:home' as u_welcome %}{% url 'learning:path' as u_home %}{% url 'learning:tracks' as u_learn %}{% url 'learning:quizzes' as u_quiz %}{% url 'guides:list' as u_guides %}{% url 'core:about' as u_about %}{% nav_section as section %}
+      {# Two menus (owner's decision, 18 Dec 2026). Visitors: Welcome (added 20 Dec 2026 so they can #}
+      {# get back to the home page without the logo), Learn, Guides & help, About; everything         #}
       {# behind Learn and Guides & help asks them to join. Learners: Home (their personal page), Learn, #}
       {# Quiz, Guides & help, About, plus an account menu. Desktop keeps tools on the logo row and the  #}
       {# main links on a second row, so long Armenian and Russian labels never overflow.               #}
@@ -62,6 +63,8 @@
         <div class="mobile-nav">
           {% if user.is_authenticated %}
             <a href="{{ u_home }}" {% if section == "home" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/home.svg' %}" alt="" width="24" height="24"> {% translate "Home" %}</a>
+          {% else %}
+            <a href="{{ u_welcome }}" {% if section == "welcome" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/home.svg' %}" alt="" width="24" height="24"> {% translate "Welcome" %}</a>
           {% endif %}
           <a href="{{ u_learn }}" {% if section == "learn" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"> {% translate "Learn" %}</a>
           {% if user.is_authenticated %}
@@ -86,7 +89,7 @@
     </div>
     <nav class="nav" aria-label="{% translate 'Main menu' %}">
       <div class="wrap nav-row">
-        {% if user.is_authenticated %}<a href="{{ u_home }}" {% if section == "home" %}aria-current="page"{% endif %}>{% translate "Home" %}</a>{% endif %}
+        {% if user.is_authenticated %}<a href="{{ u_home }}" {% if section == "home" %}aria-current="page"{% endif %}>{% translate "Home" %}</a>{% else %}<a href="{{ u_welcome }}" {% if section == "welcome" %}aria-current="page"{% endif %}>{% translate "Welcome" %}</a>{% endif %}
         <a href="{{ u_learn }}" {% if section == "learn" %}aria-current="page"{% endif %}>{% translate "Learn" %}</a>
         {% if user.is_authenticated %}<a href="{{ u_quiz }}" {% if section == "quiz" %}aria-current="page"{% endif %}>{% translate "Quiz" %}</a>{% endif %}
         <a href="{{ u_guides }}" {% if section == "help" %}aria-current="page"{% endif %}>{% translate "Guides & help" %}</a>

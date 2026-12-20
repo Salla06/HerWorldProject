@@ -340,3 +340,25 @@ class HomePageTests(TestCase):
         self.client.force_login(self.user)
         r = self.client.get("/en/")
         self.assertRedirects(r, "/en/my-path/")
+
+
+class WelcomeMenuTests(TestCase):
+    """Visitors can get back to the welcome page from the menu, not only through the logo."""
+
+    def test_visitor_menu_has_welcome_marked_current_on_home(self):
+        r = self.client.get("/en/")
+        self.assertContains(r, '>Welcome</a>')
+        self.assertContains(r, 'href="/en/" aria-current="page">Welcome')
+        r = self.client.get("/en/about/")
+        self.assertContains(r, 'href="/en/" >Welcome')
+
+    def test_welcome_label_is_translated(self):
+        r = self.client.get("/hy/")
+        self.assertContains(r, ">Գլխավոր</a>")
+
+    def test_learners_see_home_not_welcome(self):
+        user = User.objects.create_user(email="l@example.org", password="x-pass-1234", display_name="L")
+        self.client.force_login(user)
+        r = self.client.get("/en/about/")
+        self.assertNotContains(r, ">Welcome</a>")
+        self.assertContains(r, ">Home</a>")
