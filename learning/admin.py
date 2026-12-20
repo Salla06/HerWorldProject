@@ -25,7 +25,7 @@ class TrackAdmin(ModelAdmin, TabbedTranslationAdmin):
 
 class QuestionInline(StackedInline, TranslationStackedInline):
     model = Question
-    fields = ("order", "character", "character_line", "prompt")
+    fields = ("order", "character", "character_line", "prompt", "explanation")
     extra = 0
     show_change_link = True
 
@@ -40,7 +40,7 @@ class ActivityAdmin(ModelAdmin, TabbedTranslationAdmin):
     inlines = [QuestionInline]
     fieldsets = (
         (None, {"fields": ("track", "order", "kind", "title", "slug", "intro")}),
-        (_("Content"), {"fields": ("body", "audio", "video_url", "minutes")}),
+        (_("Content"), {"fields": ("body", "notice", "source_label", "source_url", "audio", "video_url", "minutes")}),
         (_("Settings"), {"fields": ("script", "counts_for_certificate", "is_published")}),
     )
 

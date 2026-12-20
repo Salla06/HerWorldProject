@@ -702,3 +702,32 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 
 /* Email confirmation code: large, spaced digits that are easy to read and type on a phone */
 .field input.code-input { font-size: 1.6rem; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; max-width: 14rem; }
+
+/* ---- Quiz (step 2, 20 Dec 2026): radio answers A-C, "Check answer", leave dialog ---- */
+.quiz-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.quiz-form legend { padding: 0; width: 100%; }
+.quiz-prompt { font-size: 1.45rem; margin: 1.25rem 0 .25rem; }
+.choice-radio { position: relative; display: flex; gap: .9rem; align-items: center; }
+.choice-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice-radio .letter { flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--line-2); font-weight: 700; color: var(--wine); background: var(--white); }
+.choice-radio .phrase { font-weight: 600; font-size: 1.08rem; }
+.choice-radio:has(input:checked) { border-color: var(--wine); background: var(--rose-50); }
+.choice-radio:has(input:checked) .letter { background: var(--wine); border-color: var(--wine); color: var(--white); }
+.choice-radio:has(input:focus-visible) { outline: 3px solid var(--wine); outline-offset: 2px; }
+.choice-radio.correct, .choice-radio.correct:has(input:checked) { border-color: var(--leaf); background: var(--leaf-bg); }
+.choice-radio.correct .letter, .choice-radio.correct:has(input:checked) .letter { background: var(--leaf); border-color: var(--leaf); color: var(--white); }
+.choice-radio.wrong, .choice-radio.wrong:has(input:checked) { border-color: var(--alert); background: var(--alert-bg); }
+.choice-radio.wrong .letter, .choice-radio.wrong:has(input:checked) .letter { background: var(--alert); border-color: var(--alert); color: var(--white); }
+.choice-radio:has(input:disabled) { cursor: default; }
+.quiz-nav { margin-top: 1.25rem; }
+.quiz-example { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--rose-50); border-left: 4px solid var(--rose); font-style: italic; }
+.quiz-source { font-size: .98rem; color: var(--muted); }
+.confirm-dialog { border: 2px solid var(--wine); padding: 1.5rem; max-width: 28rem; width: calc(100% - 2rem); color: var(--ink); background: var(--white); }
+.confirm-dialog::backdrop { background: rgb(43 27 36 / .55); }
+.confirm-dialog p { font-size: 1.12rem; margin-top: 0; }
+
+/* My path: the activities that count for the certificate (project lead's dashboard) */
+.programme { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .6rem; }
+.programme li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .9rem 1.1rem; background: var(--white); border: 1.5px solid var(--line-2); }
+.programme li a { font-weight: 700; color: var(--ink); }
+.programme .where { display: block; font-size: .95rem; color: var(--muted); }

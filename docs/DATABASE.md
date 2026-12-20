@@ -39,12 +39,16 @@ Deleted once the email is confirmed.
   `required_for_certificate`, `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
-  in a Minecraft session), `counts_for_certificate`, `is_published`.
-- **Question** → Activity: `character`†, `character_line` (Armenian), `prompt`†, `order`.
+  in a Minecraft session), `counts_for_certificate`, `notice`† (short message shown before a quiz), `source_label`†,
+  `source_url` (where the quiz facts come from), `is_published`.
+- **Question** → Activity: `character`†, `character_line` (Armenian), `prompt`†, `explanation`† (shown
+  after any answer), `order`. Migration `learning.0003_quiz_explanations_and_sources` adds the four new
+  fields; all are optional, so existing data is unchanged.
 - **Choice** → Question: `text`†, `phrase` (Armenian), `is_correct`, `feedback`†, `order`.
 - **MinecraftSession** → Activity: `starts_at`, `place`, `join_instructions`†, `capacity`,
   `facilitator` → User, `registered` ↔ User, `attended` ↔ User.
-- **Attempt**: User × Activity (unique together), `score`, `total`, `completed_at` (best score kept).
+- **Attempt**: User × Activity (unique together), `score`, `total`, `completed_at` (best score kept). A row with an empty
+  `completed_at` means "in progress": it is created when an accepted participant starts a quiz or scene.
 
 ### guides
 - **Guide**: `title`†, `slug`, `category`, `summary`†, `you_need`†, `cost_and_time`†, `where`†,

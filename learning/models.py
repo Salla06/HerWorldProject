@@ -57,6 +57,14 @@ class Activity(models.Model):
         help_text=_("Main text. Use short sentences. Leave an empty line between paragraphs. "
                     "Lines starting with '- ' become a list."),
     )
+    notice = models.CharField(
+        _("notice shown before starting"), max_length=300, blank=True,
+        help_text=_("Optional, e.g. 'This is a practice exercise. It does not replace the official test.'"),
+    )
+    source_label = models.CharField(_("source link text"), max_length=160, blank=True,
+                                    help_text=_("e.g. 'Read Articles 20-22 of the Constitution'"))
+    source_url = models.URLField(_("source link"), blank=True,
+                                 help_text=_("An official page that backs up the content. Opens in a new tab."))
     audio = models.FileField(_("audio version"), upload_to="audio/", blank=True,
                              help_text=_("Optional MP3 of the content being read aloud."))
     video_url = models.URLField(_("video link"), blank=True)
@@ -102,6 +110,10 @@ class Question(models.Model):
         help_text=_("Shown in Armenian to every learner, with the translation below it."),
     )
     prompt = models.TextField(_("question or situation"))
+    explanation = models.TextField(
+        _("explanation"), blank=True,
+        help_text=_("Quizzes: shown after every answer, right or wrong, so she learns why."),
+    )
 
     class Meta:
         ordering = ["order", "id"]

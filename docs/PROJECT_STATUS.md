@@ -52,6 +52,11 @@ merged).
   (`team-guides/ADMIN_HOW_TO.pdf`, source `ADMIN_HOW_TO.md`, rebuilt with `team-guides/build_pdf.py`).
   Update it whenever the admin changes.
 
+- 20 Dec 2026: step 2 of the project lead's features: her two quizzes (citizenship test, job
+  interview) with explanations, source link and notice; her quiz rules (one question at a time, right
+  answer needed to move on, unlimited tries, no skipping); quizzes and scenes open to visitors in
+  practice mode; "Completed activities: n of 3" on My path. 80 automated tests pass.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
@@ -92,7 +97,6 @@ merged).
 ## Decisions awaiting the owner
 - Navigation: three items (Learn, Guides & help, About) plus an account menu, as proposed in the v3 review.
 - Photos: whether consented photos of the team or workshops exist for the home page.
-- Quizzes: whether the certificate needs a minimum score (proposal: 60 percent per topic check).
 - Learning goals per topic, from the team, to rebuild the checks against them.
 - Whether facilitators should see individual survey answers or only totals.
 - Retention period for feedback and post-pilot survey data.
@@ -106,6 +110,7 @@ merged).
 - When ready to deploy: Render account, domain, Brevo account (see DEPLOYMENT.md).
 
 ## Next recommended steps
+0. Project lead's features, step 3: her four simulation scenes and their rules (images from the designer).
 1. Owner review of v3 step 1, then step 2 (home page).
 2. CI and broader tests.
 3. Deployment preparation.

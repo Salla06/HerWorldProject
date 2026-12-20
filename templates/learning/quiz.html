@@ -1,0 +1,109 @@
+{% extends "base.html" %}{% load static i18n %}
+{% comment %}
+  Quiz page, following the project lead's rules (HERworld_EN_HY.json, 19 Dec 2026):
+  one question at a time, radio buttons A-C and "Check answer"; after a wrong answer the
+  question stays open; she moves on only after the right answer; the explanation is shown
+  after either outcome. Which answer is right is never in the page before she checks.
+  Open to visitors in practice mode: only accepted participants have the result saved.
+{% endcomment %}
+{% block title %}{{ activity.title }} · HERworld{% endblock %}
+{% block description %}{{ activity.intro|default:activity.title|truncatechars:160 }}{% endblock %}
+{% block content %}
+<section class="section-tight" style="padding-top:2rem">
+  <div class="wrap">
+    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs">
+      <li><a href="{% url 'learning:tracks' %}">{% translate "Learn" %}</a></li>
+      <li><a href="{{ activity.track.get_absolute_url }}">{{ activity.track.title }}</a></li>
+      <li><span aria-current="page">{{ activity.title }}</span></li>
+    </ol></nav>
+    <div class="layout-main-side">
+      <article class="lesson-card">
+        {% include "learning/_lesson_head.html" %}
+        <div class="lesson-body">
+        {% if not is_participant %}
+          <div class="notice info" role="note">{% translate "Practice mode. To save progress, log in to an approved account before you start." %}{% if not user.is_authenticated %} <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in" %}</a>{% endif %}</div>
+        {% endif %}
+
+        {% if intro %}
+          {% if activity.intro %}<div class="prose">{{ activity.intro|linebreaks }}</div>{% endif %}
+          {% if activity.body %}<blockquote class="quiz-example">{{ activity.body|linebreaksbr }}</blockquote>{% endif %}
+          {% if activity.notice %}<div class="notice info">{{ activity.notice }}</div>{% endif %}
+          {% if activity.source_url %}
+          <p class="quiz-source">{% translate "Source" %}: <a href="{{ activity.source_url }}" target="_blank" rel="noopener noreferrer">{{ activity.source_label|default:activity.source_url }}<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a></p>
+          {% endif %}
+          {% if done %}<p><span class="badge done">✓ {% translate "Completed" %}</span></p>{% endif %}
+          <a class="btn primary" href="?q=1&restart=1">{% translate "Start quiz" %} <span class="arrow" aria-hidden="true">→</span></a>
+
+        {% elif finished %}
+          <div class="center">
+            <img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" style="width:4rem;height:4rem;margin-bottom:.5rem" width="24" height="24">
+            <h2>{% translate "Well done!" %}</h2>
+            <p class="lead" style="margin-inline:auto">{% blocktranslate %}You answered all {{ total }} questions correctly.{% endblocktranslate %}</p>
+            {% if saved %}
+              <p><span class="badge done">✓ {% translate "Your result is saved." %}</span></p>
+            {% elif user.is_authenticated %}
+              <div class="notice info">{% translate "Practice complete. This result won't appear in your account until the team accepts you into the pilot." %}</div>
+            {% else %}
+              <div class="notice info">{% translate "Practice complete. This result won't appear in your account." %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a></div>
+            {% endif %}
+            <div class="btn-row" style="justify-content:center">
+              {% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next activity" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+              <a class="btn" href="?q=1&restart=1">↻ {% translate "Retake quiz" %}</a>
+              <a class="btn ghost" href="{{ activity.track.get_absolute_url }}">{% translate "Back to lessons" %}</a>
+            </div>
+          </div>
+
+        {% else %}
+          <span class="label">{% blocktranslate %}Question {{ n }} of {{ total }}{% endblocktranslate %}</span>
+          <div class="progress apricot" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ progress }}%"></span></div>
+
+          <form method="post" action="?q={{ n }}" class="quiz-form">{% csrf_token %}
+            <fieldset{% if required %} aria-describedby="choice-error"{% endif %}>
+              <legend><h2 class="quiz-prompt">{{ question.prompt }}</h2></legend>
+              {% if required %}<p class="errorlist" id="choice-error" role="alert">{% translate "Choose an answer first." %}</p>{% endif %}
+              <ul class="choices">
+                {% for c in question.choices.all %}
+                <li>
+                  <label class="choice-btn choice-radio{% if chosen and c.id == chosen.id %}{% if c.is_correct %} correct{% else %} wrong{% endif %}{% endif %}">
+                    <input type="radio" name="choice" value="{{ c.id }}"{% if chosen and c.id == chosen.id %} checked{% endif %}{% if solved %} disabled{% endif %}>
+                    <span class="letter" aria-hidden="true">{% cycle "A" "B" "C" "D" "E" "F" %}</span>
+                    <span class="phrase">{{ c.text }}</span>
+                  </label>
+                </li>
+                {% endfor %}
+              </ul>
+            </fieldset>
+            {% if chosen %}
+              <div class="feedback {% if chosen.is_correct %}good{% else %}try{% endif %}" role="status">
+                <strong>{% if chosen.is_correct %}✓ {% translate "That's right!" %}{% else %}↻ {% translate "Try another answer." %}{% endif %}</strong>
+                {% if chosen.feedback %}{{ chosen.feedback }}{% endif %}
+                {% if question.explanation %}<p style="margin:.4rem 0 0">{{ question.explanation }}</p>{% endif %}
+              </div>
+            {% endif %}
+            {% if not solved %}<button class="btn primary" type="submit">{% translate "Check answer" %}</button>{% endif %}
+          </form>
+
+          <div class="btn-row quiz-nav">
+            {% if solved %}
+              {% if is_last %}<a class="btn primary" href="?done=1">{% translate "Finish quiz" %} <span class="arrow" aria-hidden="true">→</span></a>
+              {% else %}<a class="btn primary" href="?q={{ n|add:1 }}">{% translate "Next question" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+            {% endif %}
+            <a class="btn ghost" href="{{ activity.track.get_absolute_url }}" data-leave-quiz>{% translate "Leave quiz" %}</a>
+          </div>
+
+          <dialog id="leave-quiz-dialog" class="confirm-dialog" aria-labelledby="leave-quiz-title">
+            <p id="leave-quiz-title">{% translate "Leave the quiz? Your unfinished answers may be lost." %}</p>
+            <div class="btn-row">
+              <button class="btn primary" type="button" data-stay>{% translate "Keep practising" %}</button>
+              <a class="btn ghost" href="{{ activity.track.get_absolute_url }}">{% translate "Leave quiz" %}</a>
+            </div>
+          </dialog>
+          <script src="{% static 'js/quiz.js' %}" defer></script>
+        {% endif %}
+        </div>
+      </article>
+      {% include "learning/_lesson_side.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
