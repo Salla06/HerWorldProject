@@ -13,7 +13,9 @@
   old phone accounts), `phone` (unique, optional, normalised to `+374…`; no longer collected, kept so
   no data is lost), `display_name`
   (preferred name), `preferred_language`, `role` (learner / mentor / facilitator / admin),
-  `goal` (citizenship / work / everyday since 20 Dec 2026; older values kept as stored), `cohort`,
+  `goals` (one or more of citizenship / work / everyday, stored comma-joined, e.g. `citizenship,work`;
+  read with `goal_list` / `get_goals_display()`; replaced the single `goal` field on 21 Dec 2026,
+  migration `0004_user_goals` copies the old value, so no answer is lost; older values shown as stored), `cohort`,
   `application_status` (pending / accepted / waitlisted, default pending), `application_decided_at`,
   `application_decided_by` → User (set to null if that team account is deleted), `email_verified_at` (empty until the emailed code is entered; such accounts cannot
   log in), `consent_at`, `public_id` (UUID used in exports),

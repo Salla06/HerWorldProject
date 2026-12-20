@@ -93,7 +93,11 @@ class User(AbstractUser):
         _("language"), max_length=5, choices=settings.LANGUAGES, default=settings.LANGUAGE_CODE
     )
     role = models.CharField(_("role"), max_length=20, choices=Role.choices, default=Role.LEARNER)
-    goal = models.CharField(_("main goal"), max_length=20, choices=Goal.choices, blank=True)
+    # Several goals can be chosen (owner's request, 20 Dec 2026). Stored as the Goal values joined
+    # with commas, e.g. "citizenship,work": a plain text column works the same on SQLite and
+    # PostgreSQL and can be filtered with goals__contains (no value is part of another).
+    # Read it with goal_list / get_goals_display(), never by splitting it yourself.
+    goals = models.CharField(_("goals"), max_length=100, blank=True)
     cohort = models.CharField(_("cohort"), max_length=60, blank=True, help_text=_("Filled from the invite code."))
     email_verified_at = models.DateTimeField(
         _("email confirmed on"), null=True, blank=True,
@@ -127,6 +131,15 @@ class User(AbstractUser):
     @property
     def contact(self):
         return self.email or self.phone or ""
+
+    @property
+    def goal_list(self):
+        return [g for g in (self.goals or "").split(",") if g]
+
+    def get_goals_display(self):
+        """Her goals in words, in the current language. Older values are shown as stored."""
+        labels = dict(self.Goal.choices)
+        return ", ".join(str(labels.get(g, g)) for g in self.goal_list)
 
     @property
     def is_team(self):
@@ -169,7 +182,7 @@ class PilotApplication(User):
     """The same accounts as User, listed in the admin as pilot applications.
 
     A proxy model (no table of its own) so that the team gets a short list with only what they
-    need to decide (name, email, goal, date) and its own permission, separate from full account
+    need to decide (name, email, goals, date) and its own permission, separate from full account
     editing.
     """
 

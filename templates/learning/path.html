@@ -7,7 +7,7 @@
     <div class="panel">
       <span class="kicker">{% translate "My path" %}</span>
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
-      {% if user.goal %}<p class="muted" style="margin:0">{% translate "Your goal" %}: <strong style="color:var(--ink)">{{ user.get_goal_display }}</strong></p>{% endif %}
+      {% if user.goals %}<p class="muted" style="margin:0">{% translate "Your goals" %}: <strong style="color:var(--ink)">{{ user.get_goals_display }}</strong></p>{% endif %}
       {% if user.application_status == "pending" and not user.is_team %}
       <div class="notice info application-status" role="status">
         <strong>{% translate "Your application is with the team" %}</strong><br>

@@ -54,7 +54,7 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Preferred name, email, password hash | account and login | team (admin) | while the account exists |
 | Phone (old accounts only) | no longer collected since 18 Dec 2026; column kept so no data is lost | team | same |
 | Email confirmation code (hash only), time sent, wrong tries | confirm the email | nobody in the interface | deleted when the email is confirmed |
-| Language, main goal, cohort | personalise the path, pilot reporting | team | same |
+| Language, goals (one or more), cohort | personalise the path, pilot reporting | team | same |
 | Consent and email confirmation dates | proof of consent, account status | team | same |
 | Progress and quiz scores | save progress, certificate | learner, team | same |
 | Survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
@@ -75,7 +75,7 @@ email or phone.
 - Uploaded media is served by Django itself in production (acceptable for the pilot).
 - No error alerting; logs go to the console only.
 - No "shared device" short-session option at login.
-- With ~30 participants, cohort + goal + language + join date in the export may identify someone:
+- With ~30 participants, cohort + goals + language + join date in the export may identify someone:
   share the export only inside the team.
 - `purge_inactive` is manual.
 

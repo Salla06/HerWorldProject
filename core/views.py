@@ -193,7 +193,7 @@ def export_csv(request):
     response.write("﻿")  # lets Excel open Armenian/Russian text correctly
     writer = csv.writer(response)
     surveys = {k: Survey.Kind[k.upper()] for k in ("baseline", "endline", "satisfaction")}
-    writer.writerow(["participant_id", "cohort", "goal", "language", "email_confirmed", "joined",
+    writer.writerow(["participant_id", "cohort", "goals", "language", "email_confirmed", "joined",
                      "activities_completed", "certificate", "mentor_requests", "referrals",
                      "got_interview", "got_job_or_started", "minecraft_sessions_attended",
                      "baseline_mean", "endline_mean", "satisfaction_mean"])
@@ -210,7 +210,7 @@ def export_csv(request):
     for u in User.objects.filter(role=User.Role.LEARNER).order_by("date_joined"):
         refs = u.referrals.all()
         writer.writerow([
-            u.public_id, u.cohort, u.goal, u.preferred_language, int(u.is_email_verified), u.date_joined.date(),
+            u.public_id, u.cohort, ";".join(u.goal_list), u.preferred_language, int(u.is_email_verified), u.date_joined.date(),
             len(completed_ids(u)), int(u.certificates.filter(is_revoked=False).exists()),
             u.mentor_requests.count(), refs.count(),
             int(refs.filter(outcome__in=["interview", "hired"]).exists()),

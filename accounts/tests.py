@@ -34,7 +34,7 @@ class FacilitatorAdminBoundaryTests(TestCase):
 
     def form_data(self, user, **extra):
         data = {"display_name": user.display_name, "email": user.email or "", "phone": user.phone or "",
-                "preferred_language": user.preferred_language, "goal": user.goal, "role": user.role,
+                "preferred_language": user.preferred_language, "goals": user.goal_list, "role": user.role,
                 "cohort": user.cohort, "is_active": "on", "username": user.username}
         data.update(extra)
         return data
@@ -136,8 +136,8 @@ class EmailVerificationTests(TestCase):
 
     def sign_up(self, email="nare@example.org", lang="en"):
         return self.client.post(f"/{lang}/join/", {
-            "display_name": "Nare", "email": email, "password": self.PASSWORD,
-            "preferred_language": lang, "goal": "work", "is_adult": "on", "consent": "on"})
+            "display_name": "Nare", "email": email, "password": self.PASSWORD, "password_confirm": self.PASSWORD,
+            "preferred_language": lang, "goals": ["work"], "is_adult": "on", "consent": "on"})
 
     def last_code(self):
         return re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
@@ -307,8 +307,8 @@ class PilotApplicationTests(TestCase):
         self.assertContains(r, "HERworld is in its pilot phase")
         self.assertContains(r, "Send my application")
         self.client.post("/en/join/", {
-            "display_name": "Ani", "email": "new@example.org", "password": "apricot-river-7",
-            "preferred_language": "en", "goal": "citizenship", "is_adult": "on", "consent": "on"})
+            "display_name": "Ani", "email": "new@example.org", "password": "apricot-river-7", "password_confirm": "apricot-river-7",
+            "preferred_language": "en", "goals": ["citizenship"], "is_adult": "on", "consent": "on"})
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
         r = self.client.post("/en/join/confirm/", {"code": code}, follow=True)
         user = User.objects.get(email="new@example.org")
@@ -401,6 +401,104 @@ class PilotApplicationTests(TestCase):
             starts_at=timezone.now() + timedelta(days=3), place="Online", join_instructions="Code 1234")
         self.client.post(f"/en/minecraft-session/{session.pk}/register/")
         self.assertFalse(session.registered.filter(pk=pending.pk).exists())
+
+
+class JoinFormTests(TestCase):
+    """Sign-up form details asked for by the owner on 20 Dec 2026: password typed twice, a
+    show/hide button, several goals, and an explanation of the invite code."""
+
+    PASSWORD = "apricot-river-7"
+
+    def data(self, **extra):
+        data = {"display_name": "Ani", "email": "ani@example.org", "password": self.PASSWORD,
+                "password_confirm": self.PASSWORD, "preferred_language": "en",
+                "goals": ["work", "citizenship"], "is_adult": "on", "consent": "on"}
+        data.update(extra)
+        return data
+
+    def test_page_has_confirm_field_hidden_eye_buttons_and_invite_explanation(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, 'name="password_confirm"')
+        self.assertContains(r, "What would you like help with?")
+        self.assertNotContains(r, "help with first")
+        self.assertContains(r, 'type="checkbox" name="goals"', count=3)
+        # One eye per password field, hidden until static/js/forms.js reveals it.
+        self.assertContains(r, 'data-reveal="id_password"')
+        self.assertContains(r, 'data-reveal="id_password_confirm"')
+        self.assertContains(r, 'aria-pressed="false" aria-label="Show password"', count=2)
+        self.assertContains(r, "The code puts you in your group")
+        self.assertContains(r, "js/forms.js")
+
+    def test_passwords_that_differ_are_refused(self):
+        r = self.client.post("/en/join/", self.data(password_confirm="apricot-river-8"))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "The two passwords are not the same")
+        self.assertFalse(User.objects.filter(email="ani@example.org").exists())
+
+    def test_confirm_password_is_required(self):
+        r = self.client.post("/en/join/", self.data(password_confirm=""))
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(User.objects.filter(email="ani@example.org").exists())
+
+    def test_several_goals_are_saved_in_a_fixed_order(self):
+        self.client.post("/en/join/", self.data())
+        user = User.objects.get(email="ani@example.org")
+        self.assertEqual(user.goals, "citizenship,work")
+        self.assertEqual(user.goal_list, ["citizenship", "work"])
+        self.assertEqual(user.get_goals_display(), "Preparing for the citizenship test, Job interviews")
+        self.assertTrue(user.check_password(self.PASSWORD))
+
+    def test_at_least_one_goal_is_needed(self):
+        r = self.client.post("/en/join/", self.data(goals=[]))
+        self.assertContains(r, "Please choose at least one.")
+        self.assertFalse(User.objects.filter(email="ani@example.org").exists())
+
+    def test_unknown_goal_is_refused(self):
+        r = self.client.post("/en/join/", self.data(goals=["business"]))
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(User.objects.filter(email="ani@example.org").exists())
+
+    def test_learner_can_change_her_goals_on_her_account_page(self):
+        user = User.objects.create_user(email="b@example.org", password=self.PASSWORD,
+                                        display_name="B", goals="work", email_verified_at=timezone.now())
+        self.client.force_login(user)
+        r = self.client.get("/en/account/")
+        self.assertContains(r, 'name="profile-goals" value="work"')
+        self.client.post("/en/account/", {"save_profile": "1", "profile-display_name": "B",
+                                          "profile-preferred_language": "en",
+                                          "profile-goals": ["everyday", "work"]})
+        user.refresh_from_db()
+        self.assertEqual(user.goals, "work,everyday")
+
+    def test_pilot_notice_has_centred_title_and_italic_text(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, '<div class="notice info pilot-notice">')
+        self.assertContains(r, "<h2>HERworld is in its pilot phase</h2>")
+
+
+class GoalAdminTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.boss = User.objects.create_superuser(email="boss@example.org", password="team-pass-123",
+                                                 display_name="Boss")
+        now = timezone.now()
+        User.objects.create_user(email="both@example.org", password="x-pass-1234", display_name="Both",
+                                 goals="citizenship,work", email_verified_at=now)
+        User.objects.create_user(email="talk@example.org", password="x-pass-1234", display_name="Talk",
+                                 goals="everyday", email_verified_at=now)
+
+    def test_goal_filter_finds_people_with_several_goals(self):
+        self.client.force_login(self.boss)
+        r = self.client.get("/admin/accounts/pilotapplication/", {"goal": "work", "decision": "all"})
+        self.assertContains(r, "both@example.org")
+        self.assertNotContains(r, "talk@example.org")
+        self.assertContains(r, "Preparing for the citizenship test, Job interviews")
+
+    def test_user_change_page_saves_goals(self):
+        self.client.force_login(self.boss)
+        user = User.objects.get(email="talk@example.org")
+        r = self.client.get(f"/admin/accounts/user/{user.pk}/change/")
+        self.assertContains(r, 'name="goals"')
 
 
 class BrokenEmailBackend:

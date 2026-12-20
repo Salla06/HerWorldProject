@@ -4,6 +4,20 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-21 · Several goals per person, stored as comma-joined text
+
+- **Context:** the owner asked that "What would you like help with?" accept several answers.
+- **Decision:** `User.goal` (one choice) becomes `User.goals`, a text column holding the chosen
+  values joined by commas (`citizenship,work`). The migration copies each existing goal, and can be
+  reversed (keeps the first goal).
+- **Alternatives:** a JSON list (cannot be filtered on SQLite, used in development); a separate goal
+  table with a many-to-many link (more tables and joins for three fixed choices).
+- **Consequences:** the admin filters with `goals__contains`, which is safe because no goal value is
+  part of another; keep it that way when adding a goal. Code reads goals only through `goal_list`.
+- **Approval:** requested by the owner (20 Dec 2026); storage choice is reversible.
+
+---
+
 ## 2026-12-20 · Quizzes follow the project lead's rules and are open to visitors for practice
 
 - **Context:** the project lead's feature document (19 Dec 2026) defines two quizzes (citizenship

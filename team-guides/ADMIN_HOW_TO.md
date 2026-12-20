@@ -132,7 +132,7 @@ Open **Participants** and search her name or email.
 
 **"I forgot my password."** She can reset it herself with **Forgot your password?** on the login page. If that fails, open her account, click the **Reset password** link under Password, set a temporary password and give it to her in person.
 
-**Change her name, language or goal.** Open her account, change the field under **Person**, click **Save**.
+**Change her name, language or goals.** Open her account, change the field under **Person**, click **Save**.
 
 **Make someone a mentor.** Open the account, set **Role** to **Mentor**, Save. Only mentors can be assigned to mentor requests.
 

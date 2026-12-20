@@ -33,9 +33,9 @@
     <h2 style="margin-top:2rem">{% translate "Email not confirmed yet" %}</h2>
     <p class="muted small">{% translate "These people signed up but have not entered their email code. If one asks for help, check the address with her; you can mark it confirmed in the admin." %}</p>
     <div class="table-scroll"><table class="data">
-      <tr><th>{% translate "Name" %}</th><th>{% translate "Contact" %}</th><th>{% translate "Goal" %}</th><th>{% translate "Joined" %}</th><th></th></tr>
+      <tr><th>{% translate "Name" %}</th><th>{% translate "Contact" %}</th><th>{% translate "Goals" %}</th><th>{% translate "Joined" %}</th><th></th></tr>
       {% for u in unverified_users %}
-      <tr><td>{{ u.display_name }}</td><td>{{ u.contact }}</td><td>{{ u.get_goal_display }}</td><td>{{ u.date_joined|date:"d.m.Y" }}</td>
+      <tr><td>{{ u.display_name }}</td><td>{{ u.contact }}</td><td>{{ u.get_goals_display }}</td><td>{{ u.date_joined|date:"d.m.Y" }}</td>
         <td><a href="{% url 'admin:accounts_user_change' u.pk %}" hx-boost="false">{% translate "Review" %}</a></td></tr>
       {% endfor %}
     </table></div>

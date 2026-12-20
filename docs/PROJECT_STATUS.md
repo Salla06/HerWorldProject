@@ -1,6 +1,6 @@
 # Project status
 
-Updated 18 Dec 2026 (v3 redesign, step 1 of 7). Keep this file current after every significant task.
+Updated 21 Dec 2026 (join form improvements). Keep this file current after every significant task.
 
 ## Current state
 Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
@@ -36,6 +36,10 @@ merged).
   The team accepts or waitlists it in the admin (Pilot applications) and the site emails the result.
   Only accepted participants have progress saved. Plan: Claude Doc "Leader's learner features:
   implementation plan". 65 automated tests pass.
+- 21 Dec 2026: join form improvements asked by the owner: "Confirm your password" field, a show/hide
+  "eye" in every password field of the site, "What would you like help with?" now accepts several
+  goals (model field `goal` replaced by `goals`, existing answers copied), an explanation of the
+  invite code, and the pilot-phase notice with a centred title and italic text. 90 automated tests pass.
 - 18 Dec 2026: sign-up is email-only and confirmed by a 6-digit emailed code; approval by the team
   removed (PR #7). 53 automated tests pass after merging main.
 

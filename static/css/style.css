@@ -523,6 +523,15 @@ audio { width: 100%; margin: .5rem 0 0; }
 .scale-legend { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-top: .3rem; }
 .errorlist { list-style: none; padding: 0; margin: .4rem 0 0; color: var(--alert); font-weight: 600; font-size: .98rem; }
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--alert); }
+/* Password with a show/hide "eye" button inside the field, on the right. */
+.password-wrap { position: relative; }
+.field .password-wrap input { padding-right: 3.5rem; }
+.password-wrap .reveal { position: absolute; top: 0; right: 0; width: 52px; height: 100%; min-height: 52px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.password-wrap .reveal:hover { color: var(--wine); }
+.password-wrap .reveal:focus-visible { outline: 3px solid var(--wine); outline-offset: -3px; }
+.password-wrap .reveal[hidden] { display: none; }
+.password-wrap .reveal .eye-closed, .password-wrap .reveal[aria-pressed=true] .eye-open { display: none; }
+.password-wrap .reveal[aria-pressed=true] .eye-closed { display: block; }
 .form-card { background: var(--white); border-top: 4px solid var(--wine); padding: 1.5rem; }
 @media (min-width: 640px) { .form-card { padding: 2.25rem 2.5rem; } }
 
@@ -533,6 +542,11 @@ audio { width: 100%; margin: .5rem 0 0; }
 .messages li.error, .messages li.warning { background: var(--alert-bg); color: var(--alert); border-color: var(--alert); }
 .notice { padding: 1rem 1.15rem; background: var(--rose-50); border-left: 5px solid var(--rose); margin: 1rem 0; }
 .notice.info { background: var(--white); border-color: var(--wine); }
+/* Join page: pilot-phase notice. Title centred, text in the display family's true italic (Tinos);
+   Armenian has no italic font, so the browser slants Noto Serif Armenian slightly. */
+.pilot-notice { padding: 1.25rem 1.5rem 1.35rem; }
+.pilot-notice h2 { font-family: var(--font); font-size: 1.15rem; font-weight: 700; line-height: 1.35; letter-spacing: 0; text-align: center; margin: 0 0 .6rem; color: var(--ink); }
+.pilot-notice p { font-family: var(--display); font-style: italic; font-size: 1.2rem; line-height: 1.55; margin: 0; color: var(--ink); }
 
 /* Guides */
 .guide-steps { list-style: none; padding: 0; margin: 0; counter-reset: g; }

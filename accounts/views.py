@@ -103,7 +103,7 @@ def register(request):
                     email=data["email"],
                     display_name=data["display_name"],
                     preferred_language=data["preferred_language"],
-                    goal=data["goal"],
+                    goals=data["goals"],
                     consent_at=timezone.now(),
                 )
                 user.set_password(data["password"])
@@ -247,7 +247,7 @@ def download_my_data(request):
             "phone": user.phone,
             "email_confirmed": user.email_verified_at.isoformat() if user.email_verified_at else None,
             "language": user.preferred_language,
-            "goal": user.goal,
+            "goals": user.goal_list,
             "cohort": user.cohort,
             "joined": user.date_joined.isoformat(),
             "privacy_consent": user.consent_at.isoformat() if user.consent_at else None,
