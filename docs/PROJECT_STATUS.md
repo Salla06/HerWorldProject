@@ -46,6 +46,10 @@ merged).
   `.stats` now uses wine numbers and ink labels on light backgrounds (AA, 8:1 or more) and keeps
   white only inside wine bands. 65 automated tests pass.
 
+- 20 Dec 2026: team guide "How to?" for the admin and pilot dashboard, as a PDF with screenshots
+  (`team-guides/ADMIN_HOW_TO.pdf`, source `ADMIN_HOW_TO.md`, rebuilt with `team-guides/build_pdf.py`).
+  Update it whenever the admin changes.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
