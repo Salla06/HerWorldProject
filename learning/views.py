@@ -34,7 +34,9 @@ def track_detail(request, slug):
 def path(request):
     """The learner's home: the 5-step HERworld pathway."""
     user = request.user
-    baseline = Survey.objects.filter(kind=Survey.Kind.BASELINE, is_active=True).first()
+    # The pilot questionnaires measure the pilot group only, so they are offered once she is accepted.
+    baseline = (Survey.objects.filter(kind=Survey.Kind.BASELINE, is_active=True).first()
+                if user.is_participant else None)
     baseline_done = bool(baseline and baseline.responses.filter(user=user).exists())
     learn = tracks_with_progress(user, Track.Step.LEARN)
     practise = tracks_with_progress(user, Track.Step.PRACTISE)
@@ -66,7 +68,8 @@ def path(request):
     resume = next((t for t in unfinished if t["done"]), unfinished[0] if unfinished else None)
     upcoming = (MinecraftSession.objects.filter(registered=user, starts_at__gte=timezone.now())
                 .select_related("activity")[:3])
-    pending_surveys = Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
+    pending_surveys = (Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
+                       if user.is_participant else Survey.objects.none())
     return render(request, "learning/path.html", {
         "steps": steps,
         "resume": resume,
@@ -117,9 +120,11 @@ def quiz_list(request):
 @require_POST
 def mark_done(request, slug):
     activity = get_object_or_404(Activity, slug=slug, kind=Activity.Kind.LESSON)
-    record_completion(request.user, activity)
     nxt = activity.next_activity()
-    messages.success(request, _("Well done! Lesson completed."))
+    if record_completion(request.user, activity):
+        messages.success(request, _("Well done! Lesson completed."))
+    else:
+        messages.info(request, _("Well done! This was practice, so it is not saved in your account."))
     return redirect(nxt.get_absolute_url() if nxt else activity.track.get_absolute_url())
 
 
@@ -127,7 +132,10 @@ def mark_done(request, slug):
 @require_POST
 def register_session(request, pk):
     session = get_object_or_404(MinecraftSession, pk=pk, starts_at__gte=timezone.now())
-    if session.registered.filter(pk=request.user.pk).exists():
+    if not request.user.is_participant:
+        # Places are for the pilot group; the join instructions are only shown to booked people.
+        messages.info(request, _("Minecraft sessions are for women in the pilot group."))
+    elif session.registered.filter(pk=request.user.pk).exists():
         session.registered.remove(request.user)
         messages.info(request, _("You are no longer registered for this session."))
     elif session.places_left > 0:
@@ -170,9 +178,8 @@ def _question_flow(request, activity):
     if request.GET.get("done") and total:
         score = sum(1 for v in state["first"].values() if v)
         answered = len(state["first"])
-        if answered >= total:
-            record_completion(request.user, activity, score, total)
-        context.update({"finished": True, "score": score, "answered": answered,
+        saved = bool(answered >= total and record_completion(request.user, activity, score, total))
+        context.update({"finished": True, "saved": saved, "score": score, "answered": answered,
                         "next_activity": activity.next_activity()})
         return _render_activity(request, "learning/question.html", context)
 

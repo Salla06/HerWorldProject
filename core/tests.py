@@ -34,6 +34,12 @@ class JourneyTests(TestCase):
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
         return self.client.post("/en/join/confirm/", {"code": code})
 
+    def join_accepted(self, email, **extra):
+        """Sign up, confirm the email, and have the team accept her into the pilot."""
+        r = self.join(email, **extra)
+        User.objects.filter(email=email).update(application_status=User.Application.ACCEPTED)
+        return r
+
     def test_register_with_email_then_login(self):
         r = self.join("anahit@example.org")
         self.assertIn("/my-path/", r["Location"])
@@ -76,7 +82,7 @@ class JourneyTests(TestCase):
         self.assertContains(r, "Too many attempts", status_code=429)
 
     def test_quiz_scores_first_answer_and_saves_progress(self):
-        self.join("c@example.org")
+        self.join_accepted("c@example.org")
         quiz = Activity.objects.get(slug="interview-practice")
         questions = list(quiz.questions.all())
         url = quiz.get_absolute_url()
@@ -102,7 +108,7 @@ class JourneyTests(TestCase):
         self.assertEqual(Attempt.objects.count(), 0)
 
     def test_certificate_needs_completion(self):
-        self.join("d@example.org")
+        self.join_accepted("d@example.org")
         user = User.objects.get(email="d@example.org")
         r = self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
         self.assertFalse(Certificate.objects.exists())  # activities not done yet

@@ -2,13 +2,14 @@
 
 Statuses: COMPLETE · IN PROGRESS · PARTIALLY IMPLEMENTED · NOT IMPLEMENTED · BLOCKED · REQUIRES APPROVAL.
 "Tested" names automated tests (`core/tests.py`, `accounts/tests.py`) unless marked "browser" (manual check).
-Updated 18 Dec 2026.
+Updated 20 Dec 2026.
 
 | Feature | Status | Main files | Tested | Limitations / remaining work |
 |---|---|---|---|---|
 | Three languages (hy default, ru, en) | COMPLETE | `config/settings.py`, `locale/`, `scripts/ui_translations.py`, `*/translation.py` | pages in 3 languages | Armenian and Russian drafted by AI: native review needed |
 | Sign-up with email (consent, 18+) | COMPLETE | `accounts/forms.py`, `accounts/views.py` | consent, duplicates, no phone field | none |
 | Email confirmation with a 6-digit code | COMPLETE (real sending BLOCKED until an SMTP account exists) | `accounts/models.py` (`EmailVerification`), `accounts/views.py`, `templates/accounts/verify.html`, `verification_email.txt` | right/wrong code, 5-try block, 24 h expiry, resend once a minute, login before confirming, page needs password first, email in her language, password reset confirms, team-created accounts, admin action; checked in a browser (EN desktop, HY phone) | emails print in the console until SMTP is set; no clean-up of accounts never confirmed |
+| Pilot applications (accept or waitlist) | COMPLETE (emails BLOCKED until SMTP exists) | `accounts/models.py` (`application_status`, `PilotApplication`), `accounts/admin.py`, `accounts/notifications.py`, `templates/accounts/application_*` | pending after sign-up, list shows only confirmed learners, accept and waitlist record who and when, email in her language, failed email keeps decision, status not editable by hand, progress saved only when accepted, mentor and Minecraft for the pilot group; browser (HY sign-up and learner page, admin list) | emails print in the console until SMTP is set |
 | Invite codes (cohort only) | COMPLETE | `accounts/models.py` | uses decrement, cohort set | two sign-ups on the last use at once may error |
 | Approval by the team | REMOVED 18 Dec 2026 (replaced by email confirmation) | none | none | none |
 | Login with email | COMPLETE | `accounts/backends.py` | capitals in email | phone login removed |

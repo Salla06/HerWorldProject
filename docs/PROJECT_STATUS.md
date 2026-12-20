@@ -30,6 +30,10 @@ merged).
   from seeded lesson content; translation script no longer lets "fuzzy" guesses go live (it had put
   two wrong admin labels live: "Survey answers", "questions answered").
 
+- 20 Dec 2026: step 1 of the project lead's features: sign-up is now an application to the pilot.
+  The team accepts or waitlists it in the admin (Pilot applications) and the site emails the result.
+  Only accepted participants have progress saved. Plan: Claude Doc "Leader's learner features:
+  implementation plan". 65 automated tests pass.
 - 18 Dec 2026: sign-up is email-only and confirmed by a 6-digit emailed code; approval by the team
   removed (PR #7). 53 automated tests pass after merging main.
 

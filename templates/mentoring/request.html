@@ -7,7 +7,10 @@
     <span class="kicker">{% translate "Step 4" %}</span>
     <h1>{% translate "Meet a mentor" %}</h1>
     <p>{% translate "Mentors are professionals who volunteer their time. They can help you with your CV, prepare for an interview, understand your paperwork or think about your business idea." %}</p>
-    {% if open_request %}
+    {% if not_in_pilot %}
+      <div class="notice info">{% translate "Mentors work with the women in the pilot group. When the team accepts your application, you can ask for a mentor here." %}</div>
+      <a class="btn" href="{% url 'learning:path' %}">{% translate "My path" %}</a>
+    {% elif open_request %}
       <div class="card">
         <h2>{% translate "Your request" %}</h2>
         <p><strong>{{ open_request.get_topic_display }}</strong> · <span class="badge active">{{ open_request.get_status_display }}</span></p>

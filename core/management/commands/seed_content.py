@@ -693,7 +693,7 @@ class Command(BaseCommand):
 
         facilitators, _ = Group.objects.get_or_create(name="Facilitators")
         facilitators.permissions.set(
-            perms([("accounts", "user"), ("accounts", "invitecode"), ("mentoring", "mentorrequest"),
+            perms([("accounts", "user"), ("accounts", "pilotapplication"), ("accounts", "invitecode"), ("mentoring", "mentorrequest"),
                    ("mentoring", "mentorsession"), ("mentoring", "referral"), ("learning", "minecraftsession"),
                    ("core", "feedback")], ["view", "change", "add"])
             | perms([("learning", "attempt"), ("surveys", "surveyresponse"), ("certificates", "certificate")], ["view"]))

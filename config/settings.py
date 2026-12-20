@@ -204,6 +204,7 @@ UNFOLD = {
                 "title": _("Pilot"),
                 "items": [
                     {"title": _("Pilot dashboard"), "icon": "monitoring", "link": reverse_lazy("team:dashboard")},
+                    {"title": _("Pilot applications"), "icon": "how_to_reg", "link": reverse_lazy("admin:accounts_pilotapplication_changelist")},
                     {"title": _("Participants"), "icon": "group", "link": reverse_lazy("admin:accounts_user_changelist")},
                     {"title": _("Invite codes"), "icon": "key", "link": reverse_lazy("admin:accounts_invitecode_changelist")},
                     {"title": _("Referrals"), "icon": "handshake", "link": reverse_lazy("admin:mentoring_referral_changelist")},

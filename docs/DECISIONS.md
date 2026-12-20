@@ -4,6 +4,26 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-20 · Signing up is an application to the pilot; the team accepts or waitlists it
+
+- **Context:** the project lead's feature document (19 Dec 2026) asks for team approval before
+  progress is saved. It proposed a private login key and an Instagram approval code.
+- **Decision:** keep email sign-up with the 6-digit code (owner, 19 Dec). After the email is confirmed
+  the account is a pilot application (`User.application_status`: pending, accepted, waitlisted). The
+  team decides in the admin (Pilot applications) and the site emails her the result in her language.
+  Only accepted participants (and team accounts) have progress saved and can get a certificate, a
+  mentor or a Minecraft place; everyone else can practise. HERworld opens to every woman after the pilot.
+- **Alternatives:** the lead's login key with Instagram approval code (no email collected, but lost
+  keys and an Instagram dependency); login key with optional email.
+- **Consequences:** the status changes only through the admin actions, so every decision is dated,
+  attributed and emailed. A failed email keeps the decision and warns the team, who can rerun the action.
+  Accounts that existed before the change were marked accepted by the migration. An SMTP account is
+  still required before launch. The goal choices are now the lead's three (citizenship test, job
+  interviews, everyday conversations); older values stay in the database as they were.
+- **Approval:** owner, 19 Dec (email kept) and 20 Dec (accept or waitlist flow, agreed with the project lead).
+
+---
+
 ## 2026-12-20 · Two design skills for Claude Code are kept in the repository
 
 - **Context:** before the next redesign steps the owner wanted design skills available to every

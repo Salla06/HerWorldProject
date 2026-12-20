@@ -1,0 +1,12 @@
+{% load i18n %}{% blocktranslate with name=user.display_name %}Hello {{ name }},{% endblocktranslate %}
+
+{% translate "Thank you for applying to HERworld. Our pilot group is full right now, so you are on the waiting list." %}
+
+{% translate "After the pilot, HERworld will open to every woman, and we will email you when it does." %}
+
+{% translate "While you wait, you can still log in and practise the lessons and scenes. Your answers are not saved until you join a group." %}
+
+{% translate "Log in here:" %}
+{{ login_url }}
+
+HERworld

@@ -279,3 +279,135 @@ class EmailVerificationTests(TestCase):
         nare.refresh_from_db()
         self.assertTrue(nare.is_email_verified)
         self.assertFalse(EmailVerification.objects.filter(user=nare).exists())
+
+
+class PilotApplicationTests(TestCase):
+    """Signing up is an application to the pilot; the team accepts or waitlists it in the admin."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.facilitator = User.objects.create_user(
+            email="fac@example.org", password="team-pass-123", display_name="Fac",
+            role=User.Role.FACILITATOR, is_staff=True)
+        cls.facilitator.groups.add(Group.objects.get(name="Facilitators"))
+
+    def make_applicant(self, email="ani@example.org", lang="en", verified=True, **extra):
+        return User.objects.create_user(
+            email=email, password="apricot-river-7", display_name="Ani", preferred_language=lang,
+            email_verified_at=timezone.now() if verified else None, **extra)
+
+    def act(self, action, *users):
+        self.client.force_login(self.facilitator)
+        return self.client.post("/admin/accounts/pilotapplication/", {
+            "action": action, "_selected_action": [u.pk for u in users]})
+
+    def test_new_sign_up_is_pending_and_page_says_it_is_an_application(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, "HERworld is in its pilot phase")
+        self.assertContains(r, "Send my application")
+        self.client.post("/en/join/", {
+            "display_name": "Ani", "email": "new@example.org", "password": "apricot-river-7",
+            "preferred_language": "en", "goal": "citizenship", "is_adult": "on", "consent": "on"})
+        code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
+        r = self.client.post("/en/join/confirm/", {"code": code}, follow=True)
+        user = User.objects.get(email="new@example.org")
+        self.assertEqual(user.application_status, User.Application.PENDING)
+        self.assertFalse(user.is_participant)
+        self.assertContains(r, "Your application is with the team")
+
+    def test_old_goal_values_are_no_longer_offered(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, 'value="citizenship"')
+        self.assertNotContains(r, 'value="business"')
+
+    def test_list_shows_confirmed_learners_waiting_by_default(self):
+        waiting = self.make_applicant("w@example.org")
+        self.make_applicant("u@example.org", verified=False)
+        self.make_applicant("a@example.org", application_status=User.Application.ACCEPTED)
+        self.make_applicant("mentor@example.org", role=User.Role.MENTOR)
+        self.client.force_login(self.facilitator)
+        r = self.client.get("/admin/accounts/pilotapplication/")
+        self.assertContains(r, "w@example.org")
+        self.assertNotContains(r, "u@example.org")  # email not confirmed: not an application yet
+        self.assertNotContains(r, "a@example.org")  # already decided
+        self.assertNotContains(r, "mentor@example.org")  # only learners apply
+        r = self.client.get("/admin/accounts/pilotapplication/?decision=all")
+        self.assertContains(r, "a@example.org")
+        self.assertEqual(waiting.application_status, User.Application.PENDING)
+
+    def test_accept_records_who_and_when_and_emails_her_in_her_language(self):
+        ani = self.make_applicant(lang="hy")
+        mail.outbox.clear()
+        self.act("accept", ani)
+        ani.refresh_from_db()
+        self.assertEqual(ani.application_status, User.Application.ACCEPTED)
+        self.assertEqual(ani.application_decided_by, self.facilitator)
+        self.assertIsNotNone(ani.application_decided_at)
+        self.assertTrue(ani.is_participant)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["ani@example.org"])
+        self.assertIn("փորձնական", mail.outbox[0].subject)  # Armenian subject
+        self.assertIn("/login/", mail.outbox[0].body)
+
+    def test_waitlist_emails_her_and_keeps_progress_unsaved(self):
+        ani = self.make_applicant()
+        mail.outbox.clear()
+        self.act("waitlist", ani)
+        ani.refresh_from_db()
+        self.assertEqual(ani.application_status, User.Application.WAITLISTED)
+        self.assertIn("waiting list", mail.outbox[0].subject)
+        self.assertIn("open to every woman", mail.outbox[0].body)
+        self.client.force_login(ani)
+        r = self.client.get("/en/my-path/")
+        self.assertContains(r, "You are on the waiting list")
+
+    def test_a_failed_email_keeps_the_decision_and_warns_the_team(self):
+        ani = self.make_applicant()
+        with self.settings(EMAIL_BACKEND="accounts.tests.BrokenEmailBackend"):
+            r = self.act("accept", ani)
+        ani.refresh_from_db()
+        self.assertEqual(ani.application_status, User.Application.ACCEPTED)
+        self.assertContains(self.client.get(r["Location"]), "could not be sent")
+
+    def test_status_cannot_be_edited_by_hand_in_participants(self):
+        ani = self.make_applicant()
+        self.client.force_login(self.facilitator)
+        page = self.client.get(f"/admin/accounts/user/{ani.pk}/change/").content.decode()
+        self.assertNotIn('name="application_status"', page)
+
+    def test_only_accepted_participants_have_progress_saved(self):
+        from learning.models import Activity, Attempt
+        from learning.progress import record_completion
+        lesson = Activity.objects.filter(kind=Activity.Kind.LESSON).first()
+        pending = self.make_applicant("p@example.org")
+        self.client.force_login(pending)
+        r = self.client.post(f"/en/activity/{lesson.slug}/done/", follow=True)
+        self.assertContains(r, "This was practice")
+        self.assertFalse(Attempt.objects.filter(user=pending).exists())
+        accepted = self.make_applicant("ok@example.org", application_status=User.Application.ACCEPTED)
+        self.assertIsNotNone(record_completion(accepted, lesson))
+        self.assertIsNotNone(record_completion(self.facilitator, lesson))  # team can test the path
+
+    def test_mentor_and_minecraft_are_for_the_pilot_group(self):
+        from learning.models import Activity, MinecraftSession
+        pending = self.make_applicant()
+        self.client.force_login(pending)
+        r = self.client.get("/en/mentor/")
+        self.assertContains(r, "Mentors work with the women in the pilot group")
+        self.assertNotContains(r, 'name="topic"')
+        session = MinecraftSession.objects.create(
+            activity=Activity.objects.get(kind=Activity.Kind.MINECRAFT),
+            starts_at=timezone.now() + timedelta(days=3), place="Online", join_instructions="Code 1234")
+        self.client.post(f"/en/minecraft-session/{session.pk}/register/")
+        self.assertFalse(session.registered.filter(pk=pending.pk).exists())
+
+
+class BrokenEmailBackend:
+    """An email backend whose server is down, to test that a decision survives a failed send."""
+
+    def __init__(self, *args, **kwargs):
+        pass
+
+    def send_messages(self, messages):
+        raise ConnectionError("SMTP server unreachable")
