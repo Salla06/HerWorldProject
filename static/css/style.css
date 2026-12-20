@@ -347,12 +347,18 @@ strong, b { font-weight: 700; }
 .dark .kicker, .dark .label { color: var(--rose-100); }
 .dark a:not(.btn) { color: #fff; }
 .dark :focus-visible { outline-color: var(--rose-100); }
-.stats { display: grid; gap: 0; margin-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, .3); }
+/* Survey figures. Default colours are for light backgrounds (About page);
+   inside a wine band (.dark) they switch to white and blush. Both pairs meet WCAG AA. */
+.stats { display: grid; gap: 0; margin-top: 2.5rem; border-top: 1px solid var(--line-2); }
 @media (min-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } }
 .stat { padding: 1.75rem 1.5rem 0 0; }
-.stat .n { font-family: var(--display); font-weight: 400; font-size: clamp(3.6rem, 8vw, 6.5rem); line-height: 1; letter-spacing: -.04em; color: #fff; }
-.stat .n small { font-size: .35em; color: rgba(255, 255, 255, .6); letter-spacing: 0; }
-.stat p { margin: .6rem 0 0; color: #F6DCE6; }
+.stat .n { font-family: var(--display); font-weight: 400; font-size: clamp(3.6rem, 8vw, 6.5rem); line-height: 1; letter-spacing: -.04em; color: var(--wine); }
+.stat .n small { font-size: .35em; color: var(--muted); letter-spacing: 0; }
+.stat p { margin: .6rem 0 0; color: var(--ink); }
+.dark .stats { border-top-color: rgba(255, 255, 255, .3); }
+.dark .stat .n { color: #fff; }
+.dark .stat .n small { color: #F0CADB; }
+.dark .stat p { color: #F6DCE6; }
 .source { font-size: .9rem; color: #F0CADB; margin-top: 2rem; }
 
 /* ---------- Panels ---------- */

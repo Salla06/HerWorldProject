@@ -88,6 +88,8 @@ file names, so browsers otherwise keep the old file).
 - Learning: `.journey` (5 steps with large numbers, states `done` / `active`), `.lesson-card`
   (`.lesson-head`, `.lesson-body`, `.lesson-foot`), `.outline` (topic outline), `.practice-card`
   (raspberry).
+- Figures: `.stats` / `.stat` (large survey numbers). Wine numbers and ink labels on light
+  backgrounds (About page); white numbers and blush labels inside a `.dark` wine band.
 - Buttons: `.btn` (ink outline), `.btn.primary` (wine), `.btn.light` (petal, for wine fields),
   `.btn.small`, `.btn.danger`, `.text-link` (underlined in raspberry). No rounded corners.
 - Forms: `.field`, `.form-card`. Feedback: `.notice`, `.messages`, `.badge`.
