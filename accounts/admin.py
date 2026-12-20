@@ -5,8 +5,34 @@ from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
+from .forms import GoalsField
 from .models import EmailVerification, InviteCode, PilotApplication, User
 from .notifications import send_application_result
+
+
+class GoalFilter(admin.SimpleListFilter):
+    """Filter by one goal; someone with several goals appears under each of them."""
+
+    title = _("goal")
+    parameter_name = "goal"
+
+    def lookups(self, request, model_admin):
+        return User.Goal.choices
+
+    def queryset(self, request, queryset):
+        if self.value() in User.Goal.values:
+            return queryset.filter(goals__contains=self.value())
+        return queryset
+
+
+class ParticipantChangeForm(UserChangeForm):
+    goals = GoalsField(required=False, help_text="")
+
+
+class GoalsDisplayMixin:
+    @admin.display(description=_("goals"))
+    def goals_display(self, obj):
+        return obj.get_goals_display()
 
 
 class EmailConfirmedFilter(admin.SimpleListFilter):
@@ -25,14 +51,14 @@ class EmailConfirmedFilter(admin.SimpleListFilter):
 
 
 @admin.register(User)
-class UserAdmin(BaseUserAdmin, ModelAdmin):
-    form = UserChangeForm
+class UserAdmin(GoalsDisplayMixin, BaseUserAdmin, ModelAdmin):
+    form = ParticipantChangeForm
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm
 
     list_display = ("display_name", "contact_display", "role", "email_confirmed", "application_status",
-                    "cohort", "goal", "preferred_language", "date_joined")
-    list_filter = (EmailConfirmedFilter, "application_status", "role", "cohort", "goal", "preferred_language")
+                    "cohort", "goals_display", "preferred_language", "date_joined")
+    list_filter = (EmailConfirmedFilter, "application_status", "role", "cohort", GoalFilter, "preferred_language")
     search_fields = ("display_name", "email", "phone", "cohort")
     ordering = ("-date_joined",)
     actions = ["mark_email_confirmed"]
@@ -42,7 +68,7 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
                        "application_status", "application_decided_at", "application_decided_by")
 
     fieldsets = (
-        (_("Person"), {"fields": ("display_name", "email", "phone", "preferred_language", "goal")}),
+        (_("Person"), {"fields": ("display_name", "email", "phone", "preferred_language", "goals")}),
         (_("Programme"), {"fields": ("role", "email_verified_at", "application_status", "application_decided_at",
                                      "application_decided_by", "cohort", "consent_at")}),
         (_("Password"), {
@@ -163,7 +189,7 @@ class DecisionFilter(admin.SimpleListFilter):
 
 
 @admin.register(PilotApplication)
-class PilotApplicationAdmin(ModelAdmin):
+class PilotApplicationAdmin(GoalsDisplayMixin, ModelAdmin):
     """The team's list of people who applied to join the pilot, with the two decisions.
 
     Only learners who confirmed their email are listed: an unconfirmed address may not be hers,
@@ -171,13 +197,13 @@ class PilotApplicationAdmin(ModelAdmin):
     record who decided and when, and email her the result in her language.
     """
 
-    list_display = ("display_name", "email", "goal", "preferred_language", "date_joined",
+    list_display = ("display_name", "email", "goals_display", "preferred_language", "date_joined",
                     "application_status", "application_decided_at")
-    list_filter = (DecisionFilter, "goal", "preferred_language")
+    list_filter = (DecisionFilter, GoalFilter, "preferred_language")
     search_fields = ("display_name", "email")
     ordering = ("date_joined",)  # first come, first seen
     actions = ["accept", "waitlist"]
-    fields = ("display_name", "email", "goal", "preferred_language", "date_joined",
+    fields = ("display_name", "email", "goals_display", "preferred_language", "date_joined",
               "application_status", "application_decided_at", "application_decided_by")
     readonly_fields = fields
 

@@ -6,6 +6,29 @@ from django.utils.translation import gettext_lazy as _
 from .models import InviteCode, User
 
 
+class GoalsField(forms.MultipleChoiceField):
+    """Tick one or more goals. Gives back the text stored in User.goals ("citizenship,work")."""
+
+    widget = forms.CheckboxSelectMultiple
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("label", _("What would you like help with?"))
+        kwargs.setdefault("help_text", _("Choose one or more."))
+        kwargs.setdefault("error_messages", {"required": _("Please choose at least one.")})
+        super().__init__(choices=User.Goal.choices, **kwargs)
+
+    def prepare_value(self, value):
+        # A saved account holds the comma-joined text; the checkboxes need a list.
+        if isinstance(value, str):
+            return [v for v in value.split(",") if v]
+        return value
+
+    def clean(self, value):
+        chosen = super().clean(value)
+        # Saved in the order of the choices, so the same goals always read the same way.
+        return ",".join(v for v, _label in User.Goal.choices if v in chosen)
+
+
 class RegisterForm(forms.Form):
     display_name = forms.CharField(
         label=_("What should we call you?"), max_length=80,
@@ -22,13 +45,18 @@ class RegisterForm(forms.Form):
         help_text=_("At least 8 characters. Write it down somewhere safe."),
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
     )
-    preferred_language = forms.ChoiceField(label=_("Language"), choices=settings.LANGUAGES)
-    goal = forms.ChoiceField(
-        label=_("What would you like help with first?"), choices=User.Goal.choices,
-        widget=forms.RadioSelect,
+    password_confirm = forms.CharField(
+        label=_("Confirm your password"), strip=False,
+        help_text=_("Type the same password again, so we are sure there is no typing mistake."),
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
     )
+    preferred_language = forms.ChoiceField(label=_("Language"), choices=settings.LANGUAGES)
+    goals = GoalsField()
     invite_code = forms.CharField(
         label=_("Invite code (if a facilitator gave you one)"), max_length=12, required=False,
+        help_text=_("Optional. Some partner organisations run HERworld with a group of women and "
+                    "give them a code. The code puts you in your group, so your facilitator can "
+                    "follow your progress. No code? Leave it empty: you can apply without one."),
     )
     is_adult = forms.BooleanField(label=_("I am 18 years old or older."))
     consent = forms.BooleanField(
@@ -60,6 +88,9 @@ class RegisterForm(forms.Form):
                 password_validation.validate_password(password)
             except forms.ValidationError as e:
                 self.add_error("password", e)
+            confirm = cleaned.get("password_confirm")
+            if confirm and confirm != password:
+                self.add_error("password_confirm", _("The two passwords are not the same. Please type them again."))
         return cleaned
 
 
@@ -109,10 +140,11 @@ class VerifyCodeForm(forms.Form):
 
 
 class ProfileForm(forms.ModelForm):
+    goals = GoalsField()
+
     class Meta:
         model = User
-        fields = ["display_name", "preferred_language", "goal"]
-        labels = {"goal": _("What would you like help with first?")}
+        fields = ["display_name", "preferred_language", "goals"]
 
 
 class DeleteAccountForm(forms.Form):

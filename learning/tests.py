@@ -15,7 +15,7 @@ class QuizRulesTests(TestCase):
         cls.quiz = Activity.objects.get(slug="civic-basics-quiz")
         cls.questions = list(cls.quiz.questions.prefetch_related("choices"))
         cls.member = User.objects.create_user(
-            email="ani@example.com", password="apricot-river-7", display_name="Ani", goal="citizenship",
+            email="ani@example.com", password="apricot-river-7", display_name="Ani", goals="citizenship",
             application_status=User.Application.ACCEPTED)
 
     def setUp(self):
@@ -123,7 +123,7 @@ class QuizRulesTests(TestCase):
 
     def test_pending_applicant_practises_without_saving(self):
         pending = User.objects.create_user(email="new@example.com", password="apricot-river-7",
-                                           display_name="New", goal="work")
+                                           display_name="New", goals="work")
         self.client.force_login(pending)
         r = self.finish()
         self.assertContains(r, "until the team accepts you into the pilot")
@@ -146,7 +146,7 @@ class SceneRulesTests(TestCase):
         cls.sim = Activity.objects.get(slug="everyday-conversations")
         cls.scenes = list(cls.sim.questions.prefetch_related("choices"))
         cls.member = User.objects.create_user(
-            email="mari@example.com", password="apricot-river-7", display_name="Mari", goal="everyday",
+            email="mari@example.com", password="apricot-river-7", display_name="Mari", goals="everyday",
             application_status=User.Application.ACCEPTED)
 
     def setUp(self):

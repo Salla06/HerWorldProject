@@ -6,10 +6,10 @@
     <span class="kicker">{% translate "Pilot application" %}</span>
     <h1>{% translate "Join HERworld" %}</h1>
     <p class="muted">{% translate "It takes 2 minutes. You only need an email address." %}</p>
-    <div class="notice info">
-      <strong>{% translate "HERworld is in its pilot phase" %}</strong><br>
-      {% translate "Right now we are working with a first small group of women. Creating your account sends the team your application to join this group, and we will email you our answer." %}
-      {% translate "If there is no place for you in this pilot, you will be on the waiting list: HERworld will open to every woman after the pilot. While you wait, you can try the lessons and scenes for practice." %}
+    <div class="notice info pilot-notice">
+      <h2>{% translate "HERworld is in its pilot phase" %}</h2>
+      <p>{% translate "Right now we are working with a first small group of women. Creating your account sends the team your application to join this group, and we will email you our answer." %}
+      {% translate "If there is no place for you in this pilot, you will be on the waiting list: HERworld will open to every woman after the pilot. While you wait, you can try the lessons and scenes for practice." %}</p>
     </div>
     {% if next %}<div class="notice info">{% translate "This page is for members. Create your free account and we will take you straight back to it." %}</div>{% endif %}
     <form method="post" class="form form-card" novalidate>{% csrf_token %}
@@ -18,8 +18,9 @@
       {% include "includes/field.html" with field=form.display_name %}
       {% include "includes/field.html" with field=form.email %}
       {% include "includes/field.html" with field=form.password %}
+      {% include "includes/field.html" with field=form.password_confirm %}
       {% include "includes/field.html" with field=form.preferred_language %}
-      {% include "includes/field.html" with field=form.goal %}
+      {% include "includes/field.html" with field=form.goals %}
       {% include "includes/field.html" with field=form.invite_code %}
       <div class="notice info small">
         <strong>{% translate "Your privacy" %}</strong><br>

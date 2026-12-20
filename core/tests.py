@@ -23,8 +23,8 @@ class JourneyTests(TestCase):
 
     def register(self, email, **extra):
         """Fill in the sign-up form only (the account is not confirmed yet)."""
-        data = {"display_name": "Anahit", "email": email, "password": "apricot-river-7",
-                "preferred_language": "en", "goal": "work", "is_adult": "on", "consent": "on"}
+        data = {"display_name": "Anahit", "email": email, "password": "apricot-river-7", "password_confirm": "apricot-river-7",
+                "preferred_language": "en", "goals": ["work"], "is_adult": "on", "consent": "on"}
         data.update(extra)
         return self.client.post("/en/join/", data)
 
@@ -228,7 +228,7 @@ class RedesignedPagesTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
         cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goal="work")
+                                            display_name="Ani", goals="work")
 
     def test_home_uses_official_logo_and_topic_counts(self):
         r = self.client.get("/en/")
@@ -258,7 +258,7 @@ class MembersOnlyTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
         cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goal="work")
+                                            display_name="Ani", goals="work")
 
     # Topic pages, quizzes and scenes opened to visitors in practice mode on 20 Dec 2026.
     MEMBER_PAGES = ["/en/activity/armenia-at-a-glance/", "/en/quizzes/",
@@ -284,8 +284,8 @@ class MembersOnlyTests(TestCase):
     def join_and_confirm(self, email, next_url):
         """Sign up from a members-only page, then enter the emailed code."""
         r = self.client.post("/en/join/", {
-            "display_name": "Anahit", "email": email, "password": "apricot-river-7",
-            "preferred_language": "en", "goal": "work", "is_adult": "on", "consent": "on",
+            "display_name": "Anahit", "email": email, "password": "apricot-river-7", "password_confirm": "apricot-river-7",
+            "preferred_language": "en", "goals": ["work"], "is_adult": "on", "consent": "on",
             "next": next_url})
         self.assertIn("/join/confirm/", r["Location"])
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
@@ -336,7 +336,7 @@ class HomePageTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
         cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goal="work")
+                                            display_name="Ani", goals="work")
 
     def test_visitor_sees_join_offer_topics_and_survey(self):
         r = self.client.get("/en/")

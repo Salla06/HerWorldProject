@@ -19,11 +19,12 @@
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/commissioner-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   {# ?v= busts the browser cache in development, where file names are not hashed. Bump it when style.css changes. #}
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-20-scenes2">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-21-join">
   {# hx-boost loads pages with HTMX, which by default ignores 4xx/5xx answers. Every response here is a  #}
   {# full page (lockout 429, not-found 404, error 500), so show them instead of silently doing nothing. #}
   <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"...","swap":true}]}'>
   <script src="{% static 'js/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/forms.js' %}?v=2026-12-21" defer></script>
   {% if ANALYTICS_SCRIPT_URL %}<script defer data-domain="{{ ANALYTICS_DOMAIN }}" data-website-id="{{ ANALYTICS_DOMAIN }}" src="{{ ANALYTICS_SCRIPT_URL }}"></script>{% endif %}
   {% block head %}{% endblock %}
 </head>

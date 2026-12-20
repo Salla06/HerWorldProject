@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 18:35+0400\n"
+"POT-Creation-Date: 2026-12-21 03:44+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,91 +18,100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accounts/admin.py:13
+#: accounts/admin.py:16
+#| msgid "Your goal"
+msgid "goal"
+msgstr ""
+
+#: accounts/admin.py:33 accounts/models.py:100
+msgid "goals"
+msgstr ""
+
+#: accounts/admin.py:39
 msgid "email confirmed"
 msgstr ""
 
-#: accounts/admin.py:17 surveys/admin.py:63 surveys/views.py:12
+#: accounts/admin.py:43 surveys/admin.py:63 surveys/views.py:12
 msgid "Yes"
 msgstr "Այո"
 
-#: accounts/admin.py:17 surveys/admin.py:63 surveys/views.py:12
+#: accounts/admin.py:43 surveys/admin.py:63 surveys/views.py:12
 msgid "No"
 msgstr "Ոչ"
 
-#: accounts/admin.py:45
+#: accounts/admin.py:71
 msgid "Person"
 msgstr ""
 
-#: accounts/admin.py:46
+#: accounts/admin.py:72
 msgid "Programme"
 msgstr ""
 
-#: accounts/admin.py:48 accounts/forms.py:74
+#: accounts/admin.py:74 accounts/forms.py:105
 msgid "Password"
 msgstr "Գաղտնաբառ"
 
-#: accounts/admin.py:50
+#: accounts/admin.py:76
 msgid ""
 "Participants can reset a forgotten password themselves from the login page. "
 "If that fails, use the 'Reset password' link here to set a temporary one and"
 " tell her in person."
 msgstr ""
 
-#: accounts/admin.py:54
+#: accounts/admin.py:80
 msgid "Access to this admin"
 msgstr ""
 
-#: accounts/admin.py:58
+#: accounts/admin.py:84
 msgid "System"
 msgstr ""
 
-#: accounts/admin.py:112
+#: accounts/admin.py:138
 msgid "Email / phone"
 msgstr ""
 
-#: accounts/admin.py:116
+#: accounts/admin.py:142
 msgid "Email confirmed"
 msgstr ""
 
-#: accounts/admin.py:120
+#: accounts/admin.py:146
 msgid "Mark email as confirmed"
 msgstr ""
 
-#: accounts/admin.py:126
+#: accounts/admin.py:152
 #, python-format
 msgid "%(n)d email address(es) marked as confirmed."
 msgstr ""
 
-#: accounts/admin.py:145
+#: accounts/admin.py:171
 msgid "decision"
 msgstr ""
 
-#: accounts/admin.py:149
+#: accounts/admin.py:175
 msgid "All"
 msgstr ""
 
-#: accounts/admin.py:211
+#: accounts/admin.py:237
 #, python-format
 msgid ""
 "%(n)d email(s) could not be sent. Check the email settings, then run the "
 "same action again on these people to resend."
 msgstr ""
 
-#: accounts/admin.py:216
+#: accounts/admin.py:242
 msgid "Accept into the pilot and email her"
 msgstr ""
 
-#: accounts/admin.py:219
+#: accounts/admin.py:245
 #, python-format
 msgid "%(n)d application(s) accepted."
 msgstr ""
 
-#: accounts/admin.py:221
+#: accounts/admin.py:247
 msgid "Put on the waiting list and email her"
 msgstr ""
 
-#: accounts/admin.py:224
+#: accounts/admin.py:250
 #, python-format
 msgid "%(n)d application(s) put on the waiting list."
 msgstr ""
@@ -111,54 +120,85 @@ msgstr ""
 msgid "Accounts"
 msgstr ""
 
-#: accounts/forms.py:11
+#: accounts/forms.py:15
+#| msgid "What would you like help with first?"
+msgid "What would you like help with?"
+msgstr "Ինչո՞ւմ եք ուզում օգնություն ստանալ։"
+
+#: accounts/forms.py:16
+#| msgid "Choose an answer first."
+msgid "Choose one or more."
+msgstr "Ընտրեք մեկ կամ մի քանի տարբերակ։"
+
+#: accounts/forms.py:17
+msgid "Please choose at least one."
+msgstr "Ընտրեք առնվազն մեկ տարբերակ։"
+
+#: accounts/forms.py:34
 msgid "What should we call you?"
 msgstr "Ինչպե՞ս դիմենք ձեզ։"
 
-#: accounts/forms.py:12
+#: accounts/forms.py:35
 msgid "Your first name or a nickname is enough."
 msgstr "Բավական է անունը կամ մականունը։"
 
-#: accounts/forms.py:16 accounts/forms.py:70
+#: accounts/forms.py:39 accounts/forms.py:101
 msgid "Email address"
 msgstr "Էլ. հասցե"
 
-#: accounts/forms.py:17
+#: accounts/forms.py:40
 msgid "We will send you a code to confirm it. You will use it to log in."
 msgstr ""
 "Մենք այնտեղ կուղարկենք կոդ՝ հաստատելու համար։ Այն պետք կգա մուտք գործելու "
 "համար։"
 
-#: accounts/forms.py:21
+#: accounts/forms.py:44
 msgid "Create a password"
 msgstr "Ստեղծեք գաղտնաբառ"
 
-#: accounts/forms.py:22
+#: accounts/forms.py:45
 msgid "At least 8 characters. Write it down somewhere safe."
 msgstr "Առնվազն 8 նիշ։ Գրի առեք այն ապահով տեղում։"
 
-#: accounts/forms.py:25 templates/base.html:57 templates/base.html:84
+#: accounts/forms.py:49
+#| msgid "Forgot your password?"
+msgid "Confirm your password"
+msgstr "Հաստատեք գաղտնաբառը"
+
+#: accounts/forms.py:50
+msgid ""
+"Type the same password again, so we are sure there is no typing mistake."
+msgstr "Կրկին մուտքագրեք նույն գաղտնաբառը, որպեսզի համոզվենք, որ սխալ չկա։"
+
+#: accounts/forms.py:53 templates/base.html:58 templates/base.html:85
 msgid "Language"
 msgstr "Լեզու"
 
-#: accounts/forms.py:27 accounts/forms.py:115
-msgid "What would you like help with first?"
-msgstr "Ինչո՞վ եք ուզում օգնություն ստանալ առաջին հերթին։"
-
-#: accounts/forms.py:31
+#: accounts/forms.py:56
 msgid "Invite code (if a facilitator gave you one)"
 msgstr "Հրավերի կոդ (եթե վարողը տվել է)"
 
-#: accounts/forms.py:33
+#: accounts/forms.py:57
+msgid ""
+"Optional. Some partner organisations run HERworld with a group of women and "
+"give them a code. The code puts you in your group, so your facilitator can "
+"follow your progress. No code? Leave it empty: you can apply without one."
+msgstr ""
+"Ըստ ցանկության։ Որոշ գործընկեր կազմակերպություններ HERworld-ն անցնում են "
+"կանանց խմբի հետ և նրանց կոդ են տալիս։ Կոդը ձեզ ավելացնում է ձեր խմբին, "
+"որպեսզի վարողը կարողանա հետևել ձեր առաջընթացին։ Կոդ չունե՞ք։ Թողեք դատարկ. "
+"կարող եք դիմել առանց կոդի։"
+
+#: accounts/forms.py:61
 msgid "I am 18 years old or older."
 msgstr "Ես 18 տարեկան եմ կամ ավելի։"
 
-#: accounts/forms.py:35
+#: accounts/forms.py:63
 msgid "I have read how HERworld uses my information and I agree."
 msgstr ""
 "Կարդացել եմ, թե ինչպես է HERworld-ն օգտագործում իմ տվյալները, և համաձայն եմ։"
 
-#: accounts/forms.py:42
+#: accounts/forms.py:70
 msgid ""
 "An account already exists with this email. Try logging in, or reset your "
 "password."
@@ -166,27 +206,31 @@ msgstr ""
 "Այս էլ. հասցեով հաշիվ արդեն կա։ Փորձեք մուտք գործել կամ վերականգնեք "
 "գաղտնաբառը։"
 
-#: accounts/forms.py:52
+#: accounts/forms.py:80
 msgid "This invite code is not valid. Check it, or leave it empty."
 msgstr "Այս հրավերի կոդը վավեր չէ։ Ստուգեք այն կամ թողեք դատարկ։"
 
-#: accounts/forms.py:90
+#: accounts/forms.py:93
+msgid "The two passwords are not the same. Please type them again."
+msgstr "Գաղտնաբառերը չեն համընկնում։ Խնդրում ենք կրկին մուտքագրել։"
+
+#: accounts/forms.py:121
 msgid "We could not find this email and password together. Please try again."
 msgstr "Չգտանք այս էլ. հասցեն այս գաղտնաբառով։ Փորձեք կրկին։"
 
-#: accounts/forms.py:97
+#: accounts/forms.py:128
 msgid "Your 6-digit code"
 msgstr "Ձեր 6 նիշանոց կոդը"
 
-#: accounts/forms.py:107
+#: accounts/forms.py:138
 msgid "The code has 6 digits. Please check it and try again."
 msgstr "Կոդը 6 թվանշան ունի։ Ստուգեք և փորձեք կրկին։"
 
-#: accounts/forms.py:120
+#: accounts/forms.py:152
 msgid "Type your password to confirm"
 msgstr "Մուտքագրեք գաղտնաբառը՝ հաստատելու համար"
 
-#: accounts/forms.py:129
+#: accounts/forms.py:161
 msgid "This password is not correct."
 msgstr "Գաղտնաբառը սխալ է։"
 
@@ -250,99 +294,95 @@ msgstr "լեզու"
 msgid "role"
 msgstr ""
 
-#: accounts/models.py:96
-msgid "main goal"
-msgstr ""
-
-#: accounts/models.py:97 accounts/models.py:186
+#: accounts/models.py:101 accounts/models.py:199
 msgid "cohort"
 msgstr ""
 
-#: accounts/models.py:97
+#: accounts/models.py:101
 msgid "Filled from the invite code."
 msgstr ""
 
-#: accounts/models.py:99
+#: accounts/models.py:103
 msgid "email confirmed on"
 msgstr ""
 
-#: accounts/models.py:100
+#: accounts/models.py:104
 msgid ""
 "Empty until the person enters the code sent to her email. Accounts without a"
 " confirmed email cannot log in."
 msgstr ""
 
-#: accounts/models.py:103
+#: accounts/models.py:107
 msgid "privacy consent given on"
 msgstr ""
 
-#: accounts/models.py:105 accounts/models.py:178
+#: accounts/models.py:109 accounts/models.py:191
 msgid "pilot application"
 msgstr ""
 
-#: accounts/models.py:106
+#: accounts/models.py:110
 msgid ""
 "Change it with the Accept or Waitlist actions in Pilot applications, so that"
 " she receives the email."
 msgstr ""
 
-#: accounts/models.py:109
+#: accounts/models.py:113
 msgid "decided on"
 msgstr ""
 
-#: accounts/models.py:112
+#: accounts/models.py:116
 msgid "decided by"
 msgstr ""
 
-#: accounts/models.py:115
+#: accounts/models.py:119
 msgid "Pseudonymous ID used in exports."
 msgstr ""
 
-#: accounts/models.py:121
+#: accounts/models.py:125
 msgid "participant / team member"
 msgstr ""
 
-#: accounts/models.py:122
+#: accounts/models.py:126
 msgid "participants & team"
 msgstr ""
 
-#: accounts/models.py:179
+#: accounts/models.py:192
 msgid "pilot applications"
 msgstr ""
 
-#: accounts/models.py:185
+#: accounts/models.py:198
 msgid "code"
 msgstr ""
 
-#: accounts/models.py:186
+#: accounts/models.py:199
 msgid "e.g. Pilot 1 – Yerevan"
 msgstr ""
 
-#: accounts/models.py:187
+#: accounts/models.py:200
 msgid "uses left"
 msgstr ""
 
-#: accounts/models.py:188
+#: accounts/models.py:201
 msgid "expires on"
 msgstr ""
 
-#: accounts/models.py:189
+#: accounts/models.py:202
 msgid "note"
 msgstr ""
 
-#: accounts/models.py:193
+#: accounts/models.py:206
 msgid "invite code"
 msgstr ""
 
-#: accounts/models.py:194
+#: accounts/models.py:207
 msgid "invite codes"
 msgstr ""
 
-#: accounts/models.py:230
+#: accounts/models.py:243
 msgid "email confirmation code"
 msgstr ""
 
-#: accounts/models.py:231
+#: accounts/models.py:244
 msgid "email confirmation codes"
 msgstr ""
 
@@ -823,7 +863,7 @@ msgstr ""
 msgid "Lesson (read or listen)"
 msgstr "Դաս (կարդալ կամ լսել)"
 
-#: learning/models.py:45 templates/base.html:71 templates/base.html:94
+#: learning/models.py:45 templates/base.html:72 templates/base.html:95
 #: templates/core/home.html:63 templates/learning/quiz_list.html:2
 #: templates/learning/quiz_list.html:6
 msgid "Quiz"
@@ -1085,8 +1125,8 @@ msgid ""
 "Tell us what you want to achieve and answer a short starting questionnaire."
 msgstr "Պատմեք, թե ինչի եք ուզում հասնել, և պատասխանեք կարճ հարցաթերթիկին։"
 
-#: learning/views.py:56 templates/base.html:69 templates/base.html:93
-#: templates/base.html:120 templates/core/home.html:62
+#: learning/views.py:56 templates/base.html:70 templates/base.html:94
+#: templates/base.html:121 templates/core/home.html:62
 #: templates/core/home.html:81 templates/learning/activity.html:8
 #: templates/learning/path.html:90 templates/learning/quiz.html:15
 #: templates/learning/scenes.html:15 templates/learning/track_list.html:2
@@ -1471,7 +1511,7 @@ msgid "Back to home"
 msgstr "Գլխավոր էջ"
 
 #: templates/accounts/account.html:2 templates/accounts/account.html:7
-#: templates/base.html:48 templates/base.html:77
+#: templates/base.html:49 templates/base.html:78
 msgid "My account"
 msgstr "Իմ հաշիվը"
 
@@ -1509,8 +1549,8 @@ msgstr "Ներբեռնել իմ տվյալները"
 msgid "Delete my account"
 msgstr "Ջնջել իմ հաշիվը"
 
-#: templates/accounts/account.html:34 templates/base.html:50
-#: templates/base.html:79
+#: templates/accounts/account.html:34 templates/base.html:51
+#: templates/base.html:80
 msgid "Log out"
 msgstr "Դուրս գալ"
 
@@ -1603,8 +1643,8 @@ msgstr ""
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:12
 #: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:32 templates/base.html:54
-#: templates/base.html:81 templates/learning/quiz.html:24
+#: templates/accounts/register.html:33 templates/base.html:55
+#: templates/base.html:82 templates/learning/quiz.html:24
 #: templates/learning/scenes.html:24
 msgid "Log in"
 msgstr "Մուտք"
@@ -1742,11 +1782,11 @@ msgstr ""
 "Այս էջը մասնակիցների համար է։ Ստեղծեք անվճար հաշիվ, և մենք անմիջապես "
 "կվերադարձնենք ձեզ այստեղ։"
 
-#: templates/accounts/register.html:25
+#: templates/accounts/register.html:26
 msgid "Your privacy"
 msgstr "Ձեր գաղտնիությունը"
 
-#: templates/accounts/register.html:26
+#: templates/accounts/register.html:27
 msgid ""
 "We use your name and email only to run HERworld. We never ask for your "
 "documents or legal status. You can delete your account at any time."
@@ -1755,15 +1795,15 @@ msgstr ""
 "համար։ Մենք երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ "
 "Կարող եք ջնջել ձեր հաշիվը ցանկացած պահի։"
 
-#: templates/accounts/register.html:27
+#: templates/accounts/register.html:28
 msgid "Read more"
 msgstr "Կարդալ ավելին"
 
-#: templates/accounts/register.html:31
+#: templates/accounts/register.html:32
 msgid "Send my application"
 msgstr "Ուղարկել դիմումը"
 
-#: templates/accounts/register.html:32
+#: templates/accounts/register.html:33
 msgid "Already have an account?"
 msgstr "Արդեն հաշի՞վ ունեք"
 
@@ -1852,47 +1892,47 @@ msgid "Learning and support for women rebuilding their lives in Armenia."
 msgstr ""
 "Ուսուցում և աջակցություն Հայաստանում կյանքը վերակառուցող կանանց համար։"
 
-#: templates/base.html:31
+#: templates/base.html:32
 msgid "Skip to content"
 msgstr "Անցնել բովանդակությանը"
 
-#: templates/base.html:49 templates/base.html:78
+#: templates/base.html:50 templates/base.html:79
 #: templates/certificates/mine.html:2 templates/certificates/mine.html:8
 msgid "My certificate"
 msgstr "Իմ վկայականը"
 
-#: templates/base.html:55 templates/base.html:82 templates/core/home.html:19
+#: templates/base.html:56 templates/base.html:83 templates/core/home.html:19
 #: templates/core/home.html:125 templates/learning/quiz.html:47
 #: templates/learning/scenes.html:52
 msgid "Join for free"
 msgstr "Միանալ անվճար"
 
-#: templates/base.html:62
+#: templates/base.html:63
 msgid "Menu"
 msgstr "Ընտրացանկ"
 
-#: templates/base.html:65 templates/base.html:92
+#: templates/base.html:66 templates/base.html:93
 msgid "Home"
 msgstr "Գլխավոր"
 
-#: templates/base.html:67 templates/base.html:92
+#: templates/base.html:68 templates/base.html:93
 msgid "Welcome"
 msgstr "Գլխավոր"
 
-#: templates/base.html:73 templates/base.html:95 templates/base.html:121
+#: templates/base.html:74 templates/base.html:96 templates/base.html:122
 #: templates/core/home.html:65 templates/includes/help_tabs.html:2
 msgid "Guides & help"
 msgstr "Ուղեցույցներ և օգնություն"
 
-#: templates/base.html:74 templates/base.html:96
+#: templates/base.html:75 templates/base.html:97
 msgid "About"
 msgstr "Մեր մասին"
 
-#: templates/base.html:90
+#: templates/base.html:91
 msgid "Main menu"
 msgstr "Գլխավոր ընտրացանկ"
 
-#: templates/base.html:114
+#: templates/base.html:115
 msgid ""
 "a free learning and support space for displaced, refugee and migrant women "
 "in Armenia."
@@ -1900,37 +1940,37 @@ msgstr ""
 "ուսուցման և աջակցության անվճար տարածք Հայաստանում տեղահանված, փախստական և "
 "միգրանտ կանանց համար։"
 
-#: templates/base.html:115
+#: templates/base.html:116
 msgid "Questions? Write to us through the feedback page or on Instagram."
 msgstr "Հարցեր ունե՞ք։ Գրեք մեզ հետադարձ կապի էջով կամ Instagram-ում։"
 
-#: templates/base.html:118
+#: templates/base.html:119
 msgid "Explore"
 msgstr "Բաժիններ"
 
-#: templates/base.html:122 templates/core/team.html:2
+#: templates/base.html:123 templates/core/team.html:2
 #: templates/core/team.html:6
 msgid "Our team"
 msgstr "Մեր թիմը"
 
-#: templates/base.html:123 templates/certificates/verify.html:2
+#: templates/base.html:124 templates/certificates/verify.html:2
 #: templates/core/home.html:110
 msgid "Check a certificate"
 msgstr "Ստուգել վկայականը"
 
-#: templates/base.html:127 templates/core/team_dashboard.html:36
+#: templates/base.html:128 templates/core/team_dashboard.html:36
 msgid "Contact"
 msgstr "Կապ"
 
-#: templates/base.html:129 templates/core/feedback.html:2
+#: templates/base.html:130 templates/core/feedback.html:2
 msgid "Send us a message"
 msgstr "Գրել մեզ"
 
-#: templates/base.html:131
+#: templates/base.html:132
 msgid "Privacy: how we use your information"
 msgstr "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/base.html:135
+#: templates/base.html:136
 msgid ""
 "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
 msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ, 2026–2027 հոսք։"
@@ -2395,8 +2435,9 @@ msgstr ""
 "Ինչպես դիմել ձեզ և էլ. հասցե՝ մուտք գործելու և հաստատման կոդ ստանալու համար։"
 
 #: templates/core/privacy.html:13
-msgid "Your language and the goal you choose."
-msgstr "Ձեր լեզուն և ընտրած նպատակը։"
+#| msgid "Your language and the goal you choose."
+msgid "Your language and the goals you choose."
+msgstr "Ձեր լեզուն և ընտրած նպատակները։"
 
 #: templates/core/privacy.html:14
 msgid "Your progress in lessons and quizzes."
@@ -2610,7 +2651,7 @@ msgid "Name"
 msgstr ""
 
 #: templates/core/team_dashboard.html:36
-msgid "Goal"
+msgid "Goals"
 msgstr ""
 
 #: templates/core/team_dashboard.html:36
@@ -2831,6 +2872,16 @@ msgstr "բոլորովին"
 msgid "very much"
 msgstr "շատ"
 
+#: templates/includes/field.html:17 templates/includes/field.html:18
+#| msgid "Change password"
+msgid "Show password"
+msgstr "Ցույց տալ գաղտնաբառը"
+
+#: templates/includes/field.html:18
+#| msgid "Change password"
+msgid "Hide password"
+msgstr "Թաքցնել գաղտնաբառը"
+
 #: templates/includes/help_tabs.html:3
 msgid "Paperwork"
 msgstr "Փաստաթղթեր"
@@ -2941,8 +2992,9 @@ msgid "Hello, %(name)s!"
 msgstr "Բարև, %(name)s։"
 
 #: templates/learning/path.html:10
-msgid "Your goal"
-msgstr "Ձեր նպատակը"
+#| msgid "Your goal"
+msgid "Your goals"
+msgstr "Ձեր նպատակները"
 
 #: templates/learning/path.html:13
 msgid "Your application is with the team"

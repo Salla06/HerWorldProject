@@ -52,7 +52,7 @@ def path(request):
     cert_done, cert_needed = certificate_progress(user)
     steps = [
         {"n": 1, "icon": "path", "title": _("Set your goal"), "text": _("Tell us what you want to achieve and answer a short starting questionnaire."),
-         "state": "done" if (user.goal and (baseline_done or not baseline)) else "active"},
+         "state": "done" if (user.goals and (baseline_done or not baseline)) else "active"},
         {"n": 2, "icon": "learn", "title": _("Learn"), "text": _("Short lessons you can do in 5–10 minutes, at any time."),
          "state": state(learn)},
         {"n": 3, "icon": "practise", "title": _("Practise"), "text": _("Everyday scenarios on the website and in Minecraft Education."),

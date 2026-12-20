@@ -1,6 +1,6 @@
 {% load i18n %}{% with w=field.field.widget.input_type %}
 <div class="field{% if field.errors %} has-error{% endif %}{% if field.field.scale %} scale{% endif %}">
-  {% if w == "radio" %}
+  {% if w == "radio" or field.field.widget.allow_multiple_selected and w == "checkbox" %}
     <fieldset>
       <legend>{{ field.label }}</legend>
       <div class="options">{% for opt in field %}<label>{{ opt.tag }} <span>{{ opt.choice_label }}</span></label>{% endfor %}</div>
@@ -8,6 +8,18 @@
     </fieldset>
   {% elif w == "checkbox" %}
     <div class="check"><label>{{ field }} <span>{{ field.label }}{% if extra %} {{ extra }}{% endif %}</span></label></div>
+  {% elif w == "password" %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {# The show/hide button stays hidden until static/js/forms.js runs, so it never shows without working. #}
+    <div class="password-wrap">
+      {{ field }}
+      <button type="button" class="reveal" data-reveal="{{ field.id_for_label }}" aria-controls="{{ field.id_for_label }}"
+              aria-pressed="false" aria-label="{% translate "Show password" %}"
+              data-label-show="{% translate "Show password" %}" data-label-hide="{% translate "Hide password" %}" hidden>
+        <svg class="eye-open" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <svg class="eye-closed" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   {% else %}
     <label for="{{ field.id_for_label }}">{{ field.label }}</label>
     {{ field }}
