@@ -22,7 +22,7 @@ Updated 20 Dec 2026.
 | Quizzes (lead's rules: must be right to move on, explanations, no skipping) | COMPLETE | `learning/views.py` `_quiz_flow`, `templates/learning/quiz.html`, `static/js/quiz.js` | `learning/tests.py` (11 tests), browser in Armenian on desktop and phone | RU quiz text drafted by AI, to review |
 | Practice mode for visitors and applicants (quizzes and scenes, nothing saved) | COMPLETE | `learning/views.py` `activity_detail` | visitor, pending and accepted cases | none |
 | My path: "Completed activities: n of 3" with Not started / In progress / Completed | COMPLETE | `learning/progress.py` `programme_activities`, `templates/learning/path.html` | states and count tested | none |
-| Scenarios (first-try score) | COMPLETE | `learning/views.py` `_question_flow` | journey tests | lead's 4 scenes and their rules come in step 3 |
+| Simulation "A day in HERworld" (lead's 4 scenes, only A goes on at the ticket machine) | COMPLETE | `learning/views.py` `_scene_flow`, `templates/learning/scenes.html` | `learning/tests.py` (9 tests), browser in Armenian and Russian, desktop and phone | scene pictures not yet provided by the designer (description shown instead); RU text to review |
 | Quiz page (all quizzes with best score) | COMPLETE | `learning/views.py` `quiz_list`, `templates/learning/quiz_list.html` | best score shown | no pass mark yet (owner to decide) |
 | Members-only access (lessons, guides, help, jobs; quizzes and scenes open for practice since 20 Dec) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
 | Visitor and learner menus, account menu | COMPLETE | `templates/base.html`, `core/templatetags/herworld.py` | menus per role, current item | none |

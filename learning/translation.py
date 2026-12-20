@@ -16,7 +16,7 @@ class ActivityTR(TranslationOptions):
 
 @register(Question)
 class QuestionTR(TranslationOptions):
-    fields = ("character", "prompt", "explanation")
+    fields = ("scene_title", "image_alt", "character", "prompt", "explanation")
 
 
 @register(Choice)

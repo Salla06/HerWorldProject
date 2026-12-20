@@ -56,6 +56,10 @@ merged).
   interview) with explanations, source link and notice; her quiz rules (one question at a time, right
   answer needed to move on, unlimited tries, no skipping); quizzes and scenes open to visitors in
   practice mode; "Completed activities: n of 3" on My path. 80 automated tests pass.
+- 20 Dec 2026: step 3 of the project lead's features: her four simulation scenes with her rules
+  (reply under the chosen button, only A goes on at the ticket machine, no skipping), practice mode,
+  Minecraft session explanation on the start page, picture upload per scene in the admin. Admin guide
+  updated. 89 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
@@ -110,7 +114,7 @@ merged).
 - When ready to deploy: Render account, domain, Brevo account (see DEPLOYMENT.md).
 
 ## Next recommended steps
-0. Project lead's features, step 3: her four simulation scenes and their rules (images from the designer).
+0. Project lead's features, step 4: certificate, mentor request and community page. Scene pictures from the designer (upload in the admin: Activities, Everyday conversations, each scene).
 1. Owner review of v3 step 1, then step 2 (home page).
 2. CI and broader tests.
 3. Deployment preparation.

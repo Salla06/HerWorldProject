@@ -5,7 +5,7 @@
   <div class="lesson-meta">
     <span>{% include "learning/_kind_icon.html" with a=activity %} {{ activity.track.title }}</span>
     {% if activity.minutes %}<span>{{ activity.minutes }} {% translate "min" %}</span>{% endif %}
-    {% if total %}<span>{{ total }} {% translate "questions" %}</span>{% endif %}
+    {% if total %}<span>{% if activity.kind == "scenario" %}{% blocktranslate %}{{ total }} scenes{% endblocktranslate %}{% else %}{{ total }} {% translate "questions" %}{% endif %}</span>{% endif %}
   </div>
   <div class="progress" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ track_percent }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:0"><span style="width:{{ track_percent }}%"></span></div>
 </div>

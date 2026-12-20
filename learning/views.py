@@ -102,12 +102,12 @@ def activity_detail(request, slug):
         return members_only(_activity_page)(request, activity)
     if activity.kind == Activity.Kind.QUIZ and activity.has_questions:
         return _quiz_flow(request, activity)
+    if activity.kind == Activity.Kind.SCENARIO and activity.has_questions:
+        return _scene_flow(request, activity)
     return _activity_page(request, activity)
 
 
 def _activity_page(request, activity):
-    if activity.has_questions:
-        return _question_flow(request, activity)
     context = {"activity": activity, "done": activity.id in completed_ids(request.user),
                "next_activity": activity.next_activity()}
     if activity.kind == Activity.Kind.MINECRAFT:
@@ -185,49 +185,67 @@ def _render_activity(request, template, context):
     return render(request, template, context)
 
 
-def _question_flow(request, activity):
-    """One question per screen. The first answer to each question is what counts in the score."""
-    questions = list(activity.questions.prefetch_related("choices"))
-    key = f"activity-{activity.id}"
-    state = request.session.get(key, {"first": {}})
-    total = len(questions)
-    context = {"activity": activity, "total": total}
+def _scene_flow(request, activity):
+    """The project lead's simulation rules (HERworld_EN_HY.json, 19 Dec 2026).
 
-    if request.GET.get("done") and total:
-        score = sum(1 for v in state["first"].values() if v)
-        answered = len(state["first"])
-        saved = bool(answered >= total and record_completion(request.user, activity, score, total))
-        context.update({"finished": True, "saved": saved, "score": score, "answered": answered,
-                        "next_activity": activity.next_activity()})
-        return _render_activity(request, "learning/question.html", context)
+    One scene per screen. She picks what she would say (buttons A-D) and the reply appears right
+    under her choice. A reply marked "best answer" lets her go on; any other reply keeps every option
+    open (in the lead's scenes only the ticket machine has such replies). "Try another reply" shows
+    the options of this scene again and changes nothing else. As in quizzes, her place is kept in
+    the session so scenes cannot be skipped, and the result is saved once, at the end, for accepted
+    participants only. The first reply per scene is kept as the score for the team's monitoring.
+    """
+    scenes = list(activity.questions.prefetch_related("choices"))
+    total = len(scenes)
+    key = f"scene-{activity.id}"
+    state = request.session.get(key) or {"done": [], "first": {}}
+    context = {"activity": activity, "total": total, "is_participant":
+               request.user.is_authenticated and request.user.is_participant,
+               "minecraft": activity.track.published_activities().filter(kind=Activity.Kind.MINECRAFT).first()}
 
-    try:
-        n = int(request.GET.get("q") or request.POST.get("q") or 0)
-    except ValueError:
-        n = 0
-    if n < 1 or n > total:
-        if request.GET.get("restart"):
-            state = {"first": {}}
-            request.session[key] = state
-        context.update({"intro": True, "done": activity.id in completed_ids(request.user)})
-        return _render_activity(request, "learning/question.html", context)
+    def first_open():
+        return next((i for i, q in enumerate(scenes, 1) if q.id not in state["done"]), None)
 
-    if n == 1 and request.GET.get("restart"):
-        state = {"first": {}}
+    if request.GET.get("restart"):
+        state = {"done": [], "first": {}}
         request.session[key] = state
         record_start(request.user, activity)
 
-    question = questions[n - 1]
-    context.update({"question": question, "n": n, "is_last": n == total,
-                    "progress": round(100 * (n - 1) / total)})
+    if request.GET.get("done"):
+        if first_open():
+            return redirect(f"{activity.get_absolute_url()}?s={first_open()}")
+        score = sum(1 for v in state["first"].values() if v)
+        saved = bool(record_completion(request.user, activity, score, total))
+        context.update({"finished": True, "saved": saved, "next_activity": activity.next_activity()})
+        return _render_activity(request, "learning/scenes.html", context)
+
+    try:
+        n = int(request.GET.get("s") or 0)
+    except ValueError:
+        n = 0
+    if n < 1 or n > total:
+        context.update({"intro": True, "done": activity.id in completed_ids(request.user)})
+        return _render_activity(request, "learning/scenes.html", context)
+    limit = first_open() or total
+    if n > limit:
+        return redirect(f"{activity.get_absolute_url()}?s={limit}")
+
+    scene = scenes[n - 1]
+    passed = scene.id in state["done"]
+    context.update({"scene": scene, "n": n, "is_last": n == total, "passed": passed,
+                    "progress": round(100 * (n - 1 + passed) / total)})
     if request.method == "POST":
-        choice = Choice.objects.filter(pk=request.POST.get("choice"), question=question).first()
-        if choice:
-            state["first"].setdefault(str(question.id), choice.is_correct)
+        choice = Choice.objects.filter(pk=request.POST.get("choice"), question=scene).first()
+        if choice is not None:
+            state["first"].setdefault(str(scene.id), choice.is_correct)
+            if choice.is_correct and not passed:
+                state["done"].append(scene.id)
             request.session[key] = state
-            context["chosen"] = choice
-            context["progress"] = round(100 * n / total)
-    return _render_activity(request, "learning/question.html", context)
+            passed = scene.id in state["done"]
+            # After a reply that goes on, the options lock until she asks to try another reply.
+            context.update({"chosen": choice, "passed": passed, "locked": choice.is_correct,
+                            "progress": round(100 * (n - 1 + passed) / total)})
+    return _render_activity(request, "learning/scenes.html", context)
 
 
 def _quiz_flow(request, activity):

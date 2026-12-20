@@ -159,9 +159,9 @@ Your facilitator will tell you which computer or tablet to use and will give you
 )
 
 
-def q(prompt, choices, character=None, line="", explanation=None):
+def q(prompt, choices, character=None, line="", explanation=None, scene=None, alt=None):
     return {"prompt": prompt, "choices": choices, "character": character, "line": line,
-            "explanation": explanation}
+            "explanation": explanation, "scene": scene, "alt": alt}
 
 
 def c(text, correct, feedback, phrase=""):
@@ -380,93 +380,104 @@ TRACKS = [
                      "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине, онлайн и в Minecraft.",
                      "Վարժվեք առօրյա հայերենում՝ անձնագրային բաժնում, աշխատավայրում և խանութում՝ առցանց և Minecraft-ում։"),
         "activities": [
+            # The project lead's simulation (HERworld_EN_HY.json, 19 Dec 2026): four scenes in three
+            # places. At the ticket machine only A goes on; at the window, at work and in the shop every
+            # reply is fine ("never penalise a request for clarification"). Armenian and English are her
+            # wording; Russian drafted for review. Dialogue stays colloquial Armenian on purpose.
             {"slug": "everyday-conversations", "kind": "scenario", "minutes": 8,
              "title": T("Everyday conversations", "Повседневные разговоры", "Առօրյա զրույցներ"),
-             "intro": T("Choose what to say. Each answer teaches you a useful Armenian phrase. At work and in shops, people often speak informally.",
-                        "Выберите, что сказать. Каждый ответ является полезной фразой на армянском. На работе и в магазинах часто говорят неформально.",
-                        "Ընտրեք, թե ինչ ասել։ Յուրաքանչյուր պատասխան օգտակար արտահայտություն է։ Աշխատավայրում և խանութներում հաճախ խոսում են խոսակցական լեզվով։"),
+             "intro": T("Start at the passport office, meet a colleague and stop at the shop. Choose what you would say and read the reply. You can try a different phrase at any time.",
+                        "Начните в паспортном столе, познакомьтесь с коллегой и зайдите в магазин. Выберите, что бы вы сказали, и прочитайте ответ. В любой момент можно попробовать другую фразу.",
+                        "Սկսեք անձնագրային բաժնից, ծանոթացեք գործընկերոջ հետ և այցելեք խանութ։ Ընտրեք՝ ինչ կասեիք, ապա կարդացեք պատասխանը։ Ցանկացած պահի կարող եք փորձել մեկ այլ արտահայտություն։"),
+             "notice": T("The office and prices are fictional. Use these scenes to practise speaking.",
+                         "Учреждение и цены вымышлены. Эти сцены нужны, чтобы практиковаться в разговоре.",
+                         "Գրասենյակն ու գները պայմանական են։ Տեսարանները նախատեսված են խոսքը վարժելու համար։"),
              "questions": [
-                 q(T("You are at the passport office and want to replace your passport. Which button do you press on the ticket machine?",
-                     "Вы в паспортном столе и хотите поменять паспорт. Какую кнопку нажать на терминале очереди?",
-                     "Դուք անձնագրային բաժնում եք և ուզում եք փոխել անձնագիրը։ Հերթի սարքի ո՞ր կոճակը կսեղմեք։"), [
+                 q(T("You want to replace your passport. Which option do you choose?",
+                     "Вы хотите заменить паспорт. Какой вариант вы выберете?",
+                     "Ուզում եք փոխել անձնագիրը։ Ո՞ր տարբերակը կընտրեք։"), [
                      phrase_choice("Անձնագրի փոխանակում", "Passport replacement", "Замена паспорта", True,
-                                   T("Right! You get ticket A137. Go to window 3.",
-                                     "Верно! Вы получаете талон A137. Подойдите к окну 3.",
-                                     "Ճիշտ է։ Ստանում եք A137 կտրոնը։ Մոտեցեք 3-րդ պատուհանին։")),
-                     phrase_choice("Պատրաստի անձնագրի ստացում", "Collecting a ready passport", "Получение готового паспорта", False,
-                                   T("This queue is for collecting passports that are ready. Choose again.",
-                                     "Эта очередь для получения готовых паспортов. Выберите ещё раз.",
-                                     "Այստեղ պատրաստի անձնագիր են ստանում։ Կրկին ընտրեք։")),
+                                   T("Take ticket A137. The display says A137 → Window 3.",
+                                     "Возьмите талон A137. На табло написано: A137 → окно 3.",
+                                     "Վերցրեք A137 կտրոնը։ Էկրանին գրված է՝ A137 → պատուհան 3։")),
+                     phrase_choice("Պատրաստի անձնագրի ստացում", "Collect a ready passport", "Получение готового паспорта", False,
+                                   T("This queue is for collection. Try another option.",
+                                     "Эта очередь для получения. Попробуйте другой вариант.",
+                                     "Այս հերթը պատրաստի անձնագիրը ստանալու համար է։ Կրկին ընտրեք։")),
                      phrase_choice("Հասցեի հաշվառում", "Address registration", "Регистрация по адресу", False,
-                                   T("This is the queue for address registration. Choose again.",
-                                     "Это очередь на регистрацию по адресу. Выберите ещё раз.",
-                                     "Սա հասցեի հաշվառման հերթն է։ Կրկին ընտրեք։")),
+                                   T("This is the address registration queue. Try again.",
+                                     "Это очередь на регистрацию по адресу. Попробуйте ещё раз.",
+                                     "Սա հասցեի հաշվառման հերթն է։ Կրկին փորձեք։")),
                      phrase_choice("Կներեք, ո՞ր կոճակը սեղմեմ։", "Excuse me, which button should I press?",
-                                   "Извините, какую кнопку нажать?", True,
-                                   reply("Ընտրեք «Անձնագրի փոխանակում»։",
-                                         "Choose 'Passport replacement'. Asking is always a good idea!",
-                                         "Выберите «Замена паспорта». Спрашивать всегда полезно!")),
+                                   "Извините, какую кнопку нажать?", False,
+                                   T("Choose “Passport replacement”.", "Выберите «Замена паспорта».",
+                                     "Ընտրեք «Անձնագրի փոխանակում»։")),
                  ], character=T("Ticket machine", "Терминал очереди", "Հերթի կտրոն"),
-                   line="Անձնագիրդ փոխելու համար հերթի կտրոն վերցրու։"),
-                 q(T("The clerk at window 3 greets you. What do you say?",
-                     "Сотрудница у окна 3 здоровается с вами. Что вы скажете?",
-                     "3-րդ պատուհանի աշխատակիցը ողջունում է ձեզ։ Ի՞նչ կասեք։"), [
-                     phrase_choice("Բարև ձեզ, ուզում եմ անձնագիրս փոխել։", "Hello, I would like to replace my passport.",
-                                   "Здравствуйте, я хочу поменять паспорт.", True,
-                                   reply("Սկսենք։ Ձեր հերթի կտրոնը ձեզ մո՞տ է։", "Let's begin. Do you have your queue ticket?",
-                                         "Начнём. Талон очереди у вас?")),
+                   scene=T("Take a queue ticket", "Возьмите талон очереди", "Վերցրեք հերթի կտրոն"),
+                   alt=T("A ticket machine beside the waiting area.", "Терминал очереди рядом с залом ожидания.",
+                         "Հերթի կտրոն տրամադրող սարք՝ սպասասրահի կողքին։")),
+                 q(T("Hello, how can I help?", "Здравствуйте, слушаю вас.", "Բարև ձեզ, լսում եմ։"), [
+                     phrase_choice("Բարև ձեզ, ուզում եմ անձնագիրս փոխել։", "Hello, I’d like to replace my passport.",
+                                   "Здравствуйте, я хочу заменить паспорт.", True,
+                                   reply("Սկսենք։ Ձեր հերթի կտրոնը ձեզ մո՞տ է։", "Let’s get started. Do you have your ticket?",
+                                         "Начнём. Талон у вас с собой?")),
                      phrase_choice("Կներեք, ճի՞շտ եմ մոտեցել։", "Excuse me, am I at the right window?",
-                                   "Извините, я правильно подошла?", True,
-                                   reply("Այո, եթե ձեր համարը A137 է, ճիշտ եք մոտեցել։",
-                                         "Yes, if your number is A137, you are in the right place.",
-                                         "Да, если ваш номер A137, вы подошли правильно.")),
-                     phrase_choice("Ի՞նչ փաստաթղթեր ներկայացնեմ։", "Which documents should I give you?",
+                                   "Извините, я подошла к нужному окну?", True,
+                                   reply("Այո՛, եթե ձեր համարը A137 է։", "Yes, if your number is A137.",
+                                         "Да, если ваш номер A137.")),
+                     phrase_choice("Ի՞նչ փաստաթղթեր ներկայացնեմ։", "Which documents should I present?",
                                    "Какие документы мне предоставить?", True,
-                                   reply("Եկեք միասին նայենք ձեր դիմումին։", "Let's look at your application together.",
+                                   reply("Եկեք միասին նայենք ձեր դիմումին։", "Let’s look at your application together.",
                                          "Давайте вместе посмотрим ваше заявление.")),
-                     phrase_choice("Կներեք, մի անգամ էլ կասե՞ք։", "Sorry, could you say that again?",
-                                   "Извините, повторите, пожалуйста?", True,
-                                   reply("Իհարկե։ Ասեք՝ ինչ հարցով եք եկել։", "Of course. Tell me why you came.",
-                                         "Конечно. Скажите, по какому вопросу вы пришли.")),
-                 ], character=T("Window 3", "Окно 3", "Պատուհան 3"), line="Բարև ձեզ, լսում եմ։"),
-                 q(T("First day at work. Your colleague jokes that the printer \"went for coffee again\": it is not working. What do you say?",
-                     "Первый день на работе. Коллега шутит, что принтер «опять ушёл пить кофе»: он не работает. Что вы скажете?",
-                     "Աշխատանքի առաջին օրն է։ Գործընկերը կատակում է, որ տպիչը «էլի սուրճի է գնացել»՝ չի աշխատում։ Ի՞նչ կասեք։"), [
+                     phrase_choice("Կներեք, մի անգամ էլ կասե՞ք։", "Could you repeat that, please?",
+                                   "Повторите, пожалуйста.", True,
+                                   reply("Իհարկե։ Ասեք՝ ինչ հարցով եք եկել։", "Of course. Tell me what brings you here.",
+                                         "Конечно. Скажите, по какому вы вопросу.")),
+                 ], character=T("Clerk", "Сотрудница", "Աշխատակից"), line="Բարև ձեզ, լսում եմ։",
+                   scene=T("Window 3", "Окно 3", "Պատուհան 3"),
+                   alt=T("A clerk under the sign A137 → 3.", "Сотрудница под табличкой A137 → 3.",
+                         "Աշխատակից՝ «A137 → 3» ցուցանակի տակ։")),
+                 q(T("Looks like the printer’s gone for coffee again.", "Похоже, принтер опять ушёл пить кофе.",
+                     "Էլի սուրճի ա գնացել էս տպիչը։"), [
                      phrase_choice("Շաքարով ա՞ խմում։", "Does it take sugar?", "Он пьёт с сахаром?", True,
-                                   reply("Առանց շաքարի։ Դու թուղթը տուր։",
-                                         "Without sugar. Pass me the paper. (Joking back is a great way to connect!)",
-                                         "Без сахара. Дай-ка бумагу. (Шутка в ответ помогает сблизиться!)")),
-                     phrase_choice("Թուղթը պրծե՞լ ա։", "Has the paper run out?", "Бумага закончилась?", True,
-                                   reply("Հա, մի քանի թերթ դնենք։", "Yes, let's put a few sheets in.",
+                                   reply("Առանց շաքարի։ Դու թուղթը տուր։", "No sugar. Just pass the paper.",
+                                         "Без сахара. Лучше дай бумагу.")),
+                     phrase_choice("Թուղթը պրծե՞լ ա։", "Has it run out of paper?", "Бумага закончилась?", True,
+                                   reply("Հա, մի քանի թերթ դնենք։", "Yes, let’s put in a few sheets.",
                                          "Да, давай положим несколько листов.")),
                      phrase_choice("Ցույց կտա՞ս՝ ոնց ա աշխատում։", "Can you show me how it works?",
                                    "Покажешь, как он работает?", True,
-                                   reply("Իհարկե։ Սկզբում էս դարակն ենք բացում։",
-                                         "Of course. First we open this tray. (Asking for help is always fine.)",
-                                         "Конечно. Сначала открываем этот лоток. (Просить помощи нормально.)")),
+                                   reply("Իհարկե։ Սկզբում էս դարակն ենք բացում։", "Of course. First we open this tray.",
+                                         "Конечно. Сначала открываем этот лоток.")),
                      phrase_choice("Մյուս տպիչից օգտվե՞մ։", "Should I use the other printer?",
                                    "Мне воспользоваться другим принтером?", True,
                                    reply("Հա, պատուհանի մոտին ուղարկի։", "Yes, send it to the one by the window.",
                                          "Да, отправь на тот, что у окна.")),
-                 ], character=T("Colleague", "Коллега", "Գործընկեր"), line="Էլի սուրճի ա գնացել էս տպիչը։"),
-                 q(T("At the shop, the cashier tells you the price and asks if you need a bag. What do you answer?",
-                     "В магазине кассир называет цену и спрашивает, нужен ли пакет. Что вы ответите?",
-                     "Խանութում գանձապահն ասում է գինը և հարցնում՝ տոպրակ պե՞տք է։ Ի՞նչ կպատասխանեք։"), [
+                 ], character=T("Colleague", "Коллега", "Գործընկեր"), line="Էլի սուրճի ա գնացել էս տպիչը։",
+                   scene=T("First day at work", "Первый день на работе", "Առաջին աշխատանքային օրը"),
+                   alt=T("A colleague stands beside a printer with an empty paper tray.",
+                         "Коллега стоит у принтера с пустым лотком для бумаги.",
+                         "Գործընկերը կանգնած է տպիչի կողքին։ Թղթի դարակը դատարկ է։")),
+                 q(T("That’s 1,200 dram. Do you need a bag?", "С вас 1 200 драмов. Пакет нужен?",
+                     "Հազար երկու հարյուր դրամ։ Տոպրակ պե՞տք ա։"), [
                      phrase_choice("Հա, մի հատ փոքր, խնդրում եմ։", "Yes, a small one, please.",
-                                   "Да, один маленький, пожалуйста.", True,
-                                   reply("Խնդրեմ, էս փոքրն է։", "Here you are, a small one.", "Пожалуйста, вот маленький.")),
-                     phrase_choice("Չէ, շնորհակալ եմ, պայուսակ ունեմ։", "No, thank you, I have a bag.",
-                                   "Нет, спасибо, у меня есть сумка.", True,
-                                   reply("Շատ լավ։ Ահա ձեր խնձորները։", "Very good. Here are your apples.",
-                                         "Хорошо. Вот ваши яблоки.")),
-                     phrase_choice("Տոպրակն ինչքա՞ն ա։", "How much is the bag?", "Сколько стоит пакет?", True,
-                                   reply("Քսան դրամ։ Վերցնե՞ք։", "Twenty dram. Will you take it?",
+                                   "Да, маленький, пожалуйста.", True,
+                                   reply("Խնդրեմ, էս փոքրն է։", "Here’s a small one.", "Вот, пожалуйста, маленький.")),
+                     phrase_choice("Չէ, շնորհակալ եմ, պայուսակ ունեմ։", "No, thank you. I have my own bag.",
+                                   "Нет, спасибо, у меня своя сумка.", True,
+                                   reply("Շատ լավ։ Ահա ձեր խնձորները։", "Great. Here are your apples.",
+                                         "Отлично. Вот ваши яблоки.")),
+                     phrase_choice("Տոպրակն ինչքա՞ն ա։", "How much is a bag?", "Сколько стоит пакет?", True,
+                                   reply("Քսան դրամ։ Վերցնե՞ք։", "Twenty dram. Would you like one?",
                                          "Двадцать драмов. Возьмёте?")),
-                     phrase_choice("Կներեք, չլսեցի։", "Sorry, I didn't hear.", "Извините, я не расслышала.", True,
+                     phrase_choice("Կներեք, չլսեցի։", "Sorry, I didn’t hear that.", "Извините, я не расслышала.", True,
                                    reply("Տոպրակ տա՞մ, թե՞ ձեր պայուսակի մեջ եք դնելու։",
-                                         "Shall I give you a bag, or will you use your own?",
+                                         "Would you like a bag or will you use your own?",
                                          "Дать пакет или положите в свою сумку?")),
-                 ], character=T("Cashier", "Кассир", "Գանձապահ"), line="Հազար երկու հարյուր դրամ։ Տոպրակ պե՞տք ա։"),
+                 ], character=T("Cashier", "Кассир", "Գանձապահ"), line="Հազար երկու հարյուր դրամ։ Տոպրակ պե՞տք ա։",
+                   scene=T("At the neighbourhood shop", "В магазине у дома", "Թաղամասի խանութում"),
+                   alt=T("A cashier holds a bag beside the apples.", "Кассир держит пакет рядом с яблоками.",
+                         "Գանձապահը խնձորների կողքին տոպրակ է պահում։")),
              ]},
             {"slug": "minecraft-street", "kind": "minecraft", "minutes": 60, "counts": False,
              "script": "everyday-conversations",
@@ -608,14 +619,19 @@ class Command(BaseCommand):
                     counts_for_certificate=a.get("counts", True), is_published=True))
                 slugs[a["slug"]] = act
                 if "questions" in a:
-                    act.questions.all().delete()
+                    # Update questions and choices in place (by position) rather than recreating them,
+                    # so pictures the team uploaded for a scene survive a new run of this command.
                     for qi, qd in enumerate(a["questions"], start=1):
-                        question = Question.objects.create(activity=act, order=qi, **fields(
+                        question, _ = Question.objects.update_or_create(activity=act, order=qi, defaults=fields(
                             prompt=qd["prompt"], character=qd["character"] or T("", "", ""),
-                            explanation=qd.get("explanation") or T("", "", ""), character_line=qd["line"]))
+                            explanation=qd.get("explanation") or T("", "", ""), character_line=qd["line"],
+                            scene_title=qd.get("scene") or T("", "", ""), image_alt=qd.get("alt") or T("", "", "")))
                         for ci, cd in enumerate(qd["choices"], start=1):
-                            Choice.objects.create(question=question, order=ci, **fields(
-                                text=cd["text"], feedback=cd["feedback"] or T("", "", ""), phrase=cd["phrase"], is_correct=cd["correct"]))
+                            Choice.objects.update_or_create(question=question, order=ci, defaults=fields(
+                                text=cd["text"], feedback=cd["feedback"] or T("", "", ""), phrase=cd["phrase"],
+                                is_correct=cd["correct"]))
+                        question.choices.filter(order__gt=len(qd["choices"])).delete()
+                    act.questions.filter(order__gt=len(a["questions"])).delete()
                 if a.get("script"):
                     act.script = slugs[a["script"]]
                     act.save(update_fields=["script"])

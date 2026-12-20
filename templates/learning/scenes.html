@@ -1,0 +1,126 @@
+{% extends "base.html" %}{% load static i18n %}
+{% comment %}
+  Simulation page, following the project lead's rules (HERworld_EN_HY.json, 19 Dec 2026):
+  one scene per screen with a picture (or its description until the team uploads one), the
+  character's line, and buttons A-D. The reply appears right under the chosen button. A reply that
+  goes on locks the options and shows "Next scene"; any other reply keeps every option open.
+  Open to visitors in practice mode: only accepted participants have the result saved.
+{% endcomment %}
+{% block title %}{{ activity.title }} · HERworld{% endblock %}
+{% block description %}{{ activity.intro|default:activity.title|truncatechars:160 }}{% endblock %}
+{% block content %}
+<section class="section-tight" style="padding-top:2rem">
+  <div class="wrap">
+    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs">
+      <li><a href="{% url 'learning:tracks' %}">{% translate "Learn" %}</a></li>
+      <li><a href="{{ activity.track.get_absolute_url }}">{{ activity.track.title }}</a></li>
+      <li><span aria-current="page">{{ activity.title }}</span></li>
+    </ol></nav>
+    <div class="layout-main-side">
+      <article class="lesson-card">
+        {% include "learning/_lesson_head.html" %}
+        <div class="lesson-body">
+        {% if not is_participant %}
+          <div class="notice info" role="note">{% translate "Practice mode. To save progress, log in to an approved account before you start." %}{% if not user.is_authenticated %} <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in" %}</a>{% endif %}</div>
+        {% endif %}
+
+        {% if intro %}
+          {% if activity.intro %}<div class="prose">{{ activity.intro|linebreaks }}</div>{% endif %}
+          {% if activity.notice %}<div class="notice info">{{ activity.notice }}</div>{% endif %}
+          {% if done %}<p><span class="badge done">✓ {% translate "Completed" %}</span></p>{% endif %}
+          <a class="btn primary" href="?s=1&restart=1">{% translate "Practise in my browser" %} <span class="arrow" aria-hidden="true">→</span></a>
+
+          <div class="minecraft-option">
+            <h2>{% translate "Join a Minecraft Education session" %}</h2>
+            <p>{% translate "Ask your group leader for the time and private join code. At the session, open Minecraft Education, select Play, then Join World and enter the code. Take turns reading the two roles aloud." %}</p>
+            <div class="btn-row">
+              {% if minecraft %}<a class="btn" href="{{ minecraft.get_absolute_url }}">{% translate "See upcoming sessions" %}</a>{% endif %}
+              <a class="btn ghost" href="{% url 'core:community' %}">{% translate "Ask about the next session" %}</a>
+            </div>
+          </div>
+
+        {% elif finished %}
+          <div class="center">
+            <img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" style="width:4rem;height:4rem;margin-bottom:.5rem" width="24" height="24">
+            <h2>{% translate "Well done!" %}</h2>
+            <p class="lead" style="margin-inline:auto">{% translate "You finished all four scenes. Which phrase would you use tomorrow?" %}</p>
+            {% if saved %}
+              <p><span class="badge done">✓ {% translate "Your result is saved." %}</span></p>
+            {% elif user.is_authenticated %}
+              <div class="notice info">{% translate "Practice complete. This result won't appear in your account until the team accepts you into the pilot." %}</div>
+            {% else %}
+              <div class="notice info">{% translate "Practice complete. This result won't appear in your account." %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a></div>
+            {% endif %}
+            <div class="btn-row" style="justify-content:center">
+              {% if user.is_authenticated %}<a class="btn primary" href="{% url 'learning:path' %}">{% translate "Check my progress" %} <span class="arrow" aria-hidden="true">→</span></a>
+              {% elif next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next activity" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+              <a class="btn" href="?s=1&restart=1">↻ {% translate "Practise again" %}</a>
+            </div>
+          </div>
+
+        {% else %}
+          <span class="label">{% blocktranslate %}Scene {{ n }} of {{ total }}{% endblocktranslate %}</span>
+          <div class="progress apricot" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ progress }}%"></span></div>
+
+          {% if scene.scene_title %}<h2 class="scene-title">{{ scene.scene_title }}</h2>{% endif %}
+          <figure class="scene-picture">
+            {% if scene.image %}
+              <img src="{{ scene.image.url }}" alt="{{ scene.image_alt }}" loading="lazy">
+            {% else %}
+              {# No picture uploaded yet: the description is shown as text, so nothing is lost. #}
+              <div class="scene-placeholder">
+                <img class="px" src="{% static 'img/icons/practise.svg' %}" alt="" width="24" height="24">
+                {% if scene.image_alt %}<figcaption>{{ scene.image_alt }}</figcaption>{% endif %}
+              </div>
+            {% endif %}
+          </figure>
+
+          {% if scene.character_line %}
+          <div class="scene">
+            <div class="avatar" aria-hidden="true"><img src="{% static 'img/icons/user.svg' %}" alt=""></div>
+            <div class="bubble">
+              <span class="who">{{ scene.character }}</span>
+              <span class="hy" lang="hy">«{{ scene.character_line }}»</span>
+              {% if scene.prompt != scene.character_line %}<span class="tr">{{ scene.prompt }}</span>{% endif %}
+            </div>
+          </div>
+          <p class="scene-ask">{% translate "What would you say?" %}</p>
+          {% else %}
+          <p class="scene-ask">{{ scene.prompt }}</p>
+          {% endif %}
+
+          <form method="post" action="?s={{ n }}">{% csrf_token %}
+            <ul class="choices scene-choices">
+              {% for c in scene.choices.all %}
+              <li>
+                <button class="choice-btn choice-radio{% if chosen and c.id == chosen.id %} {% if c.is_correct %}correct{% else %}wrong{% endif %}{% endif %}"
+                        name="choice" value="{{ c.id }}" type="submit"{% if locked %} disabled{% endif %}{% if chosen and c.id == chosen.id %} aria-describedby="reply-{{ c.id }}"{% endif %}>
+                  <span class="letter" aria-hidden="true">{% cycle "A" "B" "C" "D" "E" "F" %}</span>
+                  <span>
+                    {% if c.phrase %}<span class="phrase" lang="hy">{{ c.phrase }}</span>{% if c.text != c.phrase %}<span class="tr">{{ c.text }}</span>{% endif %}
+                    {% else %}<span class="phrase">{{ c.text }}</span>{% endif %}
+                  </span>
+                </button>
+                {% if chosen and c.id == chosen.id and c.feedback %}
+                <div class="feedback {% if c.is_correct %}good{% else %}try{% endif %} scene-reply" id="reply-{{ c.id }}" role="status">{{ c.feedback }}</div>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </form>
+
+          <div class="btn-row quiz-nav">
+            {% if passed %}
+              {% if is_last %}<a class="btn primary" href="?done=1">{% translate "Finish simulation" %} <span class="arrow" aria-hidden="true">→</span></a>
+              {% else %}<a class="btn primary" href="?s={{ n|add:1 }}">{% translate "Next scene" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+            {% endif %}
+            {% if locked %}<a class="btn" href="?s={{ n }}">↻ {% translate "Try another reply" %}</a>{% endif %}
+          </div>
+        {% endif %}
+        </div>
+      </article>
+      {% include "learning/_lesson_side.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
