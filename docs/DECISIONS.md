@@ -18,6 +18,28 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-20 · The simulation follows the project lead's four scenes and rules
+
+- **Context:** the lead's feature document (19 Dec 2026) defines "A day in HERworld": four scenes in
+  three places (ticket machine and window 3 at the passport office, a printer at work, a shop) and
+  which replies go on (`sceneAdvance`: only A at the ticket machine, every reply elsewhere).
+- **Decision:** one scene per screen with its picture, the character's line in Armenian (with the
+  translation for RU/EN readers) and buttons A to D. The reply appears right under the chosen button.
+  A reply marked "best answer" locks the options and shows "Next scene" plus "Try another reply";
+  any other reply keeps every option open. Scenes cannot be skipped. The result is saved once, at the
+  end, for accepted participants; visitors and applicants practise without saving. The start page also
+  explains how to join a Minecraft Education session (no join code on the website, as the lead asks).
+  Each scene can have a picture uploaded in the admin (`Question.image`, `image_alt`); until the
+  designer's pictures exist, the description is shown in words. `seed_content` now updates questions
+  and choices in place, so a rerun keeps uploaded pictures.
+- **Alternatives:** keep the older flow (every reply moves on, extra coaching notes in replies);
+  ship static pictures in the code instead of admin uploads (needs a developer for every change).
+- **Consequences:** the old shared `question.html` page and `_question_flow` view are removed (quizzes
+  and scenes each have their own page). Russian scene text was drafted by AI and needs review.
+- **Approval:** owner, 20 Dec (the lead's versions of the three counted activities; go for step 3).
+
+---
+
 ## 2026-12-20 · Quizzes follow the project lead's rules and are open to visitors for practice
 
 - **Context:** the project lead's feature document (19 Dec 2026) defines two quizzes (citizenship

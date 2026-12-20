@@ -10,6 +10,24 @@ Format:  "English text": ("Русский", "Հայերեն"),
 """
 
 UI = {
+    # --- Simulation (step 3, 20 Dec 2026). Armenian from the project lead's spec; Russian drafted by AI. ---
+    "Practise in my browser": ("Практиковаться в браузере", "Սկսել վարժանքը բրաուզերում"),
+    "Join a Minecraft Education session": ("Записаться на занятие в Minecraft Education", "Մասնակցել Minecraft Education-ի հանդիպմանը"),
+    "Ask your group leader for the time and private join code. At the session, open Minecraft Education, select Play, then Join World and enter the code. Take turns reading the two roles aloud.": (
+        "Узнайте у руководителя группы время и личный код для входа. На занятии откройте Minecraft Education, выберите Play, затем Join World и введите код. По очереди читайте вслух две роли.",
+        "Խմբի ղեկավարից ճշտեք հանդիպման ժամը և խնդրեք միանալու անձնական կոդը։ Հանդիպման ժամանակ բացեք Minecraft Education-ը, ընտրեք Play, ապա Join World և մուտքագրեք կոդը։ Հերթով բարձրաձայն կարդացեք երկու դերերի խոսքերը։"),
+    "See upcoming sessions": ("Ближайшие занятия", "Առաջիկա հանդիպումները"),
+    "Ask about the next session": ("Спросить о следующем занятии", "Հարցնել հաջորդ հանդիպման մասին"),
+    "Scene %(n)s of %(total)s": ("Сцена %(n)s из %(total)s", "Տեսարան %(n)s/%(total)s"),
+    "%(total)s scenes": ("Сцен: %(total)s", "%(total)s տեսարան"),
+    "What would you say?": ("Что бы вы сказали?", "Ի՞նչ կասեիք։"),
+    "Try another reply": ("Попробовать другой ответ", "Փորձել այլ պատասխան"),
+    "Next scene": ("Следующая сцена", "Հաջորդ տեսարանը"),
+    "Finish simulation": ("Завершить практику", "Ավարտել վարժանքը"),
+    "You finished all four scenes. Which phrase would you use tomorrow?": (
+        "Вы прошли все четыре сцены. Какую фразу вы используете завтра?",
+        "Ավարտեցիք բոլոր չորս տեսարանները։ Ո՞ր արտահայտությունը կօգտագործեք վաղը։"),
+    "Check my progress": ("Посмотреть мой прогресс", "Տեսնել առաջընթացս"),
     # --- Quiz and My path (step 2, 20 Dec 2026). Armenian from the project lead's spec
     # (HERworld_EN_HY.json) where it had the string; Russian drafted by AI, to review. -----
     "Practice mode. To save progress, log in to an approved account before you start.": (

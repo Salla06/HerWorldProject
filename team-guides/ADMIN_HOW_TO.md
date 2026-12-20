@@ -183,6 +183,10 @@ You can also change the status directly in the list and click Save.
 
 **To add a quiz question:** open the activity, scroll to **Questions**, add the question, click **Save and continue editing**, then click the small link next to the question to add its **answers**. Tick **best answer** for the right one, and write a short **feedback** shown after she chooses.
 
+**Quiz explanations.** Each quiz question has an **explanation**, shown after every answer, right or wrong. A quiz can also have a **notice** (for example "This is practice, not the official test") and a **source** (the name and web address of where the facts come from).
+
+**Scenes (everyday scenario).** Each scene is a question with a **scene title** (for example "Window 3"), a **scene picture** and a **picture description**. Until a picture is uploaded, the site shows the description in words. Tick **best answer** on every reply that lets her go on to the next scene; a reply without the tick shows its feedback and keeps all the options open (in the ticket machine scene only "Passport replacement" is ticked).
+
 **Published.** Untick **Published** to hide something from the site while you work on it. Tick it again when it is ready.
 
 **Counts for the certificate.** Only activities with this box ticked, in tracks marked "required for the certificate", count towards the certificate. Change these only after discussing with the team: it changes what every participant must do.

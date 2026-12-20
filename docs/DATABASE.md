@@ -43,9 +43,11 @@ Deleted once the email is confirmed.
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
   in a Minecraft session), `counts_for_certificate`, `notice`† (short message shown before a quiz), `source_label`†,
   `source_url` (where the quiz facts come from), `is_published`.
-- **Question** → Activity: `character`†, `character_line` (Armenian), `prompt`†, `explanation`† (shown
+- **Question** → Activity: `character`†, `character_line` (Armenian), `scene_title`†, `image` (scene picture, `media/scenes/`), `image_alt`†
+  (picture description, shown in words while there is no picture), `prompt`†, `explanation`† (shown
   after any answer), `order`. Migration `learning.0003_quiz_explanations_and_sources` adds the four new
-  fields; all are optional, so existing data is unchanged.
+  fields; all are optional, so existing data is unchanged. Migration `learning.0004_scene_pictures` adds
+  `scene_title`, `image` and `image_alt` (optional) and a help text on `Choice.is_correct`.
 - **Choice** → Question: `text`†, `phrase` (Armenian), `is_correct`, `feedback`†, `order`.
 - **MinecraftSession** → Activity: `starts_at`, `place`, `join_instructions`†, `capacity`,
   `facilitator` → User, `registered` ↔ User, `attended` ↔ User.

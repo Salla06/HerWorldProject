@@ -109,6 +109,18 @@ class Question(models.Model):
         _("what the character says (in Armenian)"), max_length=300, blank=True,
         help_text=_("Shown in Armenian to every learner, with the translation below it."),
     )
+    scene_title = models.CharField(
+        _("scene title"), max_length=120, blank=True,
+        help_text=_("Scenarios only: a short name for the place, e.g. 'Window 3'."),
+    )
+    image = models.ImageField(
+        _("scene picture"), upload_to="scenes/", blank=True,
+        help_text=_("Scenarios only: one picture per scene. Without one, the description below is shown instead."),
+    )
+    image_alt = models.CharField(
+        _("picture description"), max_length=200, blank=True,
+        help_text=_("Describes the scene for screen readers, e.g. 'A ticket machine beside the waiting area.'"),
+    )
     prompt = models.TextField(_("question or situation"))
     explanation = models.TextField(
         _("explanation"), blank=True,
@@ -132,7 +144,10 @@ class Choice(models.Model):
         _("Armenian phrase to practise"), max_length=300, blank=True,
         help_text=_("Optional. Shown above the answer, e.g. «Հա, մի հատ փոքր, խնդրում եմ։»"),
     )
-    is_correct = models.BooleanField(_("best answer"), default=False)
+    is_correct = models.BooleanField(
+        _("best answer"), default=False,
+        help_text=_("Quizzes: the right answer. Scenarios: this reply lets her go on to the next scene."),
+    )
     feedback = models.CharField(_("feedback shown after choosing"), max_length=400, blank=True)
 
     class Meta:

@@ -5,7 +5,7 @@ from django.utils import translation
 
 from accounts.models import User
 
-from .models import Activity, Attempt
+from .models import Activity, Attempt, Question
 
 
 class QuizRulesTests(TestCase):
@@ -135,3 +135,103 @@ class QuizRulesTests(TestCase):
         self.assertIn("interview-practice", path_slugs)
         self.assertNotIn("armenia-at-a-glance", path_slugs)
         self.assertNotIn("your-story-with-examples", path_slugs)
+
+
+class SceneRulesTests(TestCase):
+    """The project lead's simulation: 4 scenes, only A goes on at the ticket machine, every reply elsewhere."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.sim = Activity.objects.get(slug="everyday-conversations")
+        cls.scenes = list(cls.sim.questions.prefetch_related("choices"))
+        cls.member = User.objects.create_user(
+            email="mari@example.com", password="apricot-river-7", display_name="Mari", goals="everyday",
+            application_status=User.Application.ACCEPTED)
+
+    def setUp(self):
+        translation.activate("en")
+        self.addCleanup(translation.deactivate)
+        self.url = self.sim.get_absolute_url()
+
+    def choices(self, n):
+        return list(self.scenes[n - 1].choices.all())
+
+    def test_seeded_scenes_follow_the_lead(self):
+        self.assertEqual(len(self.scenes), 4)
+        advancing = [[c.is_correct for c in s.choices.all()] for s in self.scenes]
+        self.assertEqual(advancing[0], [True, False, False, False])  # kiosk: only A goes on
+        for row in advancing[1:]:
+            self.assertEqual(row, [True] * 4)
+        for s in self.scenes:
+            self.assertTrue(s.scene_title and s.image_alt)
+
+    def test_intro_offers_browser_and_minecraft(self):
+        r = self.client.get(self.url)
+        self.assertContains(r, "Practise in my browser")
+        self.assertContains(r, "Join a Minecraft Education session")
+        self.assertContains(r, self.sim.notice)
+
+    def test_kiosk_wrong_option_keeps_options_open(self):
+        self.client.get(self.url + "?s=1&restart=1")
+        b = self.choices(1)[1]
+        r = self.client.post(self.url + "?s=1", {"choice": b.id})
+        self.assertContains(r, b.feedback)
+        self.assertContains(r, f'id="reply-{b.id}"')
+        self.assertNotContains(r, "disabled")
+        self.assertNotContains(r, "Next scene")
+        r = self.client.get(self.url + "?s=2")
+        self.assertRedirects(r, self.url + "?s=1", fetch_redirect_response=False)
+
+    def test_clarification_at_kiosk_is_answered_not_penalised(self):
+        self.client.get(self.url + "?s=1&restart=1")
+        d = self.choices(1)[3]
+        r = self.client.post(self.url + "?s=1", {"choice": d.id})
+        self.assertContains(r, "Passport replacement")
+        self.assertContains(r, "feedback try")
+
+    def test_every_reply_goes_on_after_the_kiosk(self):
+        self.client.get(self.url + "?s=1&restart=1")
+        self.client.post(self.url + "?s=1", {"choice": self.choices(1)[0].id})
+        r = self.client.post(self.url + "?s=2", {"choice": self.choices(2)[3].id})
+        self.assertContains(r, "Next scene")
+        self.assertContains(r, "Try another reply")
+        self.assertContains(r, "disabled")
+        # "Try another reply" shows the options again and keeps her place.
+        r = self.client.get(self.url + "?s=2")
+        self.assertNotContains(r, "disabled")
+        self.assertContains(r, "Next scene")
+
+    def finish(self):
+        self.client.get(self.url + "?s=1&restart=1")
+        for n in range(1, 5):
+            self.client.post(f"{self.url}?s={n}", {"choice": self.choices(n)[0].id})
+        return self.client.get(self.url + "?done=1")
+
+    def test_participant_completion_is_saved_once_and_counts(self):
+        self.client.force_login(self.member)
+        r = self.finish()
+        self.assertContains(r, "You finished all four scenes.")
+        self.assertContains(r, "Your result is saved.")
+        self.assertContains(r, "Check my progress")
+        self.assertEqual(Attempt.objects.filter(user=self.member, activity=self.sim).count(), 1)
+        path = self.client.get("/en/my-path/")
+        rows = {row["activity"].slug: row["state"] for row in path.context["programme"]}
+        self.assertEqual(rows["everyday-conversations"], "done")
+
+    def test_visitor_practises_without_saving(self):
+        r = self.finish()
+        self.assertContains(r, "Practice complete. This result won")
+        self.assertFalse(Attempt.objects.exists())
+
+    def test_finish_before_the_end_goes_back_to_the_open_scene(self):
+        self.client.get(self.url + "?s=1&restart=1")
+        self.client.post(self.url + "?s=1", {"choice": self.choices(1)[0].id})
+        r = self.client.get(self.url + "?done=1")
+        self.assertRedirects(r, self.url + "?s=2", fetch_redirect_response=False)
+
+    def test_reseeding_keeps_uploaded_pictures(self):
+        scene = self.scenes[0]
+        Question.objects.filter(pk=scene.pk).update(image="scenes/kiosk.png")
+        call_command("seed_content", verbosity=0)
+        self.assertEqual(Question.objects.get(pk=scene.pk).image.name, "scenes/kiosk.png")

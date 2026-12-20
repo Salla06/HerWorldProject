@@ -745,3 +745,18 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .programme li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: .9rem 1.1rem; background: var(--white); border: 1.5px solid var(--line-2); }
 .programme li a { font-weight: 700; color: var(--ink); }
 .programme .where { display: block; font-size: .95rem; color: var(--muted); }
+
+/* ---- Simulation scenes (step 3, 20 Dec 2026) ---- */
+.scene-title { font-size: 1.45rem; margin: 1.25rem 0 .75rem; }
+.scene-picture { margin: 0 0 1.25rem; }
+.scene-picture img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border: 1.5px solid var(--line-2); }
+/* Until the designer's pictures are uploaded: the scene described in words on a blush plate. */
+.scene-placeholder { display: flex; gap: 1rem; align-items: center; padding: 1.1rem 1.25rem; background: var(--rose-100); border-left: 5px solid var(--wine); }
+.scene-placeholder img { width: 2.5rem; height: 2.5rem; flex: none; }
+.scene-placeholder figcaption { font-size: 1.05rem; color: var(--ink); font-style: italic; }
+.bubble .tr { display: block; color: var(--muted); font-size: 1rem; margin-top: .2rem; }
+.scene-ask { font-weight: 700; font-size: 1.12rem; margin: 0 0 .25rem; }
+.scene-choices .choice-radio .tr { font-weight: 400; }
+.scene-reply { margin: .4rem 0 0; }
+.minecraft-option { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1.5px solid var(--line-2); }
+.minecraft-option h2 { font-size: 1.3rem; }
