@@ -43,6 +43,10 @@ merged).
 - 20 Dec 2026: design skills `ui-ux-pro-max` and `design-system` added to `.claude/skills/` for
   Claude Code (not part of the site; `docs/DESIGN.md` takes precedence). 56 automated tests pass.
 
+- 20 Dec 2026: team guide "How to?" for the admin and pilot dashboard, as a PDF with screenshots
+  (`team-guides/ADMIN_HOW_TO.pdf`, source `ADMIN_HOW_TO.md`, rebuilt with `team-guides/build_pdf.py`).
+  Update it whenever the admin changes.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,

@@ -152,3 +152,6 @@ Detailed documentation is in [`docs/`](docs/):
 [features](docs/FEATURES.md) · [status](docs/PROJECT_STATUS.md) · [decisions](docs/DECISIONS.md) ·
 [database](docs/DATABASE.md) · [security & privacy](docs/SECURITY_AND_PRIVACY.md) ·
 [setup](docs/SETUP.md) · [deployment](docs/DEPLOYMENT.md) · [design system](docs/DESIGN.md).
+
+Guides for the team (non-technical, PDF) are in [`team-guides/`](team-guides/), starting with
+[how to use the admin](team-guides/ADMIN_HOW_TO.pdf).
