@@ -470,6 +470,10 @@ class JoinFormTests(TestCase):
         user.refresh_from_db()
         self.assertEqual(user.goals, "work,everyday")
 
+    def test_flying_shapes_are_decorative_only(self):
+        r = self.client.get("/en/join/")
+        self.assertContains(r, '<div class="join-sky" aria-hidden="true">')
+
     def test_pilot_notice_has_centred_title_and_italic_text(self):
         r = self.client.get("/en/join/")
         self.assertContains(r, '<div class="notice info pilot-notice">')

@@ -1,7 +1,29 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n static %}
 {% block title %}{% translate "Join HERworld" %}{% endblock %}
 {% block content %}
-<section class="section">
+<section class="section join-section">
+  {# Little pixel shapes flying in the empty pink on each side of the form (owner's request, 21 Dec 2026). #}
+  {# Decorative only: hidden from screen readers, shown only where there is room, still when motion is reduced. #}
+  <div class="join-sky" aria-hidden="true">
+    <span class="fly l heart" style="--x:0.36;--y:7%;--d:-3.1s;--t:7.4s"><img src="{% static 'img/icons/heart.svg' %}" alt=""></span>
+    <span class="fly l sparkle" style="--x:0.51;--y:14.0%;--d:-8.5s;--t:9.5s"><img src="{% static 'img/icons/sparkle.svg' %}" alt=""></span>
+    <span class="fly l block w" style="--x:0.15;--y:25.2%;--d:-8.4s;--t:7.5s"></span>
+    <span class="fly l block r" style="--x:0.43;--y:38.4%;--d:-7.9s;--t:8.1s"></span>
+    <span class="fly l block b" style="--x:0.58;--y:49.9%;--d:-3.8s;--t:9.0s"></span>
+    <span class="fly l sparkle" style="--x:0.83;--y:55.3%;--d:-1.3s;--t:8.4s"><img src="{% static 'img/icons/sparkle.svg' %}" alt=""></span>
+    <span class="fly l heart" style="--x:0.23;--y:66.5%;--d:-6.2s;--t:11.1s"><img src="{% static 'img/icons/heart.svg' %}" alt=""></span>
+    <span class="fly l block b" style="--x:0.25;--y:80.1%;--d:-3.2s;--t:8.9s"></span>
+    <span class="fly l block r" style="--x:0.52;--y:87.8%;--d:-8.5s;--t:8.0s"></span>
+    <span class="fly r block r" style="--x:0.62;--y:6%;--d:-6.2s;--t:9.9s"></span>
+    <span class="fly r block b" style="--x:0.45;--y:13.6%;--d:-1.9s;--t:10.5s"></span>
+    <span class="fly r sparkle" style="--x:0.3;--y:26.0%;--d:-4.3s;--t:11.4s"><img src="{% static 'img/icons/sparkle.svg' %}" alt=""></span>
+    <span class="fly r heart" style="--x:0.65;--y:35.1%;--d:-0.2s;--t:7.6s"><img src="{% static 'img/icons/heart.svg' %}" alt=""></span>
+    <span class="fly r block b" style="--x:0.43;--y:48.7%;--d:-7.6s;--t:9.4s"></span>
+    <span class="fly r block r" style="--x:0.15;--y:59.0%;--d:-2.1s;--t:9.9s"></span>
+    <span class="fly r heart" style="--x:0.76;--y:67.7%;--d:-2.7s;--t:10.0s"><img src="{% static 'img/icons/heart.svg' %}" alt=""></span>
+    <span class="fly r sparkle" style="--x:0.54;--y:79.3%;--d:-1.4s;--t:11.7s"><img src="{% static 'img/icons/sparkle.svg' %}" alt=""></span>
+    <span class="fly r block w" style="--x:0.47;--y:91.4%;--d:-8.5s;--t:10.5s"></span>
+  </div>
   <div class="wrap narrow">
     <span class="kicker">{% translate "Pilot application" %}</span>
     <h1>{% translate "Join HERworld" %}</h1>
