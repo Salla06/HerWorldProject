@@ -4,6 +4,21 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-21 · Certificate typography: "Engraved" style
+
+- **Decision:** the certificate PDF and its web preview use Tinos throughout (Noto Serif Armenian for
+  Armenian): spaced uppercase title, large italic wine name over a thin raspberry line, italic body.
+- **Context:** the project owner found the Noto Sans certificate plain. Three English examples in the
+  Studio colours were shown (A Classic, B Engraved, C Studio).
+- **Alternatives:** A (bold Tinos title, raspberry italic name, Commissioner body); C (Commissioner
+  spaced title, bold Tinos name).
+- **Reason:** B reads most like a formal certificate and stays with the site's heading font.
+- **Consequences:** one font per script in the PDF (WeasyPrint fallback stack kept). On the web a small
+  "HW Armenian Upright" face keeps Armenian names upright inside the italic name.
+- **Approval:** required (branding) and obtained: the project owner chose B on 21 Dec 2026.
+
+---
+
 ## 2026-12-21 · Several goals per person, stored as comma-joined text
 
 - **Context:** the owner asked that "What would you like help with?" accept several answers.

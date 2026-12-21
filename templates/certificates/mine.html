@@ -11,7 +11,7 @@
         <img class="cert-logo" src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
         <p class="cert-head">{% translate "HERworld · Certificate of completion" %}</p>
         <div class="name">{{ cert.name_on_certificate }}</div>
-        <p>{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>
+        <p class="cert-text">{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>
         <p class="meta">{% blocktranslate with date=cert.issued_on|date:"d.m.Y" %}Completed on {{ date }}{% endblocktranslate %} · {% translate "Code" %} <strong>{{ cert.code }}</strong></p>
         <p class="meta">{% translate "Issued by the HERworld project team" %}</p>
       </div>
