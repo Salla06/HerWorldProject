@@ -1,0 +1,17 @@
+{% load static i18n %}{% comment %}
+  Editable pre-written Instagram message with "Copy message" and "Open Instagram" (project lead's
+  spec, 19 Dec 2026). Used on the Connect page and for mentor requests. The site sends nothing to
+  Instagram: she copies the text and sends it herself, so opening Instagram never counts as sending.
+  Parameters: id (unique on the page), text (the message), label (optional heading for the box).
+{% endcomment %}
+<div class="copy-message" data-copy-message>
+  <label class="label" for="msg-{{ id }}">{% translate "Edit your message" %}</label>
+  <textarea id="msg-{{ id }}" rows="6" maxlength="1000">{{ text }}</textarea>
+  <div class="btn-row">
+    {# Shown by copy-message.js only: copying needs JavaScript; without it she can select the text. #}
+    <button class="btn primary" type="button" data-copy="msg-{{ id }}" hidden>{% translate "Copy message" %}</button>
+    <a class="btn" href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener noreferrer">{% translate "Open Instagram" %} ↗<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a>
+  </div>
+  <p class="copy-status" role="status" aria-live="polite" data-copied-text="{% translate 'Message copied. Paste it into the chat with @herworldproject and tap Send.' %}"></p>
+</div>
+<script src="{% static 'js/copy-message.js' %}" defer></script>

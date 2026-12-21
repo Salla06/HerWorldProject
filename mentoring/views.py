@@ -1,35 +1,51 @@
-from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 
+from learning.progress import certificate_progress, is_certificate_ready
+
+from .forms import ROLES, MentorRequestForm
 from .models import MentorRequest
-
-
-class MentorRequestForm(forms.ModelForm):
-    class Meta:
-        model = MentorRequest
-        fields = ["topic", "preferred_contact", "message"]
-        widgets = {
-            "topic": forms.RadioSelect,
-            "message": forms.Textarea(attrs={"rows": 4}),
-        }
 
 
 @login_required
 def request_mentor(request):
-    if not request.user.is_participant:
-        # Mentors are matched with women in the pilot group only (owner's decision, 20 Dec 2026).
-        return render(request, "mentoring/request.html", {"not_in_pilot": True})
+    """Mentor request form on the site (owner's decision, 21 Dec 2026, replacing the Instagram message).
+
+    Unlocked only once she is an accepted participant and has finished the 3 activities (same rule as
+    the certificate). She picks a specialist and may add a short message. The request is stored for the
+    team, who see it in the admin (Mentor requests) and reply by email to her account address. While the
+    request is still New she can change it; once a mentor is assigned it is read-only.
+    """
+    if not is_certificate_ready(request.user):
+        done, needed = certificate_progress(request.user)
+        return render(request, "mentoring/request.html", {"locked": True, "done": done, "needed": needed})
+
     open_request = MentorRequest.objects.filter(
         user=request.user, status__in=[MentorRequest.Status.NEW, MentorRequest.Status.MATCHED]
     ).first()
-    form = MentorRequestForm(request.POST or None)
-    if request.method == "POST" and not open_request and form.is_valid():
-        req = form.save(commit=False)
-        req.user = request.user
-        req.save()
-        messages.success(request, _("Thank you! A team member will contact you within 3 working days."))
-        return redirect("learning:path")
-    return render(request, "mentoring/request.html", {"form": form, "open_request": open_request})
+    editable = open_request is None or open_request.status == MentorRequest.Status.NEW
+    initial = {"role": open_request.topic, "message": open_request.message} if open_request else None
+
+    if request.method == "POST" and editable:
+        form = MentorRequestForm(request.POST)
+        if form.is_valid():
+            data = form.cleaned_data
+            if open_request:
+                open_request.topic, open_request.message = data["role"], data["message"]
+                open_request.save(update_fields=["topic", "message"])
+                messages.success(request, _("Your request has been updated."))
+            else:
+                MentorRequest.objects.create(user=request.user, topic=data["role"], message=data["message"],
+                                             preferred_contact=MentorRequest.Contact.EMAIL)
+                messages.success(request, _("Your request has been sent. The team will reply by email."))
+            return redirect("mentoring:request")
+    else:
+        form = MentorRequestForm(initial=initial)
+
+    return render(request, "mentoring/request.html", {
+        "form": form, "editable": editable, "open_request": open_request,
+        "roles": [(str(value), MentorRequest.Topic(value).label, what) for value, what in ROLES],
+        "chosen": form["role"].value(),
+    })

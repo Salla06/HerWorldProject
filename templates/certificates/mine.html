@@ -1,25 +1,33 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n static %}
 {% block title %}{% translate "My certificate" %} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 <section class="section">
   <div class="wrap narrow stack">
-    <span class="kicker">{% translate "My path" %}</span>
+    <span class="kicker">{% translate "Your next step" %}</span>
     <h1>{% translate "My certificate" %}</h1>
     {% if cert %}
-      <div class="cert-preview">
-        <p class="label">{% translate "Certificate of completion" %}</p>
+      <div class="cert-paper">
+        <img class="cert-logo" src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
+        <p class="cert-head">{% translate "HERworld · Certificate of completion" %}</p>
         <div class="name">{{ cert.name_on_certificate }}</div>
-        <p>{% translate "Issued on" %} {{ cert.issued_on|date:"d.m.Y" }} · {% translate "Code" %} <strong>{{ cert.code }}</strong></p>
+        <p class="cert-text">{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>
+        <p class="meta">{% blocktranslate with date=cert.issued_on|date:"d.m.Y" %}Completed on {{ date }}{% endblocktranslate %} · {% translate "Code" %} <strong>{{ cert.code }}</strong></p>
+        <p class="meta">{% translate "Issued by the HERworld project team" %}</p>
       </div>
       <div class="btn-row">
-        <a class="btn primary" href="{% url 'certificates:pdf' cert.code %}" hx-boost="false" target="_blank">⬇ {% translate "Download the PDF" %}</a>
+        <a class="btn primary" href="{% url 'certificates:pdf' cert.code %}" hx-boost="false" target="_blank" rel="noopener">⬇ {% translate "Print or save as PDF" %}<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a>
         <a class="btn" href="{{ cert.get_verify_url }}">{% translate "See the public check page" %}</a>
       </div>
       <p class="muted small">{% translate "Employers can check your certificate by scanning the QR code or by entering the code on our website." %}</p>
+      <div class="panel">
+        <h2 style="font-size:1.3rem">{% translate "Who would you like to speak with?" %}</h2>
+        <p>{% translate "An HR specialist, a social worker or a teacher can help with your next step." %}</p>
+        <a class="btn primary" href="{% url 'mentoring:request' %}">{% translate "Ask for a mentor" %} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     {% else %}
-      <div class="progress leaf"><span style="width:{% widthratio done needed 100 %}%"></span></div>
-      <p>{% blocktranslate %}{{ done }} of {{ needed }} activities completed.{% endblocktranslate %}</p>
+      <div class="progress leaf" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{% widthratio done needed 100 %}" aria-valuemin="0" aria-valuemax="100"><span style="width:{% widthratio done needed 100 %}%"></span></div>
+      <p>{% blocktranslate with count=done total=needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
       {% if ready %}
         <form method="post" class="form form-card">{% csrf_token %}
           <h2>{% translate "Congratulations! You can get your certificate." %}</h2>
@@ -27,8 +35,8 @@
           <button class="btn primary" type="submit">{% translate "Create my certificate" %}</button>
         </form>
       {% else %}
-        <p>{% translate "Finish the remaining activities on your path to receive your certificate." %}</p>
-        <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue my path" %}</a>
+        <div class="notice info">{% translate "Complete both quizzes and all four scenes with an approved account to unlock your certificate and request a mentor." %}</div>
+        <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
       {% endif %}
     {% endif %}
   </div>

@@ -64,6 +64,12 @@ merged).
   (reply under the chosen button, only A goes on at the ticket machine, no skipping), practice mode,
   Minecraft session explanation on the start page, picture upload per scene in the admin. Admin guide
   updated. 89 automated tests pass.
+- 21 Dec 2026: step 4 of the project lead's features: certificate with her text and the completion
+  date, mentor request to an HR specialist, social worker or teacher by Instagram message (record kept
+  for the team), public Connect page with three copyable messages; garbled Armenian in the certificate
+  PDF fixed. Same day, at the owner's request: certificate restyled ("Engraved" Tinos) and the mentor
+  request moved to a form on the site (team replies by email; Instagram message removed from that
+  page). 111 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
@@ -118,7 +124,7 @@ merged).
 - When ready to deploy: Render account, domain, Brevo account (see DEPLOYMENT.md).
 
 ## Next recommended steps
-0. Project lead's features, step 4: certificate, mentor request and community page. Scene pictures from the designer (upload in the admin: Activities, Everyday conversations, each scene).
+0. Project lead's features, step 5: vacancies and feedback. Scene pictures from the designer (upload in the admin: Activities, Everyday conversations, each scene).
 1. Owner review of v3 step 1, then step 2 (home page).
 2. CI and broader tests.
 3. Deployment preparation.

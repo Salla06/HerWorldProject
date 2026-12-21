@@ -77,6 +77,12 @@
   src: url("../fonts/noto-serif-armenian-armenian-700-normal.woff2") format("woff2");
   unicode-range: U+0308, U+0530-058F, U+2010, U+2024, U+25CC, U+FB13-FB17; }
 
+/* Noto Serif Armenian has no italic. This face serves the upright Armenian letters when an italic
+   is asked for (certificate name), so Armenian names look the same as in the PDF instead of a
+   browser-slanted copy. Used only where listed after var(--display). */
+@font-face { font-family: "HW Armenian Upright"; font-style: italic; font-weight: 300 550; font-display: swap;
+  src: url("../fonts/noto-serif-armenian-armenian-400-normal.woff2") format("woff2"); }
+
 :root {
   /* Brand: the logo and Instagram colours, used as real colour fields */
   --paper: #F7F0F2;     /* "petal white": page background, faintly pink */
@@ -790,3 +796,24 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .scene-reply { margin: .4rem 0 0; }
 .minecraft-option { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1.5px solid var(--line-2); }
 .minecraft-option h2 { font-size: 1.3rem; }
+
+/* ---- Copy-a-message boxes and Connect page (step 4, 20 Dec 2026) ---- */
+.connect-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: 1.5rem; }
+.connect-card h2 { font-size: 1.3rem; }
+.copy-message textarea { width: 100%; min-height: 10rem; font: inherit; font-size: 1.02rem; color: var(--ink); background: var(--white); border: 1.5px solid var(--line-2); padding: .75rem .9rem; margin: .35rem 0 .9rem; resize: vertical; }
+.copy-message textarea:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+.copy-status { min-height: 1.5em; margin: .6rem 0 0; color: var(--leaf); font-weight: 600; }
+.role-choices { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .7rem; }
+.role-choices .what { display: block; font-weight: 400; color: var(--muted); font-size: 1rem; }
+.cert-paper { background: var(--white); border: 2px solid var(--wine); outline: 1px solid var(--rose); outline-offset: -8px; padding: 2rem 1.75rem; text-align: center; }
+.cert-paper .cert-logo { display: block; width: 9rem; height: auto; margin: 0 auto .5rem; }
+.cert-paper { font-family: var(--display); }
+/* Same "Engraved" style as the PDF: spaced capitals title, italic name over a thin line, italic text. */
+.cert-paper .cert-head { font-weight: 400; color: var(--wine); letter-spacing: .2em; text-transform: uppercase; font-size: 1rem; }
+.cert-paper .name { display: inline-block; font-family: var(--display), "HW Armenian Upright"; font-style: italic; font-synthesis: none; font-size: 2.4rem; color: var(--wine); margin: .5rem 0 .75rem; padding: 0 1rem .3rem; border-bottom: 1px solid var(--rose); overflow-wrap: anywhere; }
+.cert-paper .cert-text { font-style: italic; font-size: 1.1rem; }
+.cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }
+.mentor-status { margin-bottom: 1.5rem; }
+.mentor-status p:first-child { margin-top: 0; }
+.mentor-status p:last-child { margin-bottom: 0; }
+.mentor-message { white-space: normal; border-left: 3px solid var(--rose-100); padding-left: .9rem; color: var(--ink); }

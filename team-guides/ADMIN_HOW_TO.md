@@ -152,11 +152,14 @@ To create one: **Invite codes**, **+**, choose the cohort name, the number of us
 
 **Mentor requests**
 
-1. New requests have the status **New** (the dashboard shows how many).
-2. Open the request, read her topic and message, and choose a **Mentor**.
-3. Set the status to **Mentor assigned**, then later **Completed** or **Closed**.
-4. Under the request, add each **session** (date, duration, what was worked on).
-5. Use **Team notes** for anything the team needs to know. She never sees these notes.
+A participant who has finished the 3 activities fills in a short form on the site: she chooses an **HR specialist**, a **social worker** or a **teacher** and can add a message. The request appears here. You reply to her **by email**.
+
+1. New requests have the status **New** (the dashboard shows how many). The site does not email the team, so check this list regularly.
+2. Open the request and read the specialist she chose and her message. Click the address next to **Reply by email** to write to her from your mailbox.
+3. Choose a **Mentor**.
+4. Set the status to **Mentor assigned**, then later **Completed** or **Closed**. While it is **New** she can still change her request; after that it is fixed.
+5. Under the request, add each **session** (date, duration, what was worked on).
+6. Use **Team notes** for anything the team needs to know. She never sees these notes.
 
 You can also change the status directly in the list and click Save.
 

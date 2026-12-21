@@ -60,7 +60,10 @@ Deleted once the email is confirmed.
 - **GuideStep** → Guide: `title`†, `details`†. **GuideSource** → Guide: `label`†, `url`.
 
 ### mentoring
-- **MentorRequest** → User: `topic`, `message`, `preferred_contact`, `status`, `mentor` → User
+- **MentorRequest** → User: `topic` (since 21 Dec: `hr`, `social_worker`, `teacher`; older topics kept
+  for earlier requests), `message` (optional, max 1,000 characters, checked by
+  `mentoring/forms.py`), `preferred_contact` (`email` for requests sent through the site form since
+  21 Dec 2026; `instagram` for the few made in between), `status`, `mentor` → User
   (role mentor), `team_notes` (not shown to the learner).
 - **MentorSession** → MentorRequest: `date`, `minutes`, `summary`.
 - **Referral** → User: `kind`, `organisation`, `date`, `outcome`, `outcome_date`, `notes`,
