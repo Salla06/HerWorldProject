@@ -27,7 +27,23 @@
       <li>{% translate "Real people (mentors and facilitators) are part of every path." %}</li>
     </ul>
     <h2>{% translate "Who we are" %}</h2>
-    <p>{% translate "HERworld was created by a group of five mentees in the Women@Dior × UNESCO Mentorship Programme (2026–2027 cohort), working with partners in Armenia." %} <a href="{% url 'core:team' %}">{% translate "Meet the team" %}</a>.</p>
+    <p>{% translate "HERworld was created by a group of five mentees in the Women@Dior × UNESCO Mentorship Programme (2026–2027 cohort), working with partners in Armenia." %}</p>
+  </div>
+  <div class="wrap team-part" id="team">
+    <h2>{% translate "The people behind HERworld" %}</h2>
+    <div class="grid three" style="margin-top:1.5rem">
+      {% for m in members %}
+      <div class="card">
+        <div class="avatar-lg">{% if m.photo %}<img src="{{ m.photo.url }}" alt="">{% else %}{{ m.initials }}{% endif %}</div>
+        <h3>{{ m.name }}</h3>
+        <p class="label">{{ m.role }}</p>
+        {% if m.location %}<p class="muted small">{{ m.location }}</p>{% endif %}
+        <p>{{ m.bio }}</p>
+      </div>
+      {% empty %}
+      <p class="muted">{% translate "Team profiles are coming soon." %}</p>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

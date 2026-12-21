@@ -26,7 +26,7 @@ Status as of 18 Dec 2026. Only protections that exist in the code are described 
 ## Roles and access
 | Who | How they get it | Can |
 |---|---|---|
-| Visitor | none | home, About, team, topic overview (titles only), privacy, feedback, check a certificate. Lessons, quizzes, guides, help near you and jobs redirect to sign-up (owner decision, 18 Dec 2026) |
+| Visitor | none | home, About (with team), topic overview, topic pages, quizzes and scenes in practice mode, privacy, Contact us, check a certificate. Lessons and the Help page (guides, help near you, jobs) redirect to sign-up (owner decisions, 18 and 21 Dec 2026) |
 | Account with unconfirmed email | sign-up | nothing beyond the public pages: cannot log in until the code is entered |
 | Applicant (pending or waitlisted) | sign-up + email code | learning path and lessons for practice; nothing is saved; no questionnaires, Minecraft booking, mentor request or certificate |
 | Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, own data; certificate and mentor request once the 3 activities are done |

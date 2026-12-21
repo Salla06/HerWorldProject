@@ -18,7 +18,7 @@ scope for now).
 1. Discover HERworld on the public pages, then create a free account to open lessons, quizzes, paperwork guides, local help and jobs.
 2. Join with an email address, then type the 6-digit code HERworld emails her (an invite code from a
    facilitator, if she has one, places her in her cohort).
-3. Follow a 5-step path: set a goal → learn (short lessons, quizzes) → practise (everyday scenarios,
+3. Follow the path (the "5 steps" are no longer shown as a block on Home since 21 Dec 2026, but the path is the same): set a goal → learn (short lessons, quizzes) → practise (everyday scenarios,
    Minecraft sessions) → meet a mentor → take the next step (referrals to employers and services).
 4. Answer short baseline / endline / satisfaction questionnaires.
 5. Earn a certificate (PDF with QR code), verifiable online.

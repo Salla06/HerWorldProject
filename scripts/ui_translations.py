@@ -10,6 +10,27 @@ Format:  "English text": ("Русский", "Հայերեն"),
 """
 
 UI = {
+    # --- Simpler site (21 Dec 2026): Help on one page, Contact us, team inside About. Drafted by AI,
+    # to review with the other strings. -----------------------------------------------------------------
+    "Help with paperwork, support and work": (
+        "Помощь с документами, поддержкой и работой",
+        "Օգնություն փաստաթղթերի, աջակցության և աշխատանքի հարցերում"),
+    "On this page": ("На этой странице", "Այս էջում"),
+    "Contact us": ("Связаться с нами", "Կապ մեզ հետ"),
+    "Write to the HERworld team": ("Напишите команде HERworld", "Գրեք HERworld-ի թիմին"),
+    "Write here, or send us a message on Instagram. Both reach the same team.": (
+        "Напишите здесь или отправьте нам сообщение в Instagram. Оба сообщения получает одна и та же команда.",
+        "Գրեք այստեղ կամ ուղարկեք մեզ հաղորդագրություն Instagram-ով։ Երկու դեպքում էլ այն կստանա նույն թիմը։"),
+    "Write to the HERworld team here, or send us a message on Instagram.": (
+        "Напишите команде HERworld здесь или отправьте нам сообщение в Instagram.",
+        "Գրեք HERworld-ի թիմին այստեղ կամ ուղարկեք մեզ հաղորդագրություն Instagram-ով։"),
+    "Or message us on Instagram": ("Или напишите нам в Instagram", "Կամ գրեք մեզ Instagram-ով"),
+    "Can't open Instagram? Search for @herworldproject in the app, or use the form above.": (
+        "Не открывается Instagram? Найдите @herworldproject в приложении или воспользуйтесь формой выше.",
+        "Instagram-ը չի՞ բացվում։ Հավելվածում որոնեք @herworldproject կամ օգտվեք վերևի ձևից։"),
+    "Questions? Write to us through the Contact us page or on Instagram.": (
+        "Есть вопросы? Напишите нам на странице «Связаться с нами» или в Instagram.",
+        "Հարցե՞ր ունեք։ Գրեք մեզ «Կապ մեզ հետ» էջից կամ Instagram-ով։"),
     # --- Certificate, mentor request, Connect page (step 4, 21 Dec 2026). Armenian from the project
     # lead's spec where it had the string; Russian drafted by AI, to review. ---------------------------
     "Connect with HERworld": ("Связаться с HERworld", "Կապ հաստատեք HERworld-ի հետ"),
@@ -286,7 +307,6 @@ UI = {
     "Join for free": ("Присоединиться бесплатно", "Միանալ անվճար"),
     "Menu": ("Меню", "Ընտրացանկ"),
     "a free learning and support space for displaced, refugee and migrant women in Armenia.": ("бесплатное пространство обучения и поддержки для перемещённых женщин, беженок и мигранток в Армении.", "ուսուցման և աջակցության անվճար տարածք Հայաստանում տեղահանված, փախստական և միգրանտ կանանց համար։"),
-    "Questions? Write to us through the feedback page or on Instagram.": ("Есть вопросы? Напишите нам через страницу обратной связи или в Instagram.", "Հարցեր ունե՞ք։ Գրեք մեզ հետադարձ կապի էջով կամ Instagram-ում։"),
     "Explore": ("Разделы", "Բաժիններ"),
     "Our team": ("Наша команда", "Մեր թիմը"),
     "Check a certificate": ("Проверить сертификат", "Ստուգել վկայականը"),
@@ -459,7 +479,7 @@ UI = {
     "Hello, %(name)s!": ("Здравствуйте, %(name)s!", "Բարև, %(name)s։"),
     "Your goals": ("Ваши цели", "Ձեր նպատակները"),
     "Your 5 steps": ("Ваши 5 шагов", "Ձեր 5 քայլերը"),
-    "Step 1: a short starting questionnaire": ("Шаг 1: короткая анкета", "Քայլ 1. կարճ հարցաթերթիկ"),
+    "A short starting questionnaire": ("Короткая анкета", "Կարճ հարցաթերթիկ"),
     "3 minutes. It helps us see how HERworld helps you over time.": ("3 минуты. Это поможет нам увидеть, как HERworld помогает вам со временем.", "3 րոպե։ Այն օգնում է մեզ տեսնել, թե ինչպես է HERworld-ն օգնում ձեզ ժամանակի ընթացքում։"),
     "Start": ("Начать", "Սկսել"),
     "Your Minecraft sessions": ("Ваши занятия в Minecraft", "Ձեր Minecraft դասընթացները"),
@@ -559,7 +579,7 @@ UI = {
     "Home": ("Главная", "Գլխավոր"),
     # Visitors' menu item for the welcome page (learners see "Home", their own page, instead).
     "Welcome": ("Главная", "Գլխավոր"),
-    "Guides & help": ("Гиды и помощь", "Ուղեցույցներ և օգնություն"),
+    "Help": ("Помощь", "Օգնություն"),
     "Paperwork": ("Документы", "Փաստաթղթեր"),
     "Check what you learned": ("Проверьте, что вы узнали", "Ստուգեք՝ ինչ եք սովորել"),
     "Each topic ends with a short quiz. Read the lesson first, then test yourself. You can try again as often as you like: we keep your best score.": (

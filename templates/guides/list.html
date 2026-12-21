@@ -1,21 +1,81 @@
 {% extends "base.html" %}{% load static i18n %}
-{% block title %}{% translate "Paperwork guides" %} · HERworld{% endblock %}
+{% comment %}
+  "Help": paperwork guides, help near you and jobs as three sections of one page. They were three
+  tabbed pages until 21 Dec 2026; the owner merged them so a learner only has to scroll. The jump
+  buttons at the top are ordinary #anchors, so they also work without JavaScript.
+{% endcomment %}
+{% block title %}{% translate "Help" %} · HERworld{% endblock %}
 {% block description %}{% translate "Step-by-step guides to documents, residence, work and social support in Armenia, checked by the HERworld team." %}{% endblock %}
 {% block content %}
 <section class="section">
   <div class="wrap">
-    {% include "includes/help_tabs.html" with active="guides" %}
-    <span class="kicker">{% translate "Paperwork guides" %}</span>
-    <h1>{% translate "Get your paperwork done, step by step" %}</h1>
-    <p class="lead" style="max-width:60ch">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>
-    {% for group, items in groups.items %}
-      <h2 style="margin:2.5rem 0 1.25rem">{{ group }}</h2>
-      <ul class="topics">{% for g in items %}
-        <li><a class="topic" href="{{ g.get_absolute_url }}"><span class="num"><span class="icon-box" style="width:2.75rem;height:2.75rem"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" style="width:1.75rem;height:1.75rem" width="24" height="24"></span></span><span class="title">{{ g.title }}</span><span class="summary">{{ g.summary|truncatewords:25 }}</span><span class="foot"><span>{% translate "Checked on" %} {{ g.last_checked|date:"d.m.Y" }}</span><strong>{% translate "Open" %} →</strong></span></a></li>
-      {% endfor %}</ul>
-    {% empty %}
-      <div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon, or ask a mentor for help now." %}</div>
-    {% endfor %}
+    <span class="kicker">{% translate "Help" %}</span>
+    <h1>{% translate "Help with paperwork, support and work" %}</h1>
+    <nav class="btn-row jump" aria-label="{% translate 'On this page' %}">
+      <a class="btn" href="#paperwork">{% translate "Paperwork" %}</a>
+      <a class="btn" href="#help-near-you">{% translate "Help near you" %}</a>
+      <a class="btn" href="#jobs">{% translate "Jobs" %}</a>
+    </nav>
+
+    <section class="help-part" id="paperwork" aria-labelledby="paperwork-title">
+      <h2 id="paperwork-title">{% translate "Get your paperwork done, step by step" %}</h2>
+      <p class="lead" style="max-width:60ch">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>
+      {% for group, items in groups.items %}
+        <h3 style="margin:2rem 0 1rem">{{ group }}</h3>
+        <ul class="topics">{% for g in items %}
+          <li><a class="topic" href="{{ g.get_absolute_url }}"><span class="num"><span class="icon-box" style="width:2.75rem;height:2.75rem"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" style="width:1.75rem;height:1.75rem" width="24" height="24"></span></span><span class="title">{{ g.title }}</span><span class="summary">{{ g.summary|truncatewords:25 }}</span><span class="foot"><span>{% translate "Checked on" %} {{ g.last_checked|date:"d.m.Y" }}</span><strong>{% translate "Open" %} →</strong></span></a></li>
+        {% endfor %}</ul>
+      {% empty %}
+        <div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon, or ask a mentor for help now." %}</div>
+      {% endfor %}
+    </section>
+
+    <section class="help-part" id="help-near-you" aria-labelledby="help-near-you-title">
+      <h2 id="help-near-you-title">{% translate "Organisations that can help" %}</h2>
+      <p class="lead" style="max-width:60ch">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %}</p>
+      {% for group, items in resource_groups.items %}
+        <h3 style="margin:2rem 0 1rem">{{ group }}</h3>
+        <div class="grid three">
+          {% for r in items %}
+          <div class="card">
+            <h4>{{ r.name }}</h4>
+            {% if r.city %}<p><span class="chip"><span class="dot" aria-hidden="true"></span>{{ r.city }}</span></p>{% endif %}
+            <p>{{ r.description }}</p>
+            <div class="btn-row">
+              {% if r.url %}<a class="btn small" href="{{ r.url }}" rel="noopener" target="_blank">{% translate "Website" %} ↗</a>{% endif %}
+              {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.phone }}">{{ r.phone }}</a>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% empty %}
+        <div class="notice">{% translate "Our team is preparing this list. Come back soon." %}</div>
+      {% endfor %}
+    </section>
+
+    <section class="help-part" id="jobs" aria-labelledby="jobs-title">
+      <h2 id="jobs-title">{% translate "Explore jobs in Armenia" %}</h2>
+      {% if vacancies %}
+        <h3 style="margin:1.5rem 0 1rem">{% translate "Opportunities checked by our team" %}</h3>
+        <div class="grid two">
+          {% for v in vacancies %}
+          <div class="card">
+            <h4>{{ v.title }}</h4>
+            <p class="muted small">{{ v.employer }}{% if v.city %} · {{ v.city }}{% endif %}{% if v.closes_on %} · {% translate "until" %} {{ v.closes_on|date:"d.m.Y" }}{% endif %}</p>
+            {% if v.languages %}<p class="small"><span class="chip"><span class="dot" aria-hidden="true"></span>{{ v.languages }}</span></p>{% endif %}
+            <p>{{ v.description|truncatewords:40 }}</p>
+            <a class="btn small primary" href="{{ v.url }}" rel="noopener" target="_blank">{% translate "See and apply" %} ↗</a>
+          </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <h3 style="margin:2rem 0 1rem">{% translate "Job websites" %}</h3>
+      <div class="grid two">
+        <div class="card"><h4>staff.am</h4><p>{% translate "Filter by junior level or by jobs that include training." %}</p><a class="btn small" href="https://staff.am/" rel="noopener" target="_blank">{% translate "View openings" %} ↗</a></div>
+        <div class="card"><h4>job.am</h4><p>{% translate "Browse by industry and city." %}</p><a class="btn small" href="https://job.am/" rel="noopener" target="_blank">{% translate "Browse jobs" %} ↗</a></div>
+      </div>
+      <div class="notice info" style="margin-top:2rem">{% translate "Want help with your CV or an interview? Ask for a mentor from your path page." %}</div>
+    </section>
   </div>
 </section>
 {% endblock %}

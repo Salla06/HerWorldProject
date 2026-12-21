@@ -19,24 +19,23 @@ Updated 20 Dec 2026.
 | Password reset by email | COMPLETE | `accounts/urls.py`, `accounts/views.py` | full reset also confirms the email | needs SMTP in production |
 | Profile, password change | COMPLETE (not tested) | `accounts/views.py` | none | none |
 | Download my data / delete account | COMPLETE | `accounts/views.py` | yes | none |
-| Learning path (5 steps) | COMPLETE | `learning/views.py`, `templates/learning/path.html` | via journey tests | none |
+| Learner Home (My path): continue card, 3 activities, topics, mentor, certificate | COMPLETE | `learning/views.py` `path`, `templates/learning/path.html` | journey tests, no "5 steps" block (removed 21 Dec 2026) | none |
 | Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | none |
 | Quizzes (lead's rules: must be right to move on, explanations, no skipping) | COMPLETE | `learning/views.py` `_quiz_flow`, `templates/learning/quiz.html`, `static/js/quiz.js` | `learning/tests.py` (11 tests), browser in Armenian on desktop and phone | RU quiz text drafted by AI, to review |
 | Practice mode for visitors and applicants (quizzes and scenes, nothing saved) | COMPLETE | `learning/views.py` `activity_detail` | visitor, pending and accepted cases | none |
 | My path: "Completed activities: n of 3" with Not started / In progress / Completed | COMPLETE | `learning/progress.py` `programme_activities`, `templates/learning/path.html` | states and count tested | none |
 | Certificate (lead's text, completion date kept on reprints, PDF in HY/RU/EN) | COMPLETE | `certificates/views.py`, `templates/certificates/` | `mentoring/tests.py` CertificateTests, PDF checked in HY and RU | name typed at claim time (prefilled with her chosen name) |
 | Mentor request (3 specialists, Instagram message, record kept) | COMPLETE | `mentoring/views.py`, `templates/mentoring/request.html` | `mentoring/tests.py` (4 tests), browser in HY | team replies on Instagram; RU text to review |
-| Connect page (3 copyable Instagram messages) | COMPLETE | `core/views.py` `connect`, `templates/core/connect.html`, `templates/includes/copy_message.html`, `static/js/copy-message.js` | page test, copy checked in a browser | menu placement in step 6 |
+| Contact us (message form + 3 copyable Instagram messages; replaced Feedback and Connect, 21 Dec 2026) | COMPLETE | `core/views.py` `contact`, `templates/core/contact.html`, `templates/includes/copy_message.html`, `static/js/copy-message.js` | `core/tests.py` SimplerSiteTests, `mentoring/tests.py` | honeypot only, no rate limit |
 | Simulation "A day in HERworld" (lead's 4 scenes, only A goes on at the ticket machine) | COMPLETE | `learning/views.py` `_scene_flow`, `templates/learning/scenes.html` | `learning/tests.py` (9 tests), browser in Armenian and Russian, desktop and phone | scene pictures not yet provided by the designer (description shown instead); RU text to review |
-| Quiz page (all quizzes with best score) | COMPLETE | `learning/views.py` `quiz_list`, `templates/learning/quiz_list.html` | best score shown | no pass mark yet (owner to decide) |
 | Members-only access (lessons, guides, help, jobs; quizzes and scenes open for practice since 20 Dec) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
-| Visitor and learner menus, account menu | COMPLETE | `templates/base.html`, `core/templatetags/herworld.py` | menus per role, current item | none |
+| Visitor menu (Welcome, Learn, Help, About) and learner menu (Home, Help, About + account menu), simplified 21 Dec 2026 | COMPLETE | `templates/base.html`, `core/templatetags/herworld.py` | menus per role, current item, crawl finds no link to a missing page | none |
+| Help page (paperwork, help near you, jobs on one page with jump buttons) | COMPLETE | `guides/views.py` `guide_list`, `templates/guides/list.html` | three sections, members only | content still to add (guides, vacancies) |
 | Minecraft sessions (booking, attendance) | PARTIALLY IMPLEMENTED | `learning/` | certificate exclusion | link between website and Minecraft world undecided (out of scope for now); placeholder session only |
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
 | Community resources | COMPLETE | `core/` | none | 4 seed entries; team to complete |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
-| Team page | COMPLETE (empty) | `core/` | none | no team profiles yet |
-| Feedback form | COMPLETE | `core/views.py` | none | honeypot only, no rate limit |
+| Team section of About | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
 | Mentor requests | COMPLETE (not tested) | `mentoring/` | none | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |

@@ -76,11 +76,13 @@ class CertificateTests(FinishedLearnerMixin, TestCase):
         self.assertFalse(Certificate.objects.exists())
 
 
-class ConnectPageTests(TestCase):
+class ContactPageInstagramTests(TestCase):
+    """The Instagram messages (formerly the Connect page) now sit on "Contact us" (21 Dec 2026)."""
+
     def test_public_page_with_three_editable_messages(self):
-        r = self.client.get("/en/connect/")
+        r = self.client.get("/en/contact/")
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, "<textarea", count=3)
+        self.assertContains(r, "<textarea", count=4)  # 3 Instagram messages + the message form
         self.assertContains(r, "When does the next HERworld group start")
         self.assertContains(r, "Never send a login key, identity document or bank details")
         self.assertContains(r, 'rel="noopener noreferrer"')

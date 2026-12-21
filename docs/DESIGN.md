@@ -68,8 +68,8 @@ markup keeps working. Do not use them in new code.
 - Labels (`.kicker`): 0.8rem capitals in a 1.5px bordered box, in wine (blush on wine fields).
 
 ## Header
-Two menus. Visitors: Learn, Guides & help, About, plus Log in and Join. Learners: Home, Learn, Quiz,
-Guides & help, About, plus an account menu (initial in a wine square + first name: My account,
+Two menus (simplified 21 Dec 2026). Visitors: Welcome, Learn, Help, About, plus Log in and Join.
+Learners: Home, Help, About, plus an account menu (initial in a wine square + first name: My account,
 My certificate, Log out). The current item comes from the `nav_section` template tag (by URL name).
 Phones and tablets (< 1024px): logo + one "Menu" button. Desktop: logo row with account / log in /
 language, then the main sections below it, with the current one in an ink block. Armenian labels are

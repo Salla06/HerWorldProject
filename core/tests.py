@@ -261,8 +261,7 @@ class MembersOnlyTests(TestCase):
                                             display_name="Ani", goals="work")
 
     # Topic pages, quizzes and scenes opened to visitors in practice mode on 20 Dec 2026.
-    MEMBER_PAGES = ["/en/activity/armenia-at-a-glance/", "/en/quizzes/",
-                    "/en/guides/", "/en/community/", "/en/vacancies/", "/en/my-path/"]
+    MEMBER_PAGES = ["/en/activity/armenia-at-a-glance/", "/en/guides/", "/en/my-path/"]
 
     def test_visitors_are_sent_to_sign_up_or_login(self):
         for url in self.MEMBER_PAGES:
@@ -304,29 +303,30 @@ class MembersOnlyTests(TestCase):
         self.assertIn("/my-path/", r["Location"])
 
     def test_menus_for_visitors_and_learners(self):
-        r = self.client.get("/en/")
-        self.assertContains(r, "Guides & help")
-        self.assertNotContains(r, 'href="/en/quizzes/"')
+        """Simplified 21 Dec 2026: visitors Welcome, Learn, Help, About; learners Home, Help, About."""
+        def main_menu(response):
+            html = response.content.decode()
+            nav = html[html.index('<nav class="nav"'):html.index("</nav>", html.index('<nav class="nav"'))]
+            return re.findall(r">([^<>]+)</a>", nav)
+        self.assertEqual(main_menu(self.client.get("/en/")), ["Welcome", "Learn", "Help", "About"])
         self.client.force_login(self.user)
-        r = self.client.get("/en/quizzes/")
-        self.assertContains(r, 'href="/en/quizzes/" aria-current="page"')
-        self.assertContains(r, 'href="/en/my-path/"')
+        r = self.client.get("/en/guides/")
+        self.assertEqual(main_menu(r), ["Home", "Help", "About"])
+        self.assertContains(r, 'href="/en/guides/" aria-current="page">Help')
         self.assertContains(r, "Log out")
 
-    def test_quiz_page_shows_best_score(self):
-        quiz = Activity.objects.get(slug="civic-basics-quiz")
-        Attempt.objects.create(user=self.user, activity=quiz, score=2, total=3,
-                               completed_at="2026-12-18T10:00Z")
+    def test_topic_pages_mark_home_for_learners(self):
         self.client.force_login(self.user)
-        r = self.client.get("/en/quizzes/")
-        self.assertContains(r, quiz.title)
-        self.assertContains(r, "Best score 2 / 3")
+        r = self.client.get("/en/learn/life-in-armenia/")
+        self.assertContains(r, 'href="/en/my-path/" aria-current="page">Home')
 
     def test_sitemap_lists_only_public_pages(self):
         body = self.client.get("/sitemap.xml").content.decode()
         self.assertIn("/en/about/", body)
-        for gated in ["/guides/", "/community/", "/vacancies/", "/learn/civic-basics/"]:
-            self.assertNotIn(gated, body)
+        self.assertIn("/en/contact/", body)
+        for gone_or_gated in ["/guides/", "/community/", "/vacancies/", "/team/", "/connect/", "/feedback/",
+                              "/learn/civic-basics/"]:
+            self.assertNotIn(gone_or_gated, body)
 
 
 class HomePageTests(TestCase):
@@ -376,3 +376,110 @@ class WelcomeMenuTests(TestCase):
         r = self.client.get("/en/about/")
         self.assertNotContains(r, ">Welcome</a>")
         self.assertContains(r, ">Home</a>")
+
+
+class SimplerSiteTests(TestCase):
+    """Fewer pages for learners (owner's decision, 21 Dec 2026).
+
+    Quiz, team, connect, feedback, help-near-you and jobs pages were merged into others. The owner
+    chose no redirects: the old addresses answer "Page not found", so nothing inside the site may
+    still point to them.
+    """
+
+    REMOVED = ["/en/quizzes/", "/en/team/", "/en/connect/", "/en/feedback/", "/en/community/", "/en/vacancies/"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goals="work")
+
+    def test_removed_pages_are_gone_without_redirects(self):
+        for url in self.REMOVED:
+            self.assertEqual(self.client.get(url).status_code, 404, url)
+        self.client.force_login(self.user)
+        for url in self.REMOVED:
+            self.assertEqual(self.client.get(url).status_code, 404, url)
+
+    def test_team_dashboard_is_untouched(self):
+        # /team/ (no language prefix) is the team's area, not the old public team page.
+        self.assertEqual(self.client.get("/team/dashboard/").status_code, 302)
+
+    def crawl(self):
+        """Follow every internal link from the home page; return {url: status} and who links where."""
+        seen, todo, linked_from = {}, ["/en/"], {}
+        skip = ("/logout/", "/i18n/", "/media/", "/static/", "/pdf/", "/my-data/", "/done/", "/register/", "/admin/")
+        while todo:
+            url = todo.pop()
+            if url in seen:
+                continue
+            r = self.client.get(url, follow=True)
+            seen[url] = r.status_code
+            if "html" not in r.get("Content-Type", ""):
+                continue
+            for href in re.findall(r'href="(/[^"#?]*)', r.content.decode()):
+                if href.startswith("/en/") and not any(x in href for x in skip):
+                    linked_from.setdefault(href, url)
+                    todo.append(href)
+        return seen, linked_from
+
+    def test_no_page_links_to_a_missing_page(self):
+        for user in (None, self.user):
+            if user:
+                self.client.force_login(user)
+            seen, linked_from = self.crawl()
+            broken = {u: linked_from.get(u) for u, status in seen.items() if status == 404}
+            self.assertEqual(broken, {}, f"broken links (page: linked from) for {user or 'visitor'}")
+            self.assertGreater(len(seen), 10)
+
+    def test_learn_page_is_for_visitors(self):
+        self.assertContains(self.client.get("/en/learn/"), "Life in Armenia: the basics")
+        self.client.force_login(self.user)
+        self.assertRedirects(self.client.get("/en/learn/"), "/en/my-path/")
+
+    def test_home_has_no_five_steps_block_but_keeps_topics(self):
+        self.client.force_login(self.user)
+        r = self.client.get("/en/my-path/")
+        self.assertNotContains(r, "Your 5 steps")
+        self.assertContains(r, "Life in Armenia: the basics")
+        self.assertContains(r, "Meet a mentor")
+        self.assertContains(r, "Your certificate")
+
+    def test_help_page_has_three_sections_with_jump_buttons(self):
+        from core.models import Resource, Vacancy
+        Vacancy.objects.create(title="Shop assistant", employer="Kind Shop", url="https://example.org/job")
+        self.client.force_login(self.user)
+        r = self.client.get("/en/guides/")
+        for anchor in ("paperwork", "help-near-you", "jobs"):
+            self.assertContains(r, f'href="#{anchor}"')
+            self.assertContains(r, f'id="{anchor}"')
+        self.assertContains(r, Resource.objects.filter(is_published=True).first().name)
+        self.assertContains(r, "Shop assistant")
+        self.assertContains(r, "staff.am")
+
+    def test_help_page_stays_members_only(self):
+        r = self.client.get("/en/guides/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/join/", r["Location"])
+
+    def test_about_shows_the_team(self):
+        from core.models import TeamMember
+        TeamMember.objects.create(name="Madlen", role="Project lead")
+        r = self.client.get("/en/about/")
+        self.assertContains(r, "The people behind HERworld")
+        self.assertContains(r, "Madlen")
+
+    def test_contact_form_saves_a_message(self):
+        from core.models import Feedback
+        r = self.client.post("/en/contact/", {"message": "The quiz is great", "rating": "5", "website": ""})
+        self.assertRedirects(r, "/en/contact/")
+        self.assertEqual(Feedback.objects.get().message, "The quiz is great")
+        # The spam trap: a filled hidden field is thanked but not stored.
+        self.client.post("/en/contact/", {"message": "spam", "website": "http://spam.example"})
+        self.assertEqual(Feedback.objects.count(), 1)
+
+    def test_new_labels_are_translated(self):
+        self.assertContains(self.client.get("/hy/"), ">Օգնություն</a>")
+        self.assertContains(self.client.get("/ru/"), ">Помощь</a>")
+        self.assertContains(self.client.get("/hy/contact/"), "Կապ մեզ հետ")
+        self.assertContains(self.client.get("/ru/contact/"), "Связаться с нами")

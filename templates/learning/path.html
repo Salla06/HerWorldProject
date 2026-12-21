@@ -59,7 +59,7 @@
   <div class="panel apricot" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1.4rem 1.6rem">
     <div style="display:flex;gap:1rem;align-items:center">
       <span class="icon-box" style="background:var(--white)"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"></span>
-      <div><h2 style="font-size:1.25rem;margin:0">{% translate "Step 1: a short starting questionnaire" %}</h2><p style="margin:0" class="muted">{% translate "3 minutes. It helps us see how HERworld helps you over time." %}</p></div>
+      <div><h2 style="font-size:1.25rem;margin:0">{% translate "A short starting questionnaire" %}</h2><p style="margin:0" class="muted">{% translate "3 minutes. It helps us see how HERworld helps you over time." %}</p></div>
     </div>
     <a class="btn primary" href="{{ baseline.get_absolute_url }}">{% translate "Start" %}</a>
   </div>
@@ -67,29 +67,11 @@
 {% endif %}
 
 <section class="section-tight">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:1.25rem">
-      <div><span class="kicker">{% translate "Your learning journey" %}</span><h2>{% translate "Your 5 steps" %}</h2></div>
-    </div>
-    <ol class="journey">
-      {% for s in steps %}
-      <li class="{{ s.state }}">
-        <div class="top"><img class="px" src="{% static 'img/icons/'|add:s.icon|add:'.svg' %}" alt="" width="24" height="24"></div>
-        <h3>{{ s.title }}</h3>
-        <p>{{ s.text }}</p>
-        {% if s.state == "done" %}<span class="badge done state">✓ {% translate "Done" %}</span>{% elif s.state == "active" %}<span class="badge active state">{% translate "In progress" %}</span>{% endif %}
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section-tight">
   <div class="wrap layout-main-side">
     <div>
-      <div class="section-head" style="margin-bottom:1.25rem"><div><span class="kicker">{% translate "Step 2" %}</span><h2>{% translate "Learn" %}</h2></div></div>
+      <div class="section-head" style="margin-bottom:1.25rem"><div><h2>{% translate "Learn" %}</h2></div></div>
       {% include "learning/_track_cards.html" with tracks=learn_tracks %}
-      <div class="section-head" style="margin:2.5rem 0 1.25rem"><div><span class="kicker">{% translate "Step 3" %}</span><h2>{% translate "Practise" %}</h2></div></div>
+      <div class="section-head" style="margin:2.5rem 0 1.25rem"><div><h2>{% translate "Practise" %}</h2></div></div>
       {% include "learning/_track_cards.html" with tracks=practise_tracks %}
     </div>
 

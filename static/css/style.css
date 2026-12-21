@@ -309,19 +309,6 @@ strong, b { font-weight: 700; }
 
 
 /* ---------- Journey (five steps) ---------- */
-.journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: j; border-top: 2px solid var(--ink); }
-@media (min-width: 720px) { .journey { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1080px) { .journey { grid-template-columns: repeat(5, 1fr); } }
-.journey li { counter-increment: j; position: relative; padding: 1.4rem 1.4rem 1.6rem 0; border-bottom: 1px solid var(--line-2); }
-@media (min-width: 1080px) { .journey li { border-bottom: 0; padding-right: 1.5rem; } .journey li + li { border-left: 1px solid var(--line-2); padding-left: 1.5rem; } }
-.journey .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
-.journey .top::before { content: "0" counter(j); font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--rose); }
-.journey .px { display: none; }
-.journey h3 { font-size: 1.25rem; margin-bottom: .3rem; }
-.journey p { margin: 0; color: var(--muted); font-size: 1rem; }
-.journey li.done .top::before { color: var(--leaf); }
-.journey li.active { box-shadow: inset 0 4px 0 var(--wine); }
-.journey .state { display: inline-block; margin-top: .8rem; }
 
 /* ---------- Topic list (numbered rows, not cards) ---------- */
 .topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: t; }
@@ -456,10 +443,6 @@ strong, b { font-weight: 700; }
 .practice-card .scene-panel .ground { height: 24px; }
 
 /* Tabs inside "Guides & help" (paperwork, help near you, jobs). They wrap on narrow phones, so all three stay visible. */
-.tabs { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 2.25rem; border-bottom: 2px solid var(--ink); }
-.tabs a { padding: .75rem 1.1rem; overflow-wrap: anywhere; text-decoration: none; color: var(--ink); font-weight: 700; white-space: nowrap; min-height: 48px; display: flex; align-items: center; }
-.tabs a:hover { background: var(--rose-50); color: var(--wine); }
-.tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 
 /* Activity list */
 .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
@@ -804,3 +787,16 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .cert-paper .cert-head { font-weight: 700; color: var(--wine); letter-spacing: .04em; }
 .cert-paper .name { font-family: var(--display); font-size: 2.2rem; color: var(--wine); margin: .75rem 0; overflow-wrap: anywhere; }
 .cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }
+
+/* Help page (21 Dec 2026): paperwork, help near you and jobs on one page, with jump buttons at the top. */
+.jump { margin: 1.5rem 0 0; }
+.help-part { scroll-margin-top: 1.5rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 2px solid var(--ink); }
+.help-part > h2 { margin-bottom: .5rem; }
+.help-part h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
+.help-part h4 { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; color: var(--ink); margin: 0 0 .5em; overflow-wrap: break-word; hyphens: auto; }
+
+/* About page: the team section (the separate team page was merged in, 21 Dec 2026). */
+.team-part { margin-top: 3rem; }
+
+/* Contact us page: the message form and the Instagram messages. */
+.contact-part { margin-top: 3rem; }

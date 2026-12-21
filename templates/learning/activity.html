@@ -5,7 +5,7 @@
 <section class="section-tight" style="padding-top:2rem">
   <div class="wrap">
     <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs">
-      <li><a href="{% url 'learning:tracks' %}">{% translate "Learn" %}</a></li>
+      <li>{% if user.is_authenticated %}<a href="{% url 'learning:path' %}">{% translate "Home" %}</a>{% else %}<a href="{% url 'learning:tracks' %}">{% translate "Learn" %}</a>{% endif %}</li>
       <li><a href="{{ activity.track.get_absolute_url }}">{{ activity.track.title }}</a></li>
       <li><span aria-current="page">{{ activity.title }}</span></li>
     </ol></nav>
