@@ -25,7 +25,7 @@ Updated 20 Dec 2026.
 | Practice mode for visitors and applicants (quizzes and scenes, nothing saved) | COMPLETE | `learning/views.py` `activity_detail` | visitor, pending and accepted cases | none |
 | My path: "Completed activities: n of 3" with Not started / In progress / Completed | COMPLETE | `learning/progress.py` `programme_activities`, `templates/learning/path.html` | states and count tested | none |
 | Certificate (lead's text, completion date kept on reprints, PDF in HY/RU/EN) | COMPLETE | `certificates/views.py`, `templates/certificates/` | `mentoring/tests.py` CertificateTests, PDF checked in HY and RU | name typed at claim time (prefilled with her chosen name) |
-| Mentor request (3 specialists, Instagram message, record kept) | COMPLETE | `mentoring/views.py`, `templates/mentoring/request.html` | `mentoring/tests.py` (4 tests), browser in HY | team replies on Instagram; RU text to review |
+| Mentor request (3 specialists, form on the site, team replies by email) | COMPLETE | `mentoring/views.py`, `mentoring/forms.py`, `mentoring/admin.py`, `templates/mentoring/request.html` | `mentoring/tests.py` (7 tests), browser in EN and HY | no email to the team on a new request (check the admin); HY and RU text AI-drafted, to review |
 | Contact us (message form + 3 copyable Instagram messages; replaced Feedback and Connect, 21 Dec 2026) | COMPLETE | `core/views.py` `contact`, `templates/core/contact.html`, `templates/includes/copy_message.html`, `static/js/copy-message.js` | `core/tests.py` SimplerSiteTests, `mentoring/tests.py` | honeypot only, no rate limit |
 | Simulation "A day in HERworld" (lead's 4 scenes, only A goes on at the ticket machine) | COMPLETE | `learning/views.py` `_scene_flow`, `templates/learning/scenes.html` | `learning/tests.py` (9 tests), browser in Armenian and Russian, desktop and phone | scene pictures not yet provided by the designer (description shown instead); RU text to review |
 | Members-only access (lessons, guides, help, jobs; quizzes and scenes open for practice since 20 Dec) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
@@ -36,7 +36,7 @@ Updated 20 Dec 2026.
 | Community resources | COMPLETE | `core/` | none | 4 seed entries; team to complete |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
 | Team section of About | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
-| Mentor requests | COMPLETE (not tested) | `mentoring/` | none | no notification to the team |
+| Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |
 | Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | completion, PDF | none |

@@ -67,11 +67,13 @@ merged).
 - 21 Dec 2026: step 4 of the project lead's features: certificate with her text and the completion
   date, mentor request to an HR specialist, social worker or teacher by Instagram message (record kept
   for the team), public Connect page with three copyable messages; garbled Armenian in the certificate
-  PDF fixed. 106 automated tests pass.
+  PDF fixed. Same day, at the owner's request: certificate restyled ("Engraved" Tinos) and the mentor
+  request moved to a form on the site (team replies by email; Instagram message removed from that
+  page). 111 automated tests pass.
 - 21 Dec 2026: fewer pages for learners (19 to 13): menu Home, Help, About; Learn page for visitors
   only; Quiz page removed; shorter Home; Help = guides, help near you and jobs on one page; Contact us
   = message form + Instagram messages; team inside About. No redirects (owner's decision): old
-  addresses show "Page not found", and a test checks no page links to them. 118 automated tests pass.
+  addresses show "Page not found", and a test checks no page links to them. 121 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

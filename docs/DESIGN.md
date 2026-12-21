@@ -63,7 +63,11 @@ markup keeps working. Do not use them in new code.
 - Text and buttons: **Commissioner** (400, 600, 700). Armenian text uses **Noto Sans Armenian**.
 - Families are combined per script with `unicode-range` (`HW Display`, `HW Text`), so each language
   gets a matching font without extra markup. All fonts are self-hosted under the SIL Open Font
-  License (licence files in `static/fonts/`). The certificate PDF still uses Noto Sans.
+  License (licence files in `static/fonts/`).
+- Certificate (PDF and the preview on My certificate) uses the "Engraved" style chosen by the
+  project owner on 21 Dec 2026: all Tinos (Noto Serif Armenian for Armenian), title in spaced
+  capitals, the name large in wine italic over a thin raspberry line, the sentence in italic.
+  Armenian has no italic, so Armenian names stay upright (never browser-slanted).
 - Scale: body 18px / 1.6; h1 42 to 70px; h2 32 to 48px; h3 22px.
 - Labels (`.kicker`): 0.8rem capitals in a 1.5px bordered box, in wine (blush on wine fields).
 

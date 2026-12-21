@@ -11,28 +11,32 @@
       <p>{% blocktranslate with count=done total=needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
       <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
     {% else %}
-      <form method="post" class="form">{% csrf_token %}
-        <fieldset style="border:0;padding:0;margin:0">
+      {% if open_request %}
+        <div class="card mentor-status">
+          <p><strong>{{ open_request.get_topic_display }}</strong> · <span class="badge active">{{ open_request.get_status_display }}</span>{% if open_request.mentor %} · {% translate "Your mentor" %}: <strong>{{ open_request.mentor.display_name }}</strong>{% endif %}</p>
+          <p class="small muted">{% blocktranslate with email=user.email %}The team will reply by email to {{ email }}. Please also check your spam folder.{% endblocktranslate %}</p>
+          {% if not editable and open_request.message %}<p class="mentor-message">{{ open_request.message|linebreaksbr }}</p>{% endif %}
+        </div>
+      {% endif %}
+
+      {% if editable %}
+      <form method="post" class="form form-card">{% csrf_token %}
+        <fieldset class="field{% if form.role.errors %} has-error{% endif %}" style="border:0;padding:0;margin:0">
           <legend><h2 style="font-size:1.35rem">{% translate "Who would you like to speak with?" %}</h2></legend>
           <ul class="role-choices">
             {% for value, label, what in roles %}
             <li><label class="choice-btn choice-radio">
-              <input type="radio" name="role" value="{{ value }}"{% if open_request.topic == value %} checked{% endif %}{% if open_request.status == "matched" %} disabled{% endif %} required>
+              <input type="radio" name="role" value="{{ value }}"{% if chosen == value %} checked{% endif %} required>
               <span class="letter" aria-hidden="true">{% cycle "A" "B" "C" %}</span>
               <span><span class="phrase">{{ label }}</span><span class="what">{{ what }}</span></span>
             </label></li>
             {% endfor %}
           </ul>
+          {{ form.role.errors }}
         </fieldset>
-        {% if open_request.status != "matched" %}<button class="btn primary" type="submit">{% translate "Prepare mentor request" %}</button>{% endif %}
+        {% include "includes/field.html" with field=form.message %}
+        <button class="btn primary" type="submit">{% if open_request %}{% translate "Update my request" %}{% else %}{% translate "Send my request" %}{% endif %}</button>
       </form>
-
-      {% if open_request %}
-        <div class="card" style="margin-top:2rem">
-          <p style="margin-top:0"><strong>{{ open_request.get_topic_display }}</strong> · <span class="badge active">{{ open_request.get_status_display }}</span>{% if open_request.mentor %} · {% translate "Your mentor" %}: <strong>{{ open_request.mentor.display_name }}</strong>{% endif %}</p>
-          {% include "includes/copy_message.html" with id="mentor-request" text=dm %}
-          <p class="small muted" style="margin-bottom:0">{% translate "Send the message on Instagram. The team will check availability and reply there." %}</p>
-        </div>
       {% endif %}
     {% endif %}
   </div>

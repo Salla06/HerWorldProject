@@ -11,7 +11,7 @@
         <img class="cert-logo" src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
         <p class="cert-head">{% translate "HERworld · Certificate of completion" %}</p>
         <div class="name">{{ cert.name_on_certificate }}</div>
-        <p>{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>
+        <p class="cert-text">{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>
         <p class="meta">{% blocktranslate with date=cert.issued_on|date:"d.m.Y" %}Completed on {{ date }}{% endblocktranslate %} · {% translate "Code" %} <strong>{{ cert.code }}</strong></p>
         <p class="meta">{% translate "Issued by the HERworld project team" %}</p>
       </div>
@@ -23,7 +23,7 @@
       <div class="panel">
         <h2 style="font-size:1.3rem">{% translate "Who would you like to speak with?" %}</h2>
         <p>{% translate "An HR specialist, a social worker or a teacher can help with your next step." %}</p>
-        <a class="btn primary" href="{% url 'mentoring:request' %}">{% translate "Prepare mentor request" %} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="{% url 'mentoring:request' %}">{% translate "Ask for a mentor" %} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     {% else %}
       <div class="progress leaf" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{% widthratio done needed 100 %}" aria-valuemin="0" aria-valuemax="100"><span style="width:{% widthratio done needed 100 %}%"></span></div>

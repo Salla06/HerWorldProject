@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 04:39+0400\n"
+"POT-Creation-Date: 2026-12-21 04:42+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1146,6 +1146,34 @@ msgstr "Вы записаны! Инструкции по участию ниже
 msgid "Sorry, this session is full."
 msgstr "К сожалению, мест больше нет."
 
+#: mentoring/forms.py:8
+msgid "Review my CV or practise an interview"
+msgstr "Проверить резюме или потренироваться к собеседованию"
+
+#: mentoring/forms.py:9
+msgid "Find a service or prepare for an appointment"
+msgstr "Найти нужную службу или подготовиться к встрече"
+
+#: mentoring/forms.py:10
+msgid "Choose a course or plan my studies"
+msgstr "Выбрать курс или спланировать учёбу"
+
+#: mentoring/forms.py:25 mentoring/forms.py:26
+msgid "Choose who you would like to speak with."
+msgstr "Выберите, с кем вы хотели бы поговорить."
+
+#: mentoring/forms.py:29
+msgid "Anything the team should know? (optional)"
+msgstr "Что важно знать команде? (необязательно)"
+
+#: mentoring/forms.py:30
+msgid ""
+"For example what you want to work on and when you are free. Please do not "
+"write document numbers, your address or your legal status."
+msgstr ""
+"Например, над чем вы хотите поработать и когда вы свободны. Пожалуйста, не "
+"пишите номера документов, адрес или ваш правовой статус."
+
 #: mentoring/models.py:10
 msgid "HR specialist"
 msgstr "Специалист по персоналу"
@@ -1351,30 +1379,13 @@ msgstr ""
 msgid "referrals"
 msgstr ""
 
-#: mentoring/views.py:13
-msgid "Review my CV or practise an interview"
-msgstr "Проверить резюме или потренироваться к собеседованию"
+#: mentoring/views.py:38
+msgid "Your request has been updated."
+msgstr "Ваш запрос обновлён."
 
-#: mentoring/views.py:14
-msgid "Find a service or prepare for an appointment"
-msgstr "Найти нужную службу или подготовиться к встрече"
-
-#: mentoring/views.py:15
-msgid "Choose a course or plan my studies"
-msgstr "Выбрать курс или спланировать учёбу"
-
-#: mentoring/views.py:39
-msgid "Choose who you would like to speak with."
-msgstr "Выберите, с кем вы хотели бы поговорить."
-
-#: mentoring/views.py:52
-#, python-format
-msgid ""
-"Hello! I’m %(name)s. I completed HERworld and would like to speak with a "
-"specialist. My preference is %(role)s. Is someone available?"
-msgstr ""
-"Здравствуйте! Меня зовут %(name)s. Я прошла HERworld и хотела бы поговорить "
-"со специалистом. Я выбираю: %(role)s. Есть ли кто-то свободный?"
+#: mentoring/views.py:42
+msgid "Your request has been sent. The team will reply by email."
+msgstr "Ваш запрос отправлен. Команда ответит по электронной почте."
 
 #: surveys/admin.py:21
 msgid "responses"
@@ -1986,7 +1997,7 @@ msgstr "Ваш следующий шаг"
 msgid "HERworld · Certificate of completion"
 msgstr "HERworld · Сертификат об окончании"
 
-#: templates/certificates/mine.html:14 templates/certificates/pdf.html:28
+#: templates/certificates/mine.html:14 templates/certificates/pdf.html:35
 msgid ""
 "This certifies that the participant named above has completed HERworld’s "
 "citizenship practice, job interview exercises and everyday conversation "
@@ -1996,16 +2007,16 @@ msgstr ""
 "практику к экзамену на гражданство, упражнения к собеседованию и симуляцию "
 "повседневных разговоров."
 
-#: templates/certificates/mine.html:15 templates/certificates/pdf.html:30
+#: templates/certificates/mine.html:15 templates/certificates/pdf.html:37
 #, python-format
 msgid "Completed on %(date)s"
 msgstr "Дата окончания: %(date)s"
 
-#: templates/certificates/mine.html:15 templates/certificates/pdf.html:30
+#: templates/certificates/mine.html:15 templates/certificates/pdf.html:37
 msgid "Code"
 msgstr "Код"
 
-#: templates/certificates/mine.html:16 templates/certificates/pdf.html:30
+#: templates/certificates/mine.html:16 templates/certificates/pdf.html:37
 msgid "Issued by the HERworld project team"
 msgstr "Выдан командой проекта HERworld"
 
@@ -2025,7 +2036,7 @@ msgstr ""
 "Работодатели могут проверить сертификат, отсканировав QR-код или введя код "
 "на нашем сайте."
 
-#: templates/certificates/mine.html:24 templates/mentoring/request.html:16
+#: templates/certificates/mine.html:24 templates/mentoring/request.html:25
 msgid "Who would you like to speak with?"
 msgstr "С кем бы вы хотели поговорить?"
 
@@ -2036,9 +2047,10 @@ msgstr ""
 "Специалист по персоналу, социальный работник или учитель помогут с вашим "
 "следующим шагом."
 
-#: templates/certificates/mine.html:26 templates/mentoring/request.html:27
-msgid "Prepare mentor request"
-msgstr "Подготовить запрос наставнику"
+#: templates/certificates/mine.html:26 templates/guides/detail.html:34
+#: templates/learning/path.html:102 templates/mentoring/request.html:2
+msgid "Ask for a mentor"
+msgstr "Попросить наставницу"
 
 #: templates/certificates/mine.html:29 templates/learning/_lesson_head.html:10
 #: templates/learning/quiz.html:58 templates/learning/scenes.html:63
@@ -2072,11 +2084,11 @@ msgstr ""
 msgid "Continue learning"
 msgstr "Продолжить обучение"
 
-#: templates/certificates/pdf.html:26
+#: templates/certificates/pdf.html:33
 msgid "Certificate of completion"
 msgstr "Сертификат об окончании"
 
-#: templates/certificates/pdf.html:30
+#: templates/certificates/pdf.html:37
 msgid "Check online"
 msgstr "Проверить онлайн"
 
@@ -2538,8 +2550,11 @@ msgstr "Ваши ответы на короткие анкеты. Они нео�
 
 #: templates/core/privacy.html:16
 msgid ""
-"If you ask for a mentor: your message and how you want to be contacted."
-msgstr "Если вы просите наставницу: ваше сообщение и способ связи."
+"If you ask for a mentor: the specialist you choose and your message. The "
+"team replies to your email address."
+msgstr ""
+"Если вы просите наставницу: выбранный специалист и ваше сообщение. Команда "
+"отвечает на ваш адрес электронной почты."
 
 #: templates/core/privacy.html:17
 msgid ""
@@ -2830,11 +2845,6 @@ msgstr "Официальные источники"
 #: templates/guides/detail.html:34
 msgid "Stuck, or is your situation different? A mentor can help you."
 msgstr "Не получается или у вас другая ситуация? Наставница может помочь."
-
-#: templates/guides/detail.html:34 templates/learning/path.html:102
-#: templates/mentoring/request.html:2
-msgid "Ask for a mentor"
-msgstr "Попросить наставницу"
 
 #: templates/guides/detail.html:35
 msgid "Last checked on"
@@ -3428,17 +3438,24 @@ msgstr "Шаг 2"
 msgid "Step 3"
 msgstr "Шаг 3"
 
-#: templates/mentoring/request.html:32
+#: templates/mentoring/request.html:16
 msgid "Your mentor"
 msgstr "Ваша наставница"
 
-#: templates/mentoring/request.html:34
+#: templates/mentoring/request.html:17
+#, python-format
 msgid ""
-"Send the message on Instagram. The team will check availability and reply "
-"there."
-msgstr ""
-"Отправьте сообщение в Instagram. Команда уточнит, кто свободен, и ответит "
-"там."
+"The team will reply by email to %(email)s. Please also check your spam "
+"folder."
+msgstr "Команда ответит на адрес %(email)s. Проверьте также папку «Спам»."
+
+#: templates/mentoring/request.html:38
+msgid "Update my request"
+msgstr "Обновить запрос"
+
+#: templates/mentoring/request.html:38
+msgid "Send my request"
+msgstr "Отправить запрос"
 
 #: templates/surveys/take.html:7
 msgid "Questionnaire"

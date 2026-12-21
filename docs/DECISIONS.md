@@ -34,6 +34,21 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-21 · Certificate typography: "Engraved" style
+
+- **Decision:** the certificate PDF and its web preview use Tinos throughout (Noto Serif Armenian for
+  Armenian): spaced uppercase title, large italic wine name over a thin raspberry line, italic body.
+- **Context:** the project owner found the Noto Sans certificate plain. Three English examples in the
+  Studio colours were shown (A Classic, B Engraved, C Studio).
+- **Alternatives:** A (bold Tinos title, raspberry italic name, Commissioner body); C (Commissioner
+  spaced title, bold Tinos name).
+- **Reason:** B reads most like a formal certificate and stays with the site's heading font.
+- **Consequences:** one font per script in the PDF (WeasyPrint fallback stack kept). On the web a small
+  "HW Armenian Upright" face keeps Armenian names upright inside the italic name.
+- **Approval:** required (branding) and obtained: the project owner chose B on 21 Dec 2026.
+
+---
+
 ## 2026-12-21 · Several goals per person, stored as comma-joined text
 
 - **Context:** the owner asked that "What would you like help with?" accept several answers.
@@ -45,6 +60,23 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 - **Consequences:** the admin filters with `goals__contains`, which is safe because no goal value is
   part of another; keep it that way when adding a goal. Code reads goals only through `goal_list`.
 - **Approval:** requested by the owner (20 Dec 2026); storage choice is reversible.
+
+---
+
+## 2026-12-21 · Mentor request through a form on the site, team replies by email
+
+- **Decision:** the mentor request is a form on the site (specialist + optional message), stored as a
+  MentorRequest; the team sees it in the admin (with a "Reply by email" link) and replies by email.
+  It replaces the prepared Instagram message of the entry below. Still unlocked only after the 3
+  activities with an accepted account.
+- **Context:** the owner answered the open question on PR 19: unlock only after all 3 activities, and
+  have the mentor request through a form on the site.
+- **Alternatives:** Instagram message (lead's spec, built first); both.
+- **Reason:** keeps the request inside the site, works without Instagram, and the team keeps one list.
+- **Consequences:** the message text is now stored (it was already allowed by the model and listed on
+  the privacy page). The form warns against sensitive details. No email is sent to the team yet, so
+  someone must check the admin. The public Connect page keeps its Instagram messages.
+- **Approval:** required (personal data) and obtained from the owner on 21 Dec 2026.
 
 ---
 
