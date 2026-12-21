@@ -54,13 +54,21 @@ UI = {
     "Find a service or prepare for an appointment": ("Найти нужную службу или подготовиться к встрече",
                                                      "Գտնել անհրաժեշտ ծառայություն կամ պատրաստվել հանդիպման"),
     "Choose a course or plan my studies": ("Выбрать курс или спланировать учёбу", "Ընտրել դասընթաց կամ պլանավորել ուսումս"),
-    "Prepare mentor request": ("Подготовить запрос наставнику", "Կազմել մասնագետի հետ հանդիպման դիմում"),
-    "Hello! I’m %(name)s. I completed HERworld and would like to speak with a specialist. My preference is %(role)s. Is someone available?": (
-        "Здравствуйте! Меня зовут %(name)s. Я прошла HERworld и хотела бы поговорить со специалистом. Я выбираю: %(role)s. Есть ли кто-то свободный?",
-        "Բարև ձեզ։ Ես %(name)s եմ։ Ավարտել եմ HERworld ծրագիրը և կցանկանայի զրուցել մասնագետի հետ։ Իմ ընտրությունն է՝ %(role)s։ Հնարավո՞ր է հանդիպում կազմակերպել։"),
-    "Send the message on Instagram. The team will check availability and reply there.": (
-        "Отправьте сообщение в Instagram. Команда уточнит, кто свободен, и ответит там.",
-        "Հաղորդագրությունն ուղարկեք Instagram-ով։ Թիմը կճշտի մասնագետի հասանելիությունը և կպատասխանի այնտեղ։"),
+    # Mentor request form on the site (owner's decision 21 Dec 2026). Armenian and Russian drafted by AI.
+    "Anything the team should know? (optional)": ("Что важно знать команде? (необязательно)",
+                                                  "Ի՞նչ պետք է իմանա թիմը (ըստ ցանկության)"),
+    "For example what you want to work on and when you are free. Please do not write document numbers, your address or your legal status.": (
+        "Например, над чем вы хотите поработать и когда вы свободны. Пожалуйста, не пишите номера документов, адрес или ваш правовой статус.",
+        "Օրինակ՝ ինչի վրա եք ուզում աշխատել և երբ եք ազատ։ Խնդրում ենք չգրել փաստաթղթերի համարներ, ձեր հասցեն կամ իրավական կարգավիճակը։"),
+    "Send my request": ("Отправить запрос", "Ուղարկել դիմումը"),
+    "Update my request": ("Обновить запрос", "Թարմացնել դիմումը"),
+    "Your request has been sent. The team will reply by email.": (
+        "Ваш запрос отправлен. Команда ответит по электронной почте.",
+        "Ձեր դիմումն ուղարկված է։ Թիմը կպատասխանի էլեկտրոնային փոստով։"),
+    "Your request has been updated.": ("Ваш запрос обновлён.", "Ձեր դիմումը թարմացված է։"),
+    "The team will reply by email to %(email)s. Please also check your spam folder.": (
+        "Команда ответит на адрес %(email)s. Проверьте также папку «Спам».",
+        "Թիմը կպատասխանի %(email)s հասցեին։ Խնդրում ենք ստուգել նաև «Սպամ» թղթապանակը։"),
     "Choose who you would like to speak with.": ("Выберите, с кем вы хотели бы поговорить.", "Ընտրեք, թե ում հետ կցանկանայիք զրուցել։"),
     "An HR specialist, a social worker or a teacher can help with your next step.": (
         "Специалист по персоналу, социальный работник или учитель помогут с вашим следующим шагом.",
@@ -389,7 +397,7 @@ UI = {
     "Your language and the goals you choose.": ("Ваш язык и выбранные цели.", "Ձեր լեզուն և ընտրած նպատակները։"),
     "Your progress in lessons and quizzes.": ("Ваш прогресс в уроках и викторинах.", "Ձեր առաջընթացը դասերում և վիկտորինաներում։"),
     "Your answers to short questionnaires. These are optional.": ("Ваши ответы на короткие анкеты. Они необязательны.", "Ձեր պատասխանները կարճ հարցաթերթիկներին։ Դրանք պարտադիր չեն։"),
-    "If you ask for a mentor: your message and how you want to be contacted.": ("Если вы просите наставницу: ваше сообщение и способ связи.", "Եթե մենթոր եք խնդրում՝ ձեր հաղորդագրությունը և կապի նախընտրած եղանակը։"),
+    "If you ask for a mentor: the specialist you choose and your message. The team replies to your email address.": ("Если вы просите наставницу: выбранный специалист и ваше сообщение. Команда отвечает на ваш адрес электронной почты.", "Եթե մենթոր եք խնդրում՝ ձեր ընտրած մասնագետը և ձեր հաղորդագրությունը։ Թիմը պատասխանում է ձեր էլեկտրոնային հասցեին։"),
     "What we never ask for": ("Что мы никогда не просим", "Ինչ մենք երբեք չենք խնդրում"),
     "We do not ask for your passport, ID number, legal status, nationality or home address on this website. Please do not write them in messages.": ("На этом сайте мы не просим паспорт, номер удостоверения, правовой статус, гражданство или домашний адрес. Пожалуйста, не пишите их в сообщениях.", "Այս կայքում մենք չենք խնդրում անձնագիր, անձնական համար, իրավական կարգավիճակ, քաղաքացիություն կամ տան հասցե։ Խնդրում ենք դրանք չգրել հաղորդագրություններում։"),
     "Why we use it": ("Зачем мы это используем", "Ինչու ենք օգտագործում"),

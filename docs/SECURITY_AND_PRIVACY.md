@@ -58,7 +58,7 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Consent and email confirmation dates | proof of consent, account status | team | same |
 | Progress and quiz scores | save progress, certificate | learner, team | same |
 | Survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
-| Mentor request: chosen specialist and date (since 21 Dec no message text; the message goes through Instagram, run by Meta, and is never sent by the site) | arrange mentoring, count requests for the pilot | team, assigned mentor | same |
+| Mentor request (site form since 21 Dec 2026): chosen specialist, optional message (max 1,000 characters; the form asks her not to write document numbers, address or legal status), date, status; the team replies by email to her account address | arrange mentoring, count requests for the pilot | team in the admin (facilitators and superusers), assigned mentor | while the account is open; deleted with the account. A shorter period for closed requests is not decided yet |
 | Referrals and outcomes (entered by the team) | pilot reporting | team | same |
 | Full name on the certificate | printed on the PDF | learner; team; **first name only** on the public check page | same |
 | Feedback form (name optional) | improve the site | team | not limited yet |

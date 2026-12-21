@@ -67,7 +67,9 @@ merged).
 - 21 Dec 2026: step 4 of the project lead's features: certificate with her text and the completion
   date, mentor request to an HR specialist, social worker or teacher by Instagram message (record kept
   for the team), public Connect page with three copyable messages; garbled Armenian in the certificate
-  PDF fixed. 106 automated tests pass.
+  PDF fixed. Same day, at the owner's request: certificate restyled ("Engraved" Tinos) and the mentor
+  request moved to a form on the site (team replies by email; Instagram message removed from that
+  page). 111 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

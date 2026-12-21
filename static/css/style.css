@@ -813,3 +813,7 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .cert-paper .name { display: inline-block; font-family: var(--display), "HW Armenian Upright"; font-style: italic; font-synthesis: none; font-size: 2.4rem; color: var(--wine); margin: .5rem 0 .75rem; padding: 0 1rem .3rem; border-bottom: 1px solid var(--rose); overflow-wrap: anywhere; }
 .cert-paper .cert-text { font-style: italic; font-size: 1.1rem; }
 .cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }
+.mentor-status { margin-bottom: 1.5rem; }
+.mentor-status p:first-child { margin-top: 0; }
+.mentor-status p:last-child { margin-bottom: 0; }
+.mentor-message { white-space: normal; border-left: 3px solid var(--rose-100); padding-left: .9rem; color: var(--ink); }

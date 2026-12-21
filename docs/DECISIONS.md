@@ -33,6 +33,23 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-21 · Mentor request through a form on the site, team replies by email
+
+- **Decision:** the mentor request is a form on the site (specialist + optional message), stored as a
+  MentorRequest; the team sees it in the admin (with a "Reply by email" link) and replies by email.
+  It replaces the prepared Instagram message of the entry below. Still unlocked only after the 3
+  activities with an accepted account.
+- **Context:** the owner answered the open question on PR 19: unlock only after all 3 activities, and
+  have the mentor request through a form on the site.
+- **Alternatives:** Instagram message (lead's spec, built first); both.
+- **Reason:** keeps the request inside the site, works without Instagram, and the team keeps one list.
+- **Consequences:** the message text is now stored (it was already allowed by the model and listed on
+  the privacy page). The form warns against sensitive details. No email is sent to the team yet, so
+  someone must check the admin. The public Connect page keeps its Instagram messages.
+- **Approval:** required (personal data) and obtained from the owner on 21 Dec 2026.
+
+---
+
 ## 2026-12-21 · Certificate, mentor request and Connect page follow the project lead's spec
 
 - **Context:** the lead's feature document (19 Dec 2026) unlocks the certificate and the mentor request

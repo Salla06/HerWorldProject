@@ -25,7 +25,7 @@ Updated 20 Dec 2026.
 | Practice mode for visitors and applicants (quizzes and scenes, nothing saved) | COMPLETE | `learning/views.py` `activity_detail` | visitor, pending and accepted cases | none |
 | My path: "Completed activities: n of 3" with Not started / In progress / Completed | COMPLETE | `learning/progress.py` `programme_activities`, `templates/learning/path.html` | states and count tested | none |
 | Certificate (lead's text, completion date kept on reprints, PDF in HY/RU/EN) | COMPLETE | `certificates/views.py`, `templates/certificates/` | `mentoring/tests.py` CertificateTests, PDF checked in HY and RU | name typed at claim time (prefilled with her chosen name) |
-| Mentor request (3 specialists, Instagram message, record kept) | COMPLETE | `mentoring/views.py`, `templates/mentoring/request.html` | `mentoring/tests.py` (4 tests), browser in HY | team replies on Instagram; RU text to review |
+| Mentor request (3 specialists, form on the site, team replies by email) | COMPLETE | `mentoring/views.py`, `mentoring/forms.py`, `mentoring/admin.py`, `templates/mentoring/request.html` | `mentoring/tests.py` (7 tests), browser in EN and HY | no email to the team on a new request (check the admin); HY and RU text AI-drafted, to review |
 | Connect page (3 copyable Instagram messages) | COMPLETE | `core/views.py` `connect`, `templates/core/connect.html`, `templates/includes/copy_message.html`, `static/js/copy-message.js` | page test, copy checked in a browser | menu placement in step 6 |
 | Simulation "A day in HERworld" (lead's 4 scenes, only A goes on at the ticket machine) | COMPLETE | `learning/views.py` `_scene_flow`, `templates/learning/scenes.html` | `learning/tests.py` (9 tests), browser in Armenian and Russian, desktop and phone | scene pictures not yet provided by the designer (description shown instead); RU text to review |
 | Quiz page (all quizzes with best score) | COMPLETE | `learning/views.py` `quiz_list`, `templates/learning/quiz_list.html` | best score shown | no pass mark yet (owner to decide) |
@@ -37,7 +37,7 @@ Updated 20 Dec 2026.
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
 | Team page | COMPLETE (empty) | `core/` | none | no team profiles yet |
 | Feedback form | COMPLETE | `core/views.py` | none | honeypot only, no rate limit |
-| Mentor requests | COMPLETE (not tested) | `mentoring/` | none | no notification to the team |
+| Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |
 | Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | completion, PDF | none |
