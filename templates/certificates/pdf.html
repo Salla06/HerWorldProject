@@ -13,9 +13,8 @@
   body { margin: 0; font-family: "HW Latin", "HW Armenian", "HW Cyrillic", sans-serif; color: #2B1B24; }
   .page { width: 297mm; height: 210mm; box-sizing: border-box; padding: 14mm; background: #F6D3E2; }
   .frame { height: 100%; box-sizing: border-box; border: 3mm solid #750A38; outline: 1mm solid #B83B68; outline-offset: -6mm; background: #fff; padding: 16mm 20mm; position: relative; text-align: center; }
-  .brand { font-size: 20pt; font-weight: 700; color: #750A38; letter-spacing: 1pt; }
-  .brand b { color: #B83B68; }
-  h1 { font-size: 30pt; color: #750A38; margin: 8mm 0 4mm; }
+  .logo { display: block; width: 48mm; height: auto; margin: 0 auto; }
+  h1 { font-size: 30pt; color: #750A38; margin: 3mm 0 4mm; }
   .name { font-size: 30pt; font-weight: 700; color: #B83B68; margin: 4mm auto 5mm; border-bottom: 0.6mm solid #F3C4D8; display: inline-block; padding: 0 10mm 2mm; max-width: 220mm; overflow-wrap: anywhere; }
   .text { font-size: 12.5pt; max-width: 190mm; margin: 0 auto; line-height: 1.5; }
   .foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; color: #5B4A52; text-align: left; }
@@ -23,7 +22,7 @@
 </style></head>
 <body><div class="page"><div class="frame">
   {# One page in her language, no menu or buttons (project lead's spec). The code and QR let anyone check it. #}
-  <div class="brand">HER<b>world</b></div>
+  <img class="logo" src="{{ logo }}" alt="HERworld">
   <h1>{% translate "Certificate of completion" %}</h1>
   <div class="name">{{ cert.name_on_certificate }}</div>
   <p class="text">{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>

@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n static %}
 {% block title %}{% translate "My certificate" %} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
@@ -8,6 +8,7 @@
     <h1>{% translate "My certificate" %}</h1>
     {% if cert %}
       <div class="cert-paper">
+        <img class="cert-logo" src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
         <p class="cert-head">{% translate "HERworld · Certificate of completion" %}</p>
         <div class="name">{{ cert.name_on_certificate }}</div>
         <p>{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>

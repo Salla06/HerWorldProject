@@ -61,6 +61,8 @@ def certificate_pdf(request, code):
         "verify_url": verify_url,
         "qr": _qr_data_uri(verify_url),
         "fonts_dir": (settings.BASE_DIR / "static" / "fonts").as_uri(),
+        # The team's logo (transparent PNG), read from disk like the fonts.
+        "logo": (settings.BASE_DIR / "static" / "img" / "herworld-logo-640.png").as_uri(),
     }, request=request)
     pdf = HTML(string=html, base_url=str(settings.BASE_DIR)).write_pdf()
     response = HttpResponse(pdf, content_type="application/pdf")

@@ -800,6 +800,7 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .role-choices { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .7rem; }
 .role-choices .what { display: block; font-weight: 400; color: var(--muted); font-size: 1rem; }
 .cert-paper { background: var(--white); border: 2px solid var(--wine); outline: 1px solid var(--rose); outline-offset: -8px; padding: 2rem 1.75rem; text-align: center; }
+.cert-paper .cert-logo { display: block; width: 9rem; height: auto; margin: 0 auto .5rem; }
 .cert-paper .cert-head { font-weight: 700; color: var(--wine); letter-spacing: .04em; }
 .cert-paper .name { font-family: var(--display); font-size: 2.2rem; color: var(--wine); margin: .75rem 0; overflow-wrap: anywhere; }
 .cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }
