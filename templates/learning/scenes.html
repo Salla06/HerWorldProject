@@ -35,7 +35,7 @@
             <p>{% translate "Ask your group leader for the time and private join code. At the session, open Minecraft Education, select Play, then Join World and enter the code. Take turns reading the two roles aloud." %}</p>
             <div class="btn-row">
               {% if minecraft %}<a class="btn" href="{{ minecraft.get_absolute_url }}">{% translate "See upcoming sessions" %}</a>{% endif %}
-              <a class="btn ghost" href="{% url 'core:community' %}">{% translate "Ask about the next session" %}</a>
+              <a class="btn ghost" href="{% url 'core:connect' %}">{% translate "Ask about the next session" %}</a>
             </div>
           </div>
 

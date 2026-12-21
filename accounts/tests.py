@@ -394,8 +394,8 @@ class PilotApplicationTests(TestCase):
         pending = self.make_applicant()
         self.client.force_login(pending)
         r = self.client.get("/en/mentor/")
-        self.assertContains(r, "Mentors work with the women in the pilot group")
-        self.assertNotContains(r, 'name="topic"')
+        self.assertContains(r, "with an approved account to unlock your certificate and request a mentor")
+        self.assertNotContains(r, 'name="role"')
         session = MinecraftSession.objects.create(
             activity=Activity.objects.get(kind=Activity.Kind.MINECRAFT),
             starts_at=timezone.now() + timedelta(days=3), place="Online", join_instructions="Code 1234")

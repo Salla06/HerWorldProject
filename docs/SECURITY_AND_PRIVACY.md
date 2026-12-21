@@ -29,7 +29,7 @@ Status as of 18 Dec 2026. Only protections that exist in the code are described 
 | Visitor | none | home, About, team, topic overview (titles only), privacy, feedback, check a certificate. Lessons, quizzes, guides, help near you and jobs redirect to sign-up (owner decision, 18 Dec 2026) |
 | Account with unconfirmed email | sign-up | nothing beyond the public pages: cannot log in until the code is entered |
 | Applicant (pending or waitlisted) | sign-up + email code | learning path and lessons for practice; nothing is saved; no questionnaires, Minecraft booking, mentor request or certificate |
-| Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, mentor request, certificate, own data |
+| Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, own data; certificate and mentor request once the 3 activities are done |
 | Mentor | role set in admin | appears in mentor matching (no admin access by itself) |
 | Facilitator (staff + "Facilitators" group) | superuser | dashboard; view/add/change participants, invite codes, mentoring, referrals, Minecraft sessions, feedback; view progress, survey responses, certificates |
 | Content editor (staff + "Content editors" group) | superuser | dashboard; add/change/delete tracks, activities, questions, guides, resources, vacancies, team members, surveys |
@@ -58,7 +58,7 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Consent and email confirmation dates | proof of consent, account status | team | same |
 | Progress and quiz scores | save progress, certificate | learner, team | same |
 | Survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
-| Mentor request message and contact preference | arrange mentoring | team, assigned mentor | same |
+| Mentor request: chosen specialist and date (since 21 Dec no message text; the message goes through Instagram, run by Meta, and is never sent by the site) | arrange mentoring, count requests for the pilot | team, assigned mentor | same |
 | Referrals and outcomes (entered by the team) | pilot reporting | team | same |
 | Full name on the certificate | printed on the PDF | learner; team; **first name only** on the public check page | same |
 | Feedback form (name optional) | improve the site | team | not limited yet |

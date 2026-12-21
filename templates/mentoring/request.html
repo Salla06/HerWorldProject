@@ -4,25 +4,36 @@
 {% block content %}
 <section class="section">
   <div class="wrap narrow">
-    <span class="kicker">{% translate "Step 4" %}</span>
+    <span class="kicker">{% translate "Your next step" %}</span>
     <h1>{% translate "Meet a mentor" %}</h1>
-    <p>{% translate "Mentors are professionals who volunteer their time. They can help you with your CV, prepare for an interview, understand your paperwork or think about your business idea." %}</p>
-    {% if not_in_pilot %}
-      <div class="notice info">{% translate "Mentors work with the women in the pilot group. When the team accepts your application, you can ask for a mentor here." %}</div>
-      <a class="btn" href="{% url 'learning:path' %}">{% translate "My path" %}</a>
-    {% elif open_request %}
-      <div class="card">
-        <h2>{% translate "Your request" %}</h2>
-        <p><strong>{{ open_request.get_topic_display }}</strong> · <span class="badge active">{{ open_request.get_status_display }}</span></p>
-        {% if open_request.mentor %}<p>{% translate "Your mentor" %}: <strong>{{ open_request.mentor.display_name }}</strong></p>{% endif %}
-        <p class="muted">{% translate "A team member will contact you by" %} {{ open_request.get_preferred_contact_display|lower }}.</p>
-      </div>
+    {% if locked %}
+      <div class="notice info">{% translate "Complete both quizzes and all four scenes with an approved account to unlock your certificate and request a mentor." %}</div>
+      <p>{% blocktranslate with count=done total=needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
+      <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
     {% else %}
-      <form method="post" class="form form-card">{% csrf_token %}
-        {% for field in form %}{% include "includes/field.html" %}{% endfor %}
-        <p class="small muted">{% translate "Please do not write your ID number, legal status or address here." %}</p>
-        <button class="btn primary" type="submit">{% translate "Send my request" %}</button>
+      <form method="post" class="form">{% csrf_token %}
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend><h2 style="font-size:1.35rem">{% translate "Who would you like to speak with?" %}</h2></legend>
+          <ul class="role-choices">
+            {% for value, label, what in roles %}
+            <li><label class="choice-btn choice-radio">
+              <input type="radio" name="role" value="{{ value }}"{% if open_request.topic == value %} checked{% endif %}{% if open_request.status == "matched" %} disabled{% endif %} required>
+              <span class="letter" aria-hidden="true">{% cycle "A" "B" "C" %}</span>
+              <span><span class="phrase">{{ label }}</span><span class="what">{{ what }}</span></span>
+            </label></li>
+            {% endfor %}
+          </ul>
+        </fieldset>
+        {% if open_request.status != "matched" %}<button class="btn primary" type="submit">{% translate "Prepare mentor request" %}</button>{% endif %}
       </form>
+
+      {% if open_request %}
+        <div class="card" style="margin-top:2rem">
+          <p style="margin-top:0"><strong>{{ open_request.get_topic_display }}</strong> · <span class="badge active">{{ open_request.get_status_display }}</span>{% if open_request.mentor %} · {% translate "Your mentor" %}: <strong>{{ open_request.mentor.display_name }}</strong>{% endif %}</p>
+          {% include "includes/copy_message.html" with id="mentor-request" text=dm %}
+          <p class="small muted" style="margin-bottom:0">{% translate "Send the message on Instagram. The team will check availability and reply there." %}</p>
+        </div>
+      {% endif %}
     {% endif %}
   </div>
 </section>

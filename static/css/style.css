@@ -760,3 +760,16 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .scene-reply { margin: .4rem 0 0; }
 .minecraft-option { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1.5px solid var(--line-2); }
 .minecraft-option h2 { font-size: 1.3rem; }
+
+/* ---- Copy-a-message boxes and Connect page (step 4, 20 Dec 2026) ---- */
+.connect-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: 1.5rem; }
+.connect-card h2 { font-size: 1.3rem; }
+.copy-message textarea { width: 100%; min-height: 10rem; font: inherit; font-size: 1.02rem; color: var(--ink); background: var(--white); border: 1.5px solid var(--line-2); padding: .75rem .9rem; margin: .35rem 0 .9rem; resize: vertical; }
+.copy-message textarea:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+.copy-status { min-height: 1.5em; margin: .6rem 0 0; color: var(--leaf); font-weight: 600; }
+.role-choices { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .7rem; }
+.role-choices .what { display: block; font-weight: 400; color: var(--muted); font-size: 1rem; }
+.cert-paper { background: var(--white); border: 2px solid var(--wine); outline: 1px solid var(--rose); outline-offset: -8px; padding: 2rem 1.75rem; text-align: center; }
+.cert-paper .cert-head { font-weight: 700; color: var(--wine); letter-spacing: .04em; }
+.cert-paper .name { font-family: var(--display); font-size: 2.2rem; color: var(--wine); margin: .75rem 0; overflow-wrap: anywhere; }
+.cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }

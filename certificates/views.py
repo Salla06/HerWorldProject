@@ -13,7 +13,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from learning.models import Track
-from learning.progress import certificate_progress, is_certificate_ready
+from learning.progress import certificate_progress, completion_date, is_certificate_ready
 
 from .models import Certificate
 
@@ -31,7 +31,8 @@ def my_certificate(request):
     done, needed = certificate_progress(request.user)
     form = ClaimForm(request.POST or None, initial={"name": request.user.display_name})
     if request.method == "POST" and not cert and is_certificate_ready(request.user) and form.is_valid():
-        cert = Certificate.objects.create(user=request.user, name_on_certificate=form.cleaned_data["name"])
+        cert = Certificate.objects.create(user=request.user, name_on_certificate=form.cleaned_data["name"],
+                                          issued_on=completion_date(request.user))
         messages.success(request, _("Congratulations! Your certificate is ready."))
         return redirect("certificates:mine")
     return render(request, "certificates/mine.html", {
@@ -57,7 +58,6 @@ def certificate_pdf(request, code):
     verify_url = settings.SITE_URL + cert.get_verify_url()
     html = render_to_string("certificates/pdf.html", {
         "cert": cert,
-        "tracks": Track.objects.filter(is_published=True, required_for_certificate=True),
         "verify_url": verify_url,
         "qr": _qr_data_uri(verify_url),
         "fonts_dir": (settings.BASE_DIR / "static" / "fonts").as_uri(),

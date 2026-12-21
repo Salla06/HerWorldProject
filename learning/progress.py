@@ -70,6 +70,17 @@ def programme_activities(user):
     return rows
 
 
+def completion_date(user):
+    """The day she finished the last activity that counts: the date printed on her certificate.
+
+    Using the completion date (not the day she opens the certificate page) keeps the date the same
+    on every reprint, as the project lead's spec asks.
+    """
+    last = (user.attempts.filter(activity__in=certificate_activities(), completed_at__isnull=False)
+            .order_by("-completed_at").values_list("completed_at", flat=True).first())
+    return timezone.localdate(last) if last else timezone.localdate()
+
+
 def is_certificate_ready(user):
     done, needed = certificate_progress(user)
     return user.is_authenticated and user.is_participant and needed > 0 and done >= needed

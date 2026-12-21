@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 03:44+0400\n"
+"POT-Creation-Date: 2026-12-21 04:00+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: accounts/admin.py:16
-#| msgid "Your goal"
 msgid "goal"
 msgstr ""
 
@@ -121,12 +120,10 @@ msgid "Accounts"
 msgstr ""
 
 #: accounts/forms.py:15
-#| msgid "What would you like help with first?"
 msgid "What would you like help with?"
 msgstr "Ինչո՞ւմ եք ուզում օգնություն ստանալ։"
 
 #: accounts/forms.py:16
-#| msgid "Choose an answer first."
 msgid "Choose one or more."
 msgstr "Ընտրեք մեկ կամ մի քանի տարբերակ։"
 
@@ -161,7 +158,6 @@ msgid "At least 8 characters. Write it down somewhere safe."
 msgstr "Առնվազն 8 նիշ։ Գրի առեք այն ապահով տեղում։"
 
 #: accounts/forms.py:49
-#| msgid "Forgot your password?"
 msgid "Confirm your password"
 msgstr "Հաստատեք գաղտնաբառը"
 
@@ -486,7 +482,7 @@ msgstr ""
 "Ձեր անունն ու ազգանունը տպվում են PDF-ում։ Հանրային ստուգման էջում երևում է "
 "միայն ձեր անունը։"
 
-#: certificates/views.py:35
+#: certificates/views.py:36
 msgid "Congratulations! Your certificate is ready."
 msgstr "Շնորհավորում ենք։ Ձեր վկայականը պատրաստ է։"
 
@@ -675,7 +671,7 @@ msgstr ""
 msgid "rating"
 msgstr ""
 
-#: core/models.py:80 mentoring/models.py:31
+#: core/models.py:80 mentoring/models.py:37
 msgid "message"
 msgstr "հաղորդագրություն"
 
@@ -691,19 +687,19 @@ msgstr ""
 msgid "feedback messages"
 msgstr ""
 
-#: core/views.py:73
+#: core/views.py:82
 msgid "How useful is HERworld for you?"
 msgstr "Որքանո՞վ է HERworld-ն օգտակար ձեզ համար։"
 
-#: core/views.py:82
+#: core/views.py:91
 msgid "Your message"
 msgstr "Ձեր հաղորդագրությունը"
 
-#: core/views.py:82
+#: core/views.py:91
 msgid "Your name (optional)"
 msgstr "Ձեր անունը (ըստ ցանկության)"
 
-#: core/views.py:92
+#: core/views.py:101
 msgid "Thank you! The team reads every message."
 msgstr "Շնորհակալություն։ Թիմը կարդում է յուրաքանչյուր հաղորդագրություն։"
 
@@ -877,7 +873,7 @@ msgstr "Առօրյա իրավիճակ (սիմուլյացիա)"
 msgid "Minecraft Education session"
 msgstr "Դասընթաց Minecraft Education-ում"
 
-#: learning/models.py:51 mentoring/models.py:85 surveys/models.py:23
+#: learning/models.py:51 mentoring/models.py:91 surveys/models.py:23
 msgid "type"
 msgstr ""
 
@@ -1192,199 +1188,237 @@ msgstr "Դուք գրանցված եք։ Մասնակցության հրահան
 msgid "Sorry, this session is full."
 msgstr "Ցավոք, տեղեր այլևս չկան։"
 
-#: mentoring/models.py:8
+#: mentoring/models.py:10
+msgid "HR specialist"
+msgstr "Մարդկային ռեսուրսների մասնագետ"
+
+#: mentoring/models.py:11
+msgid "Social worker"
+msgstr "Սոցիալական աշխատող"
+
+#: mentoring/models.py:12
+msgid "Teacher"
+msgstr "Ուսուցիչ"
+
+#: mentoring/models.py:13
 msgid "My CV and job applications"
 msgstr "Իմ ինքնակենսագրությունը և դիմումները"
 
-#: mentoring/models.py:9
+#: mentoring/models.py:14
 msgid "Preparing for an interview"
 msgstr "Պատրաստվել հարցազրույցի"
 
-#: mentoring/models.py:10
+#: mentoring/models.py:15
 msgid "Documents and paperwork"
 msgstr "Փաստաթղթեր և ձևակերպումներ"
 
-#: mentoring/models.py:11
+#: mentoring/models.py:16
 msgid "Starting a business"
 msgstr "Բիզնես սկսել"
 
-#: mentoring/models.py:12
+#: mentoring/models.py:17
 msgid "Choosing a career direction"
 msgstr "Մասնագիտական ուղղության ընտրություն"
 
-#: mentoring/models.py:13
+#: mentoring/models.py:18
 msgid "Something else"
 msgstr "Այլ հարց"
 
-#: mentoring/models.py:16
+#: mentoring/models.py:21
 msgid "New"
 msgstr "Նոր"
 
-#: mentoring/models.py:17
+#: mentoring/models.py:22
 msgid "Mentor assigned"
 msgstr "Մենթորը նշանակված է"
 
-#: mentoring/models.py:18 templates/learning/path.html:48
+#: mentoring/models.py:23 templates/learning/path.html:48
 #: templates/learning/quiz.html:34 templates/learning/scenes.html:30
 msgid "Completed"
 msgstr "Ավարտված է"
 
-#: mentoring/models.py:19
+#: mentoring/models.py:24
 msgid "Closed"
 msgstr "Փակված է"
 
-#: mentoring/models.py:22
+#: mentoring/models.py:27
 msgid "Phone call"
 msgstr "Հեռախոսազանգ"
 
-#: mentoring/models.py:23
+#: mentoring/models.py:28
 msgid "WhatsApp"
 msgstr ""
 
-#: mentoring/models.py:24
+#: mentoring/models.py:29
 msgid "Telegram"
 msgstr ""
 
-#: mentoring/models.py:25
+#: mentoring/models.py:30
 msgid "Email"
 msgstr "Էլ. փոստ"
 
-#: mentoring/models.py:26
+#: mentoring/models.py:31
 msgid "In person"
 msgstr "Անձամբ"
 
-#: mentoring/models.py:29 mentoring/models.py:84
+#: mentoring/models.py:32
+#| msgid "Send us a message"
+msgid "Instagram message"
+msgstr "Հաղորդագրություն Instagram-ով"
+
+#: mentoring/models.py:35 mentoring/models.py:90
 msgid "learner"
 msgstr ""
 
-#: mentoring/models.py:30
+#: mentoring/models.py:36
 msgid "topic"
 msgstr "թեմա"
 
-#: mentoring/models.py:32
+#: mentoring/models.py:38
 msgid "how to contact me"
 msgstr "ինչպես կապվել ինձ հետ"
 
-#: mentoring/models.py:34
+#: mentoring/models.py:40
 msgid "status"
 msgstr ""
 
-#: mentoring/models.py:37
+#: mentoring/models.py:43
 msgid "mentor"
 msgstr ""
 
-#: mentoring/models.py:38
+#: mentoring/models.py:44
 msgid "team notes (not visible to the learner)"
 msgstr ""
 
-#: mentoring/models.py:43
+#: mentoring/models.py:49
 msgid "mentor request"
 msgstr ""
 
-#: mentoring/models.py:44
+#: mentoring/models.py:50
 msgid "mentor requests"
 msgstr ""
 
-#: mentoring/models.py:52
+#: mentoring/models.py:58
 msgid "date"
 msgstr ""
 
-#: mentoring/models.py:53
+#: mentoring/models.py:59
 msgid "duration (minutes)"
 msgstr ""
 
-#: mentoring/models.py:54
+#: mentoring/models.py:60
 msgid "what was worked on"
 msgstr ""
 
-#: mentoring/models.py:58
+#: mentoring/models.py:64
 msgid "mentoring session"
 msgstr ""
 
-#: mentoring/models.py:59
+#: mentoring/models.py:65
 msgid "mentoring sessions"
 msgstr ""
 
-#: mentoring/models.py:69
+#: mentoring/models.py:75
 msgid "Employer / job opening"
 msgstr ""
 
-#: mentoring/models.py:70
+#: mentoring/models.py:76
 msgid "Training or course"
 msgstr ""
 
-#: mentoring/models.py:71
+#: mentoring/models.py:77
 msgid "NGO or support service"
 msgstr ""
 
-#: mentoring/models.py:72
+#: mentoring/models.py:78
 msgid "Legal or documents help"
 msgstr ""
 
-#: mentoring/models.py:73
+#: mentoring/models.py:79
 msgid "Business support / microfinance"
 msgstr ""
 
-#: mentoring/models.py:76
+#: mentoring/models.py:82
 msgid "Waiting for news"
 msgstr ""
 
-#: mentoring/models.py:77
+#: mentoring/models.py:83
 msgid "Got an interview"
 msgstr ""
 
-#: mentoring/models.py:78
+#: mentoring/models.py:84
 msgid "Got the job / started"
 msgstr ""
 
-#: mentoring/models.py:79
+#: mentoring/models.py:85
 msgid "Enrolled / received the service"
 msgstr ""
 
-#: mentoring/models.py:80
+#: mentoring/models.py:86
 msgid "Not selected"
 msgstr ""
 
-#: mentoring/models.py:81
+#: mentoring/models.py:87
 msgid "Learner decided not to continue"
 msgstr ""
 
-#: mentoring/models.py:86
+#: mentoring/models.py:92
 msgid "organisation"
 msgstr ""
 
-#: mentoring/models.py:87
+#: mentoring/models.py:93
 msgid "date of referral"
 msgstr ""
 
-#: mentoring/models.py:88
+#: mentoring/models.py:94
 msgid "outcome"
 msgstr ""
 
-#: mentoring/models.py:89
+#: mentoring/models.py:95
 msgid "outcome date"
 msgstr ""
 
-#: mentoring/models.py:90
+#: mentoring/models.py:96
 msgid "notes"
 msgstr ""
 
-#: mentoring/models.py:92
+#: mentoring/models.py:98
 msgid "logged by"
 msgstr ""
 
-#: mentoring/models.py:96
+#: mentoring/models.py:102
 msgid "referral"
 msgstr ""
 
-#: mentoring/models.py:97
+#: mentoring/models.py:103
 msgid "referrals"
 msgstr ""
 
-#: mentoring/views.py:33
-msgid "Thank you! A team member will contact you within 3 working days."
+#: mentoring/views.py:13
+msgid "Review my CV or practise an interview"
+msgstr "Վերանայել ինքնակենսագրականս կամ փորձել հարցազրույցի մասնակցել"
+
+#: mentoring/views.py:14
+msgid "Find a service or prepare for an appointment"
+msgstr "Գտնել անհրաժեշտ ծառայություն կամ պատրաստվել հանդիպման"
+
+#: mentoring/views.py:15
+msgid "Choose a course or plan my studies"
+msgstr "Ընտրել դասընթաց կամ պլանավորել ուսումս"
+
+#: mentoring/views.py:39
+msgid "Choose who you would like to speak with."
+msgstr "Ընտրեք, թե ում հետ կցանկանայիք զրուցել։"
+
+#: mentoring/views.py:52
+#, python-format
+msgid ""
+"Hello! I’m %(name)s. I completed HERworld and would like to speak with a "
+"specialist. My preference is %(role)s. Is someone available?"
 msgstr ""
-"Շնորհակալություն։ Թիմի անդամը կկապվի ձեզ հետ 3 աշխատանքային օրվա ընթացքում։"
+"Բարև ձեզ։ Ես %(name)s եմ։ Ավարտել եմ HERworld ծրագիրը և կցանկանայի զրուցել "
+"մասնագետի հետ։ Իմ ընտրությունն է՝ %(role)s։ Հնարավո՞ր է հանդիպում "
+"կազմակերպել։"
 
 #: surveys/admin.py:21
 msgid "responses"
@@ -1962,46 +1996,75 @@ msgstr "Ստուգել վկայականը"
 msgid "Contact"
 msgstr "Կապ"
 
-#: templates/base.html:130 templates/core/feedback.html:2
+#: templates/base.html:130 templates/core/connect.html:2
+#: templates/core/connect.html:8
+#| msgid "Join HERworld"
+msgid "Connect with HERworld"
+msgstr "Կապ հաստատեք HERworld-ի հետ"
+
+#: templates/base.html:131 templates/core/connect.html:31
+#: templates/core/feedback.html:2
 msgid "Send us a message"
 msgstr "Գրել մեզ"
 
-#: templates/base.html:132
+#: templates/base.html:133
 msgid "Privacy: how we use your information"
 msgstr "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/base.html:136
+#: templates/base.html:137
 msgid ""
 "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
 msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ, 2026–2027 հոսք։"
 
-#: templates/certificates/mine.html:7 templates/learning/path.html:2
-#: templates/learning/path.html:8 templates/learning/path.html:96
-#: templates/mentoring/request.html:12
-msgid "My path"
-msgstr "Իմ ուղին"
+#: templates/certificates/mine.html:7 templates/mentoring/request.html:7
+#| msgid "Your 5 steps"
+msgid "Your next step"
+msgstr "Ձեր հաջորդ քայլը"
 
-#: templates/certificates/mine.html:11 templates/certificates/pdf.html:26
-msgid "Certificate of completion"
-msgstr "Ավարտական վկայական"
+#: templates/certificates/mine.html:11
+#| msgid "Certificate of completion"
+msgid "HERworld · Certificate of completion"
+msgstr "HERworld · Ավարտական հավաստագիր"
 
-#: templates/certificates/mine.html:13 templates/certificates/pdf.html:32
-msgid "Issued on"
-msgstr "Տրված է"
+#: templates/certificates/mine.html:13 templates/certificates/pdf.html:27
+msgid ""
+"This certifies that the participant named above has completed HERworld’s "
+"citizenship practice, job interview exercises and everyday conversation "
+"simulation."
+msgstr ""
+"Սույնով հավաստվում է, որ վերոնշյալ մասնակիցն ավարտել է HERworld-ի՝ "
+"քաղաքացիության թեստի, աշխատանքի հարցազրույցի և առօրյա զրույցների "
+"վարժանքները։"
 
-#: templates/certificates/mine.html:13 templates/certificates/pdf.html:32
+#: templates/certificates/mine.html:14 templates/certificates/pdf.html:29
+#, python-format
+#| msgid "Completed"
+msgid "Completed on %(date)s"
+msgstr "Ավարտի ամսաթիվ՝ %(date)s"
+
+#: templates/certificates/mine.html:14 templates/certificates/pdf.html:29
 msgid "Code"
 msgstr "Կոդ"
 
-#: templates/certificates/mine.html:16
-msgid "Download the PDF"
-msgstr "Ներբեռնել PDF-ը"
+#: templates/certificates/mine.html:15 templates/certificates/pdf.html:29
+#| msgid "You are in the HERworld pilot"
+msgid "Issued by the HERworld project team"
+msgstr "Տրամադրել է HERworld ծրագրի թիմը"
 
-#: templates/certificates/mine.html:17
+#: templates/certificates/mine.html:18
+msgid "Print or save as PDF"
+msgstr "Տպել կամ պահպանել PDF ձևաչափով"
+
+#: templates/certificates/mine.html:18 templates/includes/copy_message.html:13
+#: templates/learning/quiz.html:32
+msgid "opens in a new tab"
+msgstr "կբացվի նոր ներդիրում"
+
+#: templates/certificates/mine.html:19
 msgid "See the public check page"
 msgstr "Բացել ստուգման էջը"
 
-#: templates/certificates/mine.html:19
+#: templates/certificates/mine.html:21
 msgid ""
 "Employers can check your certificate by scanning the QR code or by entering "
 "the code on our website."
@@ -2009,47 +2072,62 @@ msgstr ""
 "Գործատուները կարող են ստուգել վկայականը՝ սկանավորելով QR կոդը կամ "
 "մուտքագրելով կոդը մեր կայքում։"
 
-#: templates/certificates/mine.html:22
-#, python-format
-msgid "%(done)s of %(needed)s activities completed."
-msgstr "Ավարտված է %(done)s-ը %(needed)s առաջադրանքից։"
+#: templates/certificates/mine.html:23 templates/mentoring/request.html:16
+#| msgid "What would you like help with?"
+msgid "Who would you like to speak with?"
+msgstr "Ո՞ւմ հետ կցանկանայիք զրուցել։"
 
-#: templates/certificates/mine.html:25
+#: templates/certificates/mine.html:24
+msgid ""
+"An HR specialist, a social worker or a teacher can help with your next step."
+msgstr ""
+"Մարդկային ռեսուրսների մասնագետը, սոցիալական աշխատողը կամ ուսուցիչը կարող են "
+"օգնել ձեր հաջորդ քայլում։"
+
+#: templates/certificates/mine.html:25 templates/mentoring/request.html:27
+#| msgid "See my request"
+msgid "Prepare mentor request"
+msgstr "Կազմել մասնագետի հետ հանդիպման դիմում"
+
+#: templates/certificates/mine.html:28 templates/learning/_lesson_head.html:10
+#: templates/learning/quiz.html:58 templates/learning/scenes.html:63
+msgid "Progress"
+msgstr "Առաջընթաց"
+
+#: templates/certificates/mine.html:29 templates/learning/path.html:43
+#: templates/mentoring/request.html:11
+#, python-format
+msgid "Completed activities: %(count)s of %(total)s"
+msgstr "Ավարտված առաջադրանքներ՝ %(count)s/%(total)s"
+
+#: templates/certificates/mine.html:32
 msgid "Congratulations! You can get your certificate."
 msgstr "Շնորհավորում ենք։ Կարող եք ստանալ ձեր վկայականը։"
 
-#: templates/certificates/mine.html:27
+#: templates/certificates/mine.html:34
 msgid "Create my certificate"
 msgstr "Ստեղծել վկայականը"
 
-#: templates/certificates/mine.html:30
+#: templates/certificates/mine.html:37 templates/mentoring/request.html:10
 msgid ""
-"Finish the remaining activities on your path to receive your certificate."
-msgstr "Ավարտեք մնացած առաջադրանքները՝ վկայականը ստանալու համար։"
+"Complete both quizzes and all four scenes with an approved account to unlock"
+" your certificate and request a mentor."
+msgstr ""
+"Հավաստագիր ստանալու և մասնագետի դիմելու համար հաստատված հաշվով ավարտեք երկու"
+" թեստն ու բոլոր չորս տեսարանները։"
 
-#: templates/certificates/mine.html:31
-msgid "Continue my path"
-msgstr "Շարունակել իմ ուղին"
+#: templates/certificates/mine.html:38 templates/learning/path.html:52
+#: templates/mentoring/request.html:12
+msgid "Continue learning"
+msgstr "Շարունակել ուսուցումը"
 
-#: templates/certificates/pdf.html:27
-msgid "This certificate is awarded to"
-msgstr "Այս վկայականը շնորհվում է"
+#: templates/certificates/pdf.html:25
+msgid "Certificate of completion"
+msgstr "Ավարտական հավաստագիր"
 
 #: templates/certificates/pdf.html:29
-msgid ""
-"for completing the HERworld learning path: short lessons, everyday-life "
-"simulations and practice for working life in Armenia."
-msgstr ""
-"HERworld ուսումնական ուղին ավարտելու համար. կարճ դասեր, առօրյա իրավիճակների "
-"սիմուլյացիաներ և նախապատրաստում աշխատանքային կյանքին Հայաստանում։"
-
-#: templates/certificates/pdf.html:32
 msgid "Check online"
 msgstr "Ստուգել առցանց"
-
-#: templates/certificates/pdf.html:32
-msgid "A project of the Women@Dior × UNESCO Mentorship Programme"
-msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ"
 
 #: templates/certificates/verify.html:6
 msgid "For employers and partners"
@@ -2186,7 +2264,7 @@ msgstr "Ծանոթացեք թիմին"
 msgid "Help near you"
 msgstr "Օգնություն մոտակայքում"
 
-#: templates/core/community.html:7
+#: templates/core/community.html:7 templates/core/connect.html:7
 msgid "Community"
 msgstr "Համայնք"
 
@@ -2209,6 +2287,65 @@ msgstr "Կայք"
 #: templates/core/community.html:26
 msgid "Our team is preparing this list. Come back soon."
 msgstr "Թիմը պատրաստում է այս ցանկը։ Այցելեք շուտով։"
+
+#: templates/core/connect.html:3 templates/core/connect.html:9
+msgid ""
+"Follow @herworldproject for group updates. To ask a question privately, "
+"choose a message below and send it to us on Instagram."
+msgstr ""
+"Խմբերի մասին նորություններին հետևեք @herworldproject էջում։ Անձնական հարցի "
+"համար ընտրեք ստորև առաջարկվող հաղորդագրություններից մեկը և ուղարկեք մեզ "
+"Instagram-ով։"
+
+#: templates/core/connect.html:12
+msgid "Hello! When does the next HERworld group start, and how can I join?"
+msgstr ""
+"Բարև ձեզ։ Ե՞րբ է մեկնարկում HERworld-ի հաջորդ խմբի աշխատանքը, և ինչպե՞ս "
+"կարող եմ միանալ։"
+
+#: templates/core/connect.html:13
+msgid ""
+"Hello! I would like to volunteer as a mentor. My area of expertise is … How "
+"can I get involved?"
+msgstr ""
+"Բարև ձեզ։ Կցանկանայի կամավոր հիմունքներով դառնալ մենթոր։ Իմ մասնագիտական "
+"ոլորտն է … Ինչպե՞ս կարող եմ միանալ։"
+
+#: templates/core/connect.html:14
+msgid ""
+"Hello! I represent … We have an opportunity for HERworld participants. Where"
+" can I send the details?"
+msgstr ""
+"Բարև ձեզ։ Ներկայացնում եմ … կազմակերպությունը։ Առաջարկ ունենք HERworld-ի "
+"մասնակիցների համար։ Որտե՞ղ կարող եմ ուղարկել մանրամասները։"
+
+#: templates/core/connect.html:16
+msgid "Join a group"
+msgstr "Միանալ խմբին"
+
+#: templates/core/connect.html:20
+#| msgid "Meet a mentor"
+msgid "Become a mentor"
+msgstr "Դառնալ մենթոր"
+
+#: templates/core/connect.html:24
+msgid "Offer a course or vacancy"
+msgstr "Առաջարկել դասընթաց կամ աշխատատեղ"
+
+#: templates/core/connect.html:30
+msgid ""
+"Never send a login key, identity document or bank details in a message."
+msgstr ""
+"Հաղորդագրությամբ երբեք մի՛ ուղարկեք մուտքի բանալին, անձը հաստատող փաստաթուղթ"
+" կամ բանկային տվյալներ։"
+
+#: templates/core/connect.html:31
+msgid ""
+"Can't open Instagram? Search for @herworldproject in the app. If you don't "
+"use Instagram, ask about other ways to join through Feedback."
+msgstr ""
+"Instagram-ը չի՞ բացվում։ Հավելվածում որոնեք @herworldproject։ Եթե Instagram-"
+"ից չեք օգտվում, «Հետադարձ կապ» բաժնում հարցրեք՝ ինչպես այլ կերպ միանալ։"
 
 #: templates/core/feedback.html:6
 msgid "Feedback"
@@ -2435,7 +2572,6 @@ msgstr ""
 "Ինչպես դիմել ձեզ և էլ. հասցե՝ մուտք գործելու և հաստատման կոդ ստանալու համար։"
 
 #: templates/core/privacy.html:13
-#| msgid "Your language and the goal you choose."
 msgid "Your language and the goals you choose."
 msgstr "Ձեր լեզուն և ընտրած նպատակները։"
 
@@ -2864,6 +3000,27 @@ msgstr ""
 "Մեր թիմը գրում և ստուգում է առաջին ուղեցույցները։ Այցելեք շուտով, կամ հենց "
 "հիմա օգնություն խնդրեք մենթորից։"
 
+#: templates/includes/copy_message.html:8
+#| msgid "Your message"
+msgid "Edit your message"
+msgstr "Խմբագրեք հաղորդագրությունը"
+
+#: templates/includes/copy_message.html:12
+#| msgid "Your message"
+msgid "Copy message"
+msgstr "Պատճենել հաղորդագրությունը"
+
+#: templates/includes/copy_message.html:13
+msgid "Open Instagram"
+msgstr "Բացել Instagram-ը"
+
+#: templates/includes/copy_message.html:15
+msgid ""
+"Message copied. Paste it into the chat with @herworldproject and tap Send."
+msgstr ""
+"Հաղորդագրությունը պատճենված է։ Տեղադրեք այն @herworldproject-ի հետ զրույցի "
+"պատուհանում և սեղմեք «Ուղարկել»։"
+
 #: templates/includes/field.html:7
 msgid "not at all"
 msgstr "բոլորովին"
@@ -2873,12 +3030,10 @@ msgid "very much"
 msgstr "շատ"
 
 #: templates/includes/field.html:17 templates/includes/field.html:18
-#| msgid "Change password"
 msgid "Show password"
 msgstr "Ցույց տալ գաղտնաբառը"
 
 #: templates/includes/field.html:18
-#| msgid "Change password"
 msgid "Hide password"
 msgstr "Թաքցնել գաղտնաբառը"
 
@@ -2895,11 +3050,6 @@ msgstr "Քայլ %(n)s՝ %(total)s-ից"
 #, python-format
 msgid "%(total)s scenes"
 msgstr "%(total)s տեսարան"
-
-#: templates/learning/_lesson_head.html:10 templates/learning/quiz.html:58
-#: templates/learning/scenes.html:63
-msgid "Progress"
-msgstr "Առաջընթաց"
 
 #: templates/learning/_lesson_side.html:1
 #: templates/learning/_lesson_side.html:3
@@ -2986,13 +3136,17 @@ msgstr "Ավարտեցի այս դասը"
 msgid "Save my progress"
 msgstr "Պահպանել առաջընթացս"
 
+#: templates/learning/path.html:2 templates/learning/path.html:8
+#: templates/learning/path.html:96
+msgid "My path"
+msgstr "Իմ ուղին"
+
 #: templates/learning/path.html:9
 #, python-format
 msgid "Hello, %(name)s!"
 msgstr "Բարև, %(name)s։"
 
 #: templates/learning/path.html:10
-#| msgid "Your goal"
 msgid "Your goals"
 msgstr "Ձեր նպատակները"
 
@@ -3044,11 +3198,6 @@ msgstr "Սկսել"
 msgid "Your progress"
 msgstr "Ձեր առաջընթացը"
 
-#: templates/learning/path.html:43
-#, python-format
-msgid "Completed activities: %(count)s of %(total)s"
-msgstr "Ավարտված առաջադրանքներ՝ %(count)s/%(total)s"
-
 #: templates/learning/path.html:48 templates/learning/path.html:80
 msgid "In progress"
 msgstr "Ընթացքում է"
@@ -3056,10 +3205,6 @@ msgstr "Ընթացքում է"
 #: templates/learning/path.html:48 templates/learning/quiz_list.html:23
 msgid "Not started"
 msgstr "Դեռ չեք սկսել"
-
-#: templates/learning/path.html:52
-msgid "Continue learning"
-msgstr "Շարունակել ուսուցումը"
 
 #: templates/learning/path.html:62
 msgid "Step 1: a short starting questionnaire"
@@ -3099,7 +3244,7 @@ msgstr ""
 "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, աշխատանքի առաջին օր, "
 "խանութ՝ կայքում և Minecraft Education-ում։"
 
-#: templates/learning/path.html:115 templates/mentoring/request.html:15
+#: templates/learning/path.html:115
 msgid "Your request"
 msgstr "Ձեր հարցումը"
 
@@ -3147,10 +3292,6 @@ msgstr ""
 #: templates/learning/quiz.html:32
 msgid "Source"
 msgstr "Աղբյուր"
-
-#: templates/learning/quiz.html:32
-msgid "opens in a new tab"
-msgstr "կբացվի նոր ներդիրում"
 
 #: templates/learning/quiz.html:35
 msgid "Start quiz"
@@ -3363,44 +3504,17 @@ msgstr "ստեղծեք անվճար հաշիվ"
 msgid "It takes 2 minutes."
 msgstr "Դա կտևի 2 րոպե։"
 
-#: templates/mentoring/request.html:7
-msgid "Step 4"
-msgstr "Քայլ 4"
-
-#: templates/mentoring/request.html:9
-msgid ""
-"Mentors are professionals who volunteer their time. They can help you with "
-"your CV, prepare for an interview, understand your paperwork or think about "
-"your business idea."
-msgstr ""
-"Մենթորները մասնագետներ են, ովքեր կամավոր տրամադրում են իրենց ժամանակը։ Նրանք"
-" կարող են օգնել ինքնակենսագրության, հարցազրույցի նախապատրաստման, փաստաթղթերի"
-" կամ բիզնես գաղափարի հարցում։"
-
-#: templates/mentoring/request.html:11
-msgid ""
-"Mentors work with the women in the pilot group. When the team accepts your "
-"application, you can ask for a mentor here."
-msgstr ""
-"Մենթորներն աշխատում են փորձնական խմբի կանանց հետ։ Երբ թիմն ընդունի ձեր "
-"դիմումը, այստեղ կկարողանաք մենթոր խնդրել։"
-
-#: templates/mentoring/request.html:17
+#: templates/mentoring/request.html:32
 msgid "Your mentor"
 msgstr "Ձեր մենթորը"
 
-#: templates/mentoring/request.html:18
-msgid "A team member will contact you by"
-msgstr "Թիմի անդամը կկապվի ձեզ հետ՝"
-
-#: templates/mentoring/request.html:23
-msgid "Please do not write your ID number, legal status or address here."
+#: templates/mentoring/request.html:34
+msgid ""
+"Send the message on Instagram. The team will check availability and reply "
+"there."
 msgstr ""
-"Խնդրում ենք այստեղ չգրել անձնական համարը, իրավական կարգավիճակը կամ հասցեն։"
-
-#: templates/mentoring/request.html:24
-msgid "Send my request"
-msgstr "Ուղարկել հարցումը"
+"Հաղորդագրությունն ուղարկեք Instagram-ով։ Թիմը կճշտի մասնագետի "
+"հասանելիությունը և կպատասխանի այնտեղ։"
 
 #: templates/surveys/take.html:7
 msgid "Questionnaire"
@@ -3417,6 +3531,69 @@ msgstr ""
 #: templates/surveys/take.html:13
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
+
+#~ msgid "Thank you! A team member will contact you within 3 working days."
+#~ msgstr ""
+#~ "Շնորհակալություն։ Թիմի անդամը կկապվի ձեզ հետ 3 աշխատանքային օրվա ընթացքում։"
+
+#~ msgid "Issued on"
+#~ msgstr "Տրված է"
+
+#~ msgid "Download the PDF"
+#~ msgstr "Ներբեռնել PDF-ը"
+
+#, python-format
+#~ msgid "%(done)s of %(needed)s activities completed."
+#~ msgstr "Ավարտված է %(done)s-ը %(needed)s առաջադրանքից։"
+
+#~ msgid ""
+#~ "Finish the remaining activities on your path to receive your certificate."
+#~ msgstr "Ավարտեք մնացած առաջադրանքները՝ վկայականը ստանալու համար։"
+
+#~ msgid "Continue my path"
+#~ msgstr "Շարունակել իմ ուղին"
+
+#~ msgid "This certificate is awarded to"
+#~ msgstr "Այս վկայականը շնորհվում է"
+
+#~ msgid ""
+#~ "for completing the HERworld learning path: short lessons, everyday-life "
+#~ "simulations and practice for working life in Armenia."
+#~ msgstr ""
+#~ "HERworld ուսումնական ուղին ավարտելու համար. կարճ դասեր, առօրյա իրավիճակների "
+#~ "սիմուլյացիաներ և նախապատրաստում աշխատանքային կյանքին Հայաստանում։"
+
+#~ msgid "A project of the Women@Dior × UNESCO Mentorship Programme"
+#~ msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ"
+
+#~ msgid "Step 4"
+#~ msgstr "Քայլ 4"
+
+#~ msgid ""
+#~ "Mentors are professionals who volunteer their time. They can help you with "
+#~ "your CV, prepare for an interview, understand your paperwork or think about "
+#~ "your business idea."
+#~ msgstr ""
+#~ "Մենթորները մասնագետներ են, ովքեր կամավոր տրամադրում են իրենց ժամանակը։ Նրանք"
+#~ " կարող են օգնել ինքնակենսագրության, հարցազրույցի նախապատրաստման, փաստաթղթերի"
+#~ " կամ բիզնես գաղափարի հարցում։"
+
+#~ msgid ""
+#~ "Mentors work with the women in the pilot group. When the team accepts your "
+#~ "application, you can ask for a mentor here."
+#~ msgstr ""
+#~ "Մենթորներն աշխատում են փորձնական խմբի կանանց հետ։ Երբ թիմն ընդունի ձեր "
+#~ "դիմումը, այստեղ կկարողանաք մենթոր խնդրել։"
+
+#~ msgid "A team member will contact you by"
+#~ msgstr "Թիմի անդամը կկապվի ձեզ հետ՝"
+
+#~ msgid "Please do not write your ID number, legal status or address here."
+#~ msgstr ""
+#~ "Խնդրում ենք այստեղ չգրել անձնական համարը, իրավական կարգավիճակը կամ հասցեն։"
+
+#~ msgid "Send my request"
+#~ msgstr "Ուղարկել հարցումը"
 
 #~ msgid ""
 #~ "There is no time limit. If you choose a wrong answer, you will see why and "

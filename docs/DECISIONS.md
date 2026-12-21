@@ -18,6 +18,36 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-21 · Certificate, mentor request and Connect page follow the project lead's spec
+
+- **Context:** the lead's feature document (19 Dec 2026) unlocks the certificate and the mentor request
+  only for approved accounts that finished the 3 activities, replaces the mentor form with an
+  Instagram message to one of three specialists, and adds a Community page of pre-written messages.
+- **Decision:**
+  - Certificate: same unlock rule as before (accepted and 3 of 3), now with the lead's text. The
+    date printed is the day the last activity was finished, so reprints keep the original date.
+  - Mentor request: she chooses an HR specialist, a social worker or a teacher. The site keeps a
+    short record (who, which specialist, when, contact "Instagram message"; no message text) so the
+    team can count requests (owner's decision 5, 20 Dec), then prepares an editable message with
+    "Copy message" and "Open Instagram". The page is now locked until the 3 activities are done (it
+    was open to every accepted participant), as the lead's spec asks.
+  - Connect page (`/connect/`, public): three editable messages (join a group, become a mentor,
+    offer a course or vacancy), the privacy warning and the non-Instagram route (Feedback). Linked
+    from the footer and from the simulation's Minecraft block. The members-only "Help near you" page
+    (`/community/`) is unchanged; where Connect sits in the menu is part of step 6.
+  - One shared component (`templates/includes/copy_message.html`, `static/js/copy-message.js`)
+    serves all these messages. The site never sends anything to Instagram.
+- **Alternatives:** keep the stored mentor form with six topics (no Instagram); store nothing
+  (lead's version, but the team could not count requests for the pilot report).
+- **Consequences:** the old six topics stay in the database for earlier requests; the form offers
+  only the three specialists. Mentors learn about requests through Instagram and the admin list.
+  The certificate PDF had garbled Armenian bold text and digits (one font family for three scripts);
+  it now uses one family per script and renders correctly in HY, RU and EN.
+- **Approval:** owner, 20 Dec (decision 5) and 21 Dec (go for step 4). The stricter mentor unlock
+  follows the lead's spec and is flagged to the owner in the step 4 report.
+
+---
+
 ## 2026-12-20 · The simulation follows the project lead's four scenes and rules
 
 - **Context:** the lead's feature document (19 Dec 2026) defines "A day in HERworld": four scenes in

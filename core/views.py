@@ -49,6 +49,15 @@ def team(request):
     return render(request, "core/team.html", {"members": TeamMember.objects.all()})
 
 
+def connect(request):
+    """"Connect with HERworld" (project lead's Community page): three pre-written Instagram messages.
+
+    Public on purpose: it is how a woman asks about the next group, and how volunteers and partners
+    reach the team. The site stores nothing here; she copies the text and sends it herself.
+    """
+    return render(request, "core/connect.html")
+
+
 @members_only
 def community(request):
     groups = {}

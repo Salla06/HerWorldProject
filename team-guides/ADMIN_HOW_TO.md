@@ -152,8 +152,10 @@ To create one: **Invite codes**, **+**, choose the cohort name, the number of us
 
 **Mentor requests**
 
-1. New requests have the status **New** (the dashboard shows how many).
-2. Open the request, read her topic and message, and choose a **Mentor**.
+Since 21 December a participant who has finished the 3 activities chooses an **HR specialist**, a **social worker** or a **teacher**, and sends us a prepared message on **Instagram** (@herworldproject). The site records only who asked, which specialist and when; the conversation itself happens on Instagram.
+
+1. New requests have the status **New** (the dashboard shows how many). Check the Instagram inbox for her message.
+2. Open the request, read the specialist she chose, and choose a **Mentor**.
 3. Set the status to **Mentor assigned**, then later **Completed** or **Closed**.
 4. Under the request, add each **session** (date, duration, what was worked on).
 5. Use **Team notes** for anything the team needs to know. She never sees these notes.

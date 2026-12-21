@@ -10,6 +10,68 @@ Format:  "English text": ("Русский", "Հայերեն"),
 """
 
 UI = {
+    # --- Certificate, mentor request, Connect page (step 4, 21 Dec 2026). Armenian from the project
+    # lead's spec where it had the string; Russian drafted by AI, to review. ---------------------------
+    "Connect with HERworld": ("Связаться с HERworld", "Կապ հաստատեք HERworld-ի հետ"),
+    "Follow @herworldproject for group updates. To ask a question privately, choose a message below and send it to us on Instagram.": (
+        "Следите за @herworldproject, чтобы узнавать новости групп. Чтобы задать вопрос лично, выберите сообщение ниже и отправьте его нам в Instagram.",
+        "Խմբերի մասին նորություններին հետևեք @herworldproject էջում։ Անձնական հարցի համար ընտրեք ստորև առաջարկվող հաղորդագրություններից մեկը և ուղարկեք մեզ Instagram-ով։"),
+    "Join a group": ("Присоединиться к группе", "Միանալ խմբին"),
+    "Become a mentor": ("Стать наставником", "Դառնալ մենթոր"),
+    "Offer a course or vacancy": ("Предложить курс или вакансию", "Առաջարկել դասընթաց կամ աշխատատեղ"),
+    "Hello! When does the next HERworld group start, and how can I join?": (
+        "Здравствуйте! Когда начинается следующая группа HERworld и как к ней присоединиться?",
+        "Բարև ձեզ։ Ե՞րբ է մեկնարկում HERworld-ի հաջորդ խմբի աշխատանքը, և ինչպե՞ս կարող եմ միանալ։"),
+    "Hello! I would like to volunteer as a mentor. My area of expertise is … How can I get involved?": (
+        "Здравствуйте! Я хотела бы стать наставником-волонтёром. Моя область: … Как я могу помочь?",
+        "Բարև ձեզ։ Կցանկանայի կամավոր հիմունքներով դառնալ մենթոր։ Իմ մասնագիտական ոլորտն է … Ինչպե՞ս կարող եմ միանալ։"),
+    "Hello! I represent … We have an opportunity for HERworld participants. Where can I send the details?": (
+        "Здравствуйте! Я представляю … У нас есть предложение для участниц HERworld. Куда отправить подробности?",
+        "Բարև ձեզ։ Ներկայացնում եմ … կազմակերպությունը։ Առաջարկ ունենք HERworld-ի մասնակիցների համար։ Որտե՞ղ կարող եմ ուղարկել մանրամասները։"),
+    "Edit your message": ("Измените сообщение", "Խմբագրեք հաղորդագրությունը"),
+    "Copy message": ("Скопировать сообщение", "Պատճենել հաղորդագրությունը"),
+    "Message copied. Paste it into the chat with @herworldproject and tap Send.": (
+        "Сообщение скопировано. Вставьте его в чат с @herworldproject и нажмите «Отправить».",
+        "Հաղորդագրությունը պատճենված է։ Տեղադրեք այն @herworldproject-ի հետ զրույցի պատուհանում և սեղմեք «Ուղարկել»։"),
+    "Open Instagram": ("Открыть Instagram", "Բացել Instagram-ը"),
+    "Can't open Instagram? Search for @herworldproject in the app. If you don't use Instagram, ask about other ways to join through Feedback.": (
+        "Не открывается Instagram? Найдите @herworldproject в приложении. Если вы не пользуетесь Instagram, спросите о других способах через страницу обратной связи.",
+        "Instagram-ը չի՞ բացվում։ Հավելվածում որոնեք @herworldproject։ Եթե Instagram-ից չեք օգտվում, «Հետադարձ կապ» բաժնում հարցրեք՝ ինչպես այլ կերպ միանալ։"),
+    "Never send a login key, identity document or bank details in a message.": (
+        "Никогда не отправляйте в сообщениях ключ для входа, документы, удостоверяющие личность, или банковские данные.",
+        "Հաղորդագրությամբ երբեք մի՛ ուղարկեք մուտքի բանալին, անձը հաստատող փաստաթուղթ կամ բանկային տվյալներ։"),
+    "Your next step": ("Ваш следующий шаг", "Ձեր հաջորդ քայլը"),
+    "Complete both quizzes and all four scenes with an approved account to unlock your certificate and request a mentor.": (
+        "Пройдите оба теста и все четыре сцены в одобренном аккаунте, чтобы получить сертификат и запросить наставника.",
+        "Հավաստագիր ստանալու և մասնագետի դիմելու համար հաստատված հաշվով ավարտեք երկու թեստն ու բոլոր չորս տեսարանները։"),
+    "Who would you like to speak with?": ("С кем бы вы хотели поговорить?", "Ո՞ւմ հետ կցանկանայիք զրուցել։"),
+    "HR specialist": ("Специалист по персоналу", "Մարդկային ռեսուրսների մասնագետ"),
+    "Social worker": ("Социальный работник", "Սոցիալական աշխատող"),
+    "Teacher": ("Учитель", "Ուսուցիչ"),
+    "Instagram message": ("Сообщение в Instagram", "Հաղորդագրություն Instagram-ով"),
+    "Review my CV or practise an interview": ("Проверить резюме или потренироваться к собеседованию",
+                                              "Վերանայել ինքնակենսագրականս կամ փորձել հարցազրույցի մասնակցել"),
+    "Find a service or prepare for an appointment": ("Найти нужную службу или подготовиться к встрече",
+                                                     "Գտնել անհրաժեշտ ծառայություն կամ պատրաստվել հանդիպման"),
+    "Choose a course or plan my studies": ("Выбрать курс или спланировать учёбу", "Ընտրել դասընթաց կամ պլանավորել ուսումս"),
+    "Prepare mentor request": ("Подготовить запрос наставнику", "Կազմել մասնագետի հետ հանդիպման դիմում"),
+    "Hello! I’m %(name)s. I completed HERworld and would like to speak with a specialist. My preference is %(role)s. Is someone available?": (
+        "Здравствуйте! Меня зовут %(name)s. Я прошла HERworld и хотела бы поговорить со специалистом. Я выбираю: %(role)s. Есть ли кто-то свободный?",
+        "Բարև ձեզ։ Ես %(name)s եմ։ Ավարտել եմ HERworld ծրագիրը և կցանկանայի զրուցել մասնագետի հետ։ Իմ ընտրությունն է՝ %(role)s։ Հնարավո՞ր է հանդիպում կազմակերպել։"),
+    "Send the message on Instagram. The team will check availability and reply there.": (
+        "Отправьте сообщение в Instagram. Команда уточнит, кто свободен, и ответит там.",
+        "Հաղորդագրությունն ուղարկեք Instagram-ով։ Թիմը կճշտի մասնագետի հասանելիությունը և կպատասխանի այնտեղ։"),
+    "Choose who you would like to speak with.": ("Выберите, с кем вы хотели бы поговорить.", "Ընտրեք, թե ում հետ կցանկանայիք զրուցել։"),
+    "An HR specialist, a social worker or a teacher can help with your next step.": (
+        "Специалист по персоналу, социальный работник или учитель помогут с вашим следующим шагом.",
+        "Մարդկային ռեսուրսների մասնագետը, սոցիալական աշխատողը կամ ուսուցիչը կարող են օգնել ձեր հաջորդ քայլում։"),
+    "HERworld · Certificate of completion": ("HERworld · Сертификат об окончании", "HERworld · Ավարտական հավաստագիր"),
+    "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation.": (
+        "Настоящим подтверждается, что указанная выше участница прошла в HERworld практику к экзамену на гражданство, упражнения к собеседованию и симуляцию повседневных разговоров.",
+        "Սույնով հավաստվում է, որ վերոնշյալ մասնակիցն ավարտել է HERworld-ի՝ քաղաքացիության թեստի, աշխատանքի հարցազրույցի և առօրյա զրույցների վարժանքները։"),
+    "Completed on %(date)s": ("Дата окончания: %(date)s", "Ավարտի ամսաթիվ՝ %(date)s"),
+    "Issued by the HERworld project team": ("Выдан командой проекта HERworld", "Տրամադրել է HERworld ծրագրի թիմը"),
+    "Print or save as PDF": ("Распечатать или сохранить в PDF", "Տպել կամ պահպանել PDF ձևաչափով"),
     # --- Simulation (step 3, 20 Dec 2026). Armenian from the project lead's spec; Russian drafted by AI. ---
     "Practise in my browser": ("Практиковаться в браузере", "Սկսել վարժանքը բրաուզերում"),
     "Join a Minecraft Education session": ("Записаться на занятие в Minecraft Education", "Մասնակցել Minecraft Education-ի հանդիպմանը"),
@@ -234,7 +296,7 @@ UI = {
 
     # --- Certificates -------------------------------------------------------------
     "My certificate": ("Мой сертификат", "Իմ վկայականը"),
-    "Certificate of completion": ("Сертификат об окончании", "Ավարտական վկայական"),
+    "Certificate of completion": ("Сертификат об окончании", "Ավարտական հավաստագիր"),
     "Issued on": ("Выдан", "Տրված է"),
     "Code": ("Код", "Կոդ"),
     "Download the PDF": ("Скачать PDF", "Ներբեռնել PDF-ը"),

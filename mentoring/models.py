@@ -5,6 +5,11 @@ from django.utils.translation import gettext_lazy as _
 
 class MentorRequest(models.Model):
     class Topic(models.TextChoices):
+        # The three specialists of the project lead's mentor request (20 Dec 2026). The older topics
+        # below are kept so requests made before then still display; the form offers only these three.
+        HR = "hr", _("HR specialist")
+        SOCIAL_WORKER = "social_worker", _("Social worker")
+        TEACHER = "teacher", _("Teacher")
         CV = "cv", _("My CV and job applications")
         INTERVIEW = "interview", _("Preparing for an interview")
         DOCUMENTS = "documents", _("Documents and paperwork")
@@ -24,6 +29,7 @@ class MentorRequest(models.Model):
         TELEGRAM = "telegram", _("Telegram")
         EMAIL = "email", _("Email")
         IN_PERSON = "in_person", _("In person")
+        INSTAGRAM = "instagram", _("Instagram message")
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="mentor_requests",
                              verbose_name=_("learner"))
