@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load i18n %}
+{% comment %}
+  "Contact us" (21 Dec 2026): the message form and the three pre-written Instagram messages, which
+  were two pages before ("Send us a message" and "Connect with HERworld").
+{% endcomment %}
+{% block title %}{% translate "Contact us" %} · HERworld{% endblock %}
+{% block description %}{% translate "Write to the HERworld team here, or send us a message on Instagram." %}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap">
+    <span class="kicker">{% translate "Contact us" %}</span>
+    <h1>{% translate "Write to the HERworld team" %}</h1>
+    <p class="lead" style="max-width:62ch">{% translate "Write here, or send us a message on Instagram. Both reach the same team." %}</p>
+    <div class="notice info" style="margin-top:1.5rem">
+      <p style="margin:0"><strong>{% translate "Never send a login key, identity document or bank details in a message." %}</strong></p>
+    </div>
+
+    <section class="contact-part" aria-labelledby="write-title">
+      <div class="narrow" style="margin:0">
+        <h2 id="write-title">{% translate "Send us a message" %}</h2>
+        <p class="muted">{% translate "Something not working? An idea? You can write without giving your name." %}</p>
+        <form method="post" class="form form-card">{% csrf_token %}
+          {{ form.website }}
+          {% include "includes/field.html" with field=form.rating %}
+          {% include "includes/field.html" with field=form.message %}
+          {% include "includes/field.html" with field=form.name %}
+          <button class="btn primary" type="submit">{% translate "Send" %}</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-part" aria-labelledby="instagram-title">
+      <h2 id="instagram-title">{% translate "Or message us on Instagram" %}</h2>
+      <p class="lead" style="max-width:62ch">{% translate "Follow @herworldproject for group updates. To ask a question privately, choose a message below and send it to us on Instagram." %}</p>
+      <div class="connect-grid">
+        {% translate "Hello! When does the next HERworld group start, and how can I join?" as dm_join %}
+        {% translate "Hello! I would like to volunteer as a mentor. My area of expertise is … How can I get involved?" as dm_mentor %}
+        {% translate "Hello! I represent … We have an opportunity for HERworld participants. Where can I send the details?" as dm_partner %}
+        <article class="card connect-card">
+          <h3>{% translate "Join a group" %}</h3>
+          {% include "includes/copy_message.html" with id="join" text=dm_join %}
+        </article>
+        <article class="card connect-card">
+          <h3>{% translate "Become a mentor" %}</h3>
+          {% include "includes/copy_message.html" with id="mentor" text=dm_mentor %}
+        </article>
+        <article class="card connect-card">
+          <h3>{% translate "Offer a course or vacancy" %}</h3>
+          {% include "includes/copy_message.html" with id="partner" text=dm_partner %}
+        </article>
+      </div>
+      <p class="muted" style="margin-top:1.5rem">{% translate "Can't open Instagram? Search for @herworldproject in the app, or use the form above." %}</p>
+    </section>
+  </div>
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 # Project status
 
-Updated 21 Dec 2026 (join form improvements). Keep this file current after every significant task.
+Updated 21 Dec 2026 (fewer pages, simpler navigation). Keep this file current after every significant task.
 
 ## Current state
 Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
@@ -70,11 +70,15 @@ merged).
   PDF fixed. Same day, at the owner's request: certificate restyled ("Engraved" Tinos) and the mentor
   request moved to a form on the site (team replies by email; Instagram message removed from that
   page). 111 automated tests pass.
+- 21 Dec 2026: fewer pages for learners (19 to 13): menu Home, Help, About; Learn page for visitors
+  only; Quiz page removed; shorter Home; Help = guides, help near you and jobs on one page; Contact us
+  = message form + Instagram messages; team inside About. No redirects (owner's decision): old
+  addresses show "Page not found", and a test checks no page links to them. 121 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
-  5 Guides & help hub, 6 remaining pages, 7 learning content (goals, checks, scenarios per topic).
+  5 Help hub (done 21 Dec 2026 as one page), 6 remaining pages, 7 learning content (goals, checks, scenarios per topic).
 
 ## Remaining work (by priority)
 **HIGH**
@@ -109,7 +113,7 @@ merged).
   confirm her email, so nobody can join: the SMTP account is required before launch.
 
 ## Decisions awaiting the owner
-- Navigation: three items (Learn, Guides & help, About) plus an account menu, as proposed in the v3 review.
+- Navigation (21 Dec 2026): visitors Welcome, Learn, Help, About; learners Home, Help, About plus an account menu.
 - Photos: whether consented photos of the team or workshops exist for the home page.
 - Learning goals per topic, from the team, to rebuild the checks against them.
 - Whether facilitators should see individual survey answers or only totals.

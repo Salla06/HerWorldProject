@@ -21,16 +21,15 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
 | `mentoring` | mentor requests and sessions, referrals and outcomes | `MentorRequest`, `MentorSession`, `Referral` |
 | `surveys` | baseline / endline / satisfaction / follow-up questionnaires | `Survey`, `SurveyQuestion`, `SurveyResponse`, `SurveyAnswer` |
 | `certificates` | claim, PDF (WeasyPrint + QR), public check | `Certificate` |
-| `core` | public pages, resources, vacancies, team, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
+| `core` | public pages (home, about with team, contact us, privacy), resources, vacancies, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
 
 Shared logic: `learning/progress.py` (completion, certificate readiness, track progress) is used by
 the learner path, certificates and the dashboard.
 
 ## URLs (`config/urls.py`)
 - Not translated: `/admin/`, `/i18n/` (language switch), `/robots.txt`, `/sitemap.xml`, `/team/…`, `/media/…`.
-- Translated (prefix `/hy/`, `/ru/`, `/en/`): `core.urls` (home, about, team, community, vacancies,
-  privacy, feedback), `accounts.urls` (join, login, logout, account, my-data, delete, password-reset),
-  `learning.urls` (my-path, learn, learn/<track>, activity/<slug>, …), `guides/`, `mentor/`,
+- Translated (prefix `/hy/`, `/ru/`, `/en/`): `core.urls` (home, about, privacy, contact), `accounts.urls` (join, login, logout, account, my-data, delete, password-reset),
+  `learning.urls` (my-path, learn, learn/<track>, activity/<slug>, …), `guides/` (the Help page: guides, help near you and jobs; guide detail pages), `mentor/`,
   `survey/<slug>/`, `certificate/` (mine, pdf/<code>, check/<code>).
 
 ## Request flow and middleware
