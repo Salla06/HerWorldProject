@@ -6,16 +6,22 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from accounts.decorators import members_only
-from mentoring.models import MentorRequest, Referral
+from mentoring.models import MentorRequest
 from surveys.models import Survey
 
-from .models import Activity, Attempt, Choice, MinecraftSession, Track
+from .models import Activity, Choice, MinecraftSession, Track
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, programme_activities,
                        record_completion, record_start, tracks_with_progress)
 
 
 def track_list(request):
-    """Public overview of the topics. Visitors see titles and summaries only; opening a topic needs an account."""
+    """Public overview of the topics, for visitors.
+
+    Learners already see every topic on their Home (My path), so they are sent there, the same way
+    the welcome page does (owner's decision, 21 Dec 2026: one place per thing for learners).
+    """
+    if request.user.is_authenticated:
+        return redirect("learning:path")
     return render(request, "learning/track_list.html", {
         "learn_tracks": tracks_with_progress(request.user, Track.Step.LEARN),
         "practise_tracks": tracks_with_progress(request.user, Track.Step.PRACTISE),
@@ -33,7 +39,11 @@ def track_detail(request, slug):
 
 @login_required
 def path(request):
-    """The learner's home: the 5-step HERworld pathway."""
+    """The learner's Home: what to do next, her 3 counted activities, the topics, mentor and certificate.
+
+    The "Your 5 steps" explainer was removed on 21 Dec 2026 (owner's decision): it repeated in words
+    what the progress list and topic cards already show.
+    """
     user = request.user
     # The pilot questionnaires measure the pilot group only, so they are offered once she is accepted.
     baseline = (Survey.objects.filter(kind=Survey.Kind.BASELINE, is_active=True).first()
@@ -42,27 +52,8 @@ def path(request):
     learn = tracks_with_progress(user, Track.Step.LEARN)
     practise = tracks_with_progress(user, Track.Step.PRACTISE)
 
-    def state(tracks):
-        total = sum(t["total"] for t in tracks)
-        done = sum(t["done"] for t in tracks)
-        return "done" if total and done >= total else ("active" if done else "todo")
-
     mentor_req = MentorRequest.objects.filter(user=user).order_by("-created_at").first()
-    referrals = Referral.objects.filter(user=user).count()
     cert_done, cert_needed = certificate_progress(user)
-    steps = [
-        {"n": 1, "icon": "path", "title": _("Set your goal"), "text": _("Tell us what you want to achieve and answer a short starting questionnaire."),
-         "state": "done" if (user.goals and (baseline_done or not baseline)) else "active"},
-        {"n": 2, "icon": "learn", "title": _("Learn"), "text": _("Short lessons you can do in 5–10 minutes, at any time."),
-         "state": state(learn)},
-        {"n": 3, "icon": "practise", "title": _("Practise"), "text": _("Everyday scenarios on the website and in Minecraft Education."),
-         "state": state(practise)},
-        {"n": 4, "icon": "connect", "title": _("Meet a mentor"), "text": _("One-to-one help with your CV, documents and next steps."),
-         "state": ("done" if mentor_req and mentor_req.status == MentorRequest.Status.DONE
-                   else "active" if mentor_req else "todo")},
-        {"n": 5, "icon": "thrive", "title": _("Take the next step"), "text": _("Introductions to employers, services and training."),
-         "state": "done" if referrals else "todo"},
-    ]
     # "Continue where you left off": the first unfinished track the learner has started,
     # otherwise the first unfinished track in path order (learn tracks before practice).
     unfinished = [t for t in learn + practise if t["next"]]
@@ -77,7 +68,6 @@ def path(request):
         "programme_done": sum(1 for row in programme if row["state"] == "done"),
         # "Continue learning" goes to the first unfinished activity, in path order.
         "programme_next": next((row["activity"] for row in programme if row["state"] != "done"), None),
-        "steps": steps,
         "resume": resume,
         "learn_tracks": learn,
         "practise_tracks": practise,
@@ -117,21 +107,6 @@ def _activity_page(request, activity):
             context["my_sessions"] = set(sessions.filter(registered=request.user).values_list("id", flat=True))
         context["script"] = (activity.script or activity).questions.prefetch_related("choices")
     return _render_activity(request, "learning/activity.html", context)
-
-
-@login_required
-def quiz_list(request):
-    """Every quiz, grouped by topic, with the learner's best score: the "Quiz" item of the learner menu."""
-    attempts = {a.activity_id: a for a in Attempt.objects.filter(user=request.user)}
-    topics = []
-    for track in Track.objects.filter(is_published=True).prefetch_related("activities"):
-        quizzes = [{"activity": a, "attempt": attempts.get(a.id),
-                    "lesson": next((l for l in track.published_activities() if l.kind == Activity.Kind.LESSON
-                                    and l.order <= a.order), None)}
-                   for a in track.published_activities().filter(kind=Activity.Kind.QUIZ)]
-        if quizzes:
-            topics.append({"track": track, "quizzes": quizzes})
-    return render(request, "learning/quiz_list.html", {"topics": topics})
 
 
 @login_required

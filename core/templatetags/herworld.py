@@ -56,15 +56,19 @@ _NAV_SECTIONS = {
     "core:home": "welcome",
     "learning:path": "home",
     "learning:tracks": "learn", "learning:track": "learn", "learning:activity": "learn",
-    "learning:quizzes": "quiz",
-    "guides:list": "help", "guides:detail": "help", "core:community": "help", "core:vacancies": "help",
-    "core:about": "about", "core:team": "about",
+    "guides:list": "help", "guides:detail": "help",
+    "core:about": "about",
 }
 
 
 @register.simple_tag(takes_context=True)
 def nav_section(context):
-    """The header section of the current page ("welcome", "home", "learn", "quiz", "help", "about" or "")."""
+    """The header section of the current page ("welcome", "home", "learn", "help", "about" or "")."""
     request = context.get("request")
     match = getattr(request, "resolver_match", None)
-    return _NAV_SECTIONS.get(match.view_name, "") if match else ""
+    section = _NAV_SECTIONS.get(match.view_name, "") if match else ""
+    # Learners have no Learn item (21 Dec 2026): topics and lessons belong to their Home.
+    user = getattr(request, "user", None)
+    if section == "learn" and user is not None and user.is_authenticated:
+        return "home"
+    return section

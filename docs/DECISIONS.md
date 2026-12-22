@@ -4,6 +4,36 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-21 · Fewer pages for learners (13 instead of 19), no redirects
+
+- **Context:** the owner found the site had too many pages for women with little web experience.
+  A crawl of every link showed nothing was deep (3 clicks at most) but much was repeated: the Learn
+  page showed the same topic cards as the learner's Home, the Quiz page listed quizzes already inside
+  each topic, and four pages meant "talk to us" (Connect, Feedback, Help near you, mentor).
+  Proposal (Claude Doc "HERworld: fewer pages, simpler navigation") approved on 21 Dec 2026.
+- **Decision:**
+  - Learner menu: Home, Help, About (+ account menu). Visitor menu: Welcome, Learn, Help, About.
+    "Guides & help" is renamed "Help". Topic and lesson pages mark Home for learners.
+  - `/learn/` stays for visitors; learners who open it go to Home (like `/`).
+  - Quiz page (`/quizzes/`) removed; quizzes stay in their topic and in Home's progress list.
+  - Home (My path) loses the "Your 5 steps" explainer and the "Step 1/2/3" labels.
+  - Help (`/guides/`): paperwork, help near you and jobs as three sections of one page with jump
+    buttons, instead of three tabbed pages (`/community/`, `/vacancies/` removed). Still members only
+    (owner confirmed on 21 Dec 2026 that visitors do not see Help near you).
+  - Contact us (`/contact/`): message form + the three Instagram messages (replaces `/feedback/` and
+    `/connect/`). Team becomes the last section of About (`/team/` page removed; the staff area
+    `/team/dashboard/` without a language prefix is unchanged).
+  - **No redirects** (owner's decision): removed addresses answer "Page not found". Acceptable
+    because the site is not live yet. A test crawls the site as visitor and as learner and fails if any
+    page links to a missing page.
+- **Revisits:** "Decision 3" menus (18 Dec 2026) and the Help tabs; the Welcome item is kept.
+- **Consequences:** no database change. Strings for removed pages dropped from the .po files;
+  new strings (Help, Contact us, ...) drafted by AI in HY and RU, to review with the rest.
+- **Approval:** owner approved the proposal on 21 Dec 2026 (decision card), chose no redirects and
+  members-only Help near you in the same conversation.
+
+---
+
 ## 2026-12-21 · Certificate typography: "Engraved" style
 
 - **Decision:** the certificate PDF and its web preview use Tinos throughout (Noto Serif Armenian for
@@ -66,7 +96,8 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
   - Connect page (`/connect/`, public): three editable messages (join a group, become a mentor,
     offer a course or vacancy), the privacy warning and the non-Instagram route (Feedback). Linked
     from the footer and from the simulation's Minecraft block. The members-only "Help near you" page
-    (`/community/`) is unchanged; where Connect sits in the menu is part of step 6.
+    (`/community/`) is unchanged; where Connect sits in the menu is part of step 6. (Superseded the
+    same day: Connect is now part of the Contact us page, see "Fewer pages for learners".)
   - One shared component (`templates/includes/copy_message.html`, `static/js/copy-message.js`)
     serves all these messages. The site never sends anything to Instagram.
 - **Alternatives:** keep the stored mentor form with six topics (no Instagram); store nothing

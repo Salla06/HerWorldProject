@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 04:39+0400\n"
+"POT-Creation-Date: 2026-12-21 04:42+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,7 +166,7 @@ msgid ""
 "Type the same password again, so we are sure there is no typing mistake."
 msgstr "Կրկին մուտքագրեք նույն գաղտնաբառը, որպեսզի համոզվենք, որ սխալ չկա։"
 
-#: accounts/forms.py:55 templates/base.html:58 templates/base.html:85
+#: accounts/forms.py:55 templates/base.html:58 templates/base.html:84
 msgid "Language"
 msgstr "Լեզու"
 
@@ -248,7 +248,7 @@ msgstr "Գաղտնաբառը սխալ է։"
 msgid "Learner"
 msgstr ""
 
-#: accounts/models.py:65 templates/learning/path.html:116
+#: accounts/models.py:65 templates/learning/path.html:98
 msgid "Mentor"
 msgstr "Մենթոր"
 
@@ -549,8 +549,7 @@ msgstr ""
 msgid "Minecraft sessions"
 msgstr ""
 
-#: config/settings.py:221 templates/guides/list.html:2
-#: templates/guides/list.html:8
+#: config/settings.py:221
 msgid "Paperwork guides"
 msgstr "Ուղեցույցներ փաստաթղթերի համար"
 
@@ -701,19 +700,19 @@ msgstr ""
 msgid "feedback messages"
 msgstr ""
 
-#: core/views.py:82
+#: core/views.py:54
 msgid "How useful is HERworld for you?"
 msgstr "Որքանո՞վ է HERworld-ն օգտակար ձեզ համար։"
 
-#: core/views.py:91
+#: core/views.py:63
 msgid "Your message"
 msgstr "Ձեր հաղորդագրությունը"
 
-#: core/views.py:91
+#: core/views.py:63
 msgid "Your name (optional)"
 msgstr "Ձեր անունը (ըստ ցանկության)"
 
-#: core/views.py:101
+#: core/views.py:81
 msgid "Thank you! The team reads every message."
 msgstr "Շնորհակալություն։ Թիմը կարդում է յուրաքանչյուր հաղորդագրություն։"
 
@@ -873,9 +872,7 @@ msgstr ""
 msgid "Lesson (read or listen)"
 msgstr "Դաս (կարդալ կամ լսել)"
 
-#: learning/models.py:45 templates/base.html:72 templates/base.html:95
-#: templates/core/home.html:63 templates/learning/quiz_list.html:2
-#: templates/learning/quiz_list.html:6
+#: learning/models.py:45 templates/core/home.html:63
 msgid "Quiz"
 msgstr "Վիկտորինա"
 
@@ -1126,79 +1123,27 @@ msgstr ""
 msgid "progress records"
 msgstr ""
 
-#: learning/views.py:54
-msgid "Set your goal"
-msgstr "Սահմանեք ձեր նպատակը"
-
-#: learning/views.py:54
-msgid ""
-"Tell us what you want to achieve and answer a short starting questionnaire."
-msgstr "Պատմեք, թե ինչի եք ուզում հասնել, և պատասխանեք կարճ հարցաթերթիկին։"
-
-#: learning/views.py:56 templates/base.html:70 templates/base.html:94
-#: templates/base.html:121 templates/core/home.html:62
-#: templates/core/home.html:81 templates/learning/activity.html:8
-#: templates/learning/path.html:90 templates/learning/quiz.html:15
-#: templates/learning/scenes.html:15 templates/learning/track_list.html:2
-#: templates/learning/track_list.html:7 templates/learning/track_list.html:10
-msgid "Learn"
-msgstr "Սովորել"
-
-#: learning/views.py:56
-msgid "Short lessons you can do in 5–10 minutes, at any time."
-msgstr "Կարճ դասեր՝ 5–10 րոպեում, ցանկացած ժամի։"
-
-#: learning/views.py:58 templates/core/home.html:64
-#: templates/core/home.html:81 templates/learning/_lesson_side.html:19
-#: templates/learning/path.html:92 templates/learning/path.html:107
-#: templates/learning/track_list.html:12
-msgid "Practise"
-msgstr "Վարժվել"
-
-#: learning/views.py:58
-msgid "Everyday scenarios on the website and in Minecraft Education."
-msgstr "Առօրյա իրավիճակներ կայքում և Minecraft Education-ում։"
-
-#: learning/views.py:60 templates/learning/path.html:113
-#: templates/mentoring/request.html:8
-msgid "Meet a mentor"
-msgstr "Հանդիպում մենթորի հետ"
-
-#: learning/views.py:60
-msgid "One-to-one help with your CV, documents and next steps."
-msgstr ""
-"Անհատական օգնություն ինքնակենսագրության, փաստաթղթերի և հաջորդ քայլերի "
-"հարցում։"
-
-#: learning/views.py:63
-msgid "Take the next step"
-msgstr "Հաջորդ քայլը"
-
-#: learning/views.py:63
-msgid "Introductions to employers, services and training."
-msgstr "Ծանոթություն գործատուների, ծառայությունների և դասընթացների հետ։"
-
-#: learning/views.py:143
+#: learning/views.py:118
 msgid "Well done! Lesson completed."
 msgstr "Հիանալի է։ Դասն ավարտված է։"
 
-#: learning/views.py:145
+#: learning/views.py:120
 msgid "Well done! This was practice, so it is not saved in your account."
 msgstr "Հիանալի է։ Սա վարժանք էր, ուստի այն չի պահպանվել ձեր հաշվում։"
 
-#: learning/views.py:155
+#: learning/views.py:130
 msgid "Minecraft sessions are for women in the pilot group."
 msgstr "Minecraft-ի հանդիպումները փորձնական խմբի կանանց համար են։"
 
-#: learning/views.py:158
+#: learning/views.py:133
 msgid "You are no longer registered for this session."
 msgstr "Դուք այլևս գրանցված չեք այս դասընթացին։"
 
-#: learning/views.py:161
+#: learning/views.py:136
 msgid "You are registered! The joining instructions are below."
 msgstr "Դուք գրանցված եք։ Մասնակցության հրահանգները ներքևում են։"
 
-#: learning/views.py:163
+#: learning/views.py:138
 msgid "Sorry, this session is full."
 msgstr "Ցավոք, տեղեր այլևս չկան։"
 
@@ -1568,7 +1513,7 @@ msgid "Back to home"
 msgstr "Գլխավոր էջ"
 
 #: templates/accounts/account.html:2 templates/accounts/account.html:7
-#: templates/base.html:49 templates/base.html:78
+#: templates/base.html:49 templates/base.html:77
 msgid "My account"
 msgstr "Իմ հաշիվը"
 
@@ -1607,7 +1552,7 @@ msgid "Delete my account"
 msgstr "Ջնջել իմ հաշիվը"
 
 #: templates/accounts/account.html:34 templates/base.html:51
-#: templates/base.html:80
+#: templates/base.html:79
 msgid "Log out"
 msgstr "Դուրս գալ"
 
@@ -1701,7 +1646,7 @@ msgstr ""
 #: templates/accounts/login.html:2 templates/accounts/login.html:12
 #: templates/accounts/password_reset_complete.html:5
 #: templates/accounts/register.html:55 templates/base.html:55
-#: templates/base.html:82 templates/learning/quiz.html:24
+#: templates/base.html:81 templates/learning/quiz.html:24
 #: templates/learning/scenes.html:24
 msgid "Log in"
 msgstr "Մուտք"
@@ -1953,12 +1898,12 @@ msgstr ""
 msgid "Skip to content"
 msgstr "Անցնել բովանդակությանը"
 
-#: templates/base.html:50 templates/base.html:79
+#: templates/base.html:50 templates/base.html:78
 #: templates/certificates/mine.html:2 templates/certificates/mine.html:8
 msgid "My certificate"
 msgstr "Իմ վկայականը"
 
-#: templates/base.html:56 templates/base.html:83 templates/core/home.html:19
+#: templates/base.html:56 templates/base.html:82 templates/core/home.html:19
 #: templates/core/home.html:125 templates/learning/quiz.html:47
 #: templates/learning/scenes.html:52
 msgid "Join for free"
@@ -1968,28 +1913,40 @@ msgstr "Միանալ անվճար"
 msgid "Menu"
 msgstr "Ընտրացանկ"
 
-#: templates/base.html:66 templates/base.html:93
+#: templates/base.html:66 templates/base.html:92 templates/base.html:119
+#: templates/learning/activity.html:8 templates/learning/quiz.html:15
+#: templates/learning/scenes.html:15 templates/learning/track_detail.html:7
 msgid "Home"
 msgstr "Գլխավոր"
 
-#: templates/base.html:68 templates/base.html:93
+#: templates/base.html:68 templates/base.html:92
 msgid "Welcome"
 msgstr "Գլխավոր"
 
-#: templates/base.html:74 templates/base.html:96 templates/base.html:122
-#: templates/core/home.html:65 templates/includes/help_tabs.html:2
-msgid "Guides & help"
-msgstr "Ուղեցույցներ և օգնություն"
+#: templates/base.html:71 templates/base.html:93 templates/base.html:119
+#: templates/core/home.html:62 templates/core/home.html:81
+#: templates/learning/activity.html:8 templates/learning/path.html:72
+#: templates/learning/quiz.html:15 templates/learning/scenes.html:15
+#: templates/learning/track_list.html:2 templates/learning/track_list.html:7
+#: templates/learning/track_list.html:10
+msgid "Learn"
+msgstr "Սովորել"
 
-#: templates/base.html:75 templates/base.html:97
+#: templates/base.html:73 templates/base.html:94 templates/base.html:120
+#: templates/core/home.html:65 templates/guides/list.html:7
+#: templates/guides/list.html:12
+msgid "Help"
+msgstr "Օգնություն"
+
+#: templates/base.html:74 templates/base.html:95 templates/base.html:121
 msgid "About"
 msgstr "Մեր մասին"
 
-#: templates/base.html:91
+#: templates/base.html:90
 msgid "Main menu"
 msgstr "Գլխավոր ընտրացանկ"
 
-#: templates/base.html:115
+#: templates/base.html:113
 msgid ""
 "a free learning and support space for displaced, refugee and migrant women "
 "in Armenia."
@@ -1997,43 +1954,36 @@ msgstr ""
 "ուսուցման և աջակցության անվճար տարածք Հայաստանում տեղահանված, փախստական և "
 "միգրանտ կանանց համար։"
 
-#: templates/base.html:116
-msgid "Questions? Write to us through the feedback page or on Instagram."
-msgstr "Հարցեր ունե՞ք։ Գրեք մեզ հետադարձ կապի էջով կամ Instagram-ում։"
+#: templates/base.html:114
+#| msgid ""
+#| "Questions? Write to us through the feedback page or on Instagram."
+msgid "Questions? Write to us through the Contact us page or on Instagram."
+msgstr "Հարցե՞ր ունեք։ Գրեք մեզ «Կապ մեզ հետ» էջից կամ Instagram-ով։"
 
-#: templates/base.html:119
+#: templates/base.html:117
 msgid "Explore"
 msgstr "Բաժիններ"
 
-#: templates/base.html:123 templates/core/team.html:2
-#: templates/core/team.html:6
-msgid "Our team"
-msgstr "Մեր թիմը"
-
-#: templates/base.html:124 templates/certificates/verify.html:2
+#: templates/base.html:122 templates/certificates/verify.html:2
 #: templates/core/home.html:110
 msgid "Check a certificate"
 msgstr "Ստուգել վկայականը"
 
-#: templates/base.html:128 templates/core/team_dashboard.html:36
+#: templates/base.html:126 templates/core/team_dashboard.html:36
 msgid "Contact"
 msgstr "Կապ"
 
-#: templates/base.html:130 templates/core/connect.html:2
-#: templates/core/connect.html:8
-msgid "Connect with HERworld"
-msgstr "Կապ հաստատեք HERworld-ի հետ"
+#: templates/base.html:128 templates/core/contact.html:6
+#: templates/core/contact.html:11
+#| msgid "Contact"
+msgid "Contact us"
+msgstr "Կապ մեզ հետ"
 
-#: templates/base.html:131 templates/core/connect.html:31
-#: templates/core/feedback.html:2
-msgid "Send us a message"
-msgstr "Գրել մեզ"
-
-#: templates/base.html:133
+#: templates/base.html:130
 msgid "Privacy: how we use your information"
 msgstr "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/base.html:137
+#: templates/base.html:134
 msgid ""
 "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
 msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ, 2026–2027 հոսք։"
@@ -2097,7 +2047,7 @@ msgstr ""
 "օգնել ձեր հաջորդ քայլում։"
 
 #: templates/certificates/mine.html:26 templates/guides/detail.html:34
-#: templates/learning/path.html:120 templates/mentoring/request.html:2
+#: templates/learning/path.html:102 templates/mentoring/request.html:2
 msgid "Ask for a mentor"
 msgstr "Խնդրել մենթոր"
 
@@ -2268,39 +2218,58 @@ msgstr ""
 "HERworld-ը ստեղծել է Women@Dior × UNESCO մենթորական ծրագրի (2026–2027 հոսք) "
 "հինգ մասնակիցներից բաղկացած խումբը՝ Հայաստանի գործընկերների հետ։"
 
-#: templates/core/about.html:30
-msgid "Meet the team"
-msgstr "Ծանոթացեք թիմին"
+#: templates/core/about.html:33
+msgid "The people behind HERworld"
+msgstr "Մարդիկ, ովքեր ստեղծում են HERworld-ը"
 
-#: templates/core/community.html:2 templates/includes/help_tabs.html:4
-msgid "Help near you"
-msgstr "Օգնություն մոտակայքում"
+#: templates/core/about.html:44
+msgid "Team profiles are coming soon."
+msgstr "Թիմի անդամների էջերը շուտով կհայտնվեն։"
 
-#: templates/core/community.html:7 templates/core/connect.html:7
-msgid "Community"
-msgstr "Համայնք"
-
-#: templates/core/community.html:8
-msgid "Organisations that can help"
-msgstr "Կազմակերպություններ, որոնք կարող են օգնել"
-
-#: templates/core/community.html:9
-msgid ""
-"Free services for women in Armenia. If something here is out of date, please"
-" tell us."
+#: templates/core/contact.html:7
+msgid "Write to the HERworld team here, or send us a message on Instagram."
 msgstr ""
-"Անվճար ծառայություններ կանանց համար Հայաստանում։ Եթե ինչ-որ բան հնացել է, "
-"խնդրում ենք տեղեկացնել մեզ։"
+"Գրեք HERworld-ի թիմին այստեղ կամ ուղարկեք մեզ հաղորդագրություն Instagram-ով։"
 
-#: templates/core/community.html:19
-msgid "Website"
-msgstr "Կայք"
+#: templates/core/contact.html:12
+#| msgid "Issued by the HERworld project team"
+msgid "Write to the HERworld team"
+msgstr "Գրեք HERworld-ի թիմին"
 
-#: templates/core/community.html:26
-msgid "Our team is preparing this list. Come back soon."
-msgstr "Թիմը պատրաստում է այս ցանկը։ Այցելեք շուտով։"
+#: templates/core/contact.html:13
+msgid ""
+"Write here, or send us a message on Instagram. Both reach the same team."
+msgstr ""
+"Գրեք այստեղ կամ ուղարկեք մեզ հաղորդագրություն Instagram-ով։ Երկու դեպքում էլ"
+" այն կստանա նույն թիմը։"
 
-#: templates/core/connect.html:3 templates/core/connect.html:9
+#: templates/core/contact.html:15
+msgid ""
+"Never send a login key, identity document or bank details in a message."
+msgstr ""
+"Հաղորդագրությամբ երբեք մի՛ ուղարկեք մուտքի բանալին, անձը հաստատող փաստաթուղթ"
+" կամ բանկային տվյալներ։"
+
+#: templates/core/contact.html:20
+msgid "Send us a message"
+msgstr "Գրել մեզ"
+
+#: templates/core/contact.html:21
+msgid ""
+"Something not working? An idea? You can write without giving your name."
+msgstr ""
+"Ինչ-որ բան չի՞ աշխատում։ Գաղափար ունե՞ք։ Կարող եք գրել առանց անուն նշելու։"
+
+#: templates/core/contact.html:27
+msgid "Send"
+msgstr "Ուղարկել"
+
+#: templates/core/contact.html:33
+#| msgid "Open Instagram"
+msgid "Or message us on Instagram"
+msgstr "Կամ գրեք մեզ Instagram-ով"
+
+#: templates/core/contact.html:34
 msgid ""
 "Follow @herworldproject for group updates. To ask a question privately, "
 "choose a message below and send it to us on Instagram."
@@ -2309,13 +2278,13 @@ msgstr ""
 "համար ընտրեք ստորև առաջարկվող հաղորդագրություններից մեկը և ուղարկեք մեզ "
 "Instagram-ով։"
 
-#: templates/core/connect.html:12
+#: templates/core/contact.html:36
 msgid "Hello! When does the next HERworld group start, and how can I join?"
 msgstr ""
 "Բարև ձեզ։ Ե՞րբ է մեկնարկում HERworld-ի հաջորդ խմբի աշխատանքը, և ինչպե՞ս "
 "կարող եմ միանալ։"
 
-#: templates/core/connect.html:13
+#: templates/core/contact.html:37
 msgid ""
 "Hello! I would like to volunteer as a mentor. My area of expertise is … How "
 "can I get involved?"
@@ -2323,7 +2292,7 @@ msgstr ""
 "Բարև ձեզ։ Կցանկանայի կամավոր հիմունքներով դառնալ մենթոր։ Իմ մասնագիտական "
 "ոլորտն է … Ինչպե՞ս կարող եմ միանալ։"
 
-#: templates/core/connect.html:14
+#: templates/core/contact.html:38
 msgid ""
 "Hello! I represent … We have an opportunity for HERworld participants. Where"
 " can I send the details?"
@@ -2331,50 +2300,28 @@ msgstr ""
 "Բարև ձեզ։ Ներկայացնում եմ … կազմակերպությունը։ Առաջարկ ունենք HERworld-ի "
 "մասնակիցների համար։ Որտե՞ղ կարող եմ ուղարկել մանրամասները։"
 
-#: templates/core/connect.html:16
+#: templates/core/contact.html:40
 msgid "Join a group"
 msgstr "Միանալ խմբին"
 
-#: templates/core/connect.html:20
+#: templates/core/contact.html:44
 msgid "Become a mentor"
 msgstr "Դառնալ մենթոր"
 
-#: templates/core/connect.html:24
+#: templates/core/contact.html:48
 msgid "Offer a course or vacancy"
 msgstr "Առաջարկել դասընթաց կամ աշխատատեղ"
 
-#: templates/core/connect.html:30
+#: templates/core/contact.html:52
+#| msgid ""
+#| "Can't open Instagram? Search for @herworldproject in the app. If you don't "
+#| "use Instagram, ask about other ways to join through Feedback."
 msgid ""
-"Never send a login key, identity document or bank details in a message."
+"Can't open Instagram? Search for @herworldproject in the app, or use the "
+"form above."
 msgstr ""
-"Հաղորդագրությամբ երբեք մի՛ ուղարկեք մուտքի բանալին, անձը հաստատող փաստաթուղթ"
-" կամ բանկային տվյալներ։"
-
-#: templates/core/connect.html:31
-msgid ""
-"Can't open Instagram? Search for @herworldproject in the app. If you don't "
-"use Instagram, ask about other ways to join through Feedback."
-msgstr ""
-"Instagram-ը չի՞ բացվում։ Հավելվածում որոնեք @herworldproject։ Եթե Instagram-"
-"ից չեք օգտվում, «Հետադարձ կապ» բաժնում հարցրեք՝ ինչպես այլ կերպ միանալ։"
-
-#: templates/core/feedback.html:6
-msgid "Feedback"
-msgstr "Հետադարձ կապ"
-
-#: templates/core/feedback.html:7
-msgid "Tell us what you think"
-msgstr "Պատմեք, թե ինչ եք մտածում"
-
-#: templates/core/feedback.html:8
-msgid ""
-"Something not working? An idea? You can write without giving your name."
-msgstr ""
-"Ինչ-որ բան չի՞ աշխատում։ Գաղափար ունե՞ք։ Կարող եք գրել առանց անուն նշելու։"
-
-#: templates/core/feedback.html:14
-msgid "Send"
-msgstr "Ուղարկել"
+"Instagram-ը չի՞ բացվում։ Հավելվածում որոնեք @herworldproject կամ օգտվեք "
+"վերևի ձևից։"
 
 #: templates/core/home.html:4
 msgid ""
@@ -2461,6 +2408,12 @@ msgid ""
 msgstr ""
 "Յուրաքանչյուր դասից հետո ստուգեք՝ ինչ եք սովորել։ Կարող եք փորձել այնքան, "
 "որքան ցանկանում եք․ մենք պահում ենք ձեր լավագույն արդյունքը։"
+
+#: templates/core/home.html:64 templates/core/home.html:81
+#: templates/learning/_lesson_side.html:19 templates/learning/path.html:74
+#: templates/learning/path.html:89 templates/learning/track_list.html:12
+msgid "Practise"
+msgstr "Վարժվել"
 
 #: templates/core/home.html:64
 msgid ""
@@ -2695,14 +2648,6 @@ msgstr ""
 msgid "Ask the team a question"
 msgstr "Հարց տալ թիմին"
 
-#: templates/core/team.html:7
-msgid "The people behind HERworld"
-msgstr "Մարդիկ, ովքեր ստեղծում են HERworld-ը"
-
-#: templates/core/team.html:18
-msgid "Team profiles are coming soon."
-msgstr "Թիմի անդամների էջերը շուտով կհայտնվեն։"
-
 #: templates/core/team_dashboard.html:8
 msgid "Team only"
 msgstr ""
@@ -2863,58 +2808,6 @@ msgstr ""
 msgid "Completed by"
 msgstr ""
 
-#: templates/core/vacancies.html:2
-msgid "Jobs in Armenia"
-msgstr "Աշխատանք Հայաստանում"
-
-#: templates/core/vacancies.html:7 templates/includes/help_tabs.html:5
-msgid "Jobs"
-msgstr "Աշխատանք"
-
-#: templates/core/vacancies.html:8
-msgid "Explore jobs in Armenia"
-msgstr "Աշխատատեղեր Հայաստանում"
-
-#: templates/core/vacancies.html:10
-msgid "Opportunities checked by our team"
-msgstr "Մեր թիմի ստուգած հնարավորություններ"
-
-#: templates/core/vacancies.html:15
-msgid "until"
-msgstr "մինչև"
-
-#: templates/core/vacancies.html:18
-msgid "See and apply"
-msgstr "Դիտել և դիմել"
-
-#: templates/core/vacancies.html:23
-msgid "Job websites"
-msgstr "Աշխատանքի կայքեր"
-
-#: templates/core/vacancies.html:25
-msgid "Filter by junior level or by jobs that include training."
-msgstr "Զտեք ըստ սկսնակ մակարդակի կամ ուսուցում ներառող աշխատանքների։"
-
-#: templates/core/vacancies.html:25
-msgid "View openings"
-msgstr "Դիտել թափուր տեղերը"
-
-#: templates/core/vacancies.html:26
-msgid "Browse by industry and city."
-msgstr "Որոնեք ըստ ոլորտի և քաղաքի։"
-
-#: templates/core/vacancies.html:26
-msgid "Browse jobs"
-msgstr "Դիտել աշխատանքները"
-
-#: templates/core/vacancies.html:28
-msgid ""
-"Want help with your CV or an interview? Ask for a mentor from your path "
-"page."
-msgstr ""
-"Օգնությո՞ւն է պետք ինքնակենսագրության կամ հարցազրույցի հարցում։ Խնդրեք "
-"մենթոր ձեր ուղու էջից։"
-
 #: templates/guides/detail.html:12 templates/learning/activity.html:7
 #: templates/learning/quiz.html:14 templates/learning/scenes.html:14
 #: templates/learning/track_detail.html:7
@@ -2971,7 +2864,7 @@ msgstr ""
 "Այս ուղեցույցը տեղեկատվություն է, ոչ թե իրավաբանական խորհրդատվություն։ "
 "Կանոնները կարող են փոխվել. պաշտոնական աղբյուրը միշտ ճիշտ է։"
 
-#: templates/guides/list.html:3
+#: templates/guides/list.html:8
 msgid ""
 "Step-by-step guides to documents, residence, work and social support in "
 "Armenia, checked by the HERworld team."
@@ -2979,11 +2872,32 @@ msgstr ""
 "Քայլ առ քայլ ուղեցույցներ փաստաթղթերի, բնակության, աշխատանքի և սոցիալական "
 "աջակցության վերաբերյալ Հայաստանում՝ ստուգված HERworld-ի թիմի կողմից։"
 
-#: templates/guides/list.html:9
+#: templates/guides/list.html:13
+msgid "Help with paperwork, support and work"
+msgstr "Օգնություն փաստաթղթերի, աջակցության և աշխատանքի հարցերում"
+
+#: templates/guides/list.html:14
+#| msgid "In this topic"
+msgid "On this page"
+msgstr "Այս էջում"
+
+#: templates/guides/list.html:15
+msgid "Paperwork"
+msgstr "Փաստաթղթեր"
+
+#: templates/guides/list.html:16
+msgid "Help near you"
+msgstr "Օգնություն մոտակայքում"
+
+#: templates/guides/list.html:17
+msgid "Jobs"
+msgstr "Աշխատանք"
+
+#: templates/guides/list.html:21
 msgid "Get your paperwork done, step by step"
 msgstr "Ձևակերպեք փաստաթղթերը քայլ առ քայլ"
 
-#: templates/guides/list.html:10
+#: templates/guides/list.html:22
 msgid ""
 "Each guide is checked by our team and links to the official source. Rules "
 "can change: always check the date at the bottom of the guide."
@@ -2992,21 +2906,85 @@ msgstr ""
 "պաշտոնական աղբյուրին։ Կանոնները կարող են փոխվել. միշտ նայեք ուղեցույցի "
 "ներքևի ամսաթիվը։"
 
-#: templates/guides/list.html:14
+#: templates/guides/list.html:26
 msgid "Checked on"
 msgstr "Ստուգված է"
 
-#: templates/guides/list.html:14 templates/learning/_track_cards.html:13
+#: templates/guides/list.html:26 templates/learning/_track_cards.html:13
 msgid "Open"
 msgstr "Բացել"
 
-#: templates/guides/list.html:17
+#: templates/guides/list.html:29
 msgid ""
 "Our team is writing and checking the first guides. Come back soon, or ask a "
 "mentor for help now."
 msgstr ""
 "Մեր թիմը գրում և ստուգում է առաջին ուղեցույցները։ Այցելեք շուտով, կամ հենց "
 "հիմա օգնություն խնդրեք մենթորից։"
+
+#: templates/guides/list.html:34
+msgid "Organisations that can help"
+msgstr "Կազմակերպություններ, որոնք կարող են օգնել"
+
+#: templates/guides/list.html:35
+msgid ""
+"Free services for women in Armenia. If something here is out of date, please"
+" tell us."
+msgstr ""
+"Անվճար ծառայություններ կանանց համար Հայաստանում։ Եթե ինչ-որ բան հնացել է, "
+"խնդրում ենք տեղեկացնել մեզ։"
+
+#: templates/guides/list.html:45
+msgid "Website"
+msgstr "Կայք"
+
+#: templates/guides/list.html:52
+msgid "Our team is preparing this list. Come back soon."
+msgstr "Թիմը պատրաստում է այս ցանկը։ Այցելեք շուտով։"
+
+#: templates/guides/list.html:57
+msgid "Explore jobs in Armenia"
+msgstr "Աշխատատեղեր Հայաստանում"
+
+#: templates/guides/list.html:59
+msgid "Opportunities checked by our team"
+msgstr "Մեր թիմի ստուգած հնարավորություններ"
+
+#: templates/guides/list.html:64
+msgid "until"
+msgstr "մինչև"
+
+#: templates/guides/list.html:67
+msgid "See and apply"
+msgstr "Դիտել և դիմել"
+
+#: templates/guides/list.html:72
+msgid "Job websites"
+msgstr "Աշխատանքի կայքեր"
+
+#: templates/guides/list.html:74
+msgid "Filter by junior level or by jobs that include training."
+msgstr "Զտեք ըստ սկսնակ մակարդակի կամ ուսուցում ներառող աշխատանքների։"
+
+#: templates/guides/list.html:74
+msgid "View openings"
+msgstr "Դիտել թափուր տեղերը"
+
+#: templates/guides/list.html:75
+msgid "Browse by industry and city."
+msgstr "Որոնեք ըստ ոլորտի և քաղաքի։"
+
+#: templates/guides/list.html:75
+msgid "Browse jobs"
+msgstr "Դիտել աշխատանքները"
+
+#: templates/guides/list.html:77
+msgid ""
+"Want help with your CV or an interview? Ask for a mentor from your path "
+"page."
+msgstr ""
+"Օգնությո՞ւն է պետք ինքնակենսագրության կամ հարցազրույցի հարցում։ Խնդրեք "
+"մենթոր ձեր ուղու էջից։"
 
 #: templates/includes/copy_message.html:8
 msgid "Edit your message"
@@ -3043,10 +3021,6 @@ msgstr "Ցույց տալ գաղտնաբառը"
 msgid "Hide password"
 msgstr "Թաքցնել գաղտնաբառը"
 
-#: templates/includes/help_tabs.html:3
-msgid "Paperwork"
-msgstr "Փաստաթղթեր"
-
 #: templates/learning/_lesson_head.html:3
 #, python-format
 msgid "Step %(n)s of %(total)s"
@@ -3064,7 +3038,7 @@ msgstr "Այս թեմայում"
 
 #: templates/learning/_lesson_side.html:11
 #: templates/learning/_track_cards.html:5 templates/learning/activity.html:63
-#: templates/learning/path.html:80 templates/learning/track_detail.html:16
+#: templates/learning/track_detail.html:16
 msgid "Done"
 msgstr "Ավարտված է"
 
@@ -3143,7 +3117,7 @@ msgid "Save my progress"
 msgstr "Պահպանել առաջընթացս"
 
 #: templates/learning/path.html:2 templates/learning/path.html:8
-#: templates/learning/path.html:96
+#: templates/learning/path.html:78
 msgid "My path"
 msgstr "Իմ ուղին"
 
@@ -3204,17 +3178,18 @@ msgstr "Սկսել"
 msgid "Your progress"
 msgstr "Ձեր առաջընթացը"
 
-#: templates/learning/path.html:48 templates/learning/path.html:80
+#: templates/learning/path.html:48
 msgid "In progress"
 msgstr "Ընթացքում է"
 
-#: templates/learning/path.html:48 templates/learning/quiz_list.html:23
+#: templates/learning/path.html:48
 msgid "Not started"
 msgstr "Դեռ չեք սկսել"
 
 #: templates/learning/path.html:62
-msgid "Step 1: a short starting questionnaire"
-msgstr "Քայլ 1. կարճ հարցաթերթիկ"
+#| msgid "Step 1: a short starting questionnaire"
+msgid "A short starting questionnaire"
+msgstr "Կարճ հարցաթերթիկ"
 
 #: templates/learning/path.html:62
 msgid "3 minutes. It helps us see how HERworld helps you over time."
@@ -3222,27 +3197,11 @@ msgstr ""
 "3 րոպե։ Այն օգնում է մեզ տեսնել, թե ինչպես է HERworld-ն օգնում ձեզ ժամանակի "
 "ընթացքում։"
 
-#: templates/learning/path.html:72
-msgid "Your learning journey"
-msgstr "Ձեր ուսումնական ճանապարհը"
-
-#: templates/learning/path.html:72
-msgid "Your 5 steps"
-msgstr "Ձեր 5 քայլերը"
-
-#: templates/learning/path.html:90 templates/learning/track_list.html:10
-msgid "Step 2"
-msgstr "Քայլ 2"
-
-#: templates/learning/path.html:92 templates/learning/track_list.html:12
-msgid "Step 3"
-msgstr "Քայլ 3"
-
-#: templates/learning/path.html:99
+#: templates/learning/path.html:81
 msgid "Your Minecraft sessions"
 msgstr "Ձեր Minecraft դասընթացները"
 
-#: templates/learning/path.html:106
+#: templates/learning/path.html:88
 msgid ""
 "Rehearse real situations (the passport office, a first day at work, the "
 "shop) on the website and in Minecraft Education."
@@ -3250,11 +3209,15 @@ msgstr ""
 "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, աշխատանքի առաջին օր, "
 "խանութ՝ կայքում և Minecraft Education-ում։"
 
-#: templates/learning/path.html:115
+#: templates/learning/path.html:95 templates/mentoring/request.html:8
+msgid "Meet a mentor"
+msgstr "Հանդիպում մենթորի հետ"
+
+#: templates/learning/path.html:97
 msgid "Your request"
 msgstr "Ձեր հարցումը"
 
-#: templates/learning/path.html:118
+#: templates/learning/path.html:100
 msgid ""
 "Get one-to-one help with your CV, an interview, your documents or your "
 "business idea."
@@ -3262,28 +3225,28 @@ msgstr ""
 "Ստացեք անհատական օգնություն ինքնակենսագրության, հարցազրույցի, փաստաթղթերի "
 "կամ բիզնես գաղափարի հարցում։"
 
-#: templates/learning/path.html:120
+#: templates/learning/path.html:102
 msgid "See my request"
 msgstr "Իմ հարցումը"
 
-#: templates/learning/path.html:125
+#: templates/learning/path.html:107
 msgid "Your certificate"
 msgstr "Ձեր վկայականը"
 
-#: templates/learning/path.html:127
+#: templates/learning/path.html:109
 #, python-format
 msgid "%(done)s of %(total)s activities completed"
 msgstr "ավարտված է %(done)s / %(total)s առաջադրանք"
 
-#: templates/learning/path.html:128
+#: templates/learning/path.html:110
 msgid "Get my certificate"
 msgstr "Ստանալ վկայականը"
 
-#: templates/learning/path.html:128
+#: templates/learning/path.html:110
 msgid "See what is left"
 msgstr "Ինչ է մնացել"
 
-#: templates/learning/path.html:134
+#: templates/learning/path.html:116
 msgid "Answer"
 msgstr "Պատասխանել"
 
@@ -3381,44 +3344,6 @@ msgstr "Դուրս գա՞լ թեստից։ Անավարտ պատասխաններ
 msgid "Keep practising"
 msgstr "Շարունակել վարժանքը"
 
-#: templates/learning/quiz_list.html:7
-msgid "Check what you learned"
-msgstr "Ստուգեք՝ ինչ եք սովորել"
-
-#: templates/learning/quiz_list.html:8
-msgid ""
-"Each topic ends with a short quiz. Read the lesson first, then test "
-"yourself. You can try again as often as you like: we keep your best score."
-msgstr ""
-"Յուրաքանչյուր թեմա ավարտվում է կարճ վիկտորինայով։ Նախ կարդացեք դասը, հետո "
-"ստուգեք ինքներդ ձեզ։ Կարող եք փորձել այնքան, որքան ցանկանում եք․ մենք պահում"
-" ենք ձեր լավագույն արդյունքը։"
-
-#: templates/learning/quiz_list.html:17
-#, python-format
-msgid "%(n)s question"
-msgid_plural "%(n)s questions"
-msgstr[0] "%(n)s հարց"
-msgstr[1] "%(n)s հարց"
-
-#: templates/learning/quiz_list.html:17
-#, python-format
-msgid "%(m)s min"
-msgstr "%(m)s րոպե"
-
-#: templates/learning/quiz_list.html:21
-#, python-format
-msgid "Best score %(s)s / %(n)s"
-msgstr "Լավագույն արդյունք՝ %(s)s / %(n)s"
-
-#: templates/learning/quiz_list.html:31
-msgid "Read the lesson again"
-msgstr "Կրկին կարդալ դասը"
-
-#: templates/learning/quiz_list.html:33
-msgid "There are no quizzes yet. Come back soon."
-msgstr "Վիկտորինաներ դեռ չկան։ Այցելեք շուտով։"
-
 #: templates/learning/scenes.html:31
 msgid "Practise in my browser"
 msgstr "Սկսել վարժանքը բրաուզերում"
@@ -3510,6 +3435,14 @@ msgstr "ստեղծեք անվճար հաշիվ"
 msgid "It takes 2 minutes."
 msgstr "Դա կտևի 2 րոպե։"
 
+#: templates/learning/track_list.html:10
+msgid "Step 2"
+msgstr "Քայլ 2"
+
+#: templates/learning/track_list.html:12
+msgid "Step 3"
+msgstr "Քայլ 3"
+
 #: templates/mentoring/request.html:16
 msgid "Your mentor"
 msgstr "Ձեր մենթորը"
@@ -3546,124 +3479,3 @@ msgstr ""
 #: templates/surveys/take.html:13
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
-
-#~ msgid ""
-#~ "If you ask for a mentor: your message and how you want to be contacted."
-#~ msgstr ""
-
-#~ msgid "Thank you! A team member will contact you within 3 working days."
-#~ msgstr ""
-#~ "Շնորհակալություն։ Թիմի անդամը կկապվի ձեզ հետ 3 աշխատանքային օրվա ընթացքում։"
-
-#~ msgid "Issued on"
-#~ msgstr "Տրված է"
-
-#~ msgid "Download the PDF"
-#~ msgstr "Ներբեռնել PDF-ը"
-
-#, python-format
-#~ msgid "%(done)s of %(needed)s activities completed."
-#~ msgstr "Ավարտված է %(done)s-ը %(needed)s առաջադրանքից։"
-
-#~ msgid ""
-#~ "Finish the remaining activities on your path to receive your certificate."
-#~ msgstr "Ավարտեք մնացած առաջադրանքները՝ վկայականը ստանալու համար։"
-
-#~ msgid "Continue my path"
-#~ msgstr "Շարունակել իմ ուղին"
-
-#~ msgid "This certificate is awarded to"
-#~ msgstr "Այս վկայականը շնորհվում է"
-
-#~ msgid ""
-#~ "for completing the HERworld learning path: short lessons, everyday-life "
-#~ "simulations and practice for working life in Armenia."
-#~ msgstr ""
-#~ "HERworld ուսումնական ուղին ավարտելու համար. կարճ դասեր, առօրյա իրավիճակների "
-#~ "սիմուլյացիաներ և նախապատրաստում աշխատանքային կյանքին Հայաստանում։"
-
-#~ msgid "A project of the Women@Dior × UNESCO Mentorship Programme"
-#~ msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ"
-
-#~ msgid "Step 4"
-#~ msgstr "Քայլ 4"
-
-#~ msgid ""
-#~ "Mentors are professionals who volunteer their time. They can help you with "
-#~ "your CV, prepare for an interview, understand your paperwork or think about "
-#~ "your business idea."
-#~ msgstr ""
-#~ "Մենթորները մասնագետներ են, ովքեր կամավոր տրամադրում են իրենց ժամանակը։ Նրանք"
-#~ " կարող են օգնել ինքնակենսագրության, հարցազրույցի նախապատրաստման, փաստաթղթերի"
-#~ " կամ բիզնես գաղափարի հարցում։"
-
-#~ msgid ""
-#~ "Mentors work with the women in the pilot group. When the team accepts your "
-#~ "application, you can ask for a mentor here."
-#~ msgstr ""
-#~ "Մենթորներն աշխատում են փորձնական խմբի կանանց հետ։ Երբ թիմն ընդունի ձեր "
-#~ "դիմումը, այստեղ կկարողանաք մենթոր խնդրել։"
-
-#~ msgid "A team member will contact you by"
-#~ msgstr "Թիմի անդամը կկապվի ձեզ հետ՝"
-
-#~ msgid "Please do not write your ID number, legal status or address here."
-#~ msgstr ""
-#~ "Խնդրում ենք այստեղ չգրել անձնական համարը, իրավական կարգավիճակը կամ հասցեն։"
-
-#~ msgid ""
-#~ "There is no time limit. If you choose a wrong answer, you will see why and "
-#~ "you can try again."
-#~ msgstr ""
-#~ "Ժամանակի սահմանափակում չկա։ Եթե սխալ պատասխան ընտրեք, կտեսնեք՝ ինչու, և "
-#~ "կարող եք նորից փորձել։"
-
-#~ msgid "You already completed this. You can practise again."
-#~ msgstr "Դուք արդեն ավարտել եք սա։ Կարող եք նորից վարժվել։"
-
-#~ msgid "correct on the first try"
-#~ msgstr "ճիշտ՝ առաջին փորձից"
-
-#~ msgid "You completed the scenario."
-#~ msgstr "Դուք ավարտեցիք սցենարը։"
-
-#~ msgid ""
-#~ "Practice complete. This result is not saved in your account until the team "
-#~ "accepts you into the pilot."
-#~ msgstr ""
-#~ "Փորձնական վարժանքն ավարտված է։ Այս արդյունքը չի պահպանվի ձեր հաշվում, քանի "
-#~ "դեռ թիմը ձեզ չի ընդունել փորձնական խումբ։"
-
-#~ msgid "Create a free account to save your progress and get a certificate."
-#~ msgstr ""
-#~ "Ստեղծեք անվճար հաշիվ՝ առաջընթացը պահպանելու և վկայական ստանալու համար։"
-
-#~ msgid "Yes!"
-#~ msgstr "Այո՛։"
-
-#~ msgid "Not quite."
-#~ msgstr "Ոչ այնքան։"
-
-#~ msgid "Try again"
-#~ msgstr "Նորից փորձել"
-
-#~ msgid "Finish"
-#~ msgstr "Ավարտել"
-
-#~ msgid "Getting documents and paperwork done"
-#~ msgstr "Գործ ունենալ փաստաթղթերի հետ"
-
-#~ msgid "Finding a job"
-#~ msgstr "Աշխատանք գտնել"
-
-#~ msgid "Starting my own business"
-#~ msgstr "Սկսել սեփական բիզնես"
-
-#~ msgid "Speaking Armenian in daily life"
-#~ msgstr "Հայերեն խոսել առօրյայում"
-
-#~ msgid "Using phones and computers with confidence"
-#~ msgstr "Վստահ օգտվել հեռախոսից և համակարգչից"
-
-#~ msgid "Free account"
-#~ msgstr "Անվճար հաշիվ"

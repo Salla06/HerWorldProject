@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/commissioner-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   {# ?v= busts the browser cache in development, where file names are not hashed. Bump it when style.css changes. #}
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-21-mentor1">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026-12-21-simpler2">
   {# hx-boost loads pages with HTMX, which by default ignores 4xx/5xx answers. Every response here is a  #}
   {# full page (lockout 429, not-found 404, error 500), so show them instead of silently doing nothing. #}
   <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"...","swap":true}]}'>
@@ -35,12 +35,12 @@
       <a class="brand" href="{% url 'core:home' %}">
         <img src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211">
       </a>
-      {% url 'core:home' as u_welcome %}{% url 'learning:path' as u_home %}{% url 'learning:tracks' as u_learn %}{% url 'learning:quizzes' as u_quiz %}{% url 'guides:list' as u_guides %}{% url 'core:about' as u_about %}{% nav_section as section %}
-      {# Two menus (owner's decision, 18 Dec 2026). Visitors: Welcome (added 20 Dec 2026 so they can #}
-      {# get back to the home page without the logo), Learn, Guides & help, About; everything         #}
-      {# behind Learn and Guides & help asks them to join. Learners: Home (their personal page), Learn, #}
-      {# Quiz, Guides & help, About, plus an account menu. Desktop keeps tools on the logo row and the  #}
-      {# main links on a second row, so long Armenian and Russian labels never overflow.               #}
+      {% url 'core:home' as u_welcome %}{% url 'learning:path' as u_home %}{% url 'learning:tracks' as u_learn %}{% url 'guides:list' as u_guides %}{% url 'core:about' as u_about %}{% nav_section as section %}
+      {# Two menus. Visitors: Welcome, Learn, Help, About; everything behind Help asks them to join.     #}
+      {# Learners (simplified 21 Dec 2026, owner's decision): Home, Help, About, plus an account menu.   #}
+      {# Learners have no Learn or Quiz item: their Home lists every topic, and each quiz sits in its    #}
+      {# topic. Desktop keeps tools on the logo row and the main links on a second row, so long         #}
+      {# Armenian and Russian labels never overflow.                                                    #}
       <div class="header-tools">
         {% if user.is_authenticated %}
           <details class="account-menu">
@@ -67,11 +67,10 @@
           {% else %}
             <a href="{{ u_welcome }}" {% if section == "welcome" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/home.svg' %}" alt="" width="24" height="24"> {% translate "Welcome" %}</a>
           {% endif %}
-          <a href="{{ u_learn }}" {% if section == "learn" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"> {% translate "Learn" %}</a>
-          {% if user.is_authenticated %}
-            <a href="{{ u_quiz }}" {% if section == "quiz" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/quiz.svg' %}" alt="" width="24" height="24"> {% translate "Quiz" %}</a>
+          {% if not user.is_authenticated %}
+            <a href="{{ u_learn }}" {% if section == "learn" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"> {% translate "Learn" %}</a>
           {% endif %}
-          <a href="{{ u_guides }}" {% if section == "help" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"> {% translate "Guides & help" %}</a>
+          <a href="{{ u_guides }}" {% if section == "help" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"> {% translate "Help" %}</a>
           <a href="{{ u_about }}" {% if section == "about" %}aria-current="page"{% endif %}><img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" width="24" height="24"> {% translate "About" %}</a>
           {% if user.is_authenticated %}
             <p class="mobile-who">{{ user.display_name }}</p>
@@ -91,9 +90,8 @@
     <nav class="nav" aria-label="{% translate 'Main menu' %}">
       <div class="wrap nav-row">
         {% if user.is_authenticated %}<a href="{{ u_home }}" {% if section == "home" %}aria-current="page"{% endif %}>{% translate "Home" %}</a>{% else %}<a href="{{ u_welcome }}" {% if section == "welcome" %}aria-current="page"{% endif %}>{% translate "Welcome" %}</a>{% endif %}
-        <a href="{{ u_learn }}" {% if section == "learn" %}aria-current="page"{% endif %}>{% translate "Learn" %}</a>
-        {% if user.is_authenticated %}<a href="{{ u_quiz }}" {% if section == "quiz" %}aria-current="page"{% endif %}>{% translate "Quiz" %}</a>{% endif %}
-        <a href="{{ u_guides }}" {% if section == "help" %}aria-current="page"{% endif %}>{% translate "Guides & help" %}</a>
+        {% if not user.is_authenticated %}<a href="{{ u_learn }}" {% if section == "learn" %}aria-current="page"{% endif %}>{% translate "Learn" %}</a>{% endif %}
+        <a href="{{ u_guides }}" {% if section == "help" %}aria-current="page"{% endif %}>{% translate "Help" %}</a>
         <a href="{{ u_about }}" {% if section == "about" %}aria-current="page"{% endif %}>{% translate "About" %}</a>
       </div>
     </nav>
@@ -113,22 +111,21 @@
         <div>
           <span class="footer-brand"><img src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="211" loading="lazy"></span>
           <p><strong>HERworld:</strong> {% translate "a free learning and support space for displaced, refugee and migrant women in Armenia." %}</p>
-          <p class="small">{% translate "Questions? Write to us through the feedback page or on Instagram." %}</p>
+          <p class="small">{% translate "Questions? Write to us through the Contact us page or on Instagram." %}</p>
         </div>
         <div>
           <h2>{% translate "Explore" %}</h2>
           <ul>
-            <li><a href="{{ u_learn }}">{% translate "Learn" %}</a></li>
-            <li><a href="{{ u_guides }}">{% translate "Guides & help" %}</a></li>
-            <li><a href="{% url 'core:team' %}">{% translate "Our team" %}</a></li>
+            <li>{% if user.is_authenticated %}<a href="{{ u_home }}">{% translate "Home" %}</a>{% else %}<a href="{{ u_learn }}">{% translate "Learn" %}</a>{% endif %}</li>
+            <li><a href="{{ u_guides }}">{% translate "Help" %}</a></li>
+            <li><a href="{{ u_about }}">{% translate "About" %}</a></li>
             <li><a href="{% url 'certificates:verify_form' %}">{% translate "Check a certificate" %}</a></li>
           </ul>
         </div>
         <div>
           <h2>{% translate "Contact" %}</h2>
           <ul>
-            <li><a href="{% url 'core:connect' %}">{% translate "Connect with HERworld" %}</a></li>
-            <li><a href="{% url 'core:feedback' %}">{% translate "Send us a message" %}</a></li>
+            <li><a href="{% url 'core:contact' %}">{% translate "Contact us" %}</a></li>
             <li><a href="{{ INSTAGRAM_URL }}" rel="noopener">Instagram @herworldproject</a></li>
             <li><a href="{% url 'core:privacy' %}">{% translate "Privacy: how we use your information" %}</a></li>
           </ul>

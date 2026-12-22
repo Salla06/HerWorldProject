@@ -12,7 +12,6 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_GET
 
-from accounts.decorators import members_only
 from accounts.models import User
 from certificates.models import Certificate
 from guides.models import Guide
@@ -21,7 +20,7 @@ from learning.progress import completed_ids, is_certificate_ready
 from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey, SurveyAnswer, SurveyQuestion
 
-from .models import Feedback, Resource, TeamMember, Vacancy
+from .models import Feedback, TeamMember
 
 # Targets from the HERworld pilot plan (deck, page 4)
 TARGETS = {"participants": 30, "completion": 90, "referrals": 15, "satisfaction": 75}
@@ -42,35 +41,8 @@ def home(request):
 
 
 def about(request):
-    return render(request, "core/about.html")
-
-
-def team(request):
-    return render(request, "core/team.html", {"members": TeamMember.objects.all()})
-
-
-def connect(request):
-    """"Connect with HERworld" (project lead's Community page): three pre-written Instagram messages.
-
-    Public on purpose: it is how a woman asks about the next group, and how volunteers and partners
-    reach the team. The site stores nothing here; she copies the text and sends it herself.
-    """
-    return render(request, "core/connect.html")
-
-
-@members_only
-def community(request):
-    groups = {}
-    for r in Resource.objects.filter(is_published=True):
-        groups.setdefault(r.get_category_display(), []).append(r)
-    return render(request, "core/community.html", {"groups": groups})
-
-
-@members_only
-def vacancies(request):
-    today = timezone.localdate()
-    items = Vacancy.objects.filter(is_published=True).filter(Q(closes_on__isnull=True) | Q(closes_on__gte=today))
-    return render(request, "core/vacancies.html", {"vacancies": items})
+    """About HERworld, with the team as its last section (the separate team page was merged in, 21 Dec 2026)."""
+    return render(request, "core/about.html", {"members": TeamMember.objects.all()})
 
 
 def privacy(request):
@@ -91,7 +63,15 @@ class FeedbackForm(forms.ModelForm):
         labels = {"message": gettext_lazy("Your message"), "name": gettext_lazy("Your name (optional)")}
 
 
-def feedback(request):
+def contact(request):
+    """"Contact us": the message form and the three pre-written Instagram messages on one page.
+
+    Replaces the separate "Send us a message" and "Connect with HERworld" pages (owner's decision,
+    21 Dec 2026, to keep the site small for women with little web experience; no redirects from the
+    old addresses). Public on purpose: it is how a woman asks about the next group, and how
+    volunteers and partners reach the team. Instagram messages are copied and sent by her; only the
+    form is stored, as Feedback.
+    """
     form = FeedbackForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         if not form.cleaned_data.get("website"):
@@ -99,8 +79,8 @@ def feedback(request):
             fb.page = request.META.get("HTTP_REFERER", "")[:200]
             fb.save()
         messages.success(request, _("Thank you! The team reads every message."))
-        return redirect("core:feedback")
-    return render(request, "core/feedback.html", {"form": form})
+        return redirect("core:contact")
+    return render(request, "core/contact.html", {"form": form})
 
 
 @require_GET
