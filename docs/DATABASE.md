@@ -37,7 +37,8 @@ Deleted once the email is confirmed.
 **InviteCode**: `code` (unique, 6 characters), `cohort`, `uses_left`, `expires_on`, `note`.
 
 ### learning
-- **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `order`,
+- **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning pathway:
+  everyday / digital / career / entrepreneurship / personal), `order`,
   `required_for_certificate`, `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used

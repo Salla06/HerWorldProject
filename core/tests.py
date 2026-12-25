@@ -231,10 +231,10 @@ class RedesignedPagesTests(TestCase):
         cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
                                             display_name="Ani", goals="work")
 
-    def test_home_uses_official_logo_and_topic_counts(self):
+    def test_home_uses_official_logo_and_pathway_counts(self):
         r = self.client.get("/en/")
         self.assertContains(r, "herworld-logo-320.webp")
-        self.assertContains(r, "2 activities")
+        self.assertContains(r, "2 topics")
 
     def test_path_offers_to_continue_where_left_off(self):
         first = Activity.objects.get(slug="armenia-at-a-glance")
@@ -356,7 +356,7 @@ class BrandMentionTests(TestCase):
 
 
 class HomePageTests(TestCase):
-    """The welcome page for visitors (approved example, 18 Dec 2026)."""
+    """The welcome page for visitors (approved example, 25 Dec 2026)."""
 
     @classmethod
     def setUpTestData(cls):
@@ -371,9 +371,18 @@ class HomePageTests(TestCase):
         self.assertContains(r, 'href="/en/join/"')
         self.assertContains(r, "39<small>/49</small>", html=False)
 
+    def test_hero_says_who_it_is_for_and_offers_two_ways_in(self):
+        html = self.client.get("/en/").content.decode()
+        hero = html[html.index('class="home-hero"'):html.index('class="home-facts"')]
+        self.assertIn("Discover new opportunities.", hero)
+        self.assertIn("refugee, displaced and migrant women in Armenia", hero)
+        self.assertIn('href="/en/learn/">Explore learning pathways', hero)
+        self.assertIn('href="/en/about/">Discover HERworld', hero)
+        self.assertNotIn("Any phone", html)  # removed at the owner's request
+
     def test_home_is_translated(self):
-        self.assertContains(self.client.get("/hy/"), "Նոր սկիզբ <em>ձեր աշխարհում</em>", html=False)
-        self.assertContains(self.client.get("/ru/"), "Новое начало в <em>вашем мире</em>", html=False)
+        self.assertContains(self.client.get("/hy/"), "<em>Կերտե՛ք ձեր ապագան։</em>", html=False)
+        self.assertContains(self.client.get("/ru/"), "<em>Создайте своё будущее.</em>", html=False)
 
     def test_learner_goes_to_her_own_home(self):
         self.client.force_login(self.user)

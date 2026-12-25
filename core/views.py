@@ -4,7 +4,7 @@ from statistics import mean
 from django import forms
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, Q
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
@@ -15,7 +15,8 @@ from django.views.decorators.http import require_GET
 from accounts.models import User
 from certificates.models import Certificate
 from guides.models import Guide
-from learning.models import Activity, MinecraftSession, Track
+from learning.models import Activity, MinecraftSession
+from learning.pathways import learning_pathways
 from learning.progress import completed_ids, is_certificate_ready
 from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey, SurveyAnswer, SurveyQuestion
@@ -31,11 +32,7 @@ def home(request):
     if request.user.is_authenticated:
         return redirect("learning:path")
     return render(request, "core/home.html", {
-        # Counts shown on the topic cards ("4 activities · 25 min"); only published activities count.
-        "tracks": Track.objects.filter(is_published=True).annotate(
-            n_activities=Count("activities", filter=Q(activities__is_published=True)),
-            n_minutes=Sum("activities__minutes", filter=Q(activities__is_published=True)),
-        )[:6],
+        "pathways": learning_pathways(),
         "guides": Guide.objects.filter(is_published=True)[:3],
     })
 

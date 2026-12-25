@@ -180,7 +180,7 @@ def phrase_choice(hy, en, ru, correct, feedback):
 
 TRACKS = [
     {
-        "slug": "life-in-armenia", "icon": "🏛️", "step": "learn", "order": 1, "required": True,
+        "slug": "life-in-armenia", "icon": "🏛️", "category": "everyday", "step": "learn", "order": 1, "required": True,
         "title": T("Life in Armenia: the basics", "Жизнь в Армении: основы", "Կյանքը Հայաստանում. հիմունքներ"),
         "summary": T("Key facts about the country, its language and public services.",
                      "Главное о стране, языке и государственных услугах.",
@@ -238,7 +238,7 @@ TRACKS = [
         ],
     },
     {
-        "slug": "digital-confidence", "icon": "📱", "step": "learn", "order": 2, "required": False,
+        "slug": "digital-confidence", "icon": "📱", "category": "digital", "step": "learn", "order": 2, "required": False,
         "title": T("Digital confidence", "Цифровая уверенность", "Թվային վստահություն"),
         "summary": T("Use your phone safely: passwords, scams and official websites.",
                      "Безопасно пользуйтесь телефоном: пароли, мошенничество и официальные сайты.",
@@ -311,7 +311,7 @@ TRACKS = [
         ],
     },
     {
-        "slug": "job-interview", "icon": "💼", "step": "learn", "order": 3, "required": True,
+        "slug": "job-interview", "icon": "💼", "category": "career", "step": "learn", "order": 3, "required": True,
         "title": T("Preparing for a job interview", "Подготовка к собеседованию", "Պատրաստվել աշխատանքային հարցազրույցի"),
         "summary": T("Talk about your experience with confidence, even after a career break.",
                      "Уверенно рассказывайте о своём опыте, даже после перерыва в работе.",
@@ -374,7 +374,7 @@ TRACKS = [
         ],
     },
     {
-        "slug": "a-day-in-herworld", "icon": "💬", "step": "practise", "order": 4, "required": True,
+        "slug": "a-day-in-herworld", "icon": "💬", "category": "everyday", "step": "practise", "order": 4, "required": True,
         "title": T("A day in HERworld", "День в HERworld", "Մի օր HERworld-ում"),
         "summary": T("Practise everyday Armenian at the passport office, at work and in a shop, online and in Minecraft.",
                      "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине, онлайн и в Minecraft.",
@@ -609,7 +609,7 @@ class Command(BaseCommand):
         for t in TRACKS:
             track, _ = Track.objects.update_or_create(slug=t["slug"], defaults=fields(
                 title=t["title"], summary=t["summary"], icon=t["icon"], step=t["step"], order=t["order"],
-                required_for_certificate=t["required"], is_published=True))
+                category=t["category"], required_for_certificate=t["required"], is_published=True))
             for i, a in enumerate(t["activities"], start=1):
                 act, _ = Activity.objects.update_or_create(slug=a["slug"], defaults=fields(
                     track=track, order=i, kind=a["kind"], title=a["title"], intro=a.get("intro", T("", "", "")),

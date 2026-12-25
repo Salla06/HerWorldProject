@@ -135,10 +135,11 @@ The header ends with a 2px wine line. White bands on the white page are the same
 have no line; white panels keep their wine lines. The rules are in the "Colour boundaries" block near the end of
 `style.css`; every new component must follow them.
 
-## Home page (step 2, approved 18 Dec 2026)
+## Home page (approved 18 Dec 2026, new message and pathways 25 Dec 2026)
 For visitors only (learners are redirected to My path). Order: wine hero with
-the practice world; blush strip of four facts; "Everything you get, for free" (sticky
-call to join beside a numbered list); topics as a list in a white band; survey figures on raspberry;
+the practice world; blush strip of three facts; "Everything you get, for free" (sticky
+call to join beside a numbered list); learning pathways as a numbered list; survey figures on raspberry;
 certificate and privacy side by side; ink "Ready for a new start?" band above the footer.
 Styles: the "Home page" block in `style.css` (classes `home-*`). Headings that emphasise a word
-carry `<em>` inside the translated string, so each language places it correctly.
+carry `<em>` inside the translated string, so each language places it correctly. The title is three
+sentences, one per line; in English each fits on one line from 900px, Armenian and Russian may wrap.

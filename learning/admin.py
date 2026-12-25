@@ -17,7 +17,8 @@ class ActivityInline(TabularInline, TranslationTabularInline):
 
 @admin.register(Track)
 class TrackAdmin(ModelAdmin, TabbedTranslationAdmin):
-    list_display = ("title", "step", "order", "required_for_certificate", "is_published")
+    list_display = ("title", "category", "step", "order", "required_for_certificate", "is_published")
+    list_filter = ("category", "is_published")
     list_editable = ("order", "is_published")
     prepopulated_fields = {"slug": ("title_en",)}
     inlines = [ActivityInline]

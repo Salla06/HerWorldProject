@@ -10,6 +10,35 @@ Format:  "English text": ("Русский", "Հայերեն"),
 """
 
 UI = {
+    # --- Home page message and learning pathways (25 Dec 2026). Drafted by AI, to review. -------------
+    "Free learning for women in Armenia": ("Бесплатное обучение для женщин в Армении", "Անվճար ուսուցում Հայաստանում ապրող կանանց համար"),
+    "Build your skills.": ("Развивайте навыки.", "Զարգացրե՛ք ձեր հմտությունները։"),
+    "Discover new opportunities.": ("Откройте новые возможности.", "Բացահայտե՛ք նոր հնարավորություններ։"),
+    "Shape your future.": ("Создайте своё будущее.", "Կերտե՛ք ձեր ապագան։"),
+    "HERworld helps refugee, displaced and migrant women in Armenia gain practical knowledge, digital skills and confidence for work.": (
+        "HERworld помогает беженкам, перемещённым женщинам и мигранткам в Армении получить практические знания, цифровые навыки и уверенность для работы.",
+        "HERworld-ն օգնում է Հայաստանում ապրող փախստական, տեղահանված և միգրանտ կանանց ձեռք բերել գործնական գիտելիքներ, թվային հմտություններ և աշխատանքի համար անհրաժեշտ վստահություն։"),
+    "Explore learning pathways": ("Выбрать направление обучения", "Դիտել ուսումնական ուղղությունները"),
+    "Discover HERworld": ("Узнать о HERworld", "Ծանոթանալ HERworld-ին"),
+    "Ready to start?": ("Готовы начать?", "Պատրա՞ստ եք սկսել։"),
+    "Learning pathways": ("Направления обучения", "Ուսումնական ուղղություններ"),
+    "See all pathways": ("Все направления", "Բոլոր ուղղությունները"),
+    "Everyday life": ("Повседневная жизнь", "Առօրյա կյանք"),
+    "Digital skills": ("Цифровые навыки", "Թվային հմտություններ"),
+    "Career development": ("Карьера", "Մասնագիտական զարգացում"),
+    "Entrepreneurship": ("Предпринимательство", "Ձեռներեցություն"),
+    "Personal development": ("Личностное развитие", "Անձնական զարգացում"),
+    "Know the country and handle daily situations.": ("Узнайте страну и справляйтесь с повседневными ситуациями.", "Ճանաչեք երկիրը և հաղթահարեք առօրյա իրավիճակները։"),
+    "Use your phone and the internet safely.": ("Безопасно пользуйтесь телефоном и интернетом.", "Անվտանգ օգտվեք հեռախոսից և համացանցից։"),
+    "Find work and talk about your experience.": ("Найдите работу и расскажите о своём опыте.", "Գտեք աշխատանք և պատմեք ձեր փորձի մասին։"),
+    "Turn an idea into a small business.": ("Превратите идею в небольшой бизнес.", "Ձեր գաղափարը դարձրեք փոքր բիզնես։"),
+    "Grow your confidence and look after yourself.": ("Укрепляйте уверенность и заботьтесь о себе.", "Ամրապնդեք ձեր ինքնավստահությունը և հոգ տարեք ձեր մասին։"),
+    "Choose what you need today. You can start anywhere.": ("Выберите то, что нужно вам сегодня. Начать можно с любой темы.", "Ընտրեք այն, ինչ ձեզ պետք է այսօր։ Կարող եք սկսել ցանկացած թեմայից։"),
+    "Quizzes and everyday scenes are open to everyone. To read the lessons,": (
+        "Викторины и жизненные сценки открыты для всех. Чтобы читать уроки,",
+        "Վիկտորինաներն ու առօրյա տեսարանները բաց են բոլորի համար։ Դասերը կարդալու համար"),
+    "Open to all": ("Открыто для всех", "Բաց է բոլորի համար"),
+    "Members": ("Для участниц", "Մասնակիցների համար"),
     # --- Simpler site (21 Dec 2026): Help on one page, Contact us, team inside About. Drafted by AI,
     # to review with the other strings. -----------------------------------------------------------------
     "Help with paperwork, support and work": (
@@ -706,6 +735,10 @@ UI = {
 }
 
 PLURALS = {
+    ("%(n)s topic", "%(n)s topics"): (
+        ["%(n)s тема", "%(n)s темы", "%(n)s тем"],
+        ["%(n)s թեմա", "%(n)s թեմա"],
+    ),
     ("%(n)s question", "%(n)s questions"): (
         ["%(n)s вопрос", "%(n)s вопроса", "%(n)s вопросов"],
         ["%(n)s հարց", "%(n)s հարց"],

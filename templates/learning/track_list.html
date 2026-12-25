@@ -1,16 +1,42 @@
 {% extends "base.html" %}{% load i18n %}
-{% block title %}{% translate "Learn" %} · HERworld{% endblock %}
+{# The Learn page for visitors: topics grouped into learning pathways (approved example, 25 Dec 2026). #}
+{% block title %}{% translate "Learning pathways" %} · HERworld{% endblock %}
 {% block description %}{% translate "Free short lessons and everyday practice for women in Armenia: civic life, job interviews, daily conversations." %}{% endblock %}
 {% block content %}
 <section class="section">
   <div class="wrap">
     <span class="kicker">{% translate "Learn" %}</span>
-    <h1>{% translate "Lessons and practice" %}</h1>
-    {% if not user.is_authenticated %}<div class="notice info">{% translate "Here is everything you can learn on HERworld. To open a lesson or a quiz," %} <a href="{% url 'accounts:register' %}">{% translate "create a free account" %}</a>. {% translate "It takes 2 minutes." %}</div>{% endif %}
-    <div class="section-head" style="margin:2.5rem 0 1.25rem"><div><span class="kicker">{% translate "Step 2" %}</span><h2>{% translate "Learn" %}</h2></div></div>
-    {% include "learning/_track_cards.html" with tracks=learn_tracks %}
-    <div class="section-head" style="margin:3rem 0 1.25rem"><div><span class="kicker">{% translate "Step 3" %}</span><h2>{% translate "Practise" %}</h2></div></div>
-    {% include "learning/_track_cards.html" with tracks=practise_tracks %}
+    <h1>{% translate "Learning pathways" %}</h1>
+    <p class="lead">{% translate "Choose what you need today. You can start anywhere." %}</p>
+    <div class="notice info">{% translate "Quizzes and everyday scenes are open to everyone. To read the lessons," %} <a href="{% url 'accounts:register' %}">{% translate "create a free account" %}</a>. {% translate "It takes 2 minutes." %}</div>
+    {% for p in pathways %}
+    <section class="pathway" aria-labelledby="pathway-{{ forloop.counter }}">
+      <div>
+        <span class="n" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+        <h2 id="pathway-{{ forloop.counter }}">{{ p.name }}</h2>
+        <p class="muted">{{ p.description }}</p>
+      </div>
+      <div>
+        {% for t in p.tracks %}
+        <div class="pathway-topic">
+          <h3><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></h3>
+          <p class="muted">{{ t.summary }}</p>
+          <ol class="activity-list">
+            {% for a in t.open_activities %}
+            <li><a href="{{ a.get_absolute_url }}">
+              <span class="kind" aria-hidden="true">{% include "learning/_kind_icon.html" %}</span>
+              <span><span class="title">{{ a.title }}</span><span class="small muted">{{ a.get_kind_display }} · {{ a.minutes }} {% translate "min" %}</span></span>
+              <span class="meta">{% if a.is_open_to_visitors %}<span class="badge active">{% translate "Open to all" %}</span>{% else %}<span class="badge">{% translate "Members" %}</span>{% endif %} <span aria-hidden="true">→</span></span>
+            </a></li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% empty %}
+    <p class="muted">{% translate "No topics yet." %}</p>
+    {% endfor %}
   </div>
 </section>
 {% endblock %}
