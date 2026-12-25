@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 05:29+0400\n"
+"POT-Creation-Date: 2026-12-25 14:34+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3254,11 +3254,11 @@ msgstr "Ձեր Minecraft դասընթացները"
 
 #: templates/learning/path.html:91
 msgid ""
-"Rehearse real situations (the passport office, a first day at work, the "
-"shop) on the website and in Minecraft Education."
+"In a group session, visit our Minecraft centre: an administrative office, "
+"interview preparation and career advising."
 msgstr ""
-"Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, աշխատանքի առաջին օր, "
-"խանութ՝ կայքում և Minecraft Education-ում։"
+"Խմբային դասընթացի ժամանակ այցելեք մեր կենտրոնը Minecraft-ում՝ վարչական "
+"գրասենյակ, հարցազրույցի նախապատրաստում և կարիերայի խորհրդատվություն։"
 
 #: templates/learning/path.html:98 templates/mentoring/request.html:8
 msgid "Meet a mentor"
@@ -3529,6 +3529,11 @@ msgstr ""
 #: templates/surveys/take.html:13
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
+
+#~ msgid ""
+#~ "Rehearse real situations (the passport office, a first day at work, the "
+#~ "shop) on the website and in Minecraft Education."
+#~ msgstr ""
 
 #~ msgid "A new start in <em>your world</em>"
 #~ msgstr "Նոր սկիզբ <em>ձեր աշխարհում</em>"

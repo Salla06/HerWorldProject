@@ -1,6 +1,7 @@
 """Quiz rules and the "My path" activity list (project lead's spec, 19 Dec 2026; built 20 Dec 2026)."""
 from django.core.management import call_command
 from django.test import TestCase
+from django.urls import reverse
 from django.utils import translation
 
 from accounts.models import User
@@ -236,6 +237,50 @@ class SceneRulesTests(TestCase):
         Question.objects.filter(pk=scene.pk).update(image="scenes/kiosk.png")
         call_command("seed_content", verbosity=0)
         self.assertEqual(Question.objects.get(pk=scene.pk).image.name, "scenes/kiosk.png")
+
+
+class MinecraftDescriptionTests(TestCase):
+    """The Minecraft world has three places and none of the website's shop or printer scenes."""
+
+    PLACES = {
+        "en": ["administrative office", "interview preparation", "career advising"],
+        "ru": ["административный офис", "собеседованию", "карьерная консультация"],
+        "hy": ["վարչական գրասենյակ", "հարցազրույցի նախապատրաստ", "կարիերայի խորհրդատվ"],
+    }
+    NOT_THERE = ["shop", "street", "магазин", "улиц", "խանութ", "փողոց"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.member = User.objects.create_user(
+            email="ani@example.com", password="apricot-river-7", display_name="Ani", goals="everyday",
+            application_status=User.Application.ACCEPTED)
+
+    def setUp(self):
+        self.addCleanup(translation.deactivate)
+        self.client.force_login(self.member)
+
+    def test_page_and_home_card_name_the_three_places(self):
+        for lang, places in self.PLACES.items():
+            with self.subTest(lang=lang), translation.override(lang):
+                activity = Activity.objects.get(kind=Activity.Kind.MINECRAFT)
+                page = self.client.get(activity.get_absolute_url())
+                home = self.client.get(reverse("learning:path"))
+                for place in places:
+                    self.assertContains(page, place)
+                    self.assertContains(home, place)
+                text = f"{activity.title} {activity.intro} {activity.body}".lower()
+                for word in self.NOT_THERE:
+                    self.assertNotIn(word, text)
+                self.assertEqual(len(page.context["script"]), 0)
+
+    def test_seeding_again_unlinks_the_website_scenes(self):
+        activity = Activity.objects.get(kind=Activity.Kind.MINECRAFT)
+        activity.script = Activity.objects.get(slug="everyday-conversations")
+        activity.save()
+        call_command("seed_content", verbosity=0)
+        activity.refresh_from_db()
+        self.assertIsNone(activity.script)
 
 
 class LearningPathwayTests(TestCase):

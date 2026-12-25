@@ -63,8 +63,9 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
 - **Quiz**: questions with answer choices; tick *best answer*; write feedback for each choice.
 - **Everyday scenario**: same, plus a *character* and *what the character says (in Armenian)*;
   each choice can have an *Armenian phrase to practise*.
-- **Minecraft session**: links to a scenario (*scene script*) so the website and the Minecraft world
-  use the same dialogue. Add dates under *Minecraft sessions*; after the workshop tick who attended.
+- **Minecraft session**: describes the Minecraft centre (administrative office, interview preparation,
+  career advising). It can show a scenario's dialogue on its page (*scene script*); none is linked today,
+  because the website scenes are not part of the Minecraft world. Add dates under *Minecraft sessions*; after the workshop tick who attended.
 
 A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
 they depend on attending). There is no approval step: a learner can

@@ -88,7 +88,7 @@
             <li><a href="{{ s.activity.get_absolute_url }}" style="color:#fff"><span class="mark" style="background:rgba(255,255,255,.12);color:#fff">{{ s.starts_at|date:"d" }}</span><span>{{ s.activity.title }}<br><span class="small" style="color:#BFAEB6">{{ s.starts_at|date:"l · H:i" }} · {{ s.place }}</span></span></a></li>
           {% endfor %}</ul>
         {% else %}
-          <p>{% translate "Rehearse real situations (the passport office, a first day at work, the shop) on the website and in Minecraft Education." %}</p>
+          <p>{% translate "In a group session, visit our Minecraft centre: an administrative office, interview preparation and career advising." %}</p>
           {% if practise_tracks %}<a class="btn light" href="{{ practise_tracks.0.track.get_absolute_url }}">{% translate "Practise" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
         {% endif %}
       </div>

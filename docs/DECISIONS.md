@@ -4,6 +4,22 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-25 · The Minecraft world and the website scenes are two different things
+
+- **Context:** the site said the Minecraft world was a street with a passport office, a workplace and a
+  shop where the four scenes of "A day in HERworld" were played again. The owner confirmed it has no
+  shop and no workplace: it is a centre with an administrative office, an interview preparation centre
+  and career advising.
+- **Decision:** the Minecraft page, the topic summary and the card on a learner's Home name these three
+  places only, and the Minecraft activity no longer shows the scenes' dialogue (`Activity.script` is
+  empty). The four website scenes are unchanged. What women will do in each place is not described
+  until the team decides it.
+- **Alternatives:** keep the dialogue on the Minecraft page (it would announce a shop and a printer that
+  do not exist there); remove the `script` field (a migration, and the team may want it later).
+- **Consequences:** the web address `minecraft-street` keeps its first name, so that `seed_content`
+  updates the page instead of adding a second one. New Armenian and Russian text needs native review.
+- **Approval:** owner, 25 Dec 2026.
+
 ## 2026-12-25 · Clearer home page message, topics grouped into learning pathways
 
 - **Context:** a teammate suggested a headline that says what visitors gain, a short introduction, two
