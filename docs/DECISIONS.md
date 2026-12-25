@@ -4,6 +4,22 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-25 · White page base and the team's new logo
+
+- **Context:** the owner's teammates found the faintly pink "petal" page base (#F7F0F2) and the
+  light pink panels too pink as a whole-page colour. The team also supplied the final logo file,
+  "Full logo transparent.png" (same design as `LOGO.png`, with a shaded 3D globe).
+- **Decision:** the page base and every former light-pink panel are pure white (#FFFFFF). The
+  lightest pink survives only as `--tint`, for hover and selected states; the wine and raspberry
+  bands and the blush strip stay. White bands on the white page lose their wine lines (same
+  colour, so no boundary under the owner's rule); white panels keep theirs. The new logo replaces
+  the old exports everywhere: header, footer, certificate page and PDF, sharing image, favicon,
+  Apple touch icon (now on white, since iOS shows transparent icons on black).
+- **Alternatives:** keep the petal base with fewer pink panels; an off-white base. The owner asked
+  for pure #FFFFFF.
+- **Approval:** required (branding). The owner saw a simulation of the home, learner Home, lesson,
+  Help and topic pages first and validated it on 25 Dec 2026.
+
 ## 2026-12-25 · No mention of the mentorship programme or its organisers on the website
 
 - **Context:** the team was told that the programme's and organisers' names and brands cannot be used
