@@ -1,6 +1,6 @@
 # Project status
 
-Updated 25 Dec 2026 (programme and organiser names removed from the website). Keep this file current after every significant task.
+Updated 25 Dec 2026 (white page base, new logo). Keep this file current after every significant task.
 
 ## Current state
 Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
@@ -11,6 +11,9 @@ merged).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
   certificates with QR check, team dashboard and anonymous export, admin with permission groups.
+- 25 Dec 2026: white visual identity validated by the owner: pure white page base, baby pink kept
+  only as small accents (hover, selected, tags), wine and raspberry bands unchanged; the team's new
+  logo (shaded 3D globe) in the header, footer, certificate, sharing image and icons.
 - 18 Dec 2026 (PR #1): facilitators can no longer escalate their access; login lockout per account
   and real address behind Render's proxy; lockout/error pages shown under HTMX; export averages fixed;
   admin and dashboard English-only; certificate check shows first name only; privacy notice updated;
