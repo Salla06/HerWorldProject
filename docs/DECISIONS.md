@@ -14,7 +14,8 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 - **Alternatives:** a neutral label and footer line; not added, because they would say nothing new.
 - **Consequences:** no database change. A test (`BrandMentionTests`) scans templates, code and
   translations and fails if a name comes back. It cannot see text typed in the admin.
-- **Approval:** requested by the owner on 25 Dec 2026.
+- **Approval:** requested by the owner on 25 Dec 2026, who also chose to remove the names from the
+  README, docs, repository description and old pull requests. Git history is not rewritten.
 
 ## 2026-12-21 · Fewer pages for learners (13 instead of 19), no redirects
 

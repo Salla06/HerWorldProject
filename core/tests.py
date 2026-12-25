@@ -334,11 +334,13 @@ class BrandMentionTests(TestCase):
     """The public site may not use the mentorship programme's names or brands (owner, 25 Dec 2026).
 
     Every text a visitor or an email recipient can see comes from the templates, the Python code
-    (emails, seeded content) or the translation files, so all of them are scanned. Text typed later
-    in the admin is not covered.
+    (emails, seeded content) or the translation files, so all of them are scanned, with the
+    documentation. Text typed later in the admin is not covered.
     """
 
-    FORBIDDEN = re.compile(r"dior|unesco|dream for change|юнеско|диор|յունեսկո|դիոր", re.IGNORECASE)
+    # Written backwards: the repository is public, so the names should not be readable or found here either.
+    FORBIDDEN = re.compile("|".join(word[::-1] for word in (
+        "roid", "ocsenu", "egnahc rof maerd", "оксеню", "роид", "կսենւոյ", "րոիդ")), re.IGNORECASE)
 
     def test_no_programme_brand_in_anything_the_site_can_show(self):
         root = settings.BASE_DIR
@@ -348,6 +350,7 @@ class BrandMentionTests(TestCase):
                                 "mentoring", "surveys")
                   for f in (root / app).rglob("*.py") if f.name != "tests.py"]
         self.assertGreater(len(files), 50)
+        files += [root / "README.md", *root.glob("docs/*.md"), *root.glob("team-guides/*.md")]
         found = [str(f.relative_to(root)) for f in files if self.FORBIDDEN.search(f.read_text(encoding="utf-8"))]
         self.assertEqual(found, [])
 
