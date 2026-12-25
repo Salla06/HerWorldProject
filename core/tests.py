@@ -2,6 +2,7 @@
 
 Run with:  python manage.py test
 """
+from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
@@ -329,6 +330,28 @@ class MembersOnlyTests(TestCase):
             self.assertNotIn(gone_or_gated, body)
 
 
+class BrandMentionTests(TestCase):
+    """The public site may not use the mentorship programme's names or brands (owner, 25 Dec 2026).
+
+    Every text a visitor or an email recipient can see comes from the templates, the Python code
+    (emails, seeded content) or the translation files, so all of them are scanned. Text typed later
+    in the admin is not covered.
+    """
+
+    FORBIDDEN = re.compile(r"dior|unesco|dream for change|юнеско|диор|յունեսկո|դիոր", re.IGNORECASE)
+
+    def test_no_programme_brand_in_anything_the_site_can_show(self):
+        root = settings.BASE_DIR
+        files = [f for pattern in ("templates/**/*.*", "locale/**/*.po", "static/**/*.js", "static/**/*.svg")
+                 for f in root.glob(pattern)]
+        files += [f for app in ("accounts", "certificates", "config", "core", "guides", "learning",
+                                "mentoring", "surveys")
+                  for f in (root / app).rglob("*.py") if f.name != "tests.py"]
+        self.assertGreater(len(files), 50)
+        found = [str(f.relative_to(root)) for f in files if self.FORBIDDEN.search(f.read_text(encoding="utf-8"))]
+        self.assertEqual(found, [])
+
+
 class HomePageTests(TestCase):
     """The welcome page for visitors (approved example, 18 Dec 2026)."""
 
@@ -340,7 +363,6 @@ class HomePageTests(TestCase):
 
     def test_visitor_sees_join_offer_topics_and_survey(self):
         r = self.client.get("/en/")
-        self.assertContains(r, "Women@Dior Dream For Change Project")
         self.assertContains(r, "Everything you get, <em>for free</em>", html=False)
         self.assertContains(r, "Life in Armenia: the basics")
         self.assertContains(r, 'href="/en/join/"')

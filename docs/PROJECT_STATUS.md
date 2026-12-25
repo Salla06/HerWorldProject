@@ -1,6 +1,6 @@
 # Project status
 
-Updated 21 Dec 2026 (fewer pages, simpler navigation). Keep this file current after every significant task.
+Updated 25 Dec 2026 (programme and organiser names removed from the website). Keep this file current after every significant task.
 
 ## Current state
 Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
@@ -40,6 +40,8 @@ merged).
   "eye" in every password field of the site, "What would you like help with?" now accepts several
   goals (model field `goal` replaced by `goals`, existing answers copied), an explanation of the
   invite code, and the pilot-phase notice with a centred title and italic text. 99 automated tests pass (with step 3 merged).
+- 25 Dec 2026: names and brands of the mentorship programme and its organisers removed from every page
+  in the three languages (home label, footer line, About text); see DECISIONS.md.
 - 18 Dec 2026: sign-up is email-only and confirmed by a 6-digit emailed code; approval by the team
   removed (PR #7). 53 automated tests pass after merging main.
 

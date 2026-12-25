@@ -1984,11 +1984,6 @@ msgstr "Связаться с нами"
 msgid "Privacy: how we use your information"
 msgstr "Конфиденциальность: как мы используем ваши данные"
 
-#: templates/base.html:134
-msgid ""
-"A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
-msgstr "Проект менторской программы Women@Dior × UNESCO, поток 2026–2027."
-
 #: templates/certificates/mine.html:7 templates/mentoring/request.html:7
 msgid "Your next step"
 msgstr "Ваш следующий шаг"
@@ -2212,11 +2207,9 @@ msgstr "Кто мы"
 
 #: templates/core/about.html:30
 msgid ""
-"HERworld was created by a group of five mentees in the Women@Dior × UNESCO "
-"Mentorship Programme (2026–2027 cohort), working with partners in Armenia."
+"HERworld was created by a team of five, working with partners in Armenia."
 msgstr ""
-"HERworld создала группа из пяти участниц менторской программы Women@Dior × "
-"UNESCO (поток 2026–2027) вместе с партнёрами в Армении."
+"HERworld создала команда из пяти человек вместе с партнёрами в Армении."
 
 #: templates/core/about.html:33
 msgid "The people behind HERworld"
@@ -2328,10 +2321,6 @@ msgid ""
 msgstr ""
 "Бесплатное обучение и поддержка для перемещённых женщин, беженок и мигранток"
 " в Армении."
-
-#: templates/core/home.html:15
-msgid "Women@Dior Dream For Change Project"
-msgstr "Проект Women@Dior Dream For Change"
 
 #: templates/core/home.html:16
 msgid "A new start in <em>your world</em>"

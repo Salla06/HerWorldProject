@@ -1983,11 +1983,6 @@ msgstr "Կապ մեզ հետ"
 msgid "Privacy: how we use your information"
 msgstr "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/base.html:134
-msgid ""
-"A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort."
-msgstr "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ, 2026–2027 հոսք։"
-
 #: templates/certificates/mine.html:7 templates/mentoring/request.html:7
 msgid "Your next step"
 msgstr "Ձեր հաջորդ քայլը"
@@ -2212,11 +2207,9 @@ msgstr "Ովքեր ենք մենք"
 
 #: templates/core/about.html:30
 msgid ""
-"HERworld was created by a group of five mentees in the Women@Dior × UNESCO "
-"Mentorship Programme (2026–2027 cohort), working with partners in Armenia."
+"HERworld was created by a team of five, working with partners in Armenia."
 msgstr ""
-"HERworld-ը ստեղծել է Women@Dior × UNESCO մենթորական ծրագրի (2026–2027 հոսք) "
-"հինգ մասնակիցներից բաղկացած խումբը՝ Հայաստանի գործընկերների հետ։"
+"HERworld-ը ստեղծել է հինգ հոգուց բաղկացած թիմը՝ Հայաստանի գործընկերների հետ։"
 
 #: templates/core/about.html:33
 msgid "The people behind HERworld"
@@ -2330,10 +2323,6 @@ msgid ""
 msgstr ""
 "Անվճար ուսուցում և աջակցություն Հայաստանում տեղահանված, փախստական և միգրանտ "
 "կանանց համար։"
-
-#: templates/core/home.html:15
-msgid "Women@Dior Dream For Change Project"
-msgstr "Women@Dior Dream For Change նախագիծ"
 
 #: templates/core/home.html:16
 msgid "A new start in <em>your world</em>"
