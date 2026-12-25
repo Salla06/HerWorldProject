@@ -2,12 +2,13 @@
    ---------------------------------------------------------------------------
    Approved by the project owner on 18 Dec 2026 (direction B of the v3 review).
    The identity colours of the logo and the team's Instagram (wine, raspberry,
-   blush) are used as real colour fields, on a faintly pink "petal" background,
-   with square corners and rules instead of rounded cards. docs/DESIGN.md
+   blush) are used as real colour fields and accents on a pure white page
+   (owner's decision 25 Dec 2026, replacing the faintly pink "petal" base), with square corners and rules instead of rounded cards. docs/DESIGN.md
    documents every token and the reasons behind it.
 
-     paper    #F7F0F2  page background ("petal white")
+     paper    #FFFFFF  page background (pure white since 25 Dec 2026)
      white    #FFFFFF  content sections, reading surfaces
+     tint     #FBEFF4  lightest pink: hover and selected states only, never a page or panel colour
      wine     #750A38  identity: hero, primary buttons, large numbers
      rose     #B83B68  raspberry from the logo: highlights, progress, featured blocks
      rose-100 #F3C4D8  blush from the logo: large colour fields
@@ -85,12 +86,13 @@
 
 :root {
   /* Brand: the logo and Instagram colours, used as real colour fields */
-  --paper: #F7F0F2;     /* "petal white": page background, faintly pink */
+  --paper: #FFFFFF;     /* page background: pure white (owner, 25 Dec 2026; was petal #F7F0F2) */
   --white: #FFFFFF;     /* content sections and reading surfaces */
   --wine: #750A38;      /* identity colour: hero, primary buttons, numbers */
   --wine-2: #520A27;    /* hover and pressed wine */
   --rose: #B83B68;      /* raspberry from the logo: highlights, progress, featured blocks */
-  --rose-50: #FBEFF4;   /* lightest pink, for subtle highlights */
+  --rose-50: #FFFFFF;   /* former light-pink panel colour, now white: baby pink is an accent, not a surface */
+  --tint: #FBEFF4;      /* lightest pink, only for hover and selected states */
   --rose-100: #F3C4D8;  /* blush from the logo: large colour fields */
   --ink: #17121A;
   --muted: #4F4650;
@@ -197,11 +199,11 @@ strong, b { font-weight: 700; }
 /* Main sections. Wraps onto two lines instead of overflowing if labels are long. */
 .nav-row { display: flex; flex-wrap: wrap; gap: .25rem; }
 .nav a { text-decoration: none; color: var(--ink); padding: .6rem .9rem; font-size: 1rem; font-weight: 600; white-space: nowrap; }
-.nav a:hover { color: var(--wine); background: var(--rose-50); }
+.nav a:hover { color: var(--wine); background: var(--tint); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .lang { display: flex; margin-left: .5rem; border: 1.5px solid var(--ink); }
 .lang a { padding: .35rem .6rem; text-decoration: none; font-size: .85rem; font-weight: 700; color: var(--ink); }
-.lang a:hover { background: var(--rose-50); color: var(--wine); }
+.lang a:hover { background: var(--tint); color: var(--wine); }
 .lang a[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .menu-toggle { display: none; }
 
@@ -227,14 +229,14 @@ strong, b { font-weight: 700; }
 .account-menu > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: .35rem .75rem .35rem .35rem; border: 1.5px solid var(--ink); font-weight: 600; color: var(--ink); min-height: 44px; max-width: 16rem; }
 .account-menu > summary::-webkit-details-marker { display: none; }
 .account-menu > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: .15rem; flex: none; }
-.account-menu > summary:hover, .account-menu[open] > summary { background: var(--rose-50); color: var(--wine); }
+.account-menu > summary:hover, .account-menu[open] > summary { background: var(--tint); color: var(--wine); }
 .account-menu .avatar { width: 32px; height: 32px; display: grid; place-items: center; background: var(--wine); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.05rem; flex: none; }
 .account-menu .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-pop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 15rem; background: var(--white); border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--rose-100); z-index: 60; display: grid; }
 .account-pop a, .account-pop button { display: block; width: 100%; text-align: left; padding: .8rem 1rem; text-decoration: none; color: var(--ink); font: 600 1rem/1.3 var(--font); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 .account-pop form { margin: 0; }
 .account-pop form button { border-bottom: 0; color: var(--wine); }
-.account-pop a:hover, .account-pop button:hover { background: var(--rose-50); color: var(--wine); }
+.account-pop a:hover, .account-pop button:hover { background: var(--tint); color: var(--wine); }
 .mobile-nav a[aria-current="page"] { color: var(--wine); box-shadow: inset 4px 0 0 var(--wine); padding-left: .9rem; }
 .mobile-nav .mobile-who { margin: 1.25rem 0 0; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .mobile-nav form { margin: 0; }
@@ -322,7 +324,7 @@ strong, b { font-weight: 700; }
 .topics > li { background: var(--white); border-bottom: 1px solid var(--line); }
 @media (min-width: 760px) { .topics > li:nth-child(odd) { border-right: 1px solid var(--line); } }
 .topic { display: flex; flex-direction: column; height: 100%; padding: 1.75rem 1.75rem 1.5rem; text-decoration: none; color: var(--ink); transition: background-color .15s; }
-.topic:hover { background: var(--rose-50); color: var(--ink); }
+.topic:hover { background: var(--tint); color: var(--ink); }
 .topic .num { font-family: var(--display); font-size: 2.4rem; line-height: 1; color: var(--wine); margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .topic .num .badge { font-family: var(--font); }
 .topic .title { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin-bottom: .45rem; }
@@ -372,7 +374,7 @@ strong, b { font-weight: 700; }
 .card { background: var(--white); border-top: 4px solid var(--wine); padding: 1.6rem; }
 .card h3 { margin-bottom: .35rem; }
 .card.link-card { text-decoration: none; color: inherit; display: block; transition: background-color .15s; }
-.card.link-card:hover { background: var(--rose-50); }
+.card.link-card:hover { background: var(--tint); }
 .card .icon { font-size: 2rem; line-height: 1; margin-bottom: .75rem; display: block; }
 .card.soft { background: var(--rose-50); border-top-color: var(--rose); }
 .card.plum, .card.wine { background: var(--wine); color: #F6DCE6; border-top-color: var(--wine-2); }
@@ -432,7 +434,7 @@ strong, b { font-weight: 700; }
 .outline { list-style: none; margin: 0; padding: 0; counter-reset: o; border-top: 2px solid var(--ink); }
 .outline li { counter-increment: o; border-bottom: 1px solid var(--line); }
 .outline a, .outline .here { display: grid; grid-template-columns: 2rem 1fr auto; gap: .75rem; align-items: center; padding: .8rem .25rem; text-decoration: none; color: var(--ink); font-size: 1rem; }
-.outline a:hover { background: var(--rose-50); color: var(--ink); }
+.outline a:hover { background: var(--tint); color: var(--ink); }
 .outline .mark { width: 2rem; height: 2rem; display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: #EFE6EA; color: var(--muted); }
 .outline .done .mark { background: var(--leaf-bg); color: var(--leaf); }
 .outline .here { font-weight: 700; color: var(--wine); }
@@ -453,11 +455,12 @@ strong, b { font-weight: 700; }
 /* Activity list */
 .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
 .activity-list a { display: flex; align-items: center; gap: 1rem; padding: 1.1rem .5rem; background: var(--white); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); min-height: 72px; }
-.activity-list a:hover { background: var(--rose-50); }
+.activity-list a:hover { background: var(--tint); }
 .activity-list .kind { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: var(--rose-50); flex: none; }
 .activity-list .kind .px { width: 1.6rem; height: 1.6rem; }
 .activity-list .meta { margin-left: auto; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
 .activity-list .title { font-weight: 700; color: var(--ink); display: block; }
+.activity-list a > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; } /* long Armenian titles wrapped past the screen at 360px */
 
 /* Lesson content */
 .prose { font-size: 1.15rem; }
@@ -480,7 +483,7 @@ audio { width: 100%; margin: .5rem 0 0; }
 .bubble .hy { font-size: 1.2rem; color: var(--ink); }
 .choices { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .7rem; }
 .choice-btn { width: 100%; text-align: left; display: block; background: var(--white); border: 1.5px solid var(--line-2); padding: 1rem 1.15rem; font: inherit; color: var(--ink); cursor: pointer; min-height: 60px; transition: border-color .15s, background-color .15s; }
-.choice-btn:hover { border-color: var(--wine); background: var(--rose-50); }
+.choice-btn:hover { border-color: var(--wine); background: var(--tint); }
 .choice-btn .phrase { display: block; font-weight: 700; color: var(--ink); font-size: 1.12rem; }
 .choice-btn .tr { display: block; color: var(--muted); font-size: 1rem; }
 .choice-btn.correct { border-color: var(--leaf); background: var(--leaf-bg); }
@@ -505,7 +508,7 @@ audio { width: 100%; margin: .5rem 0 0; }
 .field fieldset { border: 0; padding: 0; margin: 0; }
 .field .options { display: grid; gap: .5rem; }
 .field .options label, .check label { font-weight: 400; color: var(--ink); display: flex; gap: .7rem; align-items: flex-start; padding: .75rem .9rem; border: 1.5px solid var(--line-2); background: var(--white); cursor: pointer; margin: 0; min-height: 52px; }
-.field .options label:has(input:checked), .check label:has(input:checked) { border-color: var(--wine); background: var(--rose-50); }
+.field .options label:has(input:checked), .check label:has(input:checked) { border-color: var(--wine); background: var(--tint); }
 .field input[type=radio], .field input[type=checkbox], .check input { width: 22px; height: 22px; flex: none; margin-top: .15rem; accent-color: var(--wine); }
 .scale .options { grid-template-columns: repeat(5, 1fr); }
 .scale .options label { justify-content: center; flex-direction: column; align-items: center; text-align: center; font-weight: 700; padding: .6rem .2rem; }
@@ -676,7 +679,7 @@ body:has(.home-cta) .site-footer { margin-top: 0; }
 
 /* ---------- Colour boundaries (owner's rule, 18 Dec 2026) ----------
    Wherever two colours meet:
-   - light next to light (petal, white, rose-50, blush): a dark line, in wine (the dark identity pink);
+   - light next to light (white, blush): a dark line, in wine (the dark identity pink);
    - dark next to dark (wine, raspberry, ink): a light line, in blush;
    - light next to dark: no line, the contrast is enough.
    This block applies the rule on top of the components above, so they keep their own accents
@@ -686,9 +689,7 @@ body:has(.home-cta) .site-footer { margin-top: 0; }
 /* Page level */
 .site-header { border-bottom: 2px solid var(--edge); }
 @media (max-width: 1023px) { .mobile-nav { border-bottom: 2px solid var(--edge); } }
-.band { border-block: 2px solid var(--edge); }
-.dark + .band { border-top: 0; }
-.band:has(+ .dark) { border-bottom: 0; }
+/* .band is white on the white page (since 25 Dec 2026): same colour, so no line. */
 
 /* Light surfaces on the light page */
 /* Topic grid: the list draws the top and left edges, each item its right and bottom, so lines never double. */
@@ -744,7 +745,7 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .choice-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .choice-radio .letter { flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--line-2); font-weight: 700; color: var(--wine); background: var(--white); }
 .choice-radio .phrase { font-weight: 600; font-size: 1.08rem; }
-.choice-radio:has(input:checked) { border-color: var(--wine); background: var(--rose-50); }
+.choice-radio:has(input:checked) { border-color: var(--wine); background: var(--tint); }
 .choice-radio:has(input:checked) .letter { background: var(--wine); border-color: var(--wine); color: var(--white); }
 .choice-radio:has(input:focus-visible) { outline: 3px solid var(--wine); outline-offset: 2px; }
 .choice-radio.correct, .choice-radio.correct:has(input:checked) { border-color: var(--leaf); background: var(--leaf-bg); }

@@ -21,7 +21,11 @@ palettes, font pairings, style presets and Tailwind/React advice do not apply to
   The site still has its own layouts, so it does not look like a copy of the Instagram slides.
 - **Editorial, not template.** Large serif headings, square corners, rules and numbered lists instead
   of rounded cards everywhere, no decorative icons. Every section changes background so the page has
-  a rhythm (petal, white, wine, blush).
+  a rhythm (white, wine, blush, raspberry).
+- **White base, pink as accent (owner's decision, 25 Dec 2026).** The page is pure white (#FFFFFF).
+  The very light baby pink is never a page or panel colour: it appears only as small accents
+  (hover and selected states, tags, progress, highlighted words). The dark pink (wine) and
+  raspberry bands and the blush strip stay as colour fields.
 - **Clarity first.** The audience has mixed digital literacy and reads in Armenian, Russian or English:
   18px base text, short lines, one main action per screen, 48px+ tap targets, no text in images.
 - **Pixel art only for the practice world.** The pixel learner and block grids stand for the Minecraft
@@ -30,23 +34,27 @@ palettes, font pairings, style presets and Tailwind/React advice do not apply to
   parentheses or separate sentences.
 
 ## Logo
-- Official file: `LOGO.png` from the team (globe, blocky "HER", script "world"). Exported to
-  `static/img/herworld-logo-640.(webp|png)` and `herworld-logo-320.webp` (transparent background).
+- Official file: "Full logo transparent.png" from the team (25 Dec 2026, same design as the earlier
+  `LOGO.png` with a shaded 3D globe; it replaces it). Cropped to its edges and exported to
+  `static/img/herworld-logo-640.(webp|png)` (640x439) and `herworld-logo-320.webp` (320x220),
+  transparent background. The certificate (page and PDF) and the team guides use the 640 PNG.
 - Header: 58px high (48px on small screens). Footer: straight on the dark footer, no tile
   (owner's choice, 18 Dec 2026, knowing the script "world" is faint there). Never recolour, stretch or put it on a busy background.
-- `favicon-48.png` and `apple-touch-icon.png` are crops of the globe.
+- `favicon-48.png` (transparent) and `apple-touch-icon.png` (180px, white background, because iOS
+  shows transparent icons on black) show the whole logo fitted in a square.
 - The older "HerWorld" script logo in the 4-page deck is **not** used.
 
 ## Colours
 | Token | Hex | Use |
 |---|---|---|
-| `--paper` | #F7F0F2 | "petal white" page background |
+| `--paper` | #FFFFFF | page background, pure white (was "petal" #F7F0F2 until 25 Dec 2026) |
 | `--white` | #FFFFFF | content sections, reading surfaces, forms |
 | `--wine` | #750A38 | identity: hero, primary buttons, large numbers, wine bands (10:1 on paper) |
 | `--wine-2` | #520A27 | hover and pressed wine |
 | `--rose` | #B83B68 | raspberry from the logo: progress, featured blocks, focus ring (4.8:1 on paper) |
 | `--rose-100` | #F3C4D8 | blush from the logo: large colour fields, labels on wine (7.4:1 with wine) |
-| `--rose-50` | #FBEFF4 | lightest pink: hover and subtle highlights |
+| `--rose-50` | #FFFFFF | former light-pink panel colour, now white so panels sit on the page with their lines |
+| `--tint` | #FBEFF4 | lightest pink: hover and selected states only |
 | `--ink` | #17121A | text, footer |
 | `--muted` | #4F4650 | secondary text (8:1 on paper) |
 | `--leaf`, `--alert` | #1E6A4F, #A3341F | success and error states only, always with words |
@@ -94,7 +102,7 @@ file names, so browsers otherwise keep the old file).
   (raspberry).
 - Figures: `.stats` / `.stat` (large survey numbers). Wine numbers and ink labels on light
   backgrounds (About page); white numbers and blush labels inside a `.dark` wine band.
-- Buttons: `.btn` (ink outline), `.btn.primary` (wine), `.btn.light` (petal, for wine fields),
+- Buttons: `.btn` (ink outline), `.btn.primary` (wine), `.btn.light` (white, for wine fields),
   `.btn.small`, `.btn.danger`, `.text-link` (underlined in raspberry). No rounded corners.
 - Forms: `.field`, `.form-card`. Feedback: `.notice`, `.messages`, `.badge`.
 
@@ -121,9 +129,10 @@ out. Steps timing keeps it pixel-like; only transform and opacity animate. Every
 `prefers-reduced-motion: reduce`. The scene is decorative (`aria-hidden`).
 
 ## Colour boundaries (owner's rule, 18 Dec 2026)
-Wherever two colours meet: two light colours (petal, white, rose-50, blush) get a dark line in wine;
+Wherever two colours meet: two light colours (white, blush) get a dark line in wine;
 two dark colours (wine, raspberry, ink) get a light line in blush; light against dark needs no line.
-The header ends with a 2px wine line. The rules are in the "Colour boundaries" block near the end of
+The header ends with a 2px wine line. White bands on the white page are the same colour, so they
+have no line; white panels keep their wine lines. The rules are in the "Colour boundaries" block near the end of
 `style.css`; every new component must follow them.
 
 ## Home page (step 2, approved 18 Dec 2026)
