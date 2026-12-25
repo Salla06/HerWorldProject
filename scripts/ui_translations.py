@@ -321,7 +321,6 @@ UI = {
     "Contact": ("Контакты", "Կապ"),
     "Send us a message": ("Написать нам", "Գրել մեզ"),
     "Privacy: how we use your information": ("Конфиденциальность: как мы используем ваши данные", "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"),
-    "A project of the Women@Dior × UNESCO Mentorship Programme, 2026–2027 cohort.": ("Проект менторской программы Women@Dior × UNESCO, поток 2026–2027.", "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ, 2026–2027 հոսք։"),
 
     # --- Certificates -------------------------------------------------------------
     "My certificate": ("Мой сертификат", "Իմ վկայականը"),
@@ -338,8 +337,8 @@ UI = {
     "Continue my path": ("Продолжить мой путь", "Շարունակել իմ ուղին"),
     "This certificate is awarded to": ("Настоящий сертификат вручается", "Այս վկայականը շնորհվում է"),
     "for completing the HERworld learning path: short lessons, everyday-life simulations and practice for working life in Armenia.": ("за прохождение учебного пути HERworld: короткие уроки, симуляции повседневных ситуаций и подготовка к работе в Армении.", "HERworld ուսումնական ուղին ավարտելու համար. կարճ դասեր, առօրյա իրավիճակների սիմուլյացիաներ և նախապատրաստում աշխատանքային կյանքին Հայաստանում։"),
+    "HERworld was created by a team of five, working with partners in Armenia.": ("HERworld создала команда из пяти человек вместе с партнёрами в Армении.", "HERworld-ը ստեղծել է հինգ հոգուց բաղկացած թիմը՝ Հայաստանի գործընկերների հետ։"),
     "Check online": ("Проверить онлайн", "Ստուգել առցանց"),
-    "A project of the Women@Dior × UNESCO Mentorship Programme": ("Проект менторской программы Women@Dior × UNESCO", "Women@Dior × UNESCO մենթորական ծրագրի նախագիծ"),
     "For employers and partners": ("Для работодателей и партнёров", "Գործատուների և գործընկերների համար"),
     "Check a HERworld certificate": ("Проверить сертификат HERworld", "Ստուգել HERworld վկայականը"),
     "Certificate code": ("Код сертификата", "Վկայականի կոդ"),
@@ -366,7 +365,6 @@ UI = {
     "Practice is safe: you can make mistakes and try again.": ("Практика безопасна: можно ошибаться и пробовать снова.", "Վարժանքներն անվտանգ են. կարելի է սխալվել և նորից փորձել։"),
     "Real people (mentors and facilitators) are part of every path.": ("Живые люди (наставницы и ведущие) сопровождают каждый путь.", "Իրական մարդիկ՝ մենթորներ և վարողներ, յուրաքանչյուր ուղու մաս են։"),
     "Who we are": ("Кто мы", "Ովքեր ենք մենք"),
-    "HERworld was created by a group of five mentees in the Women@Dior × UNESCO Mentorship Programme (2026–2027 cohort), working with partners in Armenia.": ("HERworld создала группа из пяти участниц менторской программы Women@Dior × UNESCO (поток 2026–2027) вместе с партнёрами в Армении.", "HERworld-ը ստեղծել է Women@Dior × UNESCO մենթորական ծրագրի (2026–2027 հոսք) հինգ մասնակիցներից բաղկացած խումբը՝ Հայաստանի գործընկերների հետ։"),
     "Meet the team": ("Познакомьтесь с командой", "Ծանոթացեք թիմին"),
     "Community": ("Сообщество", "Համայնք"),
     "Organisations that can help": ("Организации, которые могут помочь", "Կազմակերպություններ, որոնք կարող են օգնել"),
@@ -582,7 +580,6 @@ UI = {
     "No code, or it stopped working?": ("Нет кода или он перестал работать?", "Կոդ չկա՞, թե՞ այն այլևս չի գործում։"),
     "Send me a new code": ("Отправить новый код", "Ուղարկել նոր կոդ"),
     "Wrong email address? Ask the HERworld team for help, or create a new account with the right address.": ("Ошиблись адресом? Обратитесь к команде HERworld или создайте новый аккаунт с правильной почтой.", "Սխա՞լ էլ. հասցե։ Դիմեք HERworld-ի թիմին կամ ստեղծեք նոր հաշիվ ճիշտ հասցեով։"),
-    "Women@Dior Dream For Change Project": ("Проект Women@Dior Dream For Change", "Women@Dior Dream For Change նախագիծ"),
     # Members-only access and learner menu (18 Dec 2026)
     "Home": ("Главная", "Գլխավոր"),
     # Visitors' menu item for the welcome page (learners see "Home", their own page, instead).

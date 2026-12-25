@@ -4,6 +4,19 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-25 · No mention of the mentorship programme or its organisers on the website
+
+- **Context:** the team was told that the programme's and organisers' names and brands cannot be used
+  in a public version of the project.
+- **Decision:** the label above the home page title and the line at the bottom of the footer are
+  removed, not replaced. About now says "HERworld was created by a team of five, working with partners
+  in Armenia." The stage name of the programme is treated as one of its brands and removed too.
+- **Alternatives:** a neutral label and footer line; not added, because they would say nothing new.
+- **Consequences:** no database change. A test (`BrandMentionTests`) scans templates, code and
+  translations and fails if a name comes back. It cannot see text typed in the admin.
+- **Approval:** requested by the owner on 25 Dec 2026, who also chose to remove the names from the
+  README, docs, repository description and old pull requests. Git history is not rewritten.
+
 ## 2026-12-21 · Fewer pages for learners (13 instead of 19), no redirects
 
 - **Context:** the owner found the site had too many pages for women with little web experience.

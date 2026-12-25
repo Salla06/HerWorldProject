@@ -1,7 +1,6 @@
 # HERworld website
 
-Learning and support platform for displaced, refugee and migrant women in Armenia
-(Women@Dior × UNESCO Mentorship Programme, 2026–2027).
+Learning and support platform for displaced, refugee and migrant women in Armenia.
 
 Built with **Django** (Python). Pages are HTML templates + one CSS file, so if you know HTML, CSS
 and Python you can change anything here.
