@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 05:23+0400\n"
+"POT-Creation-Date: 2026-12-25 05:29+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -247,7 +247,7 @@ msgstr "Пароль неверный."
 msgid "Learner"
 msgstr ""
 
-#: accounts/models.py:65 templates/learning/path.html:98
+#: accounts/models.py:65 templates/learning/path.html:101
 msgid "Mentor"
 msgstr "Наставница"
 
@@ -839,7 +839,6 @@ msgid "Step 3 · Practise"
 msgstr "Шаг 3 · Практиковаться"
 
 #: learning/models.py:24
-#| msgid "Daily life"
 msgid "Everyday life"
 msgstr "Повседневная жизнь"
 
@@ -881,8 +880,8 @@ msgstr ""
 
 #: learning/models.py:37
 msgid ""
-"Where the topic appears on the home page and the Learn page. A pathway shows"
-" up once it has a published topic."
+"Groups the topics on the home page, the Learn page and a learner's Home. A "
+"pathway shows up once it has a published topic."
 msgstr ""
 
 #: learning/models.py:41
@@ -1976,8 +1975,8 @@ msgstr "Главная"
 
 #: templates/base.html:71 templates/base.html:93 templates/base.html:119
 #: templates/core/home.html:62 templates/learning/activity.html:8
-#: templates/learning/path.html:72 templates/learning/quiz.html:15
-#: templates/learning/scenes.html:15 templates/learning/track_list.html:8
+#: templates/learning/quiz.html:15 templates/learning/scenes.html:15
+#: templates/learning/track_list.html:8
 msgid "Learn"
 msgstr "Учиться"
 
@@ -2089,7 +2088,7 @@ msgstr ""
 "следующим шагом."
 
 #: templates/certificates/mine.html:26 templates/guides/detail.html:34
-#: templates/learning/path.html:102 templates/mentoring/request.html:2
+#: templates/learning/path.html:105 templates/mentoring/request.html:2
 msgid "Ask for a mentor"
 msgstr "Попросить наставницу"
 
@@ -2364,7 +2363,6 @@ msgstr ""
 " в Армении."
 
 #: templates/core/home.html:15
-#| msgid "HERworld: learning and support for women in Armenia"
 msgid "Free learning for women in Armenia"
 msgstr "Бесплатное обучение для женщин в Армении"
 
@@ -2393,12 +2391,10 @@ msgid "Explore learning pathways"
 msgstr "Выбрать направление обучения"
 
 #: templates/core/home.html:20
-#| msgid "Join HERworld"
 msgid "Discover HERworld"
 msgstr "Узнать о HERworld"
 
 #: templates/core/home.html:22
-#| msgid "Ready for a new start?"
 msgid "Ready to start?"
 msgstr "Готовы начать?"
 
@@ -2455,7 +2451,7 @@ msgstr ""
 "угодно раз: мы сохраняем ваш лучший результат."
 
 #: templates/core/home.html:64 templates/learning/_lesson_side.html:19
-#: templates/learning/path.html:74 templates/learning/path.html:89
+#: templates/learning/path.html:92
 msgid "Practise"
 msgstr "Практиковаться"
 
@@ -2497,13 +2493,11 @@ msgid "What you can learn"
 msgstr "Чему можно научиться"
 
 #: templates/core/home.html:77
-#| msgid "See all topics"
 msgid "See all pathways"
 msgstr "Все направления"
 
 #: templates/core/home.html:81
 #, python-format
-#| msgid "In this topic"
 msgid "%(n)s topic"
 msgid_plural "%(n)s topics"
 msgstr[0] "%(n)s тема"
@@ -3172,7 +3166,7 @@ msgid "Save my progress"
 msgstr "Сохранять мой прогресс"
 
 #: templates/learning/path.html:2 templates/learning/path.html:8
-#: templates/learning/path.html:78
+#: templates/learning/path.html:81
 msgid "My path"
 msgstr "Мой путь"
 
@@ -3250,11 +3244,11 @@ msgid "3 minutes. It helps us see how HERworld helps you over time."
 msgstr ""
 "3 минуты. Это поможет нам увидеть, как HERworld помогает вам со временем."
 
-#: templates/learning/path.html:81
+#: templates/learning/path.html:84
 msgid "Your Minecraft sessions"
 msgstr "Ваши занятия в Minecraft"
 
-#: templates/learning/path.html:88
+#: templates/learning/path.html:91
 msgid ""
 "Rehearse real situations (the passport office, a first day at work, the "
 "shop) on the website and in Minecraft Education."
@@ -3262,15 +3256,15 @@ msgstr ""
 "Отрабатывайте реальные ситуации (паспортный стол, первый рабочий день, "
 "магазин) на сайте и в Minecraft Education."
 
-#: templates/learning/path.html:95 templates/mentoring/request.html:8
+#: templates/learning/path.html:98 templates/mentoring/request.html:8
 msgid "Meet a mentor"
 msgstr "Встреча с наставницей"
 
-#: templates/learning/path.html:97
+#: templates/learning/path.html:100
 msgid "Your request"
 msgstr "Ваш запрос"
 
-#: templates/learning/path.html:100
+#: templates/learning/path.html:103
 msgid ""
 "Get one-to-one help with your CV, an interview, your documents or your "
 "business idea."
@@ -3278,28 +3272,28 @@ msgstr ""
 "Получите личную помощь с резюме, собеседованием, документами или бизнес-"
 "идеей."
 
-#: templates/learning/path.html:102
+#: templates/learning/path.html:105
 msgid "See my request"
 msgstr "Мой запрос"
 
-#: templates/learning/path.html:107
+#: templates/learning/path.html:110
 msgid "Your certificate"
 msgstr "Ваш сертификат"
 
-#: templates/learning/path.html:109
+#: templates/learning/path.html:112
 #, python-format
 msgid "%(done)s of %(total)s activities completed"
 msgstr "выполнено %(done)s из %(total)s заданий"
 
-#: templates/learning/path.html:110
+#: templates/learning/path.html:113
 msgid "Get my certificate"
 msgstr "Получить сертификат"
 
-#: templates/learning/path.html:110
+#: templates/learning/path.html:113
 msgid "See what is left"
 msgstr "Что осталось"
 
-#: templates/learning/path.html:116
+#: templates/learning/path.html:119
 msgid "Answer"
 msgstr "Ответить"
 
@@ -3485,7 +3479,6 @@ msgid "It takes 2 minutes."
 msgstr "Это займёт 2 минуты."
 
 #: templates/learning/track_list.html:29
-#| msgid "not at all"
 msgid "Open to all"
 msgstr "Открыто для всех"
 

@@ -30,7 +30,7 @@ class Migration(migrations.Migration):
                     ("personal", "Personal development"),
                 ],
                 default="everyday",
-                help_text="Where the topic appears on the home page and the Learn page. A pathway shows up "
+                help_text="Groups the topics on the home page, the Learn page and a learner's Home. A pathway shows up "
                           "once it has a published topic.",
                 max_length=20,
                 verbose_name="learning pathway",

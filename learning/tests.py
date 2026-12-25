@@ -245,12 +245,14 @@ class LearningPathwayTests(TestCase):
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
 
+    names_for_visitors = ["Everyday life", "Digital skills", "Career development"]
+
     def names(self, url="/en/learn/"):
         return [p["name"] for p in self.client.get(url).context["pathways"]]
 
     def test_empty_pathways_are_hidden(self):
         for url in ("/en/", "/en/learn/"):
-            self.assertEqual(self.names(url), ["Everyday life", "Digital skills", "Career development"])
+            self.assertEqual(self.names(url), self.names_for_visitors)
             self.assertNotContains(self.client.get(url), "Entrepreneurship")
 
     def test_pathway_appears_with_its_first_published_topic(self):
@@ -282,3 +284,13 @@ class LearningPathwayTests(TestCase):
     def test_pages_are_translated(self):
         self.assertContains(self.client.get("/hy/learn/"), "Ուսումնական ուղղություններ")
         self.assertContains(self.client.get("/ru/learn/"), "Направления обучения")
+
+    def test_learners_home_uses_the_same_pathways(self):
+        self.client.force_login(User.objects.create_user(
+            email="lia@example.com", password="apricot-river-7", display_name="Lia", goals="work",
+            application_status=User.Application.ACCEPTED))
+        r = self.client.get("/en/my-path/")
+        self.assertEqual([p["name"] for p in r.context["pathways"]], self.names_for_visitors)
+        self.assertNotContains(r, "Entrepreneurship")
+        numbers = [t["number"] for p in r.context["pathways"] for t in p["tracks"]]
+        self.assertEqual(numbers, [1, 2, 3, 4])  # not from 01 again in each pathway

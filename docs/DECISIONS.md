@@ -19,8 +19,9 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
   a separate category model editable in the admin (not needed for five fixed names).
 - **Consequences:** one added column, existing topics are placed by the migration, certificate rules
   unchanged. The Learn page now says correctly that quizzes and scenes open without an account.
-  The learner's Home still groups topics into Learn and Practise.
-- **Approval:** the owner edited and approved the example on 25 Dec 2026.
+  The learner's Home uses the same categories instead of Learn and Practise.
+- **Approval:** the owner edited and approved the example on 25 Dec 2026, then agreed the same day to
+  the same categories on the learner's Home.
 
 ## 2026-12-25 · No mention of the mentorship programme or its organisers on the website
 

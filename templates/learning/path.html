@@ -69,10 +69,13 @@
 <section class="section-tight">
   <div class="wrap layout-main-side">
     <div>
-      <div class="section-head" style="margin-bottom:1.25rem"><div><h2>{% translate "Learn" %}</h2></div></div>
-      {% include "learning/_track_cards.html" with tracks=learn_tracks %}
-      <div class="section-head" style="margin:2.5rem 0 1.25rem"><div><h2>{% translate "Practise" %}</h2></div></div>
-      {% include "learning/_track_cards.html" with tracks=practise_tracks %}
+      {% for p in pathways %}
+      <section class="home-pathway">
+        <h2>{{ p.name }}</h2>
+        <p class="muted">{{ p.description }}</p>
+        {% include "learning/_track_cards.html" with tracks=p.tracks %}
+      </section>
+      {% endfor %}
     </div>
 
     <aside class="side" aria-label="{% translate 'My path' %}">

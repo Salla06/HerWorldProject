@@ -177,7 +177,7 @@ You can also change the status directly in the list and click Save.
 
 **Languages.** Every text field has three buttons **HY**, **RU** and **EN**. Click one to write that language. Fill in all three: a participant reading in Russian sees the Russian text. Armenian is the main language of the site.
 
-**Learning pathway.** Each track belongs to one pathway: Everyday life, Digital skills, Career development, Entrepreneurship or Personal development. Choose it when you add a track (the menu starts on Everyday life). A pathway appears on the home page and the Learn page by itself once it has a published track, and disappears if it has none.
+**Learning pathway.** Each track belongs to one pathway: Everyday life, Digital skills, Career development, Entrepreneurship or Personal development. Choose it when you add a track (the menu starts on Everyday life). A pathway appears on the home page, the Learn page and each learner's Home by itself once it has a published track, and disappears if it has none.
 
 **Tracks** are the topics. **Activities** are inside a track, shown in the **Order** you give (1, 2, 3...). An activity can be:
 

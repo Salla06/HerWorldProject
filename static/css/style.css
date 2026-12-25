@@ -461,6 +461,11 @@ strong, b { font-weight: 700; }
 .activity-list .meta { margin-left: auto; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
 .activity-list .title { font-weight: 700; color: var(--ink); display: block; }
 .activity-list a > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; } /* long Armenian titles wrapped past the screen at 360px */
+/* A learner's Home: topic cards under each learning pathway */
+.home-pathway + .home-pathway { margin-top: 2.5rem; }
+.home-pathway h2 { margin-bottom: .25rem; }
+.home-pathway > p { margin: 0 0 1rem; }
+.home-pathway .topics > li:only-child { grid-column: 1 / -1; }
 /* Learn page for visitors: one block per learning pathway */
 .pathway { border-top: 2px solid var(--wine); padding: 2.5rem 0; display: grid; gap: 1.5rem; }
 .notice + .pathway { margin-top: 2.5rem; }

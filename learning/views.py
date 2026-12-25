@@ -10,7 +10,7 @@ from mentoring.models import MentorRequest
 from surveys.models import Survey
 
 from .models import Activity, Choice, MinecraftSession, Track
-from .pathways import learning_pathways
+from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, programme_activities,
                        record_completion, record_start, tracks_with_progress)
 
@@ -67,7 +67,7 @@ def path(request):
         # "Continue learning" goes to the first unfinished activity, in path order.
         "programme_next": next((row["activity"] for row in programme if row["state"] != "done"), None),
         "resume": resume,
-        "learn_tracks": learn,
+        "pathways": pathways_with_progress(learn + practise),
         "practise_tracks": practise,
         "baseline": baseline if not baseline_done else None,
         "mentor_request": mentor_req,

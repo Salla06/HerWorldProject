@@ -34,7 +34,7 @@ class Track(models.Model):
     step = models.CharField(_("path step"), max_length=20, choices=Step.choices, default=Step.LEARN)
     category = models.CharField(
         _("learning pathway"), max_length=20, choices=Category.choices,
-        help_text=_("Where the topic appears on the home page and the Learn page. A pathway shows up "
+        help_text=_("Groups the topics on the home page, the Learn page and a learner's Home. A pathway shows up "
                     "once it has a published topic."),
     )
     order = models.PositiveIntegerField(_("order"), default=0)

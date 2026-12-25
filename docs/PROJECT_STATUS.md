@@ -15,7 +15,7 @@ merged).
   only as small accents (hover, selected, tags), wine and raspberry bands unchanged; the team's new
   logo (shaded 3D globe) in the header, footer, certificate, sharing image and icons.
 - 25 Dec 2026: clearer home page message with two buttons, and topics grouped into learning pathways
-  on the home page and the Learn page (`Track.category`, `learning/pathways.py`). Still to do: a first
+  on the home page, the Learn page and a learner's Home (`Track.category`, `learning/pathways.py`). Still to do: a first
   topic for Entrepreneurship and for Personal development (hidden until then), and native review of
   the new Armenian and Russian text.
 - 18 Dec 2026 (PR #1): facilitators can no longer escalate their access; login lockout per account
