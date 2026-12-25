@@ -6,18 +6,20 @@
 {% endblock %}
 {% block content %}
 {# ---------- Hero ---------- #}
-{# Welcome page for visitors (approved example, 18 Dec 2026). Learners are redirected to My path. #}
+{# Welcome page for visitors (approved example, 25 Dec 2026). Learners are redirected to My path. #}
 {# Colour order: wine hero, blush facts, white, white band, raspberry, white, ink call to action. #}
 {# ---------- Hero ---------- #}
 <section class="home-hero">
   <div class="wrap home-hero-grid">
     <div>
-      <h1>{% translate "A new start in <em>your world</em>" %}</h1>
-      <p class="home-lead">{% translate "Short lessons, everyday practice, paperwork guides and a mentor by your side, for women rebuilding their lives in Armenia. Free, in Armenian, Russian and English." %}</p>
+      <span class="home-label">{% translate "Free learning for women in Armenia" %}</span>
+      <h1 class="home-title"><span>{% translate "Build your skills." %}</span> <span>{% translate "Discover new opportunities." %}</span> <em>{% translate "Shape your future." %}</em></h1>
+      <p class="home-lead">{% translate "HERworld helps refugee, displaced and migrant women in Armenia gain practical knowledge, digital skills and confidence for work." %}</p>
       <div class="btn-row">
-        <a class="btn light" href="{% url 'accounts:register' %}">{% translate "Join for free" %} <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn home-outline" href="{% url 'accounts:login' %}">{% translate "I already have an account" %}</a>
+        <a class="btn light" href="{% url 'learning:tracks' %}">{% translate "Explore learning pathways" %} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn home-outline" href="{% url 'core:about' %}">{% translate "Discover HERworld" %}</a>
       </div>
+      <p class="home-join">{% translate "Ready to start?" %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a> · <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></p>
     </div>
     {# Decorative pixel scene (animations in style.css, off under reduced motion). #}
     <div class="scene-panel" aria-hidden="true">
@@ -28,7 +30,7 @@
       <span class="block a" style="left:calc(12% + 24px);top:calc(14% - 24px)"></span>
       <span class="block" style="right:10%;top:44%"></span>
       <span class="block w" style="right:calc(10% + 24px);top:calc(44% + 24px);width:12px;height:12px"></span>
-      <span class="float" style="left:10%;top:42%"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="" width="24" height="24"></span>
+      <span class="float float-left" style="left:10%;top:42%"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="" width="24" height="24"></span>
       <span class="float" style="right:12%;top:12%"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24"></span>
       <span class="float" style="right:8%;bottom:96px"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt="" width="24" height="24"></span>
       <span class="speech" style="left:calc(50% - 170px);top:24%" lang="hy">Բարև՛</span>
@@ -42,7 +44,6 @@
 <section class="home-facts" aria-label="{% translate 'HERworld in short' %}">
   <ul class="wrap">
     <li><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"><span>{% translate "<strong>5 to 10 minutes</strong> a lesson" %}</span></li>
-    <li><img class="px" src="{% static 'img/icons/phone.svg' %}" alt="" width="24" height="24"><span>{% translate "<strong>Any phone</strong> is enough" %}</span></li>
     <li><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="" width="24" height="24"><span>{% translate "<strong>A mentor</strong> by your side" %}</span></li>
     <li><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt="" width="24" height="24"><span>{% translate "<strong>A certificate</strong> employers can check" %}</span></li>
   </ul>
@@ -67,17 +68,17 @@
   </div>
 </section>
 
-{# ---------- Topics (titles only; opening one needs an account) ---------- #}
-{% if tracks %}
-<section class="section band">
+{# ---------- Learning pathways (topics grouped by category; empty categories are left out) ---------- #}
+{% if pathways %}
+<section class="section home-pathways">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="kicker">{% translate "Topics" %}</span><h2>{% translate "What you can learn" %}</h2></div>
-      <a class="text-link" href="{% url 'learning:tracks' %}">{% translate "See all topics" %} <span aria-hidden="true">→</span></a>
+      <div><span class="kicker">{% translate "Learning pathways" %}</span><h2>{% translate "What you can learn" %}</h2></div>
+      <a class="text-link" href="{% url 'learning:tracks' %}">{% translate "See all pathways" %} <span aria-hidden="true">→</span></a>
     </div>
     <ul class="home-topics">
-      {% for t in tracks %}
-      <li><span class="n" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><span class="t">{{ t.title }}</span><span class="badge{% if t.step == 'practise' %} active{% endif %}">{% if t.step == "practise" %}{% translate "Practise" %}{% else %}{% translate "Learn" %}{% endif %}</span><span class="muted small">{% blocktranslate count n=t.n_activities %}{{ n }} activity{% plural %}{{ n }} activities{% endblocktranslate %}{% if t.n_minutes %} · {{ t.n_minutes }} {% translate "min" %}{% endif %}</span></li>
+      {% for p in pathways %}
+      <li><span class="n" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ p.name }}</h3><p>{% for t in p.tracks %}{{ t.title }}{% if not forloop.last %} · {% endif %}{% endfor %}</p></div><span class="muted small">{% blocktranslate count n=p.tracks|length %}{{ n }} topic{% plural %}{{ n }} topics{% endblocktranslate %}</span></li>
       {% endfor %}
     </ul>
   </div>

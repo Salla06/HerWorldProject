@@ -1,6 +1,6 @@
 # Project status
 
-Updated 25 Dec 2026 (white page base and new logo; programme and organiser names removed from the website). Keep this file current after every significant task.
+Updated 25 Dec 2026 (home page message, learning pathways). Keep this file current after every significant task.
 
 ## Current state
 Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
@@ -14,6 +14,10 @@ merged).
 - 25 Dec 2026: white visual identity validated by the owner: pure white page base, baby pink kept
   only as small accents (hover, selected, tags), wine and raspberry bands unchanged; the team's new
   logo (shaded 3D globe) in the header, footer, certificate, sharing image and icons.
+- 25 Dec 2026: clearer home page message with two buttons, and topics grouped into learning pathways
+  on the home page, the Learn page and a learner's Home (`Track.category`, `learning/pathways.py`). Still to do: a first
+  topic for Entrepreneurship and for Personal development (hidden until then), and native review of
+  the new Armenian and Russian text.
 - 18 Dec 2026 (PR #1): facilitators can no longer escalate their access; login lockout per account
   and real address behind Render's proxy; lockout/error pages shown under HTMX; export averages fixed;
   admin and dashboard English-only; certificate check shows first name only; privacy notice updated;

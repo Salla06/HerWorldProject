@@ -23,7 +23,8 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
 | `certificates` | claim, PDF (WeasyPrint + QR), public check | `Certificate` |
 | `core` | public pages (home, about with team, contact us, privacy), resources, vacancies, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
 
-Shared logic: `learning/progress.py` (completion, certificate readiness, track progress) is used by
+Shared logic: `learning/pathways.py` (published topics grouped by category, for the home page, the
+Learn page and a learner's Home; empty categories left out) and `learning/progress.py` (completion, certificate readiness, track progress), used by
 the learner path, certificates and the dashboard.
 
 ## URLs (`config/urls.py`)

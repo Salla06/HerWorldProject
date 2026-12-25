@@ -5,7 +5,8 @@ from django.utils import translation
 
 from accounts.models import User
 
-from .models import Activity, Attempt, Question
+from .models import Activity, Attempt, Question, Track
+from .pathways import DESCRIPTIONS
 
 
 class QuizRulesTests(TestCase):
@@ -235,3 +236,61 @@ class SceneRulesTests(TestCase):
         Question.objects.filter(pk=scene.pk).update(image="scenes/kiosk.png")
         call_command("seed_content", verbosity=0)
         self.assertEqual(Question.objects.get(pk=scene.pk).image.name, "scenes/kiosk.png")
+
+
+class LearningPathwayTests(TestCase):
+    """Topics grouped by category on the home page and the Learn page (owner's decision, 25 Dec 2026)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+
+    names_for_visitors = ["Everyday life", "Digital skills", "Career development"]
+
+    def names(self, url="/en/learn/"):
+        return [p["name"] for p in self.client.get(url).context["pathways"]]
+
+    def test_empty_pathways_are_hidden(self):
+        for url in ("/en/", "/en/learn/"):
+            self.assertEqual(self.names(url), self.names_for_visitors)
+            self.assertNotContains(self.client.get(url), "Entrepreneurship")
+
+    def test_pathway_appears_with_its_first_published_topic(self):
+        topic = Track.objects.create(title_en="My small business", slug="my-small-business",
+                                     category=Track.Category.ENTREPRENEURSHIP, is_published=False)
+        self.assertNotIn("Entrepreneurship", self.names())
+        topic.is_published = True
+        topic.save()
+        self.assertEqual(self.names()[-1], "Entrepreneurship")
+
+    def test_every_category_has_a_description(self):
+        self.assertEqual(set(DESCRIPTIONS), set(Track.Category))
+
+    def test_labels_match_what_a_visitor_can_open(self):
+        """"Open to all" activities open without an account; "Members" ones ask her to join."""
+        checked = 0
+        for pathway in self.client.get("/en/learn/").context["pathways"]:
+            for track in pathway["tracks"]:
+                for activity in track.open_activities:
+                    r = self.client.get(f"/en/activity/{activity.slug}/")
+                    self.assertEqual(r.status_code, 200 if activity.is_open_to_visitors else 302, activity.slug)
+                    checked += 1
+        self.assertEqual(checked, 8)
+
+    def test_unpublished_activity_is_not_listed(self):
+        Activity.objects.filter(slug="stay-safe-online-quiz").update(is_published=False)
+        self.assertNotContains(self.client.get("/en/learn/"), "Safe or not safe?")
+
+    def test_pages_are_translated(self):
+        self.assertContains(self.client.get("/hy/learn/"), "Ուսումնական ուղղություններ")
+        self.assertContains(self.client.get("/ru/learn/"), "Направления обучения")
+
+    def test_learners_home_uses_the_same_pathways(self):
+        self.client.force_login(User.objects.create_user(
+            email="lia@example.com", password="apricot-river-7", display_name="Lia", goals="work",
+            application_status=User.Application.ACCEPTED))
+        r = self.client.get("/en/my-path/")
+        self.assertEqual([p["name"] for p in r.context["pathways"]], self.names_for_visitors)
+        self.assertNotContains(r, "Entrepreneurship")
+        numbers = [t["number"] for p in r.context["pathways"] for t in p["tracks"]]
+        self.assertEqual(numbers, [1, 2, 3, 4])  # not from 01 again in each pathway

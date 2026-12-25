@@ -1,8 +1,8 @@
-{% load i18n %}{# Topic cards with the learner's progress. Expects `tracks` from learning.progress.tracks_with_progress. #}
+{% load i18n %}{# Topic cards with the learner's progress. Expects `tracks`, one group from learning.pathways.pathways_with_progress. #}
 <ul class="topics">
 {% for t in tracks %}
   <li><a class="topic" href="{% if t.next and t.done %}{{ t.next.get_absolute_url }}{% else %}{{ t.track.get_absolute_url }}{% endif %}">
-    <span class="num">{{ forloop.counter|stringformat:"02d" }}{% if user.is_authenticated and t.total and t.done == t.total %}<span class="badge done">✓ {% translate "Done" %}</span>{% endif %}</span>
+    <span class="num">{{ t.number|stringformat:"02d" }}{% if user.is_authenticated and t.total and t.done == t.total %}<span class="badge done">✓ {% translate "Done" %}</span>{% endif %}</span>
     <span class="title">{{ t.track.title }}</span>
     <span class="summary">{{ t.track.summary }}</span>
     {% if user.is_authenticated %}

@@ -4,6 +4,25 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-25 · Clearer home page message, topics grouped into learning pathways
+
+- **Context:** a teammate suggested a headline that says what visitors gain, a short introduction, two
+  buttons, and five categories for the learning content.
+- **Decision:** the home page opens with "Build your skills. Discover new opportunities. Shape your
+  future.", an introduction naming who HERworld is for, and the buttons "Explore learning pathways"
+  (`/learn/`) and "Discover HERworld" (`/about/`); joining stays as a line below. The "Any phone is
+  enough" box is removed. Each topic has a category (`Track.category`); the home page and the Learn
+  page group topics by category. No page is added.
+- **Empty categories are hidden:** Entrepreneurship and Personal development have no topic yet. Each
+  appears by itself when its first topic is published.
+- **Alternatives:** showing all five with "coming soon" (rejected: an empty category disappoints);
+  a separate category model editable in the admin (not needed for five fixed names).
+- **Consequences:** one added column, existing topics are placed by the migration, certificate rules
+  unchanged. The Learn page now says correctly that quizzes and scenes open without an account.
+  The learner's Home uses the same categories instead of Learn and Practise.
+- **Approval:** the owner edited and approved the example on 25 Dec 2026, then agreed the same day to
+  the same categories on the learner's Home.
+
 ## 2026-12-25 · White page base and the team's new logo
 
 - **Context:** the owner's teammates found the faintly pink "petal" page base (#F7F0F2) and the

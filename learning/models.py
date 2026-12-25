@@ -15,11 +15,28 @@ class Track(models.Model):
         LEARN = "learn", _("Step 2 · Learn")
         PRACTISE = "practise", _("Step 3 · Practise")
 
+    class Category(models.TextChoices):
+        """Learning pathways, in the order they are shown to visitors.
+
+        A category with no published topic is not shown (owner's decision, 25 Dec 2026), so the last
+        two can stay in this list until their first topic is ready.
+        """
+        EVERYDAY = "everyday", _("Everyday life")
+        DIGITAL = "digital", _("Digital skills")
+        CAREER = "career", _("Career development")
+        ENTREPRENEURSHIP = "entrepreneurship", _("Entrepreneurship")
+        PERSONAL = "personal", _("Personal development")
+
     title = models.CharField(_("title"), max_length=120)
     slug = models.SlugField(_("web address"), unique=True)
     summary = models.TextField(_("short description"), blank=True)
     icon = models.CharField(_("icon"), max_length=8, blank=True, help_text=_("One emoji, e.g. 🗣️"))
     step = models.CharField(_("path step"), max_length=20, choices=Step.choices, default=Step.LEARN)
+    category = models.CharField(
+        _("learning pathway"), max_length=20, choices=Category.choices,
+        help_text=_("Groups the topics on the home page, the Learn page and a learner's Home. A pathway shows up "
+                    "once it has a published topic."),
+    )
     order = models.PositiveIntegerField(_("order"), default=0)
     required_for_certificate = models.BooleanField(_("required for the certificate"), default=True)
     is_published = models.BooleanField(_("published"), default=True)
@@ -45,6 +62,10 @@ class Activity(models.Model):
         QUIZ = "quiz", _("Quiz")
         SCENARIO = "scenario", _("Everyday scenario (simulation)")
         MINECRAFT = "minecraft", _("Minecraft Education session")
+
+    # Quizzes and scenes can be tried by anyone, in practice mode (owner's decision, 20 Dec 2026):
+    # only accepted pilot participants have results saved. Lessons and Minecraft stay for members.
+    KINDS_OPEN_TO_VISITORS = (Kind.QUIZ, Kind.SCENARIO)
 
     track = models.ForeignKey(Track, on_delete=models.CASCADE, related_name="activities", verbose_name=_("track"))
     order = models.PositiveIntegerField(_("order"), default=0)
@@ -91,6 +112,10 @@ class Activity(models.Model):
     @property
     def has_questions(self):
         return self.kind in (self.Kind.QUIZ, self.Kind.SCENARIO)
+
+    @property
+    def is_open_to_visitors(self):
+        return self.kind in self.KINDS_OPEN_TO_VISITORS
 
     def next_activity(self):
         return (self.track.published_activities()

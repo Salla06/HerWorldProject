@@ -10,22 +10,20 @@ from mentoring.models import MentorRequest
 from surveys.models import Survey
 
 from .models import Activity, Choice, MinecraftSession, Track
+from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, programme_activities,
                        record_completion, record_start, tracks_with_progress)
 
 
 def track_list(request):
-    """Public overview of the topics, for visitors.
+    """Public overview of the topics, for visitors, grouped into learning pathways.
 
     Learners already see every topic on their Home (My path), so they are sent there, the same way
     the welcome page does (owner's decision, 21 Dec 2026: one place per thing for learners).
     """
     if request.user.is_authenticated:
         return redirect("learning:path")
-    return render(request, "learning/track_list.html", {
-        "learn_tracks": tracks_with_progress(request.user, Track.Step.LEARN),
-        "practise_tracks": tracks_with_progress(request.user, Track.Step.PRACTISE),
-    })
+    return render(request, "learning/track_list.html", {"pathways": learning_pathways()})
 
 
 def track_detail(request, slug):
@@ -69,7 +67,7 @@ def path(request):
         # "Continue learning" goes to the first unfinished activity, in path order.
         "programme_next": next((row["activity"] for row in programme if row["state"] != "done"), None),
         "resume": resume,
-        "learn_tracks": learn,
+        "pathways": pathways_with_progress(learn + practise),
         "practise_tracks": practise,
         "baseline": baseline if not baseline_done else None,
         "mentor_request": mentor_req,
@@ -81,14 +79,9 @@ def path(request):
     })
 
 
-# Quizzes and scenes can be tried by anyone, in practice mode (owner's decision, 20 Dec 2026):
-# only accepted pilot participants have results saved. Lessons and Minecraft stay for members.
-OPEN_TO_VISITORS = {Activity.Kind.QUIZ, Activity.Kind.SCENARIO}
-
-
 def activity_detail(request, slug):
     activity = get_object_or_404(Activity, slug=slug, is_published=True, track__is_published=True)
-    if activity.kind not in OPEN_TO_VISITORS:
+    if not activity.is_open_to_visitors:
         return members_only(_activity_page)(request, activity)
     if activity.kind == Activity.Kind.QUIZ and activity.has_questions:
         return _quiz_flow(request, activity)
