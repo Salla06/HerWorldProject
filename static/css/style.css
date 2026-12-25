@@ -607,8 +607,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
 .footer-brand { display: inline-block; margin-bottom: 1.1rem; } /* logo straight on the dark footer, no tile (owner, 18 Dec 2026) */
 .footer-brand img { display: block; height: 64px; width: auto; }
-.partners { font-size: .92rem; margin-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; color: #BFB1B8; }
-.partners strong { letter-spacing: .08em; text-transform: uppercase; color: #fff; font-size: .85rem; }
 
 /* Certificate preview */
 .cert-preview { border-top: 6px solid var(--wine); background: var(--white); padding: 2rem 1.5rem; text-align: center; }
@@ -625,7 +623,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
    when it cannot fit at all (overflow-wrap on h1-h3 above). */
 :lang(hy) :is(h1, h2, h3) { hyphens: manual; }
 .home-hero h1 em { color: var(--rose-100); }
-.home-label { display: inline-block; border: 1.5px solid var(--rose-100); color: var(--rose-100); padding: .35rem .7rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .home-lead { font-size: 1.2rem; max-width: 40ch; margin-bottom: 2rem; }
 .home-outline { border-color: var(--rose-100); color: #fff; }
 .home-outline:hover { background: var(--rose-100); color: var(--wine); }
