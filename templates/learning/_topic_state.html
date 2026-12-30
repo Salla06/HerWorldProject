@@ -1,0 +1,2 @@
+{% load i18n %}{# "Locked", "Completed", "1 of 2 done" or "Not started". Expects `row` from learning.tree.grow. #}
+{% if row.state == "locked" %}{% translate "Locked" %}{% elif row.state == "done" %}✓ {% translate "Completed" %}{% elif row.state == "started" %}{% blocktranslate with done=row.done total=row.total %}{{ done }} of {{ total }} done{% endblocktranslate %}{% else %}{% translate "Not started" %}{% endif %}

@@ -4,6 +4,17 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-30 · The learner's Home is drawn from her progress, and remembers what she saw in the session
+
+- **Context:** step 2 of the living tree. The page must show what changed since her last visit.
+- **Decision:** `learning/tree.py` turns the existing progress and locks into blossoms. The last seen state is a short list
+  in her session (topic number, activities done, locked or not). No migration, no new personal data, no change to rules.
+- **Alternatives:** a database field (a migration for a decoration); browser storage (stays on a shared computer after she
+  logs out).
+- **Consequences:** after logging out, a change she has not seen yet is not replayed; the topic is open all the same. The
+  second button ("Continue learning"), which could point to a different activity than the first, is gone: one next step.
+- **Approval:** direction approved by the owner on 30 Dec 2026; this step is reviewed in its pull request.
+
 ## 2026-12-30 · A cherry tree as the thread of the site, built step by step
 
 - **Context:** the owner found the site static and pale and asked for a proposal before any change.

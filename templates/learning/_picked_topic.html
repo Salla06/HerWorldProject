@@ -1,0 +1,13 @@
+{% load i18n %}{# One topic described under the tree. Expects `row`. #}
+<div class="wrap">
+  <div>
+    <h2>{{ row.track.title }}</h2>
+    <p>{% if row.lock %}{% include "learning/_lock_reason.html" with lock=row.lock track=row.track %}{% else %}{{ row.track.summary }}{% endif %}</p>
+  </div>
+  {% if row.lock %}
+    {% if row.lock == "quiz" %}<a class="btn primary" href="{{ row.track.required_quiz.get_absolute_url }}">{% translate "Go to the quiz" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+  {% else %}
+    <ol>{% for a in row.activities %}<li{% if a.done %} class="done"{% endif %}><a href="{{ a.activity.get_absolute_url }}">{{ a.activity.title }}</a><small>{% if a.done %}✓ {% translate "Completed" %}{% else %}{{ a.activity.minutes }} {% translate "min" %}{% endif %}</small></li>{% endfor %}</ol>
+    <a class="btn primary" href="{% if row.next %}{{ row.next.get_absolute_url }}{% else %}{{ row.track.get_absolute_url }}{% endif %}">{% if not row.next %}{% translate "Open" %}{% elif row.done %}{% translate "Continue" %}{% else %}{% translate "Start" %}{% endif %} <span class="arrow" aria-hidden="true">→</span></a>
+  {% endif %}
+</div>
