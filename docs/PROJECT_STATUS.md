@@ -3,7 +3,7 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 175
+Week-1 foundation built; runs locally; **not deployed** (free plan ready, 30 Dec 2026). The full learner journey works. 178
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -95,7 +95,7 @@ merged).
 
 - 30 Dec 2026 (team content): CV and job search course in six weeks, women's rights course, useful apps, 41
   organisations with logos on Help, HERworld Academy certificate. On an existing database run
-  `python manage.py seed_content` once after the update. 175 automated tests pass.
+  `python manage.py seed_content` once after the update. 178 automated tests pass.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

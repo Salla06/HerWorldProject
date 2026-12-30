@@ -4,6 +4,18 @@ English and Armenian are the team's text; Russian was drafted by AI and needs a 
 `seed_content` adds the entries that are missing and never changes one that exists, so edits made in
 the admin are kept. Logos are the ones the team put in the guide; an entry without one shows its name only.
 """
+from pathlib import Path
+
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+
+
+def store_logo(name):
+    """Copy a logo from core/content/logos/ to the uploaded files, unless it is there. Returns its path."""
+    path = f"logos/{name}.png"  # several entries share a logo: one file is enough
+    if not default_storage.exists(path):
+        default_storage.save(path, ContentFile((Path(__file__).parent / path).read_bytes()))
+    return path
 
 
 def O(category, name, description, url="", phone="", logo=""):

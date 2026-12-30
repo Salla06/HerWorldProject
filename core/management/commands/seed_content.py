@@ -13,15 +13,13 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth.models import Group, Permission
-from django.core.files.base import ContentFile
-from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
 from accounts.models import InviteCode
-from core.content.help_organisations import OLD_NAMES, ORGANISATIONS, REPLACED
+from core.content.help_organisations import OLD_NAMES, ORGANISATIONS, REPLACED, store_logo
 from core.models import Resource
 from guides.models import Guide, GuideSource, GuideStep
 from learning.models import Activity, Choice, Level, MinecraftSession, Question, Track
@@ -748,10 +746,7 @@ class Command(BaseCommand):
             for name, value in {**texts, "category": o["category"], "url": o["url"], "phone": o["phone"], "order": i}.items():
                 setattr(resource, name, value)
             if o["logo"]:
-                path = f"logos/{o['logo']}.png"  # several entries share a logo: one file is enough
-                if not default_storage.exists(path):
-                    default_storage.save(path, ContentFile((CONTENT / path).read_bytes()))
-                resource.logo = path
+                resource.logo = store_logo(o["logo"])
             resource.save()
 
     def _groups(self):

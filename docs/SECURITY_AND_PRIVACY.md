@@ -34,7 +34,7 @@ Status as of 30 Dec 2026. Only protections that exist in the code are described 
 | Mentor | role set in admin | appears in mentor matching (no admin access by itself) |
 | Facilitator (staff + "Facilitators" group) | superuser | dashboard; view/add/change participants, invite codes, mentoring, referrals, Minecraft sessions, feedback; view progress, survey responses, certificates |
 | Content editor (staff + "Content editors" group) | superuser | dashboard; add/change/delete tracks, activities, questions, guides, resources, vacancies, team members, surveys |
-| Superuser | `createsuperuser` | everything |
+| Superuser | `createsuperuser`, or `prepare_site` at the first start online | everything |
 
 Locked topics are decided in `learning/access.py` on the server for every address and form of a topic
 (lesson, quiz, scene, mark as done, session booking), never only hidden on the page. The questionnaire is

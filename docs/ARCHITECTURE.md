@@ -74,4 +74,6 @@ psycopg.
 - `seed_content`: starter tracks, quizzes, scenario, surveys, resources, draft guides, permission
   groups (Facilitators, Content editors) and a pilot invite code. Safe to re-run: the
   team's courses and organisations (`core/content/`) are only created, never changed; the older starter topics are rewritten.
+- `prepare_site`: run at each container start: migrations, starter content and first team account on an empty
+  database, logos put back.
 - `purge_inactive [--dry-run]`: deletes learner accounts with no login for 2 years (privacy promise).

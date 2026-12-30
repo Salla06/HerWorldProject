@@ -4,7 +4,9 @@ Run with:  python manage.py test
 """
 import io
 import json
+import os
 import re
+from unittest import mock
 
 from django.conf import settings
 from django.core import mail
@@ -629,3 +631,41 @@ class RichTextTests(SimpleTestCase):
         out = rich('[x](javascript:alert(1)) <b>\n\n> <script>\n\n[a"b](https://e.example/"onclick=x)')
         for bad in ("<script", "<b>", 'href="javascript', '" onclick', '"onclick'):
             self.assertNotIn(bad, out)
+
+
+class PrepareSiteTests(TestCase):
+    """What the container does at each start, since the free plan has no Shell (owner, 30 Dec 2026)."""
+
+    def start(self, **env):
+        out = io.StringIO()
+        with mock.patch.dict("os.environ", env):
+            call_command("prepare_site", stdout=out)
+        return out.getvalue()
+
+    def test_first_start_loads_the_content_and_creates_a_working_admin(self):
+        log = self.start(ADMIN_USERNAME="admin", ADMIN_PASSWORD="Gen+erated/By=Render")
+        self.assertTrue(Track.objects.filter(slug="write-your-cv").exists())
+        self.assertNotIn("Gen+erated/By=Render", log)
+        r = self.client.post("/admin/login/?next=/admin/", {"username": "admin", "password": "Gen+erated/By=Render"})
+        self.assertRedirects(r, "/admin/")
+
+    def test_later_starts_change_nothing_and_put_logos_back(self):
+        from django.core.files.storage import default_storage
+        self.start(ADMIN_PASSWORD="first-pass-1")
+        admin = User.objects.get(is_superuser=True)
+        admin.set_password("changed-by-owner-2")
+        admin.save()
+        Track.objects.filter(slug="write-your-cv").delete()
+        Track.objects.filter(slug="digital-confidence").update(title_en="Edited")
+        default_storage.delete("logos/unhcr.png")
+        self.start(ADMIN_PASSWORD="first-pass-1")
+        self.assertTrue(User.objects.get(is_superuser=True).check_password("changed-by-owner-2"))
+        self.assertFalse(Track.objects.filter(slug="write-your-cv").exists())
+        self.assertTrue(Track.objects.filter(title_en="Edited").exists())
+        self.assertTrue(default_storage.exists("logos/unhcr.png"))
+
+    def test_no_password_no_account(self):
+        with mock.patch.dict("os.environ"):
+            os.environ.pop("ADMIN_PASSWORD", None)
+            call_command("prepare_site", stdout=io.StringIO())
+        self.assertFalse(User.objects.filter(is_superuser=True).exists())
