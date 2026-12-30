@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 19:13+0400\n"
+"POT-Creation-Date: 2026-12-30 19:55+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,7 +166,7 @@ msgid ""
 "Type the same password again, so we are sure there is no typing mistake."
 msgstr "Կրկին մուտքագրեք նույն գաղտնաբառը, որպեսզի համոզվենք, որ սխալ չկա։"
 
-#: accounts/forms.py:55 templates/base.html:58 templates/base.html:86
+#: accounts/forms.py:55 templates/base.html:59 templates/base.html:87
 msgid "Language"
 msgstr "Լեզու"
 
@@ -1736,8 +1736,16 @@ msgstr "Հնարավոր է՝ հղումը հին է, կամ էջը տեղափո
 msgid "Back to home"
 msgstr "Գլխավոր էջ"
 
+#: templates/accounts/_auth_base.html:21
+msgid "Stop movement"
+msgstr "Կանգնեցնել շարժումը"
+
+#: templates/accounts/_auth_base.html:21
+msgid "Start movement"
+msgstr "Միացնել շարժումը"
+
 #: templates/accounts/account.html:2 templates/accounts/account.html:7
-#: templates/base.html:49 templates/base.html:78
+#: templates/base.html:50 templates/base.html:79
 msgid "My account"
 msgstr "Իմ հաշիվը"
 
@@ -1775,8 +1783,8 @@ msgstr "Ներբեռնել իմ տվյալները"
 msgid "Delete my account"
 msgstr "Ջնջել իմ հաշիվը"
 
-#: templates/accounts/account.html:34 templates/base.html:51
-#: templates/base.html:80
+#: templates/accounts/account.html:34 templates/base.html:52
+#: templates/base.html:81
 msgid "Log out"
 msgstr "Դուրս գալ"
 
@@ -1855,11 +1863,11 @@ msgid "Cancel"
 msgstr "Չեղարկել"
 
 #: templates/accounts/email_not_ready.html:2
-#: templates/accounts/email_not_ready.html:5
+#: templates/accounts/email_not_ready.html:4
 msgid "Registration opens soon"
 msgstr "Գրանցումը շուտով կբացվի"
 
-#: templates/accounts/email_not_ready.html:6
+#: templates/accounts/email_not_ready.html:5
 msgid ""
 "We are finishing the last preparations. You can already read the "
 "introductory lessons and try the quizzes without an account."
@@ -1867,16 +1875,16 @@ msgstr ""
 "Ավարտում ենք վերջին նախապատրաստությունները։ Ներածական դասերն ու "
 "վիկտորինաներն արդեն հասանելի են առանց հաշվի։"
 
-#: templates/accounts/email_not_ready.html:8 templates/core/home.html:19
+#: templates/accounts/email_not_ready.html:7 templates/core/home.html:19
 msgid "Explore learning pathways"
 msgstr "Դիտել ուսումնական ուղղությունները"
 
-#: templates/accounts/email_not_ready.html:9
+#: templates/accounts/email_not_ready.html:8
 #: templates/includes/instagram_link.html:2
 msgid "HERworld on Instagram"
 msgstr "HERworld-ը Instagram-ում"
 
-#: templates/accounts/email_not_ready.html:11
+#: templates/accounts/email_not_ready.html:10
 msgid ""
 "Forgot your password? Write to us on Instagram and the team will help you."
 msgstr "Մոռացե՞լ եք գաղտնաբառը։ Գրեք մեզ Instagram-ում, և թիմը կօգնի ձեզ։"
@@ -1894,28 +1902,28 @@ msgstr ""
 "Ձեր անվտանգության համար մի քանի սխալ գաղտնաբառից հետո մուտքը դադարեցվում է "
 "մեկ ժամով։ Փորձեք ավելի ուշ կամ խնդրեք վարողին օգնել վերականգնել գաղտնաբառը։"
 
-#: templates/accounts/login.html:2 templates/accounts/login.html:12
+#: templates/accounts/login.html:2 templates/accounts/login.html:10
 #: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:55 templates/base.html:55
-#: templates/base.html:82 templates/core/home.html:22
+#: templates/accounts/register.html:40 templates/base.html:56
+#: templates/base.html:83 templates/core/home.html:22
 #: templates/learning/quiz.html:24 templates/learning/scenes.html:24
 #: templates/learning/track_detail.html:17
 msgid "Log in"
 msgstr "Մուտք"
 
-#: templates/accounts/login.html:6
+#: templates/accounts/login.html:4
 msgid "Welcome back"
 msgstr "Բարի վերադարձ"
 
-#: templates/accounts/login.html:13 templates/accounts/password_reset.html:4
+#: templates/accounts/login.html:11 templates/accounts/password_reset.html:4
 msgid "Forgot your password?"
 msgstr "Մոռացե՞լ եք գաղտնաբառը"
 
-#: templates/accounts/login.html:14
+#: templates/accounts/login.html:12
 msgid "New here?"
 msgstr "Առաջին անգա՞մ եք այստեղ"
 
-#: templates/accounts/login.html:14
+#: templates/accounts/login.html:12
 msgid "Create a free account"
 msgstr "Ստեղծեք անվճար հաշիվ"
 
@@ -1992,15 +2000,15 @@ msgstr "Եթե դուք դա չեք խնդրել, կարող եք անտեսել
 msgid "HERworld: choose a new password"
 msgstr "HERworld. ընտրեք նոր գաղտնաբառ"
 
-#: templates/accounts/register.html:2 templates/accounts/register.html:29
+#: templates/accounts/register.html:2 templates/accounts/register.html:6
 msgid "Join HERworld"
 msgstr "Միացեք HERworld-ին"
 
-#: templates/accounts/register.html:28
+#: templates/accounts/register.html:5
 msgid "Pilot application"
 msgstr "Դիմում փորձնական ծրագրին"
 
-#: templates/accounts/register.html:30
+#: templates/accounts/register.html:7
 msgid ""
 "You only need an email address. After you confirm it, a short questionnaire "
 "completes your registration (about 5 minutes in all)."
@@ -2008,11 +2016,11 @@ msgstr ""
 "Ձեզ պետք է միայն էլ. հասցե։ Այն հաստատելուց հետո կարճ հարցաթերթիկն ավարտում "
 "է գրանցումը (ընդամենը մոտ 5 րոպե)։"
 
-#: templates/accounts/register.html:32
+#: templates/accounts/register.html:9
 msgid "HERworld is in its pilot phase"
 msgstr "HERworld-ը փորձնական փուլում է"
 
-#: templates/accounts/register.html:33
+#: templates/accounts/register.html:10
 msgid ""
 "Right now we are working with a first small group of women. Creating your "
 "account sends the team your application to join this group, and we will "
@@ -2022,7 +2030,7 @@ msgstr ""
 "թիմին դիմում եք ուղարկում այս խմբին միանալու համար։ Պատասխանը կուղարկենք էլ."
 " փոստով։"
 
-#: templates/accounts/register.html:34
+#: templates/accounts/register.html:11
 msgid ""
 "If there is no place for you in this pilot, you will be on the waiting list:"
 " HERworld will open to every woman after the pilot. While you wait, you can "
@@ -2032,7 +2040,7 @@ msgstr ""
 " փորձնական փուլից հետո HERworld-ը բաց կլինի բոլոր կանանց համար։ Սպասելու "
 "ընթացքում կարող եք փորձել դասերն ու տեսարանները՝ վարժվելու համար։"
 
-#: templates/accounts/register.html:36
+#: templates/accounts/register.html:13
 msgid ""
 "This page is for members. Create your free account and we will take you "
 "straight back to it."
@@ -2040,11 +2048,20 @@ msgstr ""
 "Այս էջը մասնակիցների համար է։ Ստեղծեք անվճար հաշիվ, և մենք անմիջապես "
 "կվերադարձնենք ձեզ այստեղ։"
 
-#: templates/accounts/register.html:48
+#: templates/accounts/register.html:20
+#| msgid "My account"
+msgid "Your account"
+msgstr "Ձեր հաշիվը"
+
+#: templates/accounts/register.html:27 templates/learning/path.html:10
+msgid "Your goals"
+msgstr "Ձեր նպատակները"
+
+#: templates/accounts/register.html:33
 msgid "Your privacy"
 msgstr "Ձեր գաղտնիությունը"
 
-#: templates/accounts/register.html:49
+#: templates/accounts/register.html:34
 msgid ""
 "We use your name and email only to run HERworld. We never ask for your "
 "documents or legal status. You can delete your account at any time."
@@ -2053,15 +2070,15 @@ msgstr ""
 "համար։ Մենք երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ "
 "Կարող եք ջնջել ձեր հաշիվը ցանկացած պահի։"
 
-#: templates/accounts/register.html:50
+#: templates/accounts/register.html:35
 msgid "Read more"
 msgstr "Կարդալ ավելին"
 
-#: templates/accounts/register.html:54
+#: templates/accounts/register.html:39
 msgid "Send my application"
 msgstr "Ուղարկել դիմումը"
 
-#: templates/accounts/register.html:55
+#: templates/accounts/register.html:40
 msgid "Already have an account?"
 msgstr "Արդեն հաշի՞վ ունեք"
 
@@ -2150,57 +2167,57 @@ msgid "Learning and support for women rebuilding their lives in Armenia."
 msgstr ""
 "Ուսուցում և աջակցություն Հայաստանում կյանքը վերակառուցող կանանց համար։"
 
-#: templates/base.html:32
+#: templates/base.html:33
 msgid "Skip to content"
 msgstr "Անցնել բովանդակությանը"
 
-#: templates/base.html:50 templates/base.html:79
+#: templates/base.html:51 templates/base.html:80
 #: templates/certificates/mine.html:2 templates/certificates/mine.html:8
 msgid "My certificate"
 msgstr "Իմ վկայականը"
 
-#: templates/base.html:56 templates/base.html:83 templates/core/home.html:22
-#: templates/core/home.html:125 templates/learning/quiz.html:56
+#: templates/base.html:57 templates/base.html:84 templates/core/home.html:22
+#: templates/core/home.html:110 templates/learning/quiz.html:56
 #: templates/learning/scenes.html:52 templates/learning/track_detail.html:17
 msgid "Join for free"
 msgstr "Միանալ անվճար"
 
-#: templates/base.html:64
+#: templates/base.html:65
 msgid "Menu"
 msgstr "Ընտրացանկ"
 
-#: templates/base.html:67 templates/base.html:96 templates/base.html:123
+#: templates/base.html:68 templates/base.html:97 templates/base.html:124
 #: templates/learning/activity.html:8 templates/learning/quiz.html:15
 #: templates/learning/scenes.html:15 templates/learning/track_detail.html:7
 msgid "Home"
 msgstr "Գլխավոր"
 
-#: templates/base.html:69 templates/base.html:96
+#: templates/base.html:70 templates/base.html:97
 msgid "Welcome"
 msgstr "Գլխավոր"
 
-#: templates/base.html:72 templates/base.html:97 templates/base.html:123
+#: templates/base.html:73 templates/base.html:98 templates/base.html:124
 #: templates/core/home.html:62 templates/learning/activity.html:8
 #: templates/learning/quiz.html:15 templates/learning/scenes.html:15
 #: templates/learning/track_list.html:8
 msgid "Learn"
 msgstr "Սովորել"
 
-#: templates/base.html:74 templates/base.html:98 templates/base.html:124
+#: templates/base.html:75 templates/base.html:99 templates/base.html:125
 #: templates/core/home.html:65 templates/guides/list.html:7
 #: templates/guides/list.html:12
 msgid "Help"
 msgstr "Օգնություն"
 
-#: templates/base.html:75 templates/base.html:99 templates/base.html:125
+#: templates/base.html:76 templates/base.html:100 templates/base.html:126
 msgid "About"
 msgstr "Մեր մասին"
 
-#: templates/base.html:94
+#: templates/base.html:95
 msgid "Main menu"
 msgstr "Գլխավոր ընտրացանկ"
 
-#: templates/base.html:117
+#: templates/base.html:118
 msgid ""
 "a free learning and support space for displaced, refugee and migrant women "
 "in Armenia."
@@ -2208,29 +2225,29 @@ msgstr ""
 "ուսուցման և աջակցության անվճար տարածք Հայաստանում տեղահանված, փախստական և "
 "միգրանտ կանանց համար։"
 
-#: templates/base.html:118
+#: templates/base.html:119
 msgid "Questions? Write to us through the Contact us page or on Instagram."
 msgstr "Հարցե՞ր ունեք։ Գրեք մեզ «Կապ մեզ հետ» էջից կամ Instagram-ով։"
 
-#: templates/base.html:121
+#: templates/base.html:122
 msgid "Explore"
 msgstr "Բաժիններ"
 
-#: templates/base.html:126 templates/certificates/verify.html:2
-#: templates/core/home.html:110
+#: templates/base.html:127 templates/certificates/verify.html:2
+#: templates/core/home.html:95
 msgid "Check a certificate"
 msgstr "Ստուգել վկայականը"
 
-#: templates/base.html:130 templates/core/team_dashboard.html:36
+#: templates/base.html:131 templates/core/team_dashboard.html:36
 msgid "Contact"
 msgstr "Կապ"
 
-#: templates/base.html:132 templates/core/contact.html:6
+#: templates/base.html:133 templates/core/contact.html:6
 #: templates/core/contact.html:11
 msgid "Contact us"
 msgstr "Կապ մեզ հետ"
 
-#: templates/base.html:134
+#: templates/base.html:135
 msgid "Privacy: how we use your information"
 msgstr "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"
 
@@ -2433,11 +2450,11 @@ msgstr ""
 "սիմուլյացիաներում և Minecraft Education-ում, անհատական մենթորներ և "
 "ծանոթություն գործատուների ու ծառայությունների հետ։"
 
-#: templates/core/about.html:11 templates/core/home.html:91
+#: templates/core/about.html:11
 msgid "What women told us"
 msgstr "Ինչ պատմեցին մեզ կանայք"
 
-#: templates/core/about.html:12 templates/core/home.html:98
+#: templates/core/about.html:12
 msgid ""
 "HERworld discovery survey, 2026: 49 women answered (exploratory, not "
 "representative)."
@@ -2445,15 +2462,15 @@ msgstr ""
 "HERworld-ի հարցում, 2026. պատասխանել է 49 կին (հետազոտական, ոչ "
 "ներկայացուցչական)։"
 
-#: templates/core/about.html:16 templates/core/home.html:94
+#: templates/core/about.html:16
 msgid "care for family members"
 msgstr "խնամում են ընտանիքի անդամներին"
 
-#: templates/core/about.html:17 templates/core/home.html:95
+#: templates/core/about.html:17
 msgid "have very little free time"
 msgstr "ունեն շատ քիչ ազատ ժամանակ"
 
-#: templates/core/about.html:18 templates/core/home.html:96
+#: templates/core/about.html:18
 msgid "would like to learn through games"
 msgstr "կցանկանային սովորել խաղերի միջոցով"
 
@@ -2733,29 +2750,21 @@ msgid_plural "%(n)s topics"
 msgstr[0] "%(n)s թեմա"
 msgstr[1] "%(n)s թեմա"
 
-#: templates/core/home.html:92
-msgid "The challenge is not a lack of <em>talent</em>."
-msgstr "Խնդիրը <em>տաղանդի</em> պակասը չէ։"
-
-#: templates/core/home.html:99
-msgid "Read our story"
-msgstr "Կարդացեք մեր պատմությունը"
-
-#: templates/core/home.html:108
+#: templates/core/home.html:93
 msgid "Earn a certificate"
 msgstr "Ստացեք վկայական"
 
-#: templates/core/home.html:109
+#: templates/core/home.html:94
 msgid ""
 "Finish your path and receive a certificate that employers can check online."
 msgstr ""
 "Ավարտեք ուղին և ստացեք վկայական, որը գործատուները կարող են ստուգել առցանց։"
 
-#: templates/core/home.html:114
+#: templates/core/home.html:99
 msgid "Your information stays safe"
 msgstr "Ձեր տվյալներն ապահով են"
 
-#: templates/core/home.html:115
+#: templates/core/home.html:100
 msgid ""
 "We ask for a name, an email address and a short questionnaire. We never ask "
 "for your documents or legal status. You can delete your account at any time."
@@ -2764,11 +2773,11 @@ msgstr ""
 "երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ Կարող եք ջնջել "
 "ձեր հաշիվը ցանկացած պահի։"
 
-#: templates/core/home.html:116
+#: templates/core/home.html:101
 msgid "How we use your information"
 msgstr "Ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/core/home.html:124
+#: templates/core/home.html:109
 msgid "Ready for a new start?"
 msgstr "Պատրա՞ստ եք նոր սկզբի"
 
@@ -3552,10 +3561,6 @@ msgstr "Իմ ուղին"
 msgid "Hello, %(name)s!"
 msgstr "Բարև, %(name)s։"
 
-#: templates/learning/path.html:10
-msgid "Your goals"
-msgstr "Ձեր նպատակները"
-
 #: templates/learning/path.html:13
 msgid "Your application is with the team"
 msgstr "Ձեր դիմումը թիմի մոտ է"
@@ -3981,6 +3986,12 @@ msgstr "Ավարտել գրանցումը"
 #: templates/surveys/take.html:19
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
+
+#~ msgid "The challenge is not a lack of <em>talent</em>."
+#~ msgstr ""
+
+#~ msgid "Read our story"
+#~ msgstr ""
 
 #~ msgid "Support organisations"
 #~ msgstr "Աջակցող կազմակերպություններ"

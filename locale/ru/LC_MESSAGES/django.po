@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 19:13+0400\n"
+"POT-Creation-Date: 2026-12-30 19:55+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,7 +166,7 @@ msgid ""
 msgstr ""
 "Введите тот же пароль ещё раз, чтобы убедиться, что в нём нет опечатки."
 
-#: accounts/forms.py:55 templates/base.html:58 templates/base.html:86
+#: accounts/forms.py:55 templates/base.html:59 templates/base.html:87
 msgid "Language"
 msgstr "Язык"
 
@@ -1737,8 +1737,16 @@ msgstr "Возможно, ссылка устарела или страница 
 msgid "Back to home"
 msgstr "На главную"
 
+#: templates/accounts/_auth_base.html:21
+msgid "Stop movement"
+msgstr "Остановить движение"
+
+#: templates/accounts/_auth_base.html:21
+msgid "Start movement"
+msgstr "Включить движение"
+
 #: templates/accounts/account.html:2 templates/accounts/account.html:7
-#: templates/base.html:49 templates/base.html:78
+#: templates/base.html:50 templates/base.html:79
 msgid "My account"
 msgstr "Мой аккаунт"
 
@@ -1774,8 +1782,8 @@ msgstr "Скачать мои данные"
 msgid "Delete my account"
 msgstr "Удалить мой аккаунт"
 
-#: templates/accounts/account.html:34 templates/base.html:51
-#: templates/base.html:80
+#: templates/accounts/account.html:34 templates/base.html:52
+#: templates/base.html:81
 msgid "Log out"
 msgstr "Выйти"
 
@@ -1853,11 +1861,11 @@ msgid "Cancel"
 msgstr "Отмена"
 
 #: templates/accounts/email_not_ready.html:2
-#: templates/accounts/email_not_ready.html:5
+#: templates/accounts/email_not_ready.html:4
 msgid "Registration opens soon"
 msgstr "Регистрация скоро откроется"
 
-#: templates/accounts/email_not_ready.html:6
+#: templates/accounts/email_not_ready.html:5
 msgid ""
 "We are finishing the last preparations. You can already read the "
 "introductory lessons and try the quizzes without an account."
@@ -1865,16 +1873,16 @@ msgstr ""
 "Мы завершаем последние приготовления. Вводные уроки и викторины уже доступны"
 " без аккаунта."
 
-#: templates/accounts/email_not_ready.html:8 templates/core/home.html:19
+#: templates/accounts/email_not_ready.html:7 templates/core/home.html:19
 msgid "Explore learning pathways"
 msgstr "Выбрать направление обучения"
 
-#: templates/accounts/email_not_ready.html:9
+#: templates/accounts/email_not_ready.html:8
 #: templates/includes/instagram_link.html:2
 msgid "HERworld on Instagram"
 msgstr "HERworld в Instagram"
 
-#: templates/accounts/email_not_ready.html:11
+#: templates/accounts/email_not_ready.html:10
 msgid ""
 "Forgot your password? Write to us on Instagram and the team will help you."
 msgstr "Забыли пароль? Напишите нам в Instagram, и команда вам поможет."
@@ -1892,28 +1900,28 @@ msgstr ""
 "Для вашей безопасности после нескольких неверных паролей вход приостановлен "
 "на час. Попробуйте позже или попросите ведущую помочь сбросить пароль."
 
-#: templates/accounts/login.html:2 templates/accounts/login.html:12
+#: templates/accounts/login.html:2 templates/accounts/login.html:10
 #: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:55 templates/base.html:55
-#: templates/base.html:82 templates/core/home.html:22
+#: templates/accounts/register.html:40 templates/base.html:56
+#: templates/base.html:83 templates/core/home.html:22
 #: templates/learning/quiz.html:24 templates/learning/scenes.html:24
 #: templates/learning/track_detail.html:17
 msgid "Log in"
 msgstr "Войти"
 
-#: templates/accounts/login.html:6
+#: templates/accounts/login.html:4
 msgid "Welcome back"
 msgstr "С возвращением"
 
-#: templates/accounts/login.html:13 templates/accounts/password_reset.html:4
+#: templates/accounts/login.html:11 templates/accounts/password_reset.html:4
 msgid "Forgot your password?"
 msgstr "Забыли пароль?"
 
-#: templates/accounts/login.html:14
+#: templates/accounts/login.html:12
 msgid "New here?"
 msgstr "Вы здесь впервые?"
 
-#: templates/accounts/login.html:14
+#: templates/accounts/login.html:12
 msgid "Create a free account"
 msgstr "Создайте бесплатный аккаунт"
 
@@ -1990,15 +1998,15 @@ msgstr "Если вы этого не запрашивали, просто пр�
 msgid "HERworld: choose a new password"
 msgstr "HERworld: выберите новый пароль"
 
-#: templates/accounts/register.html:2 templates/accounts/register.html:29
+#: templates/accounts/register.html:2 templates/accounts/register.html:6
 msgid "Join HERworld"
 msgstr "Присоединяйтесь к HERworld"
 
-#: templates/accounts/register.html:28
+#: templates/accounts/register.html:5
 msgid "Pilot application"
 msgstr "Заявка на участие в пилотной программе"
 
-#: templates/accounts/register.html:30
+#: templates/accounts/register.html:7
 msgid ""
 "You only need an email address. After you confirm it, a short questionnaire "
 "completes your registration (about 5 minutes in all)."
@@ -2006,11 +2014,11 @@ msgstr ""
 "Нужен только адрес электронной почты. После его подтверждения короткая "
 "анкета завершит регистрацию (всего около 5 минут)."
 
-#: templates/accounts/register.html:32
+#: templates/accounts/register.html:9
 msgid "HERworld is in its pilot phase"
 msgstr "HERworld сейчас работает в пилотном режиме"
 
-#: templates/accounts/register.html:33
+#: templates/accounts/register.html:10
 msgid ""
 "Right now we are working with a first small group of women. Creating your "
 "account sends the team your application to join this group, and we will "
@@ -2020,7 +2028,7 @@ msgstr ""
 "отправляете команде заявку на участие в этой группе. Мы ответим вам по "
 "электронной почте."
 
-#: templates/accounts/register.html:34
+#: templates/accounts/register.html:11
 msgid ""
 "If there is no place for you in this pilot, you will be on the waiting list:"
 " HERworld will open to every woman after the pilot. While you wait, you can "
@@ -2030,7 +2038,7 @@ msgstr ""
 "ожидания: после пилота HERworld откроется для всех женщин. Пока вы ждёте, "
 "можно пробовать уроки и сценки для практики."
 
-#: templates/accounts/register.html:36
+#: templates/accounts/register.html:13
 msgid ""
 "This page is for members. Create your free account and we will take you "
 "straight back to it."
@@ -2038,11 +2046,20 @@ msgstr ""
 "Эта страница для участниц. Создайте бесплатный аккаунт, и мы сразу вернём "
 "вас сюда."
 
-#: templates/accounts/register.html:48
+#: templates/accounts/register.html:20
+#| msgid "My account"
+msgid "Your account"
+msgstr "Ваш аккаунт"
+
+#: templates/accounts/register.html:27 templates/learning/path.html:10
+msgid "Your goals"
+msgstr "Ваши цели"
+
+#: templates/accounts/register.html:33
 msgid "Your privacy"
 msgstr "Ваша конфиденциальность"
 
-#: templates/accounts/register.html:49
+#: templates/accounts/register.html:34
 msgid ""
 "We use your name and email only to run HERworld. We never ask for your "
 "documents or legal status. You can delete your account at any time."
@@ -2051,15 +2068,15 @@ msgstr ""
 "просим ваши документы или правовой статус. Вы можете удалить аккаунт в любой"
 " момент."
 
-#: templates/accounts/register.html:50
+#: templates/accounts/register.html:35
 msgid "Read more"
 msgstr "Подробнее"
 
-#: templates/accounts/register.html:54
+#: templates/accounts/register.html:39
 msgid "Send my application"
 msgstr "Отправить заявку"
 
-#: templates/accounts/register.html:55
+#: templates/accounts/register.html:40
 msgid "Already have an account?"
 msgstr "Уже есть аккаунт?"
 
@@ -2152,57 +2169,57 @@ msgid "Learning and support for women rebuilding their lives in Armenia."
 msgstr ""
 "Обучение и поддержка для женщин, которые заново строят жизнь в Армении."
 
-#: templates/base.html:32
+#: templates/base.html:33
 msgid "Skip to content"
 msgstr "Перейти к содержанию"
 
-#: templates/base.html:50 templates/base.html:79
+#: templates/base.html:51 templates/base.html:80
 #: templates/certificates/mine.html:2 templates/certificates/mine.html:8
 msgid "My certificate"
 msgstr "Мой сертификат"
 
-#: templates/base.html:56 templates/base.html:83 templates/core/home.html:22
-#: templates/core/home.html:125 templates/learning/quiz.html:56
+#: templates/base.html:57 templates/base.html:84 templates/core/home.html:22
+#: templates/core/home.html:110 templates/learning/quiz.html:56
 #: templates/learning/scenes.html:52 templates/learning/track_detail.html:17
 msgid "Join for free"
 msgstr "Присоединиться бесплатно"
 
-#: templates/base.html:64
+#: templates/base.html:65
 msgid "Menu"
 msgstr "Меню"
 
-#: templates/base.html:67 templates/base.html:96 templates/base.html:123
+#: templates/base.html:68 templates/base.html:97 templates/base.html:124
 #: templates/learning/activity.html:8 templates/learning/quiz.html:15
 #: templates/learning/scenes.html:15 templates/learning/track_detail.html:7
 msgid "Home"
 msgstr "Главная"
 
-#: templates/base.html:69 templates/base.html:96
+#: templates/base.html:70 templates/base.html:97
 msgid "Welcome"
 msgstr "Главная"
 
-#: templates/base.html:72 templates/base.html:97 templates/base.html:123
+#: templates/base.html:73 templates/base.html:98 templates/base.html:124
 #: templates/core/home.html:62 templates/learning/activity.html:8
 #: templates/learning/quiz.html:15 templates/learning/scenes.html:15
 #: templates/learning/track_list.html:8
 msgid "Learn"
 msgstr "Учиться"
 
-#: templates/base.html:74 templates/base.html:98 templates/base.html:124
+#: templates/base.html:75 templates/base.html:99 templates/base.html:125
 #: templates/core/home.html:65 templates/guides/list.html:7
 #: templates/guides/list.html:12
 msgid "Help"
 msgstr "Помощь"
 
-#: templates/base.html:75 templates/base.html:99 templates/base.html:125
+#: templates/base.html:76 templates/base.html:100 templates/base.html:126
 msgid "About"
 msgstr "О нас"
 
-#: templates/base.html:94
+#: templates/base.html:95
 msgid "Main menu"
 msgstr "Главное меню"
 
-#: templates/base.html:117
+#: templates/base.html:118
 msgid ""
 "a free learning and support space for displaced, refugee and migrant women "
 "in Armenia."
@@ -2210,30 +2227,30 @@ msgstr ""
 "бесплатное пространство обучения и поддержки для перемещённых женщин, "
 "беженок и мигранток в Армении."
 
-#: templates/base.html:118
+#: templates/base.html:119
 msgid "Questions? Write to us through the Contact us page or on Instagram."
 msgstr ""
 "Есть вопросы? Напишите нам на странице «Связаться с нами» или в Instagram."
 
-#: templates/base.html:121
+#: templates/base.html:122
 msgid "Explore"
 msgstr "Разделы"
 
-#: templates/base.html:126 templates/certificates/verify.html:2
-#: templates/core/home.html:110
+#: templates/base.html:127 templates/certificates/verify.html:2
+#: templates/core/home.html:95
 msgid "Check a certificate"
 msgstr "Проверить сертификат"
 
-#: templates/base.html:130 templates/core/team_dashboard.html:36
+#: templates/base.html:131 templates/core/team_dashboard.html:36
 msgid "Contact"
 msgstr "Контакты"
 
-#: templates/base.html:132 templates/core/contact.html:6
+#: templates/base.html:133 templates/core/contact.html:6
 #: templates/core/contact.html:11
 msgid "Contact us"
 msgstr "Связаться с нами"
 
-#: templates/base.html:134
+#: templates/base.html:135
 msgid "Privacy: how we use your information"
 msgstr "Конфиденциальность: как мы используем ваши данные"
 
@@ -2436,26 +2453,26 @@ msgstr ""
 "безопасных симуляциях и Minecraft Education, личные наставницы и знакомство "
 "с работодателями и службами."
 
-#: templates/core/about.html:11 templates/core/home.html:91
+#: templates/core/about.html:11
 msgid "What women told us"
 msgstr "Что нам рассказали женщины"
 
-#: templates/core/about.html:12 templates/core/home.html:98
+#: templates/core/about.html:12
 msgid ""
 "HERworld discovery survey, 2026: 49 women answered (exploratory, not "
 "representative)."
 msgstr ""
 "Опрос HERworld, 2026: ответили 49 женщин (поисковый, не репрезентативный)."
 
-#: templates/core/about.html:16 templates/core/home.html:94
+#: templates/core/about.html:16
 msgid "care for family members"
 msgstr "ухаживают за членами семьи"
 
-#: templates/core/about.html:17 templates/core/home.html:95
+#: templates/core/about.html:17
 msgid "have very little free time"
 msgstr "имеют очень мало свободного времени"
 
-#: templates/core/about.html:18 templates/core/home.html:96
+#: templates/core/about.html:18
 msgid "would like to learn through games"
 msgstr "хотели бы учиться через игры"
 
@@ -2733,30 +2750,22 @@ msgstr[0] "%(n)s тема"
 msgstr[1] "%(n)s темы"
 msgstr[2] "%(n)s тем"
 
-#: templates/core/home.html:92
-msgid "The challenge is not a lack of <em>talent</em>."
-msgstr "Дело не в нехватке <em>таланта</em>."
-
-#: templates/core/home.html:99
-msgid "Read our story"
-msgstr "Наша история"
-
-#: templates/core/home.html:108
+#: templates/core/home.html:93
 msgid "Earn a certificate"
 msgstr "Получите сертификат"
 
-#: templates/core/home.html:109
+#: templates/core/home.html:94
 msgid ""
 "Finish your path and receive a certificate that employers can check online."
 msgstr ""
 "Пройдите путь и получите сертификат, который работодатели могут проверить "
 "онлайн."
 
-#: templates/core/home.html:114
+#: templates/core/home.html:99
 msgid "Your information stays safe"
 msgstr "Ваши данные в безопасности"
 
-#: templates/core/home.html:115
+#: templates/core/home.html:100
 msgid ""
 "We ask for a name, an email address and a short questionnaire. We never ask "
 "for your documents or legal status. You can delete your account at any time."
@@ -2765,11 +2774,11 @@ msgstr ""
 "никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить "
 "аккаунт в любой момент."
 
-#: templates/core/home.html:116
+#: templates/core/home.html:101
 msgid "How we use your information"
 msgstr "Как мы используем ваши данные"
 
-#: templates/core/home.html:124
+#: templates/core/home.html:109
 msgid "Ready for a new start?"
 msgstr "Готовы к новому началу?"
 
@@ -3550,10 +3559,6 @@ msgstr "Мой путь"
 msgid "Hello, %(name)s!"
 msgstr "Здравствуйте, %(name)s!"
 
-#: templates/learning/path.html:10
-msgid "Your goals"
-msgstr "Ваши цели"
-
 #: templates/learning/path.html:13
 msgid "Your application is with the team"
 msgstr "Ваша заявка у команды"
@@ -3977,6 +3982,12 @@ msgstr "Завершить регистрацию"
 #: templates/surveys/take.html:19
 msgid "Send my answers"
 msgstr "Отправить ответы"
+
+#~ msgid "The challenge is not a lack of <em>talent</em>."
+#~ msgstr ""
+
+#~ msgid "Read our story"
+#~ msgstr ""
 
 #~ msgid "Support organisations"
 #~ msgstr "Организации поддержки"

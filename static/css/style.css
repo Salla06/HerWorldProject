@@ -554,35 +554,94 @@ audio { width: 100%; margin: .5rem 0 0; }
 .scale-legend { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-top: .3rem; }
 .errorlist { list-style: none; padding: 0; margin: .4rem 0 0; color: var(--alert); font-weight: 600; font-size: .98rem; }
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--alert); }
-/* Join page: little pixel shapes flying in the empty pink on each side of the form (owner's
-   request, 21 Dec 2026). Each shape gets its place and timing from inline custom properties:
-   --x = 0..1 across its side margin, --y = height in the section, --d = delay, --t = duration.
-   Shown only from 1100px wide, where the margins are empty; decorative (aria-hidden). */
-.join-section { position: relative; overflow: hidden; }
-.join-section > .wrap { position: relative; z-index: 1; }
-.join-sky { display: none; }
-@media (min-width: 1100px) {
-  .join-sky { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .join-sky .fly { position: absolute; top: var(--y); width: 28px; height: 28px; }
-  .join-sky .fly.l { left: calc(var(--x) * (50% - 460px) + 20px); }
-  .join-sky .fly.r { right: calc(var(--x) * (50% - 460px) + 20px); }
-  .join-sky .fly img { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
-  .join-sky .fly.heart { width: 32px; height: 32px; }
-  .join-sky .block { width: 14px; height: 14px; background: var(--rose-100); }
-  .join-sky .block.w { width: 12px; height: 12px; background: var(--wine); }
-  .join-sky .block.r { width: 18px; height: 18px; background: var(--rose); opacity: .75; }
-  .join-sky .block.b { width: 22px; height: 22px; background: var(--rose-100); }
+/* Log in and Join: the cherry tree beside the form (templates/accounts/_auth_base.html, 30 Dec 2026).
+   Three drawings of one tree stacked on top of each other: they sway apart by a hair and slide by
+   different amounts (--k) between Log in (--pan 0) and Join (--pan 1), which gives the depth.
+   The tree is larger than its wine field and one branch reaches over the white side. */
+.auth { --pan: 0; --pan-from: 1; position: relative; display: grid; overflow: clip; }
+.auth-join { --pan: 1; --pan-from: 0; }
+.auth-sky { position: relative; z-index: 1; height: clamp(180px, 28vh, 260px); background: var(--wine); overflow: clip; }
+.auth-view, .auth-art { position: absolute; inset: 0; }
+.auth-tree { position: absolute; left: -24%; top: -22%; width: 128%; aspect-ratio: 1; }
+.auth-tree img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 14% 92%; translate: calc(var(--pan) * var(--k)); }
+.auth-tree .l0 { --k: -1.5%; }
+.auth-tree .l1 { --k: -4%; }
+.auth-tree .l2 { --k: -4.8%; }
+.auth-art canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.auth-hello { position: absolute; right: 18px; bottom: 14px; margin: 0; color: var(--rose-100); font: 400 1.75rem/1.1 var(--display); text-align: right; width: min-content; }
+.auth-motion { position: absolute; left: 0; bottom: 0; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; background: #2C0817; color: #fff; cursor: pointer; } /* the colour of the trunk behind it */
+.auth-motion:hover { color: var(--rose-100); }
+.auth-motion:focus-visible { outline: 3px solid var(--rose-100); outline-offset: -4px; }
+.auth-motion[hidden], .auth-motion .play, .motion-off .auth-motion .pause { display: none; }
+.motion-off .auth-motion .play { display: inline; }
+.auth-side { padding: 2rem var(--gutter) 4rem; }
+.auth-form { max-width: 480px; margin-inline: auto; }
+.auth-form h1 { font-size: clamp(2.3rem, 4.4vw, 3.5rem); }
+.auth-form .btn.primary { width: 100%; margin-top: .5rem; }
+.auth-form .btn-row .btn { width: 100%; margin: 0; }
+.auth-form .btn-row + p { margin-top: 1.25rem; }
+.auth-switch { margin: .5rem 0 0; padding-top: 1.25rem; border-top: 1.5px solid var(--wine); }
+body:has(.auth) .site-footer { margin-top: 0; }
+@media (min-width: 601px) and (max-width: 899px) {
+  .auth-sky { height: 400px; }
+  .auth-tree { width: 88%; left: -6%; top: -9%; }
 }
-@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .join-sky .fly { animation: fly var(--t) ease-in-out var(--d) infinite; }
-  .join-sky .fly.sparkle { animation: fly var(--t) ease-in-out var(--d) infinite, twinkle 1.8s steps(2, jump-none) var(--d) infinite alternate; }
+@media (min-width: 900px) {
+  .auth { grid-template-columns: 54% 1fr; min-height: max(600px, calc(100vh - 142px)); }
+  .auth-sky { height: auto; overflow: visible; clip-path: inset(0); }
+  /* Join is a long page: its tree stays in view while she fills in the form. */
+  .auth-join .auth-view { position: sticky; inset: auto; top: 0; height: max(100vh, 640px); }
+  .auth-tree { left: 0; top: -2vh; width: auto; height: max(122vh, 780px); }
+  .auth-hello { right: 4.5%; bottom: 4%; font-size: clamp(2.4rem, 3vw, 3.4rem); }
+  .auth-side { position: relative; z-index: 2; padding: clamp(3rem, 11vh, 8rem) clamp(1.5rem, 5vw, 5rem) 3rem; }
+  .auth-form { max-width: 440px; margin-right: 0; }
 }
-@keyframes fly {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(14px, -28px) rotate(6deg); }
-  50% { transform: translate(-6px, -52px) rotate(-4deg); }
-  75% { transform: translate(-16px, -22px) rotate(3deg); }
+
+/* No room beside the blossoms on small desktops and phones. */
+@media (min-width: 900px) and (max-width: 1199px), (max-width: 600px) { .auth-hello { display: none; } }
+@media (min-width: 1200px) {
+  /* Room for the branch to reach over the white side. The tree slides left on squarer screens, so
+     that the end of the branch (108vh from its left edge) always stops before the form. */
+  .auth-sky { clip-path: inset(0 -20% 0 0); }
+  .auth-tree { left: min(0px, calc(57vw - 108vh)); }
+  .auth-art canvas { width: 108%; }
 }
+
+/* Join in three parts. The bud beside each title opens when the part is filled in (living-tree.js). */
+.part { border: 0; border-top: 1.5px solid var(--wine); margin: 2rem 0 0; padding: 1.25rem 0 0; min-width: 0; }
+.part > legend { float: left; width: 100%; display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; padding: 0; font: 700 1.45rem/1.2 var(--display); color: var(--ink); }
+.part > legend + * { clear: both; }
+.part > .field { margin-bottom: 1.35rem; }
+.part > .field:has(.check) { margin-bottom: .75rem; }
+.part .field legend { padding: 0; }
+.bud, .bud svg { display: block; flex: none; overflow: visible; }
+.bud-closed, .bud-open { transition: opacity .3s, scale .7s cubic-bezier(.2, 1.2, .3, 1), rotate .7s cubic-bezier(.2, .8, .3, 1); }
+.bud-open, .is-open .bud-closed { opacity: 0; }
+.bud-open { scale: .2; rotate: -50deg; }
+.is-open .bud-open { opacity: 1; scale: 1; rotate: 0deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-tree .l1 { animation: auth-sway 9s ease-in-out infinite alternate; }
+  .auth-tree .l2 { animation: auth-sway 7s ease-in-out -3s infinite alternate; }
+  .auth-arrive .l0 { animation: auth-pan 1.4s cubic-bezier(.3, .1, .2, 1); }
+  .auth-arrive .l1 { animation: auth-sway 9s ease-in-out infinite alternate, auth-pan 1.4s cubic-bezier(.3, .1, .2, 1); }
+  .auth-arrive .l2 { animation: auth-sway 7s ease-in-out -3s infinite alternate, auth-pan 1.4s cubic-bezier(.3, .1, .2, 1); }
+  .motion-off .auth-tree img { animation: none; }
+  /* Log in <-> Join: the tree stays, only the form changes places. */
+  .auth-sky { view-transition-name: auth-tree; }
+  .auth-form { view-transition-name: auth-form; }
+  ::view-transition-old(auth-tree) { display: none; }
+  ::view-transition-new(auth-tree) { animation: none; }
+  ::view-transition-old(auth-form) { animation: auth-out .25s ease-in both; }
+  ::view-transition-new(auth-form) { animation: auth-in .5s .15s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@keyframes auth-sway { from { rotate: -.35deg; } to { rotate: .5deg; } }
+@keyframes auth-pan { from { translate: calc(var(--pan-from) * var(--k)); } }
+@keyframes auth-out { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes auth-in { from { opacity: 0; transform: translateX(32px); } }
 
 /* Password with a show/hide "eye" button inside the field, on the right. */
 .password-wrap { position: relative; }
@@ -690,30 +749,23 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .home-facts .px { width: 32px; height: 32px; flex: none; }
 .home-split { display: grid; gap: 2.5rem; }
 @media (min-width: 960px) { .home-split { grid-template-columns: .8fr 1.2fr; align-items: start; } .home-split > div:first-child { position: sticky; top: 2rem; } }
-.home-split h2 em, .home-voice h2 em { font-style: italic; color: var(--wine); }
+.home-split h2 em { font-style: italic; color: var(--wine); }
 .home-get { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--wine); }
 .home-get li { display: grid; grid-template-columns: 4.5rem 1fr 48px; gap: 1rem; align-items: start; padding: 1.5rem 0; border-bottom: 1.5px solid var(--wine); }
 .home-get .n { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--rose); }
 .home-get h3 { margin: .2rem 0 .35rem; }
 .home-get p { margin: 0; color: var(--muted); max-width: 52ch; }
 .home-get .px { width: 44px; height: 44px; }
-.home-pathways { padding-top: 0; } /* follows another white section: no double gap */
-.home-topics { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--wine); }
-.home-topics li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1.4rem 0; border-bottom: 1.5px solid var(--wine); }
-.home-topics .n { font-family: var(--display); font-size: 1.8rem; color: var(--rose); }
+.home-pathways { background: var(--rose); color: #fff; }
+.home-pathways :is(h2, h3, .n, .muted, .text-link, .kicker) { color: #fff; }
+.home-pathways .kicker { border-color: #fff; }
+.home-pathways .text-link { text-decoration-color: var(--rose-100); }
+.home-topics { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rose-100); }
+.home-topics li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1.4rem 0; border-bottom: 1.5px solid var(--rose-100); }
+.home-topics .n { font-family: var(--display); font-size: 1.8rem; }
 .home-topics h3 { font-size: 1.6rem; font-weight: 400; line-height: 1.15; margin: 0 0 .25rem; }
-.home-topics p { margin: 0; color: var(--muted); }
+.home-topics p { margin: 0; }
 @media (max-width: 700px) { .home-topics li { grid-template-columns: 2.5rem 1fr; } .home-topics .small { grid-column: 2; justify-self: start; } }
-.home-voice { background: var(--rose); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
-.home-voice .kicker { color: #fff; border-color: #fff; }
-.home-voice h2 { color: #fff; max-width: 18ch; }
-.home-voice h2 em { color: var(--rose-100); }
-.home-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 2.5rem 0 1.5rem; border-top: 1.5px solid var(--rose-100); }
-.home-stats > div { padding: 1.5rem 1.5rem 0 0; }
-.home-stats .big { font-family: var(--display); font-size: clamp(4rem, 9vw, 6.5rem); line-height: 1; color: #fff; }
-.home-stats small { font-size: .35em; color: var(--rose-100); }
-.home-stats p { margin: .5rem 0 0; }
-.home-source { font-size: .95rem; color: #FFE9F1; margin-bottom: 1.75rem; }
 .home-trust { display: grid; gap: 0; border: 1.5px solid var(--wine); }
 @media (min-width: 800px) { .home-trust { grid-template-columns: 1fr 1fr; } .home-trust-b { border-left: 1.5px solid var(--wine); } }
 @media (max-width: 799px) { .home-trust-b { border-top: 1.5px solid var(--wine); } }
@@ -778,6 +830,7 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .account-pop a, .account-pop button { border-bottom-color: var(--edge); }
 
 /* Dark surfaces next to dark ones */
+@media (min-width: 900px) { body:has(.auth) .site-footer { border-top: 2px solid var(--edge-light); } }
 .scene-panel .ground { box-shadow: 0 -2px 0 var(--edge-light); }
 .practice-card .scene-panel { border: 2px solid var(--edge-light); }
 .practice-card .scene-panel .ground { box-shadow: none; }
