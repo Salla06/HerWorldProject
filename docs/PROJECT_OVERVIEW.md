@@ -3,8 +3,9 @@
 ## Purpose
 HERworld is a free learning and support platform for displaced, refugee and migrant women in Armenia.
 It is a group project by a team of five. The website is the central platform; a Minecraft Education
-world built by the team is a separate, game-based learning tool (the link between the two is not
-decided yet and is out of scope for now).
+world built by the team is a separate, game-based learning tool: a centre with an administrative
+office, an interview preparation centre and career advising (no shop, no workplace). The link between
+the two is not decided yet and is out of scope for now.
 
 ## Audience
 - **Learners:** women with different languages (Armenian, Russian, English), education levels and

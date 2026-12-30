@@ -412,7 +412,9 @@ UI = {
     "How HERworld helps": ("Чем помогает HERworld", "Ինչպես է օգնում HERworld-ը"),
     "Everything in one place": ("Всё в одном месте", "Ամեն ինչ մեկ տեղում"),
     "5–10 minute lessons on your phone, whenever you have time, even late in the evening.": ("Уроки на 5–10 минут в телефоне, когда есть время, даже поздно вечером.", "5–10 րոպեանոց դասեր ձեր հեռախոսում, երբ ժամանակ ունեք՝ նույնիսկ ուշ երեկոյան։"),
-    "Rehearse real situations (the passport office, a first day at work, the shop) on the website and in Minecraft Education.": ("Отрабатывайте реальные ситуации (паспортный стол, первый рабочий день, магазин) на сайте и в Minecraft Education.", "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, աշխատանքի առաջին օր, խանութ՝ կայքում և Minecraft Education-ում։"),
+    "In a group session, visit our Minecraft centre: an administrative office, interview preparation and career advising.": (
+        "На групповом занятии посетите наш центр в Minecraft: административный офис, подготовка к собеседованию и карьерная консультация.",
+        "Խմբային դասընթացի ժամանակ այցելեք մեր կենտրոնը Minecraft-ում՝ վարչական գրասենյակ, հարցազրույցի նախապատրաստում և կարիերայի խորհրդատվություն։"),
     "Connect": ("Связи", "Կապեր"),
     "A mentor helps with your CV, your documents and your next step.": ("Наставница поможет с резюме, документами и следующим шагом.", "Մենթորն օգնում է ինքնակենսագրության, փաստաթղթերի և հաջորդ քայլի հարցում։"),
     "Get things done": ("Решать вопросы", "Գործերը կարգավորել"),

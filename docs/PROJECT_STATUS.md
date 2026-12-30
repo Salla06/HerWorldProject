@@ -1,6 +1,6 @@
 # Project status
 
-Updated 25 Dec 2026 (home page message, learning pathways). Keep this file current after every significant task.
+Updated 25 Dec 2026 (Minecraft description). Keep this file current after every significant task.
 
 ## Current state
 Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
@@ -18,6 +18,9 @@ merged).
   on the home page, the Learn page and a learner's Home (`Track.category`, `learning/pathways.py`). Still to do: a first
   topic for Entrepreneurship and for Personal development (hidden until then), and native review of
   the new Armenian and Russian text.
+- 25 Dec 2026: the Minecraft world is described as it is (administrative office, interview preparation,
+  career advising) in the three languages; the website scenes with a printer and a shop are no longer
+  presented as part of it. A database seeded earlier needs `python manage.py seed_content` once more.
 - 18 Dec 2026 (PR #1): facilitators can no longer escalate their access; login lockout per account
   and real address behind Render's proxy; lockout/error pages shown under HTMX; export averages fixed;
   admin and dashboard English-only; certificate check shows first name only; privacy notice updated;

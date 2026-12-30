@@ -1,5 +1,5 @@
 """Load HERworld's starter content: tracks, lessons, quizzes, the everyday scenario
-(same script as the Minecraft Education world), surveys, draft guides and resources.
+(website only), the Minecraft session page, surveys, draft guides and resources.
 
 Run once on a new database:   python manage.py seed_content
 Running it again updates the same items (matched by their web address) instead of duplicating them.
@@ -131,28 +131,39 @@ DIGITAL_BODY = T(
 - Արտասահմանում աշխատանքի առաջարկը, որի համար խնդրում են վճար կամ անձնագրի պատճեն, վտանգի նշան է։ Նախ ստուգեք վստահելի կազմակերպությունում։""",
 )
 
+# The Minecraft world is a centre with three places (owner, 25 Dec 2026). It has no shop and no
+# workplace: the scenes of "Everyday conversations" exist on the website only.
 MINECRAFT_BODY = T(
-    en="""In a workshop led by a facilitator, you walk through a Minecraft street with a passport office, a workplace and a shop. You talk to the characters and choose what to say, together with another learner.
+    en="""In a group session led by a facilitator, you visit our centre in Minecraft Education. It has three places:
 
-- Before: do the "Everyday conversations" scenario on this website.
-- During: one person chooses a line and reads it aloud, the other plays the character. Then you switch.
-- After: tell your facilitator one phrase you will use this week.
+- an administrative office,
+- an interview preparation centre,
+- a career advising space.
+
+## Before the session
+You can practise on this website first: the "Everyday conversations" scenes and the job interview topic.
 
 ## What you need
 Your facilitator will tell you which computer or tablet to use and will give you an account for the session.""",
-    ru="""На занятии с ведущей вы идёте по улице в Minecraft, где есть паспортный стол, рабочее место и магазин. Вы разговариваете с персонажами и выбираете, что сказать, вместе с другой участницей.
+    ru="""На групповом занятии с ведущей вы посещаете наш центр в Minecraft Education. В нём три места:
 
-- До занятия: пройдите сценарий «Повседневные разговоры» на этом сайте.
-- Во время: одна выбирает реплику и читает её вслух, другая играет персонажа. Потом меняетесь.
-- После: назовите ведущей одну фразу, которую вы используете на этой неделе.
+- административный офис,
+- центр подготовки к собеседованию,
+- карьерная консультация.
+
+## До занятия
+Сначала можно потренироваться на этом сайте: сцены «Повседневные разговоры» и тема о собеседовании.
 
 ## Что нужно
 Ведущая скажет, какой компьютер или планшет использовать, и выдаст учётную запись на время занятия.""",
-    hy="""Վարողի հետ դասընթացի ժամանակ դուք քայլում եք Minecraft-ի փողոցով, որտեղ կան անձնագրային բաժին, աշխատավայր և խանութ։ Դուք խոսում եք կերպարների հետ և ընտրում, թե ինչ ասել՝ մեկ այլ մասնակցի հետ միասին։
+    hy="""Վարողի հետ խմբային դասընթացի ժամանակ դուք այցելում եք մեր կենտրոնը Minecraft Education-ում։ Այնտեղ կա երեք վայր.
 
-- Նախքան դասը. անցեք «Առօրյա զրույցներ» սցենարը այս կայքում։
-- Դասի ընթացքում. մեկն ընտրում է արտահայտությունը և կարդում բարձրաձայն, մյուսը խաղում է կերպարին։ Հետո փոխվում եք։
-- Դասից հետո. ասեք վարողին մեկ արտահայտություն, որը կօգտագործեք այս շաբաթ։
+- վարչական գրասենյակ,
+- հարցազրույցի նախապատրաստման կենտրոն,
+- կարիերայի խորհրդատվության բաժին։
+
+## Դասընթացից առաջ
+Նախ կարող եք վարժվել այս կայքում՝ «Առօրյա զրույցներ» տեսարաններով և աշխատանքային հարցազրույցի թեմայով։
 
 ## Ինչ է պետք
 Վարողը կասի, թե որ համակարգիչը կամ պլանշետը օգտագործել, և կտա հաշիվ դասի համար։""",
@@ -376,9 +387,9 @@ TRACKS = [
     {
         "slug": "a-day-in-herworld", "icon": "💬", "category": "everyday", "step": "practise", "order": 4, "required": True,
         "title": T("A day in HERworld", "День в HERworld", "Մի օր HERworld-ում"),
-        "summary": T("Practise everyday Armenian at the passport office, at work and in a shop, online and in Minecraft.",
-                     "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине, онлайн и в Minecraft.",
-                     "Վարժվեք առօրյա հայերենում՝ անձնագրային բաժնում, աշխատավայրում և խանութում՝ առցանց և Minecraft-ում։"),
+        "summary": T("Practise everyday Armenian at the passport office, at work and in a shop, then join a group session in Minecraft.",
+                     "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине, а затем приходите на групповое занятие в Minecraft.",
+                     "Վարժվեք առօրյա հայերենում՝ անձնագրային բաժնում, աշխատավայրում և խանութում, ապա մասնակցեք Minecraft-ի խմբային դասընթացին։"),
         "activities": [
             # The project lead's simulation (HERworld_EN_HY.json, 19 Dec 2026): four scenes in three
             # places. At the ticket machine only A goes on; at the window, at work and in the shop every
@@ -479,13 +490,13 @@ TRACKS = [
                    alt=T("A cashier holds a bag beside the apples.", "Кассир держит пакет рядом с яблоками.",
                          "Գանձապահը խնձորների կողքին տոպրակ է պահում։")),
              ]},
+            # The web address keeps its first name so that running this command again updates the page.
             {"slug": "minecraft-street", "kind": "minecraft", "minutes": 60, "counts": False,
-             "script": "everyday-conversations",
-             "title": T("Play the scenes in Minecraft Education", "Сыграйте сцены в Minecraft Education",
-                        "Խաղացեք տեսարանները Minecraft Education-ում"),
-             "intro": T("A group workshop: the same conversations, played together in a Minecraft street.",
-                        "Групповое занятие: те же разговоры, разыгранные вместе на улице в Minecraft.",
-                        "Խմբային դասընթաց. նույն զրույցները՝ միասին խաղացված Minecraft-ի փողոցում։"),
+             "title": T("Group session in Minecraft Education", "Групповое занятие в Minecraft Education",
+                        "Խմբային դասընթաց Minecraft Education-ում"),
+             "intro": T("Visit our Minecraft centre: an administrative office, interview preparation and career advising.",
+                        "Посетите наш центр в Minecraft: административный офис, подготовка к собеседованию и карьерная консультация.",
+                        "Այցելեք մեր կենտրոնը Minecraft-ում՝ վարչական գրասենյակ, հարցազրույցի նախապատրաստում և կարիերայի խորհրդատվություն։"),
              "body": MINECRAFT_BODY},
         ],
     },
@@ -632,8 +643,9 @@ class Command(BaseCommand):
                                 is_correct=cd["correct"]))
                         question.choices.filter(order__gt=len(qd["choices"])).delete()
                     act.questions.filter(order__gt=len(a["questions"])).delete()
-                if a.get("script"):
-                    act.script = slugs[a["script"]]
+                if act.kind == Activity.Kind.MINECRAFT:
+                    # Also clears the link that older databases have to the website scenes.
+                    act.script = slugs[a["script"]] if a.get("script") else None
                     act.save(update_fields=["script"])
 
         mc = slugs["minecraft-street"]
