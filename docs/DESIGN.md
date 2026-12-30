@@ -117,12 +117,24 @@ Every text/background pair above meets WCAG AA. Focus ring: 3px raspberry outlin
 and on the footer). Animations stop under `prefers-reduced-motion`. Check every page at 390px
 (iPhone 13), 1024px and 1366px, in Armenian as well as English.
 
-## Practice world motion
-Exception on the join page (owner's request, 21 Dec 2026): small pixel hearts, sparkles and blush,
-raspberry and wine squares float in the empty pink margins on each side of the form
-(`.join-sky` in `templates/accounts/register.html`). Shown from 1100px wide only, decorative
-(`aria-hidden`), still under `prefers-reduced-motion: reduce`.
+## The living tree (direction approved by the owner, 30 Dec 2026)
+A cherry tree that grows with the learner. It is built one step at a time; step 1 is Log in and Join.
+- **Meaning:** a bud = not started, a flower = done. Petals fall only on arrival (Log in, Join) or on a
+  success. No blossom on lessons, quizzes, Help, Contact or Privacy. Pixel art stays for the practice world only.
+- **Movement rules:** text being read never moves; no petal crosses a form; movement can always be stopped
+  (button in the corner of the tree, remembered on the device); with `prefers-reduced-motion` everything is
+  finished and still, and the button is not shown.
+- **Log in and Join** (`templates/accounts/_auth_base.html`, also used by "Registration opens soon"): wine field with the
+  tree on the left, form on white on the right; from 1200px one branch reaches over the white side and always stops
+  before the form. Below 900px the tree is a band above the form. Between the two pages only the form
+  changes places (`hx-swap="... transition:true"` and the `view-transition-name` rules).
+- **Join** is one page in three parts (`.part`): account, goals, privacy. The bud beside each title
+  (`accounts/_flower.html`) opens when the part is filled in. It never blocks the form.
+- **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, three layers of one tree, about 60 KB
+  compressed together), `static/js/living-tree.js` (petals, stop button, buds; no library), styles under
+  "Log in and Join" in `style.css`.
 
+## Practice world motion
 The pixel scene (`.scene-panel`, home hero, My path, practice cards) has small loops: the woman bobs
 in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Բարև" bubble pops in and
 out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under
@@ -138,8 +150,9 @@ have no line; white panels keep their wine lines. The rules are in the "Colour b
 ## Home page (approved 18 Dec 2026, new message and pathways 25 Dec 2026)
 For visitors only (learners are redirected to My path). Order: wine hero with
 the practice world; blush strip of three facts; "Everything you get, for free" (sticky
-call to join beside a numbered list); learning pathways as a numbered list; survey figures on raspberry;
+call to join beside a numbered list); learning pathways as a numbered list on raspberry;
 certificate and privacy side by side; ink "Ready for a new start?" band above the footer.
 Styles: the "Home page" block in `style.css` (classes `home-*`). Headings that emphasise a word
 carry `<em>` inside the translated string, so each language places it correctly. The title is three
 sentences, one per line; in English each fits on one line from 900px, Armenian and Russian may wrap.
+The survey figures ("What women told us") left this page on 30 Dec 2026 at the owner's request; they are on About.

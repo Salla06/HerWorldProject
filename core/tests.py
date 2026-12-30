@@ -379,12 +379,17 @@ class HomePageTests(TestCase):
         cls.user = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
                                             display_name="Ani", goals="work"))
 
-    def test_visitor_sees_join_offer_topics_and_survey(self):
+    def test_visitor_sees_join_offer_and_topics(self):
         r = self.client.get("/en/")
         self.assertContains(r, "Everything you get, <em>for free</em>", html=False)
         self.assertContains(r, "Life in Armenia: the basics")
         self.assertContains(r, 'href="/en/join/"')
-        self.assertContains(r, "39<small>/49</small>", html=False)
+
+    def test_survey_figures_are_on_about_and_not_on_the_welcome_page(self):  # owner's request, 30 Dec 2026
+        for page, times in (("/en/", 0), ("/en/about/", 1)):
+            r = self.client.get(page)
+            self.assertContains(r, "<h2>What women told us</h2>", count=times)
+            self.assertContains(r, "39<small>/49</small>", count=times)
 
     def test_hero_says_who_it_is_for_and_offers_two_ways_in(self):
         html = self.client.get("/en/").content.decode()

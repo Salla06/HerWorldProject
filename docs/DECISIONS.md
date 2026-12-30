@@ -4,6 +4,18 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-30 · A cherry tree as the thread of the site, built step by step
+
+- **Context:** the owner found the site static and pale and asked for a proposal before any change.
+- **Decision:** the "living tree": buds, flowers and petals carry a meaning (not started, done, arrival or success).
+  Step 1 is Log in and Join, and removes "What women told us" from the welcome page.
+- **How:** static SVG drawings, CSS, and one small script with a canvas for the petals. No new library, no change to
+  accounts, registration rules or the database. Rules are in `docs/DESIGN.md`.
+- **Alternatives:** an animation library or a video (heavy on small phones and mobile data); Join split over
+  several screens (more steps for the learner).
+- **Consequences:** the floating pixel shapes of the Join page (21 Dec) are gone. Moving decoration has a stop button.
+- **Approval:** owner, 30 Dec 2026 (direction and step 1).
+
 ## 2026-12-30 · Online on Render's free plan first
 
 - **Context:** the paid setup costs about $14 a month. The owner chose to show the site to the team for free and to
