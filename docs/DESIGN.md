@@ -140,6 +140,14 @@ in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Ô²Õ
 out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under
 `prefers-reduced-motion: reduce`. The scene is decorative (`aria-hidden`).
 
+## Emails (approved 30 Dec 2026)
+All emails extend `templates/emails/base.html`: white page, header picture (logo and blossom branch) over a 2px wine
+line, serif greeting, 18px text, one main element in wine (the code or one button).
+- Email apps drop stylesheets and web fonts: use tables, inline styles, Times New Roman and Arial.
+- Nothing important in the picture. With pictures blocked, "HERworld" appears instead and the email stays complete.
+- The header picture has a white background, so the logo stays readable if the app turns the email dark.
+- Keep the `.txt` version of each email in step with the `.html` one.
+
 ## Colour boundaries (owner's rule, 18 Dec 2026)
 Wherever two colours meet: two light colours (white, blush) get a dark line in wine;
 two dark colours (wine, raspberry, ink) get a light line in blush; light against dark needs no line.

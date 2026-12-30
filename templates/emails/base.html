@@ -1,0 +1,24 @@
+{% load i18n static %}{% comment %}
+Shared look of every email the site sends (rules: "Emails" in docs/DESIGN.md).
+Email apps ignore stylesheets and web fonts, so this uses tables and inline styles on purpose.
+The picture uses the plain file name, not the hashed one: an old email must still find it after an update.
+Every email also has a .txt version with the same words; change both together.
+{% endcomment %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HERworld</title>
+</head>
+<body style="margin:0;padding:0;background-color:#FFFFFF">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF"><tr><td align="center" style="padding:0 16px 32px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
+<tr><td style="border-bottom:2px solid #750A38;font-family:'Times New Roman',Times,serif;font-size:32px;line-height:1.4;color:#750A38"><img src="{{ SITE_URL }}{% get_static_prefix %}img/email-header.png" width="600" alt="HERworld" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
+<tr><td style="padding:32px 0 14px;font-family:'Times New Roman',Times,serif;font-size:32px;line-height:1.2;color:#17121A">{% block greeting %}{% blocktranslate with name=user.display_name %}Hello {{ name }},{% endblocktranslate %}{% endblock %}</td></tr>
+{% block content %}{% endblock %}
+<tr><td style="border-top:1px solid #750A38;padding:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#4F4650">HERworld</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>

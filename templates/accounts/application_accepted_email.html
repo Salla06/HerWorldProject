@@ -1,0 +1,6 @@
+{% extends "emails/base.html" %}{% load i18n %}
+{% block content %}
+{% translate "Good news: the HERworld team has accepted you into the pilot group." as text %}{% include "emails/_text.html" %}
+{% translate "From now on, your lessons, quizzes and scenes are saved in your account. When you finish them, you can get your certificate and ask to speak with a mentor." as text %}{% include "emails/_text.html" %}
+{% translate "Log in" as label %}{% include "emails/_button.html" with url=login_url %}
+{% endblock %}

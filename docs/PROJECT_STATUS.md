@@ -101,6 +101,9 @@ merged).
   organisations with logos on Help, HERworld Academy certificate. On an existing database run
   `python manage.py seed_content` once after the update. 178 automated tests pass.
 
+- 30 Dec 2026: the four emails have the HERworld look, with a plain-text version kept. To check in a real
+  Gmail inbox after the update.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,

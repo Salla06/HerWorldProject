@@ -88,10 +88,15 @@ media disk.
 - Home page in `/hy/`, `/ru/`, `/en/`; sign-up (the code email arrives, also check the spam folder); the questionnaire; login; lesson; quiz; logout.
 - Without an account: an introductory lesson opens, an Advanced topic shows the lock.
 - Six wrong passwords lock only that account (another account still logs in from the same network).
-- Password-reset email arrives.
+- Password-reset email arrives, with its header picture and a working button.
 - Admin login; dashboard; CSV export downloads.
 - Certificate PDF downloads (WeasyPrint works in the container).
 - `/robots.txt`, `/sitemap.xml` reachable.
+
+**"Unsubscribe" in Gmail.** Brevo adds this link to every email, and only its Enterprise customers can ask to replace
+it. A woman who uses it can stop receiving codes and password resets. If a code never arrives: admin, *Participants*,
+tick her, *Mark email as confirmed*. If she asks to get the emails again: Brevo, her contact page, *Preferences*,
+*Transactional emails*, *Subscribed* (Brevo forbids doing this without her request).
 
 ## Still requires the owner
 Domain name, a copy of the backups outside Render.
