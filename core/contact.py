@@ -1,10 +1,13 @@
-"""The "Contact us" form: stores the message and sends one automatic reply.
+"""The "Contact us" form: stores the message, sends one automatic reply and tells the team.
 
 The form is public, so anyone can type anyone's address in it. That is why the automatic reply:
 - never repeats what was typed (name, message): the site cannot be used to send someone else's words;
 - is limited per address and per day, which also protects the emails learners depend on (sign-up codes and
   password resets share the same daily allowance at the email provider).
-Over a limit, the message is still stored for the team; only the automatic reply is skipped.
+Over a limit, the message is still stored for the team; only the email is skipped.
+
+The team's notice holds neither the message nor who wrote it: personal data stays in the admin.
+Messages are deleted after 12 months, as the privacy notice says (`delete_old_messages`).
 """
 import hashlib
 import logging
@@ -14,6 +17,7 @@ from datetime import timedelta
 from django import forms
 from django.conf import settings
 from django.db import IntegrityError, transaction
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy
 
@@ -25,6 +29,8 @@ logger = logging.getLogger(__name__)
 
 REPLIES_PER_ADDRESS = 3  # in 24 hours
 REPLIES_PER_DAY = 100    # in 24 hours, all addresses together
+NOTICES_PER_DAY = 50     # in 24 hours, to the team
+KEEP_DAYS = 365          # owner's decision, 30 Dec 2026
 
 
 class FeedbackForm(forms.ModelForm):
@@ -64,7 +70,32 @@ def receive(form, page, language):
     except IntegrityError:  # the unique key: the same form sent twice, even at the same moment
         return None
     acknowledge(feedback, language)
+    notify_team(feedback)
+    delete_old_messages()
     return feedback
+
+
+def delete_old_messages():
+    """Delete messages older than 12 months. Runs at each new message and each start of the site, so
+    nobody has to remember it."""
+    return Feedback.objects.filter(created_at__lt=timezone.now() - timedelta(days=KEEP_DAYS)).delete()[0]
+
+
+def notify_team(feedback):
+    """Tell the team's inbox that a message arrived, with a link to it in the admin."""
+    if not settings.CONTACT_EMAIL or not settings.EMAIL_READY:
+        return False
+    if Feedback.objects.filter(created_at__gte=timezone.now() - timedelta(days=1)).count() > NOTICES_PER_DAY:
+        logger.warning("Team notice skipped for message %s: daily limit reached", feedback.pk)
+        return False
+    url = settings.SITE_URL + reverse("admin:core_feedback_change", args=[feedback.pk])
+    try:
+        # In English, like the admin.
+        send_designed(settings.CONTACT_EMAIL, "en", "core/contact_notice", {"admin_url": url})
+    except Exception as error:
+        logger.error("Team notice failed for message %s (%s)", feedback.pk, type(error).__name__)
+        return False
+    return True
 
 
 def acknowledge(feedback, language):

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:17+0400\n"
+"POT-Creation-Date: 2026-12-31 00:21+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -598,24 +598,23 @@ msgstr ""
 msgid "Surveys"
 msgstr ""
 
-#: core/contact.py:32
+#: core/contact.py:38
 msgid "How useful is HERworld for you?"
 msgstr "Որքանո՞վ է HERworld-ն օգտակար ձեզ համար։"
 
-#: core/contact.py:44
+#: core/contact.py:50
 msgid "Your message"
 msgstr "Ձեր հաղորդագրությունը"
 
-#: core/contact.py:44
+#: core/contact.py:50
 msgid "Your name (optional)"
 msgstr "Ձեր անունը (ըստ ցանկության)"
 
-#: core/contact.py:45
-#| msgid "Your name (optional)"
+#: core/contact.py:51
 msgid "Your email address (optional)"
 msgstr "Ձեր էլ. հասցեն (ըստ ցանկության)"
 
-#: core/contact.py:46
+#: core/contact.py:52
 msgid "Fill it in if you would like a reply."
 msgstr "Լրացրեք, եթե ցանկանում եք պատասխան ստանալ։"
 
@@ -2664,12 +2663,10 @@ msgstr ""
 
 #: templates/core/contact_reply_email.html:8
 #: templates/core/contact_reply_email.txt:7
-#| msgid "Write to the HERworld team"
 msgid "The HERworld team"
 msgstr "HERworld-ի թիմ"
 
 #: templates/core/contact_reply_subject.txt:1
-#| msgid "Edit your message"
 msgid "We've received your message"
 msgstr "Մենք ստացել ենք ձեր հաղորդագրությունը"
 
@@ -2980,11 +2977,15 @@ msgstr ""
 "Քանի դեռ ձեր հաշիվը բաց է։ Եթե երկու տարի մուտք չգործեք, մենք կջնջենք ձեր "
 "հաշիվը։"
 
-#: templates/core/privacy.html:36
+#: templates/core/privacy.html:35
+msgid "Messages sent with the contact form are deleted after 12 months."
+msgstr "Կայքի ձևով ուղարկված հաղորդագրությունները ջնջվում են 12 ամիս անց։"
+
+#: templates/core/privacy.html:37
 msgid "Your rights"
 msgstr "Ձեր իրավունքները"
 
-#: templates/core/privacy.html:37
+#: templates/core/privacy.html:38
 msgid ""
 "On your account page you can download all your information and delete your "
 "account. You can also write to us and ask a question at any time."
@@ -2992,7 +2993,7 @@ msgstr ""
 "Ձեր հաշվի էջում կարող եք ներբեռնել ձեր բոլոր տվյալները և ջնջել հաշիվը։ Կարող"
 " եք նաև ցանկացած պահի գրել մեզ և հարց տալ։"
 
-#: templates/core/privacy.html:38
+#: templates/core/privacy.html:39
 msgid ""
 "This notice follows the Law of the Republic of Armenia on Protection of "
 "Personal Data."
@@ -3000,7 +3001,7 @@ msgstr ""
 "Այս ծանուցումը համապատասխանում է «Անձնական տվյալների պաշտպանության մասին» ՀՀ"
 " օրենքին։"
 
-#: templates/core/privacy.html:39
+#: templates/core/privacy.html:40
 msgid "Ask the team a question"
 msgstr "Հարց տալ թիմին"
 

@@ -8,13 +8,15 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 - **Context:** the owner asked that a visitor who writes gets an immediate reply, from contact.herworldarm@gmail.com, and
   proposed the Gmail API with OAuth.
-- **Decision (built):** the existing form gets an optional email address, so writing anonymously still works. One reply per
+- **Decision:** the existing form gets an optional email address, so writing anonymously still works. One reply per
   message, sent by the site's existing email code, with the team's Gmail address as `Reply-To`.
 - **Alternatives:** the Gmail API shows the Gmail address as sender, but needs a Google Cloud project, a stored key to the
   team's mailbox and new dependencies. The reply has one sending function (`accounts/emails.py`), so the service can change.
 - **Consequences:** three new columns on Feedback, no data changed. Limits in `core/contact.py` protect strangers'
   inboxes and the sign-up codes' daily allowance.
-- **Approval:** the feature and text by the owner, 30 Dec 2026. The sending service is NOT approved yet.
+- **Also decided:** a notice to the team's inbox for each message, without its text; messages kept 12 months. They are
+  deleted at each new message and each start of the site, because a scheduled job on Render is a separate paid service.
+- **Approval:** owner, 30 Dec 2026 (text, sending through Brevo, address, notice, 12 months).
 
 ## 2026-12-30 · The learner's Home is drawn from her progress, and remembers what she saw in the session
 

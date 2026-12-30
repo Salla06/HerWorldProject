@@ -3,7 +3,7 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 204
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 207
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -106,7 +106,7 @@ merged).
   Gmail inbox after the update.
 
 - 30 Dec 2026: contact form asks for an optional email address and sends one automatic reply in the page's language
-  (owner's text). Contact messages show the address in the admin.
+  (owner's text). The team's inbox gets a notice without the message; messages are deleted after 12 months.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
@@ -155,8 +155,7 @@ merged).
 - Photos: whether consented photos of the team or workshops exist for the home page.
 - Learning goals per topic, from the team, to rebuild the checks against them.
 - Whether facilitators should see individual survey answers or only totals.
-- 30 Dec 2026: the automatic reply of the contact form goes through the site's email service (Brevo) or through the Gmail API?
-- Retention period for contact messages and post-pilot survey data.
+- Retention period for post-pilot survey data.
 - Optional: translate the admin into Armenian/Russian instead of English-only.
 
 ## External actions for the owner

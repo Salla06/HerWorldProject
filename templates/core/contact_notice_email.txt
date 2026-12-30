@@ -1,0 +1,8 @@
+{% autoescape off %}Hello,
+
+Someone wrote to HERworld with the contact form. Read the message in the admin (log in with your team account):
+{{ admin_url }}
+
+To protect privacy, the message is not included in this email. Once you have answered, tick "handled" there.
+
+HERworld{% endautoescape %}

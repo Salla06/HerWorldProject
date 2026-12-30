@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:17+0400\n"
+"POT-Creation-Date: 2026-12-31 00:21+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -598,24 +598,23 @@ msgstr ""
 msgid "Surveys"
 msgstr ""
 
-#: core/contact.py:32
+#: core/contact.py:38
 msgid "How useful is HERworld for you?"
 msgstr "Насколько HERworld вам полезен?"
 
-#: core/contact.py:44
+#: core/contact.py:50
 msgid "Your message"
 msgstr "Ваше сообщение"
 
-#: core/contact.py:44
+#: core/contact.py:50
 msgid "Your name (optional)"
 msgstr "Ваше имя (необязательно)"
 
-#: core/contact.py:45
-#| msgid "Your name (optional)"
+#: core/contact.py:51
 msgid "Your email address (optional)"
 msgstr "Ваша электронная почта (необязательно)"
 
-#: core/contact.py:46
+#: core/contact.py:52
 msgid "Fill it in if you would like a reply."
 msgstr "Укажите её, если хотите получить ответ."
 
@@ -2664,12 +2663,10 @@ msgstr ""
 
 #: templates/core/contact_reply_email.html:8
 #: templates/core/contact_reply_email.txt:7
-#| msgid "Write to the HERworld team"
 msgid "The HERworld team"
 msgstr "Команда HERworld"
 
 #: templates/core/contact_reply_subject.txt:1
-#| msgid "Edit your message"
 msgid "We've received your message"
 msgstr "Мы получили ваше сообщение"
 
@@ -2978,11 +2975,16 @@ msgid ""
 msgstr ""
 "Пока ваш аккаунт открыт. Если вы не входите два года, мы удаляем аккаунт."
 
-#: templates/core/privacy.html:36
+#: templates/core/privacy.html:35
+msgid "Messages sent with the contact form are deleted after 12 months."
+msgstr ""
+"Сообщения, отправленные через форму на сайте, удаляются через 12 месяцев."
+
+#: templates/core/privacy.html:37
 msgid "Your rights"
 msgstr "Ваши права"
 
-#: templates/core/privacy.html:37
+#: templates/core/privacy.html:38
 msgid ""
 "On your account page you can download all your information and delete your "
 "account. You can also write to us and ask a question at any time."
@@ -2990,7 +2992,7 @@ msgstr ""
 "На странице аккаунта можно скачать все свои данные и удалить аккаунт. Также "
 "вы можете в любой момент написать нам и задать вопрос."
 
-#: templates/core/privacy.html:38
+#: templates/core/privacy.html:39
 msgid ""
 "This notice follows the Law of the Republic of Armenia on Protection of "
 "Personal Data."
@@ -2998,7 +3000,7 @@ msgstr ""
 "Это уведомление соответствует Закону Республики Армения «О защите "
 "персональных данных»."
 
-#: templates/core/privacy.html:39
+#: templates/core/privacy.html:40
 msgid "Ask the team a question"
 msgstr "Задать вопрос команде"
 
