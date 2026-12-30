@@ -3,7 +3,7 @@
   {% if w == "radio" or field.field.widget.allow_multiple_selected and w == "checkbox" %}
     <fieldset>
       <legend>{{ field.label }}</legend>
-      <div class="options">{% for opt in field %}<label>{{ opt.tag }} <span>{{ opt.choice_label }}</span></label>{% endfor %}</div>
+      <div class="options">{% for opt in field %}<label>{{ opt.tag }}{% if field.field.scale %} {% include "surveys/_scale_flower.html" with value=opt.data.value %}{% endif %} <span>{{ opt.choice_label }}</span></label>{% endfor %}</div>
       {% if field.field.scale %}<div class="scale-legend"><span>1 = {% translate "not at all" %}</span><span>5 = {% translate "very much" %}</span></div>{% endif %}
     </fieldset>
   {% elif w == "checkbox" %}

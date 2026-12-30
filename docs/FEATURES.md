@@ -24,7 +24,7 @@ Updated 30 Dec 2026.
 | Learner Home (My path) as a tree: next activity, topics, pressed flowers, certificate, mentor, sessions | COMPLETE | `learning/tree.py`, `learning/views.py` `path`, `templates/learning/path.html`, `_tree.html`, `_picked_topic.html`, `static/js/living-tree.js` | `learning/test_tree.py`; browser 360 to 1536px in HY, RU, EN, keyboard, no JavaScript, reduced motion | the drawing has 12 places, further topics appear under it; new HY and RU texts to review; not tried on a real phone |
 | Levels and locked topics | COMPLETE | `learning/access.py`, `learning/models.py` (`Level`, `Track.level`, `Track.required_quiz`), `templates/learning/_lock_reason.html` | `learning/test_unlocking.py` (13 tests: every address, visitor / applicant / participant / team, 8 and 9 of 10, retakes), browser HY/RU/EN 360 to 1536px | all topics are Introductory until the team decides; new HY and RU text to review; uploaded audio files can be opened by anyone who has their address |
 | Progress: topics, quizzes, best score, attempts, open topics | COMPLETE | `learning/progress.py`, `templates/learning/path.html`, Admin → Learning progress | `learning/test_unlocking.py`, `surveys/test_registration.py` | saved for accepted participants only |
-| Compulsory registration questionnaire (with device questions) | COMPLETE | `surveys/registration.py` (middleware), `surveys/views.py`, `templates/surveys/take.html` | `surveys/test_registration.py`, browser HY/RU/EN | HY and RU text to review |
+| Compulsory registration questionnaire (with device questions), under the cherry tree (living tree, step 4) | COMPLETE | `surveys/registration.py` (middleware), `surveys/views.py`, `templates/surveys/take.html` | `surveys/test_registration.py`, browser HY/RU/EN | HY and RU text to review |
 | Questionnaire results on the dashboard | COMPLETE | `surveys/stats.py`, `templates/core/team_dashboard.html` | `surveys/test_registration.py` | shown only to people allowed to read survey answers |
 | Instagram icon in the header | COMPLETE | `templates/includes/instagram_link.html` | link and new tab; browser | none |
 | Organisation logos on Help | COMPLETE | `core/models.py` `Resource.logo`, `templates/guides/list.html` | shown only when present | 12 organisations have no logo in the team's guide |
@@ -50,7 +50,7 @@ Updated 30 Dec 2026.
 | Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |
-| Certificate (claim, PDF with QR) | COMPLETE | `certificates/` | completion, PDF | none |
+| Certificate (claim, PDF with QR), page with one flower per activity and a branch once earned (living tree, step 4) | COMPLETE | `certificates/` | completion, PDF | none |
 | Certificate public check (first name only) | COMPLETE | `certificates/` | valid, invalid, first name only | none |
 | Team dashboard | COMPLETE | `core/views.py` | averages | open to every staff member |
 | Anonymous CSV export | COMPLETE | `core/views.py` | no email in export, scale-only means | none |

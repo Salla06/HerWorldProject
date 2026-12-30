@@ -1,0 +1,10 @@
+{% load i18n %}{# The activities that count for the certificate, each with its flower. Expects `programme` (progress.programme_activities). #}
+<ol class="programme">
+  {% for row in programme %}{% with a=row.activity %}
+  <li>
+    <svg viewBox="-13 -13 26 26" width="48" height="48" aria-hidden="true" focusable="false">{% if row.state == "done" %}<use href="#hw-flower" fill="#F3C4D8"/>{% else %}<use href="#hw-bud" transform="scale(1.7)" fill="{% if row.lock %}#C9AEBA{% else %}#F3C4D8{% endif %}"/>{% endif %}</svg>
+    <span><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><span class="where">{{ a.track.title }}</span></span>
+    {% if row.state == "done" %}<span class="badge done">✓ {% translate "Completed" %}</span>{% elif row.lock %}<span class="badge todo">{% translate "Locked" %}</span>{% elif row.state == "active" %}<span class="badge active">{% translate "In progress" %}</span>{% else %}<span class="badge todo">{% translate "Not started" %}</span>{% endif %}
+  </li>
+  {% endwith %}{% endfor %}
+</ol>

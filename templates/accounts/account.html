@@ -2,19 +2,36 @@
 {% block title %}{% translate "My account" %} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-<section class="section">
-  <div class="wrap narrow stack">
-    <h1>{% translate "My account" %}</h1>
-    <div class="card soft">
-      <p style="margin:0"><strong>{{ user.display_name }}</strong> · {{ user.contact }}</p>
-    </div>
-
+{% include "learning/_flower_symbols.html" %}
+{# Who she is and what she has achieved come first; password and data settings follow. #}
+<section class="mine account-top"><div class="wrap">
+  <div>
+    <p class="kicker">{% translate "My account" %}</p>
+    <h1>{{ user.display_name }}</h1>
+    <dl class="summary-facts">
+      <div><dt>{% translate "Email" %}</dt><dd>{{ user.contact }}</dd></div>
+      <div><dt>{% translate "Language" %}</dt><dd>{{ user.get_preferred_language_display }}</dd></div>
+      {% if user.goals %}<div><dt>{% translate "Your goals" %}</dt><dd>{{ user.get_goals_display }}</dd></div>{% endif %}
+    </dl>
+  </div>
+  {% if quiz_flowers %}
+  <div class="bouquet">
+    <h2>{% translate "Your pressed flowers" %}</h2>
+    <ul>{% for f in quiz_flowers %}
+      <li><a href="{{ f.attempt.activity.get_absolute_url }}">{% include "learning/_pressed_flower.html" with petals=f.petals %}<span>{{ f.attempt.activity.title }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</div></section>
+<section class="section-tight">
+  <div class="wrap account-grid">
     <form method="post" class="form form-card">{% csrf_token %}
       <h2>{% translate "My details" %}</h2>
       {% for field in profile_form %}{% include "includes/field.html" %}{% endfor %}
       <button class="btn primary" name="save_profile" type="submit">{% translate "Save" %}</button>
     </form>
 
+    <div class="stack">
     <form method="post" class="form form-card">{% csrf_token %}
       <h2>{% translate "Change my password" %}</h2>
       {% for field in password_form %}{% include "includes/field.html" %}{% endfor %}
@@ -33,6 +50,7 @@
     <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
       <button class="btn ghost" type="submit">{% translate "Log out" %}</button>
     </form>
+    </div>
   </div>
 </section>
 {% endblock %}
