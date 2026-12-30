@@ -9,7 +9,7 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
                                                   ├─ WhiteNoise (static files)
                                                   ├─ PostgreSQL (production) / SQLite (local)
                                                   ├─ media disk (/var/data/media: lesson audio, team photos)
-                                                  └─ SMTP (password-reset email, e.g. Brevo)
+                                                  └─ SMTP (code, application result and password-reset emails, e.g. Brevo)
 ```
 
 ## Apps and responsibilities

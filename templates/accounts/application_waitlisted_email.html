@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}{% load i18n %}
+{% block content %}
+{% translate "Thank you for applying to HERworld. Our pilot group is full right now, so you are on the waiting list." as text %}{% include "emails/_text.html" %}
+{% translate "After the pilot, HERworld will open to every woman, and we will email you when it does." as text %}{% include "emails/_text.html" %}
+{% translate "While you wait, you can still log in and practise the lessons and scenes. Your answers are not saved until you join a group." as text %}{% include "emails/_text.html" %}
+{% translate "Log in" as label %}{% include "emails/_button.html" with url=login_url %}
+{% endblock %}

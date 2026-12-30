@@ -7,10 +7,10 @@ action again to resend.
 import logging
 
 from django.conf import settings
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import translation
+
+from .emails import send_to_user
 
 logger = logging.getLogger(__name__)
 
@@ -26,11 +26,9 @@ def send_application_result(user):
     if base is None or not user.email or not settings.EMAIL_READY:
         return False
     with translation.override(user.preferred_language):
-        context = {"user": user, "login_url": settings.SITE_URL + reverse("accounts:login")}
-        subject = render_to_string(f"{base}_subject.txt", context).strip()
-        body = render_to_string(f"{base}_email.txt", context)
+        login_url = settings.SITE_URL + reverse("accounts:login")
     try:
-        send_mail(subject, body, None, [user.email])
+        send_to_user(user, base, {"login_url": login_url})
     except Exception:
         # Never log the address: the user id is enough to find her in the admin.
         logger.exception("Could not send the application result email to user %s", user.pk)

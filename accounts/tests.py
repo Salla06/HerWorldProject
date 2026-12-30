@@ -3,12 +3,14 @@ import re
 from datetime import timedelta
 
 from django.contrib.auth.models import Group
+from django.contrib.staticfiles import finders
 from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from accounts.models import EmailVerification, User
+from accounts.notifications import send_application_result
 from surveys.registration import registration_survey
 from surveys.testing import complete_registration, questionnaire_data
 
@@ -545,3 +547,58 @@ class NoEmailServiceTests(TestCase):
         User.objects.create_superuser(username="mame", email="team@example.org", password="apricot-river-7")
         r = self.client.post("/en/login/", {"identifier": "team@example.org", "password": "apricot-river-7"})
         self.assertRedirects(r, "/team/dashboard/")
+
+
+class EmailDesignTests(TestCase):
+    """Every email has a designed version and a plain-text one carrying the same essentials."""
+
+    def html(self):
+        content, mimetype = mail.outbox[-1].alternatives[0]
+        self.assertEqual(mimetype, "text/html")
+        self.assertIn("http://localhost:8000/static/img/email-header.png", content)
+        self.assertIn('alt="HERworld"', content)  # shown when the email app blocks pictures
+        return content
+
+    def make_user(self, **extra):
+        return User.objects.create_user(email="nare@example.org", password="apricot-river-7",
+                                        email_verified_at=timezone.now(), **extra)
+
+    def test_header_picture_exists(self):
+        self.assertIsNotNone(finders.find("img/email-header.png"))
+
+    def test_code_email_in_three_languages(self):
+        for lang, hello in (("en", "Hello Nare,"), ("ru", "Здравствуйте, Nare!"), ("hy", "Բարև, Nare,")):
+            with self.subTest(lang):
+                self.client.post(f"/{lang}/join/", {
+                    "display_name": "Nare", "email": f"{lang}@example.org", "password": "apricot-river-7",
+                    "password_confirm": "apricot-river-7", "preferred_language": lang, "goals": ["work"],
+                    "is_adult": "on", "consent": "on"})
+                html = self.html()
+                code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
+                self.assertIn(f">{code}<", html)
+                self.assertIn(f'lang="{lang}"', html)
+                self.assertIn(hello, html)
+                self.assertIn(hello, mail.outbox[-1].body)
+
+    def test_application_emails_link_to_login_in_both_versions(self):
+        user = self.make_user(display_name="Nare", preferred_language="ru")
+        for status in (User.Application.ACCEPTED, User.Application.WAITLISTED):
+            with self.subTest(status):
+                user.application_status = status
+                self.assertTrue(send_application_result(user))
+                self.assertIn('href="http://localhost:8000/ru/login/"', self.html())
+                self.assertIn("http://localhost:8000/ru/login/", mail.outbox[-1].body)
+
+    def test_password_reset_button_opens_the_same_link_as_the_text(self):
+        self.make_user(display_name="Nare")
+        self.client.post("/en/password-reset/", {"email": "nare@example.org"})
+        link = re.search(r"http://\S+", mail.outbox[-1].body).group(0)
+        self.assertIn(f'href="{link}"', self.html())
+        self.assertEqual(self.client.get(link, follow=True).status_code, 200)
+
+    def test_name_is_escaped_in_html_and_readable_in_text(self):
+        user = self.make_user(display_name="D'Arc <b>", preferred_language="en",
+                              application_status=User.Application.ACCEPTED)
+        send_application_result(user)
+        self.assertIn("Hello D'Arc <b>,", mail.outbox[-1].body)
+        self.assertNotIn("<b>", self.html())

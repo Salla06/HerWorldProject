@@ -17,6 +17,7 @@ Updated 30 Dec 2026.
 | Login with email | COMPLETE | `accounts/backends.py` | capitals in email | phone login removed |
 | Login lockout | COMPLETE | `accounts/security.py`, settings | per account, behind proxy, forged headers, email capitals, browser | none |
 | Password reset by email | COMPLETE | `accounts/urls.py`, `accounts/views.py` | full reset also confirms the email | needs SMTP in production |
+| Designed emails (code, accepted, waiting list, password reset) | COMPLETE (not yet seen in a real inbox) | `accounts/emails.py`, `templates/emails/`, `templates/accounts/*_email.html` and `.txt` | HTML and text versions, three languages, links, names escaped; browser at 390px, pictures blocked | Brevo adds an "Unsubscribe" link, see DEPLOYMENT.md |
 | Profile, password change | COMPLETE (not tested) | `accounts/views.py` | none | none |
 | Download my data / delete account | COMPLETE | `accounts/views.py` | yes | none |
 | Learning pathways: topics grouped by category on the home page, the Learn page and a learner's Home; empty categories hidden | COMPLETE (3 of 5 categories have content) | `learning/pathways.py`, `Track.category`, `templates/core/home.html`, `templates/learning/track_list.html` | `learning/tests.py` LearningPathwayTests, `core/tests.py` HomePageTests | Entrepreneurship and Personal development need a first topic; new HY and RU text needs native review |
