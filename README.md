@@ -112,8 +112,8 @@ use the whole site once she has confirmed her email with the 6-digit code and an
 1. Create a free **GitHub** account and upload this folder as a **private** repository
    (GitHub Desktop is the easiest way). `.gitignore` already keeps the database and secrets out.
 2. Create a **Render** account → *New* → *Blueprint* → choose the repository. `render.yaml` creates
-   the website (Docker, Frankfurt) and a PostgreSQL database, on the **free plan**: for showing the site, not for
-   participants (the database expires after 30 days). See `docs/DEPLOYMENT.md` to move to the paid plan.
+   the website (Docker, Frankfurt) and a PostgreSQL database and a 1 GB disk, on the
+   **paid plan** (about $14 a month on 30 Dec 2026, details in `docs/DEPLOYMENT.md`).
 3. The site is online at its free `….onrender.com` address with nothing to type. Registration says "opens soon"
    until the email settings are filled in Render → *herworld* → *Environment* (see `docs/DEPLOYMENT.md`).
    `TRUSTED_PROXY_COUNT` defaults to 1 (Render's proxy); set it to 2 if you turn on Cloudflare proxying

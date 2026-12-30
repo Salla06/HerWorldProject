@@ -4,7 +4,14 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
-## 2026-12-30 · Online on Render's free plan first
+## 2026-12-30 · Online on Render's paid plan from the start
+
+- **Context:** the owner decided to use the paid plan right away. This replaces "free plan first", decided earlier the same day.
+- **Decision:** `render.yaml` uses the paid plans and the disk again (about $14 a month). `prepare_site` stays: it saves
+  the owner from typing commands, and works for a new deployment and for one started on the free plan.
+- **Approval:** owner, 30 Dec 2026.
+
+## 2026-12-30 · Online on Render's free plan first (replaced the same day)
 
 - **Context:** the paid setup costs about $14 a month. The owner chose to show the site to the team for free and to
   move to the paid plan just before participants join.
