@@ -22,7 +22,7 @@ start runs `migrate` and gunicorn (2 workers).
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://your-domain,https://herworld.onrender.com` | owner |
 | `SITE_URL` | `https://your-domain` | owner |
 | `TRUSTED_PROXY_COUNT` | `1` (default); `2` if Cloudflare proxying is on | owner if needed |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Brevo SMTP | owner |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Brevo SMTP. **Required:** without it nobody can join. Render asks for them | owner |
 | `ANALYTICS_SCRIPT_URL`, `ANALYTICS_DOMAIN` | optional, Plausible | owner |
 
 ## Procedure (first time)
@@ -33,7 +33,8 @@ start runs `migrate` and gunicorn (2 workers).
 5. Domain: buy it, add it under Settings → Custom domains; HTTPS is automatic.
 6. Google Search Console: add the domain, submit `/sitemap.xml`.
 
-Later deployments: every push to the deployed branch rebuilds the site.
+Later deployments: every push to the deployed branch rebuilds the site and runs the migrations. After the
+update of 30 Dec 2026 on an existing database, run `python manage.py seed_content` once.
 
 ## Production security settings (automatic when `DJANGO_DEBUG=false`)
 HTTPS redirect (trusting `X-Forwarded-Proto`), HSTS 30 days, secure cookies, nosniff, referrer
@@ -44,7 +45,8 @@ Not set up yet. Decide and document: Render's database backup retention for the 
 periodic `pg_dump` kept outside Render, and a copy of the media disk.
 
 ## Post-deployment checks
-- Home page in `/hy/`, `/ru/`, `/en/`; sign-up (the code email arrives, also check the spam folder); login; lesson; quiz; logout.
+- Home page in `/hy/`, `/ru/`, `/en/`; sign-up (the code email arrives, also check the spam folder); the questionnaire; login; lesson; quiz; logout.
+- Without an account: an introductory lesson opens, an Advanced topic shows the lock.
 - Six wrong passwords lock only that account (another account still logs in from the same network).
 - Password-reset email arrives.
 - Admin login; dashboard; CSV export downloads.

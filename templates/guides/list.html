@@ -26,7 +26,7 @@
           <li><a class="topic" href="{{ g.get_absolute_url }}"><span class="num"><span class="icon-box" style="width:2.75rem;height:2.75rem"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" style="width:1.75rem;height:1.75rem" width="24" height="24"></span></span><span class="title">{{ g.title }}</span><span class="summary">{{ g.summary|truncatewords:25 }}</span><span class="foot"><span>{% translate "Checked on" %} {{ g.last_checked|date:"d.m.Y" }}</span><strong>{% translate "Open" %} →</strong></span></a></li>
         {% endfor %}</ul>
       {% empty %}
-        <div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon, or ask a mentor for help now." %}</div>
+        <div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon, or ask for a consultation now." %}</div>
       {% endfor %}
     </section>
 
@@ -38,7 +38,10 @@
         <div class="grid three">
           {% for r in items %}
           <div class="card">
-            <h4>{{ r.name }}</h4>
+            <div class="org-head">
+              {% if r.logo %}<img class="org-logo" src="{{ r.logo.url }}" alt="" loading="lazy">{% endif %}
+              <h4>{{ r.name }}</h4>
+            </div>
             {% if r.city %}<p><span class="chip"><span class="dot" aria-hidden="true"></span>{{ r.city }}</span></p>{% endif %}
             <p>{{ r.description }}</p>
             <div class="btn-row">
@@ -74,7 +77,7 @@
         <div class="card"><h4>staff.am</h4><p>{% translate "Filter by junior level or by jobs that include training." %}</p><a class="btn small" href="https://staff.am/" rel="noopener" target="_blank">{% translate "View openings" %} ↗</a></div>
         <div class="card"><h4>job.am</h4><p>{% translate "Browse by industry and city." %}</p><a class="btn small" href="https://job.am/" rel="noopener" target="_blank">{% translate "Browse jobs" %} ↗</a></div>
       </div>
-      <div class="notice info" style="margin-top:2rem">{% translate "Want help with your CV or an interview? Ask for a mentor from your path page." %}</div>
+      <div class="notice info" style="margin-top:2rem">{% translate "Want help with your CV or an interview? Ask for a consultation from your Home page." %}</div>
     </section>
   </div>
 </section>

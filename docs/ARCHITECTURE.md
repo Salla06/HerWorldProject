@@ -16,14 +16,15 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
 | App | Responsibility | Main models |
 |---|---|---|
 | `accounts` | email sign-up with a 6-digit confirmation code, login, invite codes (cohort), profile, data download, deletion, lockout helpers | `User`, `EmailVerification`, `InviteCode` |
-| `learning` | tracks, activities (lesson, quiz, scenario, Minecraft session), questions, progress, session booking | `Track`, `Activity`, `Question`, `Choice`, `MinecraftSession`, `Attempt` |
+| `learning` | tracks, activities (lesson, quiz, scenario, Minecraft session), questions, progress, session booking | `Track`, `Level`, `Activity`, `Question`, `Choice`, `MinecraftSession`, `Attempt` |
 | `guides` | step-by-step paperwork guides with official sources | `Guide`, `GuideStep`, `GuideSource` |
 | `mentoring` | mentor requests and sessions, referrals and outcomes | `MentorRequest`, `MentorSession`, `Referral` |
 | `surveys` | baseline / endline / satisfaction / follow-up questionnaires | `Survey`, `SurveyQuestion`, `SurveyResponse`, `SurveyAnswer` |
 | `certificates` | claim, PDF (WeasyPrint + QR), public check | `Certificate` |
 | `core` | public pages (home, about with team, contact us, privacy), resources, vacancies, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
 
-Shared logic: `learning/pathways.py` (published topics grouped by category, for the home page, the
+Shared logic: `learning/access.py` (who may open a topic), `surveys/registration.py` (the compulsory
+questionnaire), `surveys/stats.py` (its totals), `surveys/testing.py` (helpers for tests only), `learning/pathways.py` (published topics grouped by category, for the home page, the
 Learn page and a learner's Home; empty categories left out) and `learning/progress.py` (completion, certificate readiness, track progress), used by
 the learner path, certificates and the dashboard.
 
@@ -35,7 +36,7 @@ the learner path, certificates and the dashboard.
 
 ## Request flow and middleware
 `SecurityMiddleware → WhiteNoise → Session → LocaleMiddleware → TeamAreaLanguageMiddleware (admin and
-team pages always English) → Common → CSRF → Auth → Messages → Clickjacking → AxesMiddleware (login lockout)`.
+team pages always English) → Common → CSRF → Auth → Messages → RegistrationQuestionnaireMiddleware (learners who have not answered it) → Clickjacking → AxesMiddleware (login lockout)`.
 
 Authentication backends: `AxesStandaloneBackend` (blocks locked accounts) then
 `accounts.backends.EmailOrPhoneBackend` (email, or internal admin username; the name is historical).
@@ -44,7 +45,7 @@ unconfirmed person to `/join/confirm/` without logging her in.
 
 Sign-up flow: `/join/` creates the account and emails a code → the account id is kept in the session
 (`pending_verification_user`) → `/join/confirm/` checks the code, marks the email confirmed and logs
-her in → `/my-path/`. `/join/confirm/new-code/` (POST) sends a new code, at most once a minute.
+her in → the registration questionnaire → the page she wanted, or `/my-path/`. `/join/confirm/new-code/` (POST) sends a new code, at most once a minute.
 
 ## Languages
 - Interface text: Django i18n. Russian and Armenian strings are kept in `scripts/ui_translations.py`

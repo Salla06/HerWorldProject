@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TabbedTranslationAdmin, TranslationStackedInline, TranslationTabularInline
 from unfold.admin import ModelAdmin, StackedInline, TabularInline
 
-from .models import Activity, Attempt, Choice, MinecraftSession, Question, Track
+from .models import Activity, Attempt, Choice, Level, MinecraftSession, Question, Track
 from .progress import record_completion
 
 
@@ -15,10 +15,17 @@ class ActivityInline(TabularInline, TranslationTabularInline):
     prepopulated_fields = {"slug": ("title_en",)}
 
 
+@admin.register(Level)
+class LevelAdmin(ModelAdmin, TabbedTranslationAdmin):
+    list_display = ("name", "pass_percent", "open_to_visitors", "order")
+    prepopulated_fields = {"code": ("name_en",)}
+
+
 @admin.register(Track)
 class TrackAdmin(ModelAdmin, TabbedTranslationAdmin):
-    list_display = ("title", "category", "step", "order", "required_for_certificate", "is_published")
-    list_filter = ("category", "is_published")
+    list_display = ("title", "category", "level", "required_quiz", "step", "order", "required_for_certificate", "is_published")
+    list_filter = ("category", "level", "is_published")
+    list_select_related = ("level", "required_quiz")
     list_editable = ("order", "is_published")
     prepopulated_fields = {"slug": ("title_en",)}
     inlines = [ActivityInline]
@@ -42,7 +49,7 @@ class ActivityAdmin(ModelAdmin, TabbedTranslationAdmin):
     fieldsets = (
         (None, {"fields": ("track", "order", "kind", "title", "slug", "intro")}),
         (_("Content"), {"fields": ("body", "notice", "source_label", "source_url", "audio", "video_url", "minutes")}),
-        (_("Settings"), {"fields": ("script", "counts_for_certificate", "is_published")}),
+        (_("Settings"), {"fields": ("level", "script", "counts_for_certificate", "is_published")}),
     )
 
 
@@ -81,6 +88,7 @@ class MinecraftSessionAdmin(ModelAdmin, TabbedTranslationAdmin):
 
 @admin.register(Attempt)
 class AttemptAdmin(ModelAdmin):
-    list_display = ("user", "activity", "score", "total", "completed_at")
-    list_filter = ("activity__track", "activity")
+    list_display = ("user", "activity", "score", "total", "tries", "completed_at", "passed_at")
+    list_filter = ("activity__track", "activity", "user__cohort")
+    list_select_related = ("user", "activity")
     search_fields = ("user__display_name",)

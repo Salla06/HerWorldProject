@@ -4,6 +4,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from accounts.models import User
+from surveys.testing import complete_registration
 from certificates.models import Certificate
 from learning.models import Attempt
 from learning.progress import certificate_activities
@@ -15,10 +16,10 @@ class FinishedLearnerMixin:
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.done = User.objects.create_user(email="lusine@example.com", password="apricot-river-7",
-                                            display_name="Lusine", application_status=User.Application.ACCEPTED)
-        cls.halfway = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                               display_name="Ani", application_status=User.Application.ACCEPTED)
+        cls.done = complete_registration(User.objects.create_user(email="lusine@example.com", password="apricot-river-7",
+                                            display_name="Lusine", application_status=User.Application.ACCEPTED))
+        cls.halfway = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                               display_name="Ani", application_status=User.Application.ACCEPTED))
         when = timezone.make_aware(timezone.datetime(2026, 12, 10, 12, 0))
         for i, activity in enumerate(certificate_activities()):
             Attempt.objects.create(user=cls.done, activity=activity, completed_at=when + timezone.timedelta(days=i))
@@ -29,7 +30,7 @@ class MentorRequestTests(FinishedLearnerMixin, TestCase):
     def test_locked_until_the_three_activities_are_done(self):
         self.client.force_login(self.halfway)
         r = self.client.get("/en/mentor/")
-        self.assertContains(r, "to unlock your certificate and request a mentor")
+        self.assertContains(r, "to unlock your certificate and ask for a consultation")
         self.assertContains(r, "Completed activities: 1 of 3")
         self.client.post("/en/mentor/", {"role": "hr"})
         self.assertFalse(MentorRequest.objects.exists())
@@ -97,12 +98,12 @@ class CertificateTests(FinishedLearnerMixin, TestCase):
         self.assertEqual(cert.issued_on, timezone.datetime(2026, 12, 12).date())
         r = self.client.get("/en/certificate/")
         self.assertContains(r, "Completed on 12.12.2026")
-        self.assertContains(r, "Ask for a mentor")
+        self.assertContains(r, "Ask for a consultation")
 
     def test_locked_certificate_page_explains_the_rule(self):
         self.client.force_login(self.halfway)
         r = self.client.get("/en/certificate/")
-        self.assertContains(r, "to unlock your certificate and request a mentor")
+        self.assertContains(r, "to unlock your certificate and ask for a consultation")
         self.client.post("/en/certificate/", {"name": "Ani"})
         self.assertFalse(Certificate.objects.exists())
 

@@ -4,7 +4,7 @@ from statistics import mean
 from django import forms
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Sum
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
@@ -15,11 +15,14 @@ from django.views.decorators.http import require_GET
 from accounts.models import User
 from certificates.models import Certificate
 from guides.models import Guide
-from learning.models import Activity, MinecraftSession
+from learning.access import reaches
+from learning.models import Activity, Attempt, MinecraftSession
 from learning.pathways import learning_pathways
-from learning.progress import completed_ids, is_certificate_ready
+from learning.progress import completed_ids, is_certificate_ready, learning_summary, published_courses
 from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey, SurveyAnswer, SurveyQuestion
+from surveys.registration import registration_survey
+from surveys.stats import learner_accounts, registration_results
 
 from .models import Feedback, TeamMember
 
@@ -32,7 +35,7 @@ def home(request):
     if request.user.is_authenticated:
         return redirect("learning:path")
     return render(request, "core/home.html", {
-        "pathways": learning_pathways(),
+        "pathways": learning_pathways(request.user),
         "guides": Guide.objects.filter(is_published=True)[:3],
     })
 
@@ -93,22 +96,71 @@ def _pct(part, whole):
     return round(100 * part / whole) if whole else 0
 
 
-def _survey_means(kind):
-    """Average score per question code for one survey type, e.g. baseline confidence."""
+def _scale_answers(kind, learners):
+    """{question code: {"text", "by_user": {user id: score}}} for one survey type, 1-5 questions only."""
     rows = (SurveyAnswer.objects
-            .filter(response__survey__kind=kind, question__kind=SurveyQuestion.Kind.SCALE)
-            .exclude(value="").select_related("question"))
+            .filter(response__survey__kind=kind, response__user__in=learners,
+                    question__kind=SurveyQuestion.Kind.SCALE)
+            .exclude(value="").select_related("question", "response").order_by("response__created_at"))
     by_code = {}
     for a in rows:
         n = a.numeric()
         if n is not None:
-            by_code.setdefault(a.question.code, {"text": a.question.text, "values": []})["values"].append(n)
-    return {c: {"text": d["text"], "mean": round(mean(d["values"]), 2), "n": len(d["values"])}
-            for c, d in by_code.items()}
+            # Keyed by user: a second response from the same woman replaces the first, never adds up.
+            by_code.setdefault(a.question.code, {"text": a.question.text, "by_user": {}})["by_user"][
+                a.response.user_id] = n
+    return by_code
+
+
+def _confidence(learners):
+    """Start against end of the programme, for the pilot group.
+
+    `change` compares the same women only (those who answered both times). The two averages cover
+    whoever answered each time, so their difference alone could just reflect who left.
+    """
+    base = _scale_answers(Survey.Kind.BASELINE, learners)
+    end = _scale_answers(Survey.Kind.ENDLINE, learners)
+    rows = []
+    for code, data in base.items():
+        start, finish = data["by_user"], end.get(code, {}).get("by_user", {})
+        both = start.keys() & finish.keys()
+        rows.append({
+            "code": code, "text": data["text"],
+            "baseline": round(mean(start.values()), 2), "n_base": len(start),
+            "endline": round(mean(finish.values()), 2) if finish else None, "n_end": len(finish),
+            "change": round(mean(finish[u] - start[u] for u in both), 2) if both else None, "n_both": len(both),
+        })
+    return rows
+
+
+def _satisfied(learners):
+    """(satisfied women, women who answered). Satisfied = her own average is 4 or more out of 5."""
+    scores = {}
+    for data in _scale_answers(Survey.Kind.SATISFACTION, learners).values():
+        for user_id, n in data["by_user"].items():
+            scores.setdefault(user_id, []).append(n)
+    return sum(1 for values in scores.values() if mean(values) >= 4), len(scores)
+
+
+def _quiz_rows(attempts):
+    """One row per published quiz, from the saved attempts of learners."""
+    rows = []
+    for quiz in (Activity.objects.filter(is_published=True, track__is_published=True, kind=Activity.Kind.QUIZ)
+                 .select_related("track__level", "level")):
+        done = [a for a in attempts if a.activity_id == quiz.id and a.completed_at]
+        scored = [a for a in done if a.total]
+        rows.append({
+            "quiz": quiz, "level": quiz.level or quiz.track.level, "n_done": len(done),
+            "n_passed": sum(1 for a in done if a.passed_at or reaches(a.score, a.total, quiz.pass_percent)),
+            "mean_score": round(mean(100 * a.score / a.total for a in scored)) if scored else None,
+            "mean_tries": round(mean(a.tries for a in scored), 1) if scored else None,
+        })
+    return rows
 
 
 def pilot_metrics():
-    learners = User.objects.filter(role=User.Role.LEARNER)
+    # Team accounts can try every activity and survey, so they are left out of every figure.
+    learners = learner_accounts()
     # A learner counts as enrolled once the team has accepted her pilot application (which is
     # only possible after she confirmed her email). Pending and waitlisted applicants are not
     # part of the pilot group, so they are left out of the completion rate.
@@ -116,44 +168,45 @@ def pilot_metrics():
     verified = applicants.filter(application_status=User.Application.ACCEPTED)
     n_verified = verified.count()
     completed = sum(1 for u in verified if is_certificate_ready(u))
-    started = learners.filter(attempts__completed_at__isnull=False).distinct().count()
+    started = verified.filter(attempts__isnull=False).distinct().count()
 
     referrals = Referral.objects.all()
-    sat = (SurveyAnswer.objects.filter(response__survey__kind=Survey.Kind.SATISFACTION,
-                                       question__kind=SurveyQuestion.Kind.SCALE).exclude(value=""))
-    sat_values = [a.numeric() for a in sat.select_related("question") if a.numeric() is not None]
-    satisfied = _pct(sum(1 for v in sat_values if v >= 4), len(sat_values))
+    n_satisfied, n_satisfaction = _satisfied(verified)
+    pending = applicants.filter(application_status=User.Application.PENDING)
+    n_unanswered = (pending.exclude(survey_responses__survey__kind=Survey.Kind.BASELINE).count()
+                    if registration_survey() else 0)
 
-    base, end = _survey_means(Survey.Kind.BASELINE), _survey_means(Survey.Kind.ENDLINE)
-    confidence = [{"code": c, "text": base[c]["text"], "baseline": base[c]["mean"], "n_base": base[c]["n"],
-                   "endline": end.get(c, {}).get("mean"), "n_end": end.get(c, {}).get("n", 0)}
-                  for c in base]
-
-    activities = (Activity.objects.filter(is_published=True)
-                  .annotate(n_done=Count("attempts", filter=Q(attempts__completed_at__isnull=False)))
+    attempts = list(Attempt.objects.filter(user__in=verified))
+    activities = (Activity.objects.filter(is_published=True, track__is_published=True)
+                  .annotate(n_done=Count("attempts", filter=Q(attempts__completed_at__isnull=False,
+                                                              attempts__user__in=verified), distinct=True))
                   .select_related("track"))
     return {
         "targets": TARGETS,
         "n_learners": learners.count(),
         "n_verified": n_verified,
         "n_unverified": learners.filter(email_verified_at__isnull=True).count(),
-        "n_pending": applicants.filter(application_status=User.Application.PENDING).count(),
+        "n_unanswered": n_unanswered,
+        "n_pending": pending.count() - n_unanswered,
         "n_waitlisted": applicants.filter(application_status=User.Application.WAITLISTED).count(),
         "n_started": started,
         "n_completed": completed,
         "completion_pct": _pct(completed, n_verified),
-        "n_certificates": Certificate.objects.filter(is_revoked=False).count(),
+        "n_certificates": Certificate.objects.filter(is_revoked=False, user__in=learners)
+                                             .values("user").distinct().count(),
         "n_referrals": referrals.count(),
         "referral_outcomes": referrals.values("outcome").annotate(n=Count("id")).order_by("-n"),
         "n_interviews": referrals.filter(outcome=Referral.Outcome.INTERVIEW).count(),
         "n_hired": referrals.filter(outcome=Referral.Outcome.HIRED).count(),
-        "satisfaction_pct": satisfied,
-        "n_satisfaction_answers": len(sat_values),
-        "confidence": confidence,
+        "satisfaction_pct": _pct(n_satisfied, n_satisfaction),
+        "n_satisfaction": n_satisfaction,
+        "confidence": _confidence(verified),
         "mentor": MentorRequest.objects.values("status").annotate(n=Count("id")),
         "n_mentor_new": MentorRequest.objects.filter(status=MentorRequest.Status.NEW).count(),
-        "minecraft_attendance": MinecraftSession.objects.aggregate(n=Count("attended"))["n"],
+        "minecraft_attendance": MinecraftSession.objects.aggregate(
+            n=Count("attended", filter=Q(attended__in=learners)))["n"],
         "activities": activities,
+        "quizzes": _quiz_rows(attempts),
         "n_feedback_open": Feedback.objects.filter(is_handled=False).count(),
     }
 
@@ -166,7 +219,10 @@ def team_dashboard(request):
         row["label"] = outcome_labels.get(row["outcome"], row["outcome"])
     status_labels = dict(MentorRequest.Status.choices)
     m["mentor"] = [{"label": status_labels.get(r["status"]), "n": r["n"]} for r in m["mentor"]]
-    m["unverified_users"] = (User.objects.filter(role=User.Role.LEARNER, email_verified_at__isnull=True)
+    # Questionnaire answers have their own permission: content editors open this page but may not see them.
+    if request.user.has_perm("surveys.view_surveyresponse"):
+        m["registration"] = registration_results()
+    m["unverified_users"] = (learner_accounts().filter(email_verified_at__isnull=True)
                              .order_by("date_joined")[:10])
     return render(request, "core/team_dashboard.html", m)
 
@@ -180,7 +236,8 @@ def export_csv(request):
     writer = csv.writer(response)
     surveys = {k: Survey.Kind[k.upper()] for k in ("baseline", "endline", "satisfaction")}
     writer.writerow(["participant_id", "cohort", "goals", "language", "email_confirmed", "joined",
-                     "activities_completed", "certificate", "mentor_requests", "referrals",
+                     "activities_completed", "topics_completed", "topics_open", "quizzes_completed",
+                     "quizzes_passed", "quiz_attempts", "certificate", "mentor_requests", "referrals",
                      "got_interview", "got_job_or_started", "minecraft_sessions_attended",
                      "baseline_mean", "endline_mean", "satisfaction_mean"])
 
@@ -193,11 +250,15 @@ def export_csv(request):
         vals = [v for v in vals if v is not None]
         return round(mean(vals), 2) if vals else ""
 
-    for u in User.objects.filter(role=User.Role.LEARNER).order_by("date_joined"):
+    courses = published_courses()
+    for u in learner_accounts().order_by("date_joined"):
         refs = u.referrals.all()
+        learning = learning_summary(u, courses)
+        tries = u.attempts.filter(activity__kind=Activity.Kind.QUIZ).aggregate(n=Sum("tries"))["n"] or 0
         writer.writerow([
             u.public_id, u.cohort, ";".join(u.goal_list), u.preferred_language, int(u.is_email_verified), u.date_joined.date(),
-            len(completed_ids(u)), int(u.certificates.filter(is_revoked=False).exists()),
+            len(completed_ids(u)), learning["courses_completed"], learning["courses_open"],
+            learning["quizzes_completed"], learning["quizzes_passed"], tries, int(u.certificates.filter(is_revoked=False).exists()),
             u.mentor_requests.count(), refs.count(),
             int(refs.filter(outcome__in=["interview", "hired"]).exists()),
             int(refs.filter(outcome="hired").exists()),

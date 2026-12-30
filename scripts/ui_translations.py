@@ -10,6 +10,118 @@ Format:  "English text": ("Русский", "Հայերեն"),
 """
 
 UI = {
+    # --- Levels, registration questionnaire, consultation wording (30 Dec 2026). Drafted by AI, to review. ---
+    "HERworld on Instagram": (
+        "HERworld в Instagram",
+        "HERworld-ը Instagram-ում"),
+    "Ask for a consultation": (
+        "Попросить о консультации",
+        "Խնդրել խորհրդատվություն"),
+    "Get a consultation": (
+        "Получить консультацию",
+        "Ստանալ խորհրդատվություն"),
+    "Stuck, or is your situation different? Our team can help you.": (
+        "Не получается или у вас другая ситуация? Наша команда может помочь.",
+        "Չի՞ ստացվում, կամ ձեր իրավիճակն այլ է։ Մեր թիմը կարող է օգնել։"),
+    "Our team is writing and checking the first guides. Come back soon, or ask for a consultation now.": (
+        "Команда пишет и проверяет первые гиды. Загляните позже или попросите о консультации уже сейчас.",
+        "Մեր թիմը գրում և ստուգում է առաջին ուղեցույցները։ Այցելեք շուտով, կամ հենց հիմա խորհրդատվություն խնդրեք։"),
+    "Want help with your CV or an interview? Ask for a consultation from your Home page.": (
+        "Нужна помощь с резюме или собеседованием? Попросите о консультации на своей главной странице.",
+        "Օգնությո՞ւն է պետք ինքնակենսագրության կամ հարցազրույցի հարցում։ Խորհրդատվություն խնդրեք ձեր գլխավոր էջից։"),
+    "Complete both quizzes and all four scenes with an approved account to unlock your certificate and ask for a consultation.": (
+        "Пройдите оба теста и все четыре сцены в одобренном аккаунте, чтобы получить сертификат и попросить о консультации.",
+        "Հավաստագիր ստանալու և խորհրդատվություն խնդրելու համար հաստատված հաշվով ավարտեք երկու թեստն ու բոլոր չորս տեսարանները։"),
+    "If you ask for a consultation: the specialist you choose and your message. The team replies to your email address.": (
+        "Если вы просите о консультации: выбранный специалист и ваше сообщение. Команда отвечает на ваш адрес электронной почты.",
+        "Եթե խորհրդատվություն եք խնդրում՝ ձեր ընտրած մասնագետը և ձեր հաղորդագրությունը։ Թիմը պատասխանում է ձեր էլեկտրոնային հասցեին։"),
+    "Your answers to the registration questionnaire: how confident you feel in everyday situations, whether you have paid work, and which devices you can use. Later questionnaires are optional.": (
+        "Ваши ответы на анкету при регистрации: насколько уверенно вы чувствуете себя в повседневных ситуациях, есть ли у вас оплачиваемая работа и какими устройствами вы можете пользоваться. Последующие анкеты необязательны.",
+        "Գրանցման հարցաթերթիկի ձեր պատասխանները՝ որքան վստահ եք զգում առօրյա իրավիճակներում, ունեք արդյոք վճարովի աշխատանք և ինչ սարքերից կարող եք օգտվել։ Հետագա հարցաթերթիկները պարտադիր չեն։"),
+    "Locked": (
+        "Закрыто",
+        "Փակ է"),
+    "Topics completed": (
+        "Пройдено тем",
+        "Ավարտված թեմաներ"),
+    "Quizzes completed": (
+        "Пройдено тестов",
+        "Ավարտված թեստեր"),
+    "Topics open to you": (
+        "Открыто для вас тем",
+        "Ձեզ համար բաց թեմաներ"),
+    "Opens when you pass the quiz “%(quiz)s” with at least %(percent)s%% right on the first try.": (
+        "Откроется, когда вы пройдёте тест «%(quiz)s» и хотя бы %(percent)s%% ответов будут верными с первой попытки.",
+        "Կբացվի, երբ անցնեք «%(quiz)s» թեստը՝ առաջին փորձից առնվազն %(percent)s%% ճիշտ պատասխանով։"),
+    "This topic is for members. Create a free account to continue.": (
+        "Эта тема для участниц. Создайте бесплатный аккаунт, чтобы продолжить.",
+        "Այս թեման անդամների համար է։ Շարունակելու համար ստեղծեք անվճար հաշիվ։"),
+    "Introductory topics are open to everyone. To go further and save your progress,": (
+        "Начальные темы открыты для всех. Чтобы идти дальше и сохранять прогресс,",
+        "Սկսնակների թեմաները բաց են բոլորի համար։ Առաջ գնալու և առաջընթացը պահպանելու համար"),
+    "This topic is locked for now.": (
+        "Эта тема пока закрыта.",
+        "Այս թեման դեռ փակ է։"),
+    "Quiz results are saved once the team has accepted you into the pilot group.": (
+        "Результаты тестов сохраняются после того, как команда примет вас в пилотную группу.",
+        "Թեստերի արդյունքները պահպանվում են, երբ թիմը ձեզ ընդունի փորձնական խմբում։"),
+    "Go to the quiz": (
+        "Перейти к тесту",
+        "Անցնել թեստին"),
+    "Best result: %(score)s of %(total)s right on the first try": (
+        "Лучший результат: %(score)s из %(total)s верно с первой попытки",
+        "Լավագույն արդյունքը՝ %(score)s / %(total)s ճիշտ առաջին փորձից"),
+    "Get at least %(percent)s%% right on the first try to open the topic “%(topic)s”. You can retake the quiz as often as you like.": (
+        "Чтобы открыть тему «%(topic)s», ответьте верно с первой попытки хотя бы на %(percent)s%% вопросов. Тест можно проходить сколько угодно раз.",
+        "«%(topic)s» թեման բացելու համար առաջին փորձից ճիշտ պատասխանեք հարցերի առնվազն %(percent)s%%-ին։ Թեստը կարող եք կրկնել որքան ցանկանաք։"),
+    "Right on the first try: %(score)s of %(total)s.": (
+        "Верно с первой попытки: %(score)s из %(total)s.",
+        "Ճիշտ առաջին փորձից՝ %(score)s / %(total)s։"),
+    "A new topic is open for you:": (
+        "Для вас открыта новая тема:",
+        "Ձեզ համար բացվել է նոր թեմա՝"),
+    "To open the topic “%(topic)s”, get at least %(percent)s%% right on the first try. Read the lesson again and retake the quiz whenever you like.": (
+        "Чтобы открыть тему «%(topic)s», ответьте верно с первой попытки хотя бы на %(percent)s%% вопросов. Перечитайте урок и пройдите тест снова, когда захотите.",
+        "«%(topic)s» թեման բացելու համար առաջին փորձից ճիշտ պատասխանեք հարցերի առնվազն %(percent)s%%-ին։ Կրկին կարդացեք դասը և վերսկսեք թեստը, երբ ցանկանաք։"),
+    "Last step of your registration": (
+        "Последний шаг регистрации",
+        "Գրանցման վերջին քայլը"),
+    "Please answer every question to finish creating your account. It takes about 3 minutes.": (
+        "Ответьте, пожалуйста, на все вопросы, чтобы завершить создание аккаунта. Это займёт около 3 минут.",
+        "Հաշվի ստեղծումն ավարտելու համար խնդրում ենք պատասխանել բոլոր հարցերին։ Դա կտևի մոտ 3 րոպե։"),
+    "You can leave a question empty if you prefer not to answer.": (
+        "Вы можете оставить вопрос без ответа, если не хотите отвечать.",
+        "Կարող եք հարցը թողնել անպատասխան, եթե չեք ցանկանում պատասխանել։"),
+    "Only the HERworld team can read your answers. Our reports use numbers, never names.": (
+        "Ваши ответы может прочитать только команда HERworld. В отчётах мы используем цифры, а не имена.",
+        "Ձեր պատասխանները կարող է կարդալ միայն HERworld-ի թիմը։ Մեր զեկույցներում օգտագործում ենք թվեր, ոչ երբեք անուններ։"),
+    "Some questions still need an answer. They are marked below.": (
+        "На некоторые вопросы ещё нужно ответить. Они отмечены ниже.",
+        "Որոշ հարցեր դեռ պատասխանի կարիք ունեն։ Դրանք նշված են ստորև։"),
+    "Please choose an answer.": (
+        "Выберите ответ.",
+        "Խնդրում ենք ընտրել պատասխան։"),
+    "Finish my registration": (
+        "Завершить регистрацию",
+        "Ավարտել գրանցումը"),
+    "Thank you! Your application is now with the HERworld team.": (
+        "Спасибо! Ваша заявка передана команде HERworld.",
+        "Շնորհակալությո՛ւն։ Ձեր դիմումն այժմ HERworld-ի թիմի մոտ է։"),
+    "Your email is confirmed.": (
+        "Ваш адрес подтверждён.",
+        "Ձեր էլ. հասցեն հաստատված է։"),
+    "You only need an email address. After you confirm it, a short questionnaire completes your registration (about 5 minutes in all).": (
+        "Нужен только адрес электронной почты. После его подтверждения короткая анкета завершит регистрацию (всего около 5 минут).",
+        "Ձեզ պետք է միայն էլ. հասցե։ Այն հաստատելուց հետո կարճ հարցաթերթիկն ավարտում է գրանցումը (ընդամենը մոտ 5 րոպե)։"),
+    "Phone": (
+        "Телефон",
+        "Հեռախոս"),
+    "Tablet": (
+        "Планшет",
+        "Պլանշետ"),
+    "Computer": (
+        "Компьютер",
+        "Համակարգիչ"),
     # --- Home page message and learning pathways (25 Dec 2026). Drafted by AI, to review. -------------
     "Free learning for women in Armenia": ("Бесплатное обучение для женщин в Армении", "Անվճար ուսուցում Հայաստանում ապրող կանանց համար"),
     "Build your skills.": ("Развивайте навыки.", "Զարգացրե՛ք ձեր հմտությունները։"),
@@ -650,9 +762,9 @@ UI = {
     "<strong>A certificate</strong> employers can check": ("<strong>Сертификат</strong>, который проверят работодатели", "<strong>Վկայական</strong>, որը գործատուները կարող են ստուգել"),
     "When you join": ("Когда вы присоединитесь", "Երբ միանաք"),
     "Everything you get, <em>for free</em>": ("Всё, что вы получаете, <em>бесплатно</em>", "Այն ամենը, ինչ ստանում եք՝ <em>անվճար</em>"),
-    "Create your account in 2 minutes with an email address. Then everything below opens for you.": (
-        "Создайте аккаунт за 2 минуты с помощью электронной почты. После этого вам откроется всё, что ниже.",
-        "Ստեղծեք հաշիվ 2 րոպեում՝ էլ. հասցեով։ Դրանից հետո ձեզ համար կբացվի ստորև նշված ամեն ինչ։"),
+    "Create your account with an email address and a short questionnaire (about 5 minutes). Then everything below opens for you.": (
+        "Создайте аккаунт: нужны электронная почта и короткая анкета (около 5 минут). После этого вам откроется всё, что ниже.",
+        "Ստեղծեք հաշիվ՝ էլ. հասցեով և կարճ հարցաթերթիկով (մոտ 5 րոպե)։ Դրանից հետո ձեզ համար կբացվի ստորև նշված ամեն ինչ։"),
     "Short lessons about life in Armenia, staying safe online and finding work. Read them or listen to them.": (
         "Короткие уроки о жизни в Армении, безопасности в интернете и поиске работы. Их можно читать или слушать.",
         "Կարճ դասեր Հայաստանում կյանքի, առցանց անվտանգության և աշխատանք գտնելու մասին։ Կարող եք կարդալ կամ լսել դրանք։"),
@@ -673,9 +785,9 @@ UI = {
     "What you can learn": ("Чему можно научиться", "Ինչ կարող եք սովորել"),
     "See all topics": ("Все темы", "Բոլոր թեմաները"),
     "The challenge is not a lack of <em>talent</em>.": ("Дело не в нехватке <em>таланта</em>.", "Խնդիրը <em>տաղանդի</em> պակասը չէ։"),
-    "We only ask for a name and an email address. We never ask for your documents or legal status. You can delete your account at any time.": (
-        "Мы просим только имя и адрес электронной почты. Мы никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить аккаунт в любой момент.",
-        "Մենք խնդրում ենք միայն անուն և էլ. հասցե։ Մենք երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ Կարող եք ջնջել ձեր հաշիվը ցանկացած պահի։"),
+    "We ask for a name, an email address and a short questionnaire. We never ask for your documents or legal status. You can delete your account at any time.": (
+        "Мы просим имя, адрес электронной почты и ответы на короткую анкету. Мы никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить аккаунт в любой момент.",
+        "Մենք խնդրում ենք անուն, էլ. հասցե և կարճ հարցաթերթիկի պատասխաններ։ Մենք երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ Կարող եք ջնջել ձեր հաշիվը ցանկացած պահի։"),
     "Ready for a new start?": ("Готовы к новому началу?", "Պատրա՞ստ եք նոր սկզբի"),
     # --- Pilot applications (step 1 of the project lead's features, 20 Dec 2026) -----------------
     # Goal labels in Armenian are the project lead's own wording (HERworld_EN_HY.json).
@@ -737,6 +849,10 @@ UI = {
 }
 
 PLURALS = {
+    ("%(n)s attempt", "%(n)s attempts"): (
+        ["%(n)s попытка", "%(n)s попытки", "%(n)s попыток"],
+        ["%(n)s փորձ", "%(n)s փորձ"],
+    ),
     ("%(n)s topic", "%(n)s topics"): (
         ["%(n)s тема", "%(n)s темы", "%(n)s тем"],
         ["%(n)s թեմա", "%(n)s թեմա"],

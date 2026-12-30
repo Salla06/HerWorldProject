@@ -1,10 +1,10 @@
 # Project status
 
-Updated 25 Dec 2026 (Minecraft description). Keep this file current after every significant task.
+Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 53
-automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
+Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 163
+automated tests pass on SQLite and PostgreSQL. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
@@ -87,6 +87,12 @@ merged).
   = message form + Instagram messages; team inside About. No redirects (owner's decision): old
   addresses show "Page not found", and a test checks no page links to them. 121 automated tests pass.
 
+- 30 Dec 2026 (finalisation): levels and topics locked behind a quiz, progress with attempts, compulsory
+  registration questionnaire with device questions, dashboard results and corrected figures, Instagram
+  icon in the header, logos on Help, "consultation" wording. Upgrade tested on a PostgreSQL copy of the
+  previous version with answers and results in it. After the update run `python manage.py seed_content` once
+  (adds the two device questions).
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
@@ -94,12 +100,13 @@ merged).
 
 ## Remaining work (by priority)
 **HIGH**
+- Help links and logos, new learning content, certificate templates: to be provided by the team.
+- Which topics are Advanced, and which quiz opens each (admin, no code).
 - Content: native review of Armenian and Russian (interface and content); write and fact-check
   paperwork guides; team profiles; vacancies; real Minecraft session dates.
 
 **MEDIUM**
 - CI (GitHub Actions) running checks and tests on each push.
-- Tests for mentoring, Minecraft booking, surveys, password reset.
 - Error alerting and a backup procedure.
 - "Shared device" short session at login.
 - Accessibility review (WCAG 2.2 AA) and tests on a low-cost Android phone with real users.
@@ -109,7 +116,7 @@ merged).
 
 **LOW**
 - Content-Security-Policy; HSTS preload; Umami attribute; race conditions on last place / last
-  invite use; `mark_done` should check the lesson is published; translate admin labels if wanted;
+  invite use; translate admin labels if wanted;
   object storage for media if the site grows.
 
 ## Known bugs
@@ -125,6 +132,9 @@ merged).
   confirm her email, so nobody can join: the SMTP account is required before launch.
 
 ## Decisions awaiting the owner
+- 30 Dec 2026: should applicants save progress before they are accepted? Today they do not, so they cannot unlock topics.
+- 30 Dec 2026: confirm the 60% pass mark of the Introductory level.
+- Avatars, community page, Telegram and more Instagram features: postponed by the owner.
 - Navigation (21 Dec 2026): visitors Welcome, Learn, Help, About; learners Home, Help, About plus an account menu.
 - Photos: whether consented photos of the team or workshops exist for the home page.
 - Learning goals per topic, from the team, to rebuild the checks against them.

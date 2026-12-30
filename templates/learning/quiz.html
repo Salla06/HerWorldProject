@@ -31,6 +31,9 @@
           {% if activity.source_url %}
           <p class="quiz-source">{% translate "Source" %}: <a href="{{ activity.source_url }}" target="_blank" rel="noopener noreferrer">{{ activity.source_label|default:activity.source_url }}<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a></p>
           {% endif %}
+          {% if unlocks and not quiz_passed %}
+          <div class="notice info">{% blocktranslate with percent=activity.pass_percent topic=unlocks.0.title %}Get at least {{ percent }}% right on the first try to open the topic “{{ topic }}”. You can retake the quiz as often as you like.{% endblocktranslate %}</div>
+          {% endif %}
           {% if done %}<p><span class="badge done">✓ {% translate "Completed" %}</span></p>{% endif %}
           <a class="btn primary" href="?q=1&restart=1">{% translate "Start quiz" %} <span class="arrow" aria-hidden="true">→</span></a>
 
@@ -39,6 +42,12 @@
             <img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" style="width:4rem;height:4rem;margin-bottom:.5rem" width="24" height="24">
             <h2>{% translate "Well done!" %}</h2>
             <p class="lead" style="margin-inline:auto">{% blocktranslate %}You answered all {{ total }} questions correctly.{% endblocktranslate %}</p>
+            <p>{% blocktranslate %}Right on the first try: {{ score }} of {{ total }}.{% endblocktranslate %}</p>
+            {% if quiz_passed %}
+              {% for t in unlocks %}<div class="notice info"><strong>{% translate "A new topic is open for you:" %}</strong> <a href="{{ t.get_absolute_url }}">{{ t.title }}</a></div>{% endfor %}
+            {% elif unlocks and is_participant %}
+              <div class="notice info">{% blocktranslate with percent=activity.pass_percent topic=unlocks.0.title %}To open the topic “{{ topic }}”, get at least {{ percent }}% right on the first try. Read the lesson again and retake the quiz whenever you like.{% endblocktranslate %}</div>
+            {% endif %}
             {% if saved %}
               <p><span class="badge done">✓ {% translate "Your result is saved." %}</span></p>
             {% elif user.is_authenticated %}

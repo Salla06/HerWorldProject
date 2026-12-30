@@ -9,6 +9,8 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from accounts.models import EmailVerification, User
+from surveys.registration import registration_survey
+from surveys.testing import complete_registration, questionnaire_data
 
 
 class FacilitatorAdminBoundaryTests(TestCase):
@@ -293,9 +295,9 @@ class PilotApplicationTests(TestCase):
         cls.facilitator.groups.add(Group.objects.get(name="Facilitators"))
 
     def make_applicant(self, email="ani@example.org", lang="en", verified=True, **extra):
-        return User.objects.create_user(
+        return complete_registration(User.objects.create_user(
             email=email, password="apricot-river-7", display_name="Ani", preferred_language=lang,
-            email_verified_at=timezone.now() if verified else None, **extra)
+            email_verified_at=timezone.now() if verified else None, **extra))
 
     def act(self, action, *users):
         self.client.force_login(self.facilitator)
@@ -311,6 +313,8 @@ class PilotApplicationTests(TestCase):
             "preferred_language": "en", "goals": ["citizenship"], "is_adult": "on", "consent": "on"})
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
         r = self.client.post("/en/join/confirm/", {"code": code}, follow=True)
+        self.assertContains(r, "Last step of your registration")
+        r = self.client.post(r.request["PATH_INFO"], questionnaire_data(registration_survey()), follow=True)
         user = User.objects.get(email="new@example.org")
         self.assertEqual(user.application_status, User.Application.PENDING)
         self.assertFalse(user.is_participant)
@@ -394,7 +398,7 @@ class PilotApplicationTests(TestCase):
         pending = self.make_applicant()
         self.client.force_login(pending)
         r = self.client.get("/en/mentor/")
-        self.assertContains(r, "with an approved account to unlock your certificate and request a mentor")
+        self.assertContains(r, "with an approved account to unlock your certificate and ask for a consultation")
         self.assertNotContains(r, 'name="role"')
         session = MinecraftSession.objects.create(
             activity=Activity.objects.get(kind=Activity.Kind.MINECRAFT),

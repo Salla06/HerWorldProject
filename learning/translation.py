@@ -1,7 +1,12 @@
 """Which fields exist in every language (hy / ru / en)."""
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import Activity, Choice, MinecraftSession, Question, Track
+from .models import Activity, Choice, Level, MinecraftSession, Question, Track
+
+
+@register(Level)
+class LevelTR(TranslationOptions):
+    fields = ("name",)
 
 
 @register(Track)

@@ -9,10 +9,11 @@ from accounts.decorators import members_only
 from mentoring.models import MentorRequest
 from surveys.models import Survey
 
+from .access import lock_for, passed_quiz_ids
 from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
-from .progress import (certificate_progress, completed_ids, is_certificate_ready, programme_activities,
-                       record_completion, record_start, tracks_with_progress)
+from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
+                       programme_activities, record_completion, record_start, tracks_with_progress)
 
 
 def track_list(request):
@@ -23,16 +24,23 @@ def track_list(request):
     """
     if request.user.is_authenticated:
         return redirect("learning:path")
-    return render(request, "learning/track_list.html", {"pathways": learning_pathways()})
+    return render(request, "learning/track_list.html", {"pathways": learning_pathways(request.user)})
 
 
 def track_detail(request, slug):
-    """A topic and its activities. Open to visitors since 20 Dec 2026 so they can reach the
-    practice quizzes and scenes; reading lessons and Minecraft still ask them to join."""
-    track = get_object_or_404(Track, slug=slug, is_published=True)
-    done = completed_ids(request.user)
-    activities = [{"activity": a, "done": a.id in done} for a in track.published_activities()]
-    return render(request, "learning/track_detail.html", {"track": track, "activities": activities})
+    """A topic and its activities. When the topic is locked for her, the same page says what opens it
+    instead of listing the activities; every address inside the topic leads back here."""
+    track = get_object_or_404(Track.objects.select_related("level", "required_quiz__track"),
+                              slug=slug, is_published=True)
+    lock = lock_for(request.user, track)
+    attempts = {}
+    if request.user.is_authenticated:
+        attempts = {a.activity_id: a for a in request.user.attempts.filter(activity__track=track)}
+    activities = []
+    for a in [] if lock else track.published_activities():
+        attempt = attempts.get(a.id)
+        activities.append({"activity": a, "attempt": attempt, "done": bool(attempt and attempt.completed_at)})
+    return render(request, "learning/track_detail.html", {"track": track, "activities": activities, "lock": lock})
 
 
 @login_required
@@ -43,10 +51,6 @@ def path(request):
     what the progress list and topic cards already show.
     """
     user = request.user
-    # The pilot questionnaires measure the pilot group only, so they are offered once she is accepted.
-    baseline = (Survey.objects.filter(kind=Survey.Kind.BASELINE, is_active=True).first()
-                if user.is_participant else None)
-    baseline_done = bool(baseline and baseline.responses.filter(user=user).exists())
     learn = tracks_with_progress(user, Track.Step.LEARN)
     practise = tracks_with_progress(user, Track.Step.PRACTISE)
 
@@ -65,11 +69,12 @@ def path(request):
         "programme": programme,
         "programme_done": sum(1 for row in programme if row["state"] == "done"),
         # "Continue learning" goes to the first unfinished activity, in path order.
-        "programme_next": next((row["activity"] for row in programme if row["state"] != "done"), None),
+        "programme_next": next((row["activity"] for row in programme
+                                if row["state"] != "done" and not row["lock"]), None),
+        "summary": learning_summary(user),
         "resume": resume,
         "pathways": pathways_with_progress(learn + practise),
         "practise_tracks": practise,
-        "baseline": baseline if not baseline_done else None,
         "mentor_request": mentor_req,
         "cert_done": cert_done,
         "cert_needed": cert_needed,
@@ -79,8 +84,18 @@ def path(request):
     })
 
 
+def _open_activity(request, slug, **filters):
+    """The published activity, or None if its topic is locked for this person (404 if it does not exist)."""
+    activity = get_object_or_404(
+        Activity.objects.select_related("level", "track__level", "track__required_quiz__track"),
+        slug=slug, is_published=True, track__is_published=True, **filters)
+    return None if lock_for(request.user, activity.track) else activity
+
+
 def activity_detail(request, slug):
-    activity = get_object_or_404(Activity, slug=slug, is_published=True, track__is_published=True)
+    activity = _open_activity(request, slug)
+    if activity is None:
+        return redirect("learning:track", slug=Activity.objects.values_list("track__slug", flat=True).get(slug=slug))
     if not activity.is_open_to_visitors:
         return members_only(_activity_page)(request, activity)
     if activity.kind == Activity.Kind.QUIZ and activity.has_questions:
@@ -105,7 +120,9 @@ def _activity_page(request, activity):
 @login_required
 @require_POST
 def mark_done(request, slug):
-    activity = get_object_or_404(Activity, slug=slug, kind=Activity.Kind.LESSON)
+    activity = _open_activity(request, slug, kind=Activity.Kind.LESSON)
+    if activity is None:
+        return redirect("learning:activity", slug=slug)  # which leads to the page explaining the lock
     nxt = activity.next_activity()
     if record_completion(request.user, activity):
         messages.success(request, _("Well done! Lesson completed."))
@@ -118,6 +135,8 @@ def mark_done(request, slug):
 @require_POST
 def register_session(request, pk):
     session = get_object_or_404(MinecraftSession, pk=pk, starts_at__gte=timezone.now())
+    if lock_for(request.user, session.activity.track):
+        return redirect(session.activity.track.get_absolute_url())
     if not request.user.is_participant:
         # Places are for the pilot group; the join instructions are only shown to booked people.
         messages.info(request, _("Minecraft sessions are for women in the pilot group."))
@@ -130,6 +149,35 @@ def register_session(request, pk):
     else:
         messages.error(request, _("Sorry, this session is full."))
     return redirect(session.activity.get_absolute_url())
+
+
+def _first_open_practice(user):
+    tracks = Track.objects.filter(is_published=True, step=Track.Step.PRACTISE).select_related(
+        "level", "required_quiz__track")
+    return next((t for t in tracks if not lock_for(user, t)), None)
+
+
+def _finish_run(request, activity, questions, state, key):
+    """Save a finished quiz or set of scenes and return what the last screen needs.
+
+    The page can be reloaded or reached again with the back button, so the run is marked in the
+    session once it is saved: one run counts as one attempt.
+    """
+    score = sum(1 for q in questions if state["first"].get(str(q.id)))
+    if state.get("counted"):
+        saved = True
+    else:
+        saved = bool(record_completion(request.user, activity, score, len(questions), finished_run=True))
+        if saved:
+            state["counted"] = True
+            request.session[key] = state
+    return {"finished": True, "saved": saved, "score": score, "next_activity": activity.next_activity()}
+
+
+def _unlock_context(user, activity):
+    """The published topics this quiz opens, and whether she has opened them."""
+    unlocks = list(activity.unlocks.filter(is_published=True))
+    return {"unlocks": unlocks, "quiz_passed": bool(unlocks) and activity.id in passed_quiz_ids(user)}
 
 
 def _render_activity(request, template, context):
@@ -147,7 +195,7 @@ def _render_activity(request, template, context):
         "count": len(acts),
         "track_percent": round(100 * position / len(acts)) if acts else 0,
         # After a "learn" topic, point to the first practice topic (the practice world card).
-        "practise_track": (Track.objects.filter(is_published=True, step=Track.Step.PRACTISE).first()
+        "practise_track": (_first_open_practice(request.user)
                            if activity.track.step == Track.Step.LEARN else None),
     })
     return render(request, template, context)
@@ -182,9 +230,7 @@ def _scene_flow(request, activity):
     if request.GET.get("done"):
         if first_open():
             return redirect(f"{activity.get_absolute_url()}?s={first_open()}")
-        score = sum(1 for v in state["first"].values() if v)
-        saved = bool(record_completion(request.user, activity, score, total))
-        context.update({"finished": True, "saved": saved, "next_activity": activity.next_activity()})
+        context.update(_finish_run(request, activity, scenes, state, key))
         return _render_activity(request, "learning/scenes.html", context)
 
     try:
@@ -226,8 +272,9 @@ def _quiz_flow(request, activity):
     sends it before she checks.
 
     Progress inside the quiz is kept in the session (`solved`), so the address bar cannot skip a
-    question. Her first try per question is also kept and saved as the score, for the team's
-    monitoring only.
+    question. Her first try per question is also kept and saved as the score. Since 30 Dec 2026 that
+    score decides whether the quiz is passed, which matters only when it opens another topic. She is
+    never told that she failed: the last screen says what opens the next topic and offers a retake.
     """
     questions = list(activity.questions.prefetch_related("choices"))
     total = len(questions)
@@ -235,6 +282,7 @@ def _quiz_flow(request, activity):
     state = request.session.get(key) or {"solved": [], "first": {}}
     context = {"activity": activity, "total": total, "is_participant":
                request.user.is_authenticated and request.user.is_participant}
+    context.update(_unlock_context(request.user, activity))
 
     def first_unsolved():
         return next((i for i, q in enumerate(questions, 1) if q.id not in state["solved"]), None)
@@ -247,9 +295,8 @@ def _quiz_flow(request, activity):
     if request.GET.get("done"):
         if first_unsolved():
             return redirect(f"{activity.get_absolute_url()}?q={first_unsolved()}")
-        score = sum(1 for v in state["first"].values() if v)
-        saved = bool(record_completion(request.user, activity, score, total))
-        context.update({"finished": True, "saved": saved, "next_activity": activity.next_activity()})
+        context.update(_finish_run(request, activity, questions, state, key))
+        context.update(_unlock_context(request.user, activity))  # this run may have opened a topic
         return _render_activity(request, "learning/quiz.html", context)
 
     try:

@@ -45,23 +45,16 @@
       {% for row in programme %}{% with a=row.activity %}
       <li>
         <span><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><span class="where">{{ a.track.title }}</span></span>
-        {% if row.state == "done" %}<span class="badge done">✓ {% translate "Completed" %}</span>{% elif row.state == "active" %}<span class="badge active">{% translate "In progress" %}</span>{% else %}<span class="badge todo">{% translate "Not started" %}</span>{% endif %}
+        {% if row.state == "done" %}<span class="badge done">✓ {% translate "Completed" %}</span>{% elif row.lock %}<span class="badge todo">{% translate "Locked" %}</span>{% elif row.state == "active" %}<span class="badge active">{% translate "In progress" %}</span>{% else %}<span class="badge todo">{% translate "Not started" %}</span>{% endif %}
       </li>
       {% endwith %}{% endfor %}
     </ol>
+    <dl class="summary-facts">
+      <div><dt>{% translate "Topics completed" %}</dt><dd>{{ summary.courses_completed }} / {{ summary.courses }}</dd></div>
+      <div><dt>{% translate "Quizzes completed" %}</dt><dd>{{ summary.quizzes_completed }} / {{ summary.quizzes }}</dd></div>
+      <div><dt>{% translate "Topics open to you" %}</dt><dd>{{ summary.courses_open }} / {{ summary.courses }}</dd></div>
+    </dl>
     {% if programme_next %}<a class="btn primary" href="{{ programme_next.get_absolute_url }}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
-  </div>
-</div></section>
-{% endif %}
-
-{% if baseline %}
-<section class="section-tight" style="padding-top:0"><div class="wrap">
-  <div class="panel apricot" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1.4rem 1.6rem">
-    <div style="display:flex;gap:1rem;align-items:center">
-      <span class="icon-box" style="background:var(--white)"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"></span>
-      <div><h2 style="font-size:1.25rem;margin:0">{% translate "A short starting questionnaire" %}</h2><p style="margin:0" class="muted">{% translate "3 minutes. It helps us see how HERworld helps you over time." %}</p></div>
-    </div>
-    <a class="btn primary" href="{{ baseline.get_absolute_url }}">{% translate "Start" %}</a>
   </div>
 </div></section>
 {% endif %}
@@ -95,14 +88,14 @@
 
       <div class="card">
         <span class="icon-box" style="margin-bottom:1rem"><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="" width="24" height="24"></span>
-        <h2>{% translate "Meet a mentor" %}</h2>
+        <h2>{% translate "Get a consultation" %}</h2>
         {% if mentor_request %}
           <p>{% translate "Your request" %}: <strong>{{ mentor_request.get_topic_display }}</strong></p>
           <p><span class="badge active">{{ mentor_request.get_status_display }}</span>{% if mentor_request.mentor %} · {% translate "Mentor" %}: {{ mentor_request.mentor.display_name }}{% endif %}</p>
         {% else %}
           <p class="muted">{% translate "Get one-to-one help with your CV, an interview, your documents or your business idea." %}</p>
         {% endif %}
-        <a class="btn small" href="{% url 'mentoring:request' %}">{% if mentor_request %}{% translate "See my request" %}{% else %}{% translate "Ask for a mentor" %}{% endif %}</a>
+        <a class="btn small" href="{% url 'mentoring:request' %}">{% if mentor_request %}{% translate "See my request" %}{% else %}{% translate "Ask for a consultation" %}{% endif %}</a>
       </div>
 
       <div class="card">

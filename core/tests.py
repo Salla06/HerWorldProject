@@ -11,6 +11,8 @@ import re
 from django.core import mail
 
 from accounts.models import InviteCode, User
+from surveys.registration import registration_survey
+from surveys.testing import complete_registration, questionnaire_data
 from certificates.models import Certificate
 from learning.models import Activity, Attempt
 from learning.progress import certificate_activities
@@ -29,11 +31,13 @@ class JourneyTests(TestCase):
         data.update(extra)
         return self.client.post("/en/join/", data)
 
-    def join(self, email, **extra):
-        """Sign up and enter the emailed code, as a participant does. Leaves her logged in."""
+    def join(self, email, answers=None, **extra):
+        """Sign up, enter the emailed code and answer the questionnaire. Leaves her logged in."""
         self.register(email, **extra)
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
-        return self.client.post("/en/join/confirm/", {"code": code})
+        self.client.post("/en/join/confirm/", {"code": code})
+        survey = registration_survey()
+        return self.client.post(survey.get_absolute_url(), questionnaire_data(survey, **(answers or {})))
 
     def join_accepted(self, email, **extra):
         """Sign up, confirm the email, and have the team accept her into the pilot."""
@@ -114,9 +118,12 @@ class JourneyTests(TestCase):
         self.assertContains(r, "Practice complete. This result won")
         self.assertEqual(Attempt.objects.count(), 0)
 
-    def test_visitor_is_asked_to_join_before_a_lesson(self):
-        lesson = Activity.objects.get(slug="armenia-at-a-glance")
-        r = self.client.get(lesson.get_absolute_url())
+    def test_visitor_reads_introductory_lessons_but_joins_for_minecraft(self):
+        """Owner's brief, 30 Dec 2026: introductory topics are open without an account."""
+        r = self.client.get(Activity.objects.get(slug="armenia-at-a-glance").get_absolute_url())
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, "I finished this lesson")
+        r = self.client.get(Activity.objects.get(kind=Activity.Kind.MINECRAFT).get_absolute_url())
         self.assertEqual(r.status_code, 302)
         self.assertTrue(r["Location"].startswith("/en/join/?next="))
 
@@ -152,10 +159,7 @@ class JourneyTests(TestCase):
         self.assertFalse(User.objects.filter(email="e@example.org").exists())
 
     def test_survey_and_team_dashboard_and_export(self):
-        self.join("f@example.org")
-        r = self.client.get("/en/survey/starting-questionnaire/")
-        form_fields = [k for k in r.context["form"].fields]
-        self.client.post("/en/survey/starting-questionnaire/", {form_fields[0]: "2", form_fields[1]: "3"})
+        self.join_accepted("f@example.org", answers={"conf_interview": "2"})
         self.client.post("/en/logout/")
         User.objects.create_superuser(email="admin@example.org", password="team-pass-123", display_name="Team")
         self.client.post("/en/login/", {"identifier": "admin@example.org", "password": "team-pass-123"})
@@ -228,8 +232,8 @@ class RedesignedPagesTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goals="work")
+        cls.user = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goals="work"))
 
     def test_home_uses_official_logo_and_pathway_counts(self):
         r = self.client.get("/en/")
@@ -258,11 +262,11 @@ class MembersOnlyTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goals="work")
+        cls.user = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goals="work"))
 
-    # Topic pages, quizzes and scenes opened to visitors in practice mode on 20 Dec 2026.
-    MEMBER_PAGES = ["/en/activity/armenia-at-a-glance/", "/en/guides/", "/en/my-path/"]
+    # Topic pages, quizzes and scenes opened to visitors on 20 Dec 2026, introductory lessons on 30 Dec 2026.
+    MEMBER_PAGES = ["/en/activity/minecraft-street/", "/en/guides/", "/en/my-path/"]
 
     def test_visitors_are_sent_to_sign_up_or_login(self):
         for url in self.MEMBER_PAGES:
@@ -289,7 +293,13 @@ class MembersOnlyTests(TestCase):
             "next": next_url})
         self.assertIn("/join/confirm/", r["Location"])
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].body).group(1)
-        return self.client.post("/en/join/confirm/", {"code": code})
+        r = self.client.post("/en/join/confirm/", {"code": code})
+        survey = registration_survey()
+        if not survey:
+            return r
+        form = self.client.get(r["Location"], follow=True)  # led to the questionnaire, which remembers the page
+        return self.client.post(survey.get_absolute_url(),
+                                {**questionnaire_data(survey), "next": form.context["next"]})
 
     def test_joining_returns_to_the_chosen_page(self):
         r = self.client.get("/en/join/?next=/en/guides/")
@@ -361,8 +371,8 @@ class HomePageTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goals="work")
+        cls.user = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goals="work"))
 
     def test_visitor_sees_join_offer_topics_and_survey(self):
         r = self.client.get("/en/")
@@ -425,8 +435,8 @@ class SimplerSiteTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.user = User.objects.create_user(email="ani@example.com", password="apricot-river-7",
-                                            display_name="Ani", goals="work")
+        cls.user = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
+                                            display_name="Ani", goals="work"))
 
     def test_removed_pages_are_gone_without_redirects(self):
         for url in self.REMOVED:
@@ -476,7 +486,7 @@ class SimplerSiteTests(TestCase):
         r = self.client.get("/en/my-path/")
         self.assertNotContains(r, "Your 5 steps")
         self.assertContains(r, "Life in Armenia: the basics")
-        self.assertContains(r, "Meet a mentor")
+        self.assertContains(r, "Get a consultation")
         self.assertContains(r, "Your certificate")
 
     def test_help_page_has_three_sections_with_jump_buttons(self):
@@ -517,3 +527,27 @@ class SimplerSiteTests(TestCase):
         self.assertContains(self.client.get("/ru/"), ">Помощь</a>")
         self.assertContains(self.client.get("/hy/contact/"), "Կապ մեզ հետ")
         self.assertContains(self.client.get("/ru/contact/"), "Связаться с нами")
+
+
+class InstagramAndHelpLogoTests(TestCase):
+    """The Instagram link in the header and organisation logos on Help (owner's brief, 30 Dec 2026)."""
+
+    def test_instagram_link_opens_safely_in_a_new_tab(self):
+        r = self.client.get("/en/")
+        self.assertContains(r, 'href="https://www.instagram.com/herworldproject/"')
+        html = r.content.decode()
+        tag = re.search(r'<a[^>]*instagram\.com[^>]*>', html).group(0)
+        self.assertIn('target="_blank"', tag)
+        self.assertIn("noopener", tag)
+        self.assertContains(r, "HERworld on Instagram")
+
+    def test_help_shows_a_logo_only_for_organisations_that_have_one(self):
+        from core.models import Resource
+        call_command("seed_content", verbosity=0)
+        self.client.force_login(complete_registration(User.objects.create_user(
+            email="h@example.org", password="x-pass-1234", display_name="H")))
+        Resource.objects.all().update(is_published=True)
+        self.assertNotContains(self.client.get("/en/guides/"), "org-logo")
+        first = Resource.objects.first()
+        Resource.objects.filter(pk=first.pk).update(logo="logos/example.png")
+        self.assertContains(self.client.get("/en/guides/"), 'src="/media/logos/example.png"', count=1)

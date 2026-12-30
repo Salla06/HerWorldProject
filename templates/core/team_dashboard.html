@@ -14,15 +14,15 @@
 
     <h2 style="margin-top:2rem">{% translate "Targets from the pilot plan" %}</h2>
     <div class="kpis">
-      <div class="kpi {% if n_verified >= targets.participants %}ok{% endif %}"><div class="value">{{ n_verified }}</div><div>{% translate "participants accepted into the pilot" %}</div><div class="target">{% translate "target" %}: {{ targets.participants }} · <a href="{% url 'admin:accounts_pilotapplication_changelist' %}">{{ n_pending }} {% translate "applications waiting" %}</a> · {{ n_waitlisted }} {% translate "waitlisted" %} · {{ n_unverified }} {% translate "email not confirmed yet" %}</div></div>
+      <div class="kpi {% if n_verified >= targets.participants %}ok{% endif %}"><div class="value">{{ n_verified }}</div><div>{% translate "participants accepted into the pilot" %}</div><div class="target">{% translate "target" %}: {{ targets.participants }} · <a href="{% url 'admin:accounts_pilotapplication_changelist' %}">{{ n_pending }} {% translate "applications waiting" %}</a> · {{ n_unanswered }} {% translate "questionnaire not finished" %} · {{ n_waitlisted }} {% translate "waitlisted" %} · {{ n_unverified }} {% translate "email not confirmed yet" %}</div></div>
       <div class="kpi {% if completion_pct >= targets.completion %}ok{% endif %}"><div class="value">{{ completion_pct }}%</div><div>{% translate "completed the path" %} ({{ n_completed }})</div><div class="target">{% translate "target" %}: {{ targets.completion }}%</div></div>
       <div class="kpi {% if n_referrals >= targets.referrals %}ok{% endif %}"><div class="value">{{ n_referrals }}</div><div>{% translate "opportunity referrals" %}</div><div class="target">{% translate "target" %}: ≥{{ targets.referrals }} · {{ n_interviews }} {% translate "interviews" %} · {{ n_hired }} {% translate "started work" %}</div></div>
-      <div class="kpi {% if satisfaction_pct >= targets.satisfaction %}ok{% endif %}"><div class="value">{{ satisfaction_pct }}%</div><div>{% translate "satisfied (4 or 5 out of 5)" %}</div><div class="target">{% translate "target" %}: {{ targets.satisfaction }}% · {{ n_satisfaction_answers }} {% translate "answers" %}</div></div>
+      <div class="kpi {% if satisfaction_pct >= targets.satisfaction %}ok{% endif %}"><div class="value">{{ satisfaction_pct }}%</div><div>{% translate "satisfied (average of 4 or more out of 5)" %}</div><div class="target">{% translate "target" %}: {{ targets.satisfaction }}% · {{ n_satisfaction }} {% translate "women answered" %}</div></div>
     </div>
 
     <div class="kpis" style="margin-top:1rem">
       <div class="kpi"><div class="value">{{ n_learners }}</div><div>{% translate "accounts in total" %}</div></div>
-      <div class="kpi"><div class="value">{{ n_started }}</div><div>{% translate "started at least one activity" %}</div></div>
+      <div class="kpi"><div class="value">{{ n_started }}</div><div>{% translate "participants who started an activity" %}</div></div>
       <div class="kpi"><div class="value">{{ n_certificates }}</div><div>{% translate "certificates issued" %}</div></div>
       <div class="kpi"><div class="value">{{ minecraft_attendance }}</div><div>{% translate "Minecraft attendances" %}</div></div>
       <div class="kpi"><div class="value">{{ n_mentor_new }}</div><div>{% translate "new mentor requests" %}</div></div>
@@ -41,12 +41,33 @@
     </table></div>
     {% endif %}
 
+    {% if registration %}
+    <h2 id="questionnaire" style="margin-top:2rem">{% translate "Registration questionnaire" %}</h2>
+    <p class="muted small">{{ registration.n_responses }} {% translate "women have answered, whatever the decision on their application." %} <a href="{% url 'admin:surveys_surveyresponse_changelist' %}?survey__kind__exact=baseline" hx-boost="false">{% translate "Read individual answers" %}</a></p>
+    {% if registration.devices %}
+    <h3>{% translate "Main device and access to a computer" %}</h3>
+    <div class="table-scroll"><table class="data">
+      <tr><th>{% translate "Main device" %}</th><th class="num">{% translate "Has access to a computer" %}</th><th class="num">{% translate "No access" %}</th><th class="num">{% translate "Total" %}</th></tr>
+      {% for d in registration.devices %}<tr><td>{{ d.label }}</td><td class="num">{{ d.yes }}</td><td class="num">{{ d.no }}</td><td class="num">{{ d.total }}</td></tr>{% endfor %}
+    </table></div>
+    {% endif %}
+    {% if registration.questions %}
+    <h3 style="margin-top:1.5rem">{% translate "Answers to each question" %}</h3>
+    <div class="table-scroll"><table class="data">
+      <tr><th>{% translate "Question" %}</th><th>{% translate "Answers" %}</th><th class="num">{% translate "Women" %}</th></tr>
+      {% for q in registration.questions %}<tr><td>{{ q.text }}</td><td>{% for o in q.options %}<span style="white-space:nowrap">{{ o.label }}: <strong>{{ o.n }}</strong> ({{ o.pct }}%)</span>{% if not forloop.last %} · {% endif %}{% endfor %}</td><td class="num">{{ q.total }}</td></tr>{% endfor %}
+    </table></div>
+    <p class="muted small">{% translate "For statements, 1 = not at all and 5 = very much." %}</p>
+    {% endif %}
+    {% endif %}
+
     <h2 style="margin-top:2rem">{% translate "Confidence: start vs end of programme" %}</h2>
+    <p class="muted small">{% translate "Accepted participants only." %}</p>
     {% if confidence %}
     <div class="table-scroll"><table class="data">
-      <tr><th>{% translate "Question" %}</th><th class="num">{% translate "Start (average /5)" %}</th><th class="num">{% translate "End (average /5)" %}</th></tr>
+      <tr><th>{% translate "Question" %}</th><th class="num">{% translate "Start (average /5)" %}</th><th class="num">{% translate "End (average /5)" %}</th><th class="num">{% translate "Change, same women" %}</th></tr>
       {% for c in confidence %}
-      <tr><td>{{ c.text }}</td><td class="num">{{ c.baseline }} <span class="muted small">(n={{ c.n_base }})</span></td><td class="num">{{ c.endline|default:"–" }} <span class="muted small">(n={{ c.n_end }})</span></td></tr>
+      <tr><td>{{ c.text }}</td><td class="num">{{ c.baseline }} <span class="muted small">(n={{ c.n_base }})</span></td><td class="num">{{ c.endline|default:"–" }} <span class="muted small">(n={{ c.n_end }})</span></td><td class="num">{% if c.change is None %}–{% else %}{% if c.change > 0 %}+{% endif %}{{ c.change }}{% endif %} <span class="muted small">(n={{ c.n_both }})</span></td></tr>
       {% endfor %}
     </table></div>
     {% else %}<p class="muted">{% translate "No baseline answers yet." %}</p>{% endif %}
@@ -62,6 +83,13 @@
         <table class="data">{% for r in mentor %}<tr><td>{{ r.label }}</td><td class="num">{{ r.n }}</td></tr>{% empty %}<tr><td class="muted">{% translate "No requests yet." %}</td></tr>{% endfor %}</table>
       </div>
     </div>
+
+    <h2 style="margin-top:2rem">{% translate "Quiz results" %}</h2>
+    <p class="muted small">{% translate "Accepted participants only. The score is what each woman got right on the first try, in her best attempt." %} <a href="{% url 'admin:learning_attempt_changelist' %}" hx-boost="false">{% translate "See each participant's results" %}</a></p>
+    <div class="table-scroll"><table class="data">
+      <tr><th>{% translate "Quiz" %}</th><th>{% translate "Level" %}</th><th class="num">{% translate "Finished" %}</th><th class="num">{% translate "Passed" %}</th><th class="num">{% translate "Average score" %}</th><th class="num">{% translate "Average attempts" %}</th></tr>
+      {% for r in quizzes %}<tr><td>{{ r.quiz.title }}</td><td>{{ r.level.name }} ({{ r.quiz.pass_percent }}%)</td><td class="num">{{ r.n_done }}</td><td class="num">{{ r.n_passed }}</td><td class="num">{% if r.mean_score is None %}–{% else %}{{ r.mean_score }}%{% endif %}</td><td class="num">{{ r.mean_tries|default_if_none:"–" }}</td></tr>{% endfor %}
+    </table></div>
 
     <h2 style="margin-top:2rem">{% translate "Activity completion" %}</h2>
     <div class="table-scroll"><table class="data">

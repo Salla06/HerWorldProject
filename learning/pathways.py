@@ -2,6 +2,7 @@
 from django.db.models import Prefetch
 from django.utils.translation import gettext_lazy as _
 
+from .access import lock_for
 from .models import Activity, Track
 
 DESCRIPTIONS = {
@@ -23,11 +24,13 @@ def _by_category(items, category_of):
             for category in Track.Category if category in groups]
 
 
-def learning_pathways():
+def learning_pathways(user):
     """For visitors: each category with its published topics and their published activities."""
     published = Activity.objects.filter(is_published=True)
-    tracks = (Track.objects.filter(is_published=True)
+    tracks = (Track.objects.filter(is_published=True).select_related("level", "required_quiz__track")
               .prefetch_related(Prefetch("activities", queryset=published, to_attr="open_activities")))
+    for track in tracks:
+        track.lock = lock_for(user, track)
     return _by_category(tracks, lambda track: track.category)
 
 

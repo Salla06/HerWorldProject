@@ -44,6 +44,12 @@ class SurveyQuestion(models.Model):
         SCALE = "scale", _("Scale 1–5")
         YESNO = "yesno", _("Yes / No")
         TEXT = "text", _("Free text")
+        DEVICE = "device", _("Device (phone, tablet or computer)")
+
+    class Device(models.TextChoices):
+        PHONE = "phone", _("Phone")
+        TABLET = "tablet", _("Tablet")
+        COMPUTER = "computer", _("Computer")
 
     survey = models.ForeignKey(Survey, on_delete=models.CASCADE, related_name="questions")
     order = models.PositiveIntegerField(_("order"), default=0)
@@ -53,6 +59,10 @@ class SurveyQuestion(models.Model):
     )
     text = models.CharField(_("question"), max_length=300)
     kind = models.CharField(_("answer type"), max_length=10, choices=Kind.choices, default=Kind.SCALE)
+    is_required = models.BooleanField(
+        _("must be answered"), default=False,
+        help_text=_("Tick for the questions of the registration questionnaire (type Baseline)."),
+    )
 
     class Meta:
         ordering = ["order", "id"]
@@ -61,6 +71,16 @@ class SurveyQuestion(models.Model):
 
     def __str__(self):
         return self.text
+
+    def options(self):
+        """[(stored value, label)] in display order; empty for free text."""
+        if self.kind == self.Kind.SCALE:
+            return [(str(i), str(i)) for i in range(1, 6)]
+        if self.kind == self.Kind.YESNO:
+            return [("yes", _("Yes")), ("no", _("No"))]
+        if self.kind == self.Kind.DEVICE:
+            return self.Device.choices
+        return []
 
 
 class SurveyResponse(models.Model):
@@ -85,6 +105,9 @@ class SurveyAnswer(models.Model):
     def __str__(self):
         # Shown by the admin above each answer row: the question's short code, not the answer.
         return self.question.code
+
+    def get_value_display(self):
+        return dict(self.question.options()).get(self.value, self.value)
 
     def numeric(self):
         if self.question.kind == SurveyQuestion.Kind.SCALE:

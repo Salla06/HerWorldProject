@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% load i18n %}
-{% block title %}{% translate "Ask for a mentor" %} · HERworld{% endblock %}
+{% block title %}{% translate "Ask for a consultation" %} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 <section class="section">
   <div class="wrap narrow">
     <span class="kicker">{% translate "Your next step" %}</span>
-    <h1>{% translate "Meet a mentor" %}</h1>
+    <h1>{% translate "Ask for a consultation" %}</h1>
     {% if locked %}
-      <div class="notice info">{% translate "Complete both quizzes and all four scenes with an approved account to unlock your certificate and request a mentor." %}</div>
+      <div class="notice info">{% translate "Complete both quizzes and all four scenes with an approved account to unlock your certificate and ask for a consultation." %}</div>
       <p>{% blocktranslate with count=done total=needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
       <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
     {% else %}

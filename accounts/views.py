@@ -14,12 +14,12 @@ from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
-from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import DeleteAccountForm, LoginForm, ProfileForm, RegisterForm, VerifyCodeForm
 from .models import EmailVerification, InviteCode, User
+from .security import safe_next
 
 logger = logging.getLogger(__name__)
 
@@ -28,13 +28,6 @@ logger = logging.getLogger(__name__)
 PENDING_USER_KEY = "pending_verification_user"
 # Where to send her once the code is entered (the members-only page she first tried to open).
 PENDING_NEXT_KEY = "pending_verification_next"
-
-
-def _safe_next(request):
-    next_url = request.POST.get("next") or request.GET.get("next")
-    if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
-        return next_url
-    return None
 
 
 def _switch_language(request, response, lang):
@@ -68,7 +61,7 @@ def _send_code(user):
 def _start_verification(request, user, force_new=False):
     """Remember who is confirming her email and make sure she has a usable code."""
     request.session[PENDING_USER_KEY] = user.pk
-    next_url = _safe_next(request)
+    next_url = safe_next(request)
     if next_url:
         request.session[PENDING_NEXT_KEY] = next_url
     else:
@@ -147,7 +140,7 @@ def verify_email(request):
             request.session.pop(PENDING_USER_KEY, None)
             next_url = request.session.pop(PENDING_NEXT_KEY, None)
             login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
-            messages.success(request, _("Your email is confirmed. Your application is now with the HERworld team."))
+            messages.success(request, _("Your email is confirmed."))
             lang = user.preferred_language
             # Back to the lesson or quiz she tried to open before joining, if any (checked when stored).
             target = next_url or _localized("learning:path", lang)
@@ -180,7 +173,7 @@ def login_view(request):
             # Right password, email not confirmed yet: no session, go to the code page instead.
             return _start_verification(request, user)
         login(request, user)
-        next_url = _safe_next(request)
+        next_url = safe_next(request)
         if next_url:
             return redirect(next_url)
         lang = user.preferred_language
@@ -253,7 +246,7 @@ def download_my_data(request):
             "privacy_consent": user.consent_at.isoformat() if user.consent_at else None,
         },
         "activities": [
-            {"activity": str(a.activity), "score": a.score, "total": a.total,
+            {"activity": str(a.activity), "score": a.score, "total": a.total, "attempts": a.tries,
              "completed": a.completed_at.isoformat() if a.completed_at else None}
             for a in user.attempts.select_related("activity")
         ],
@@ -264,7 +257,7 @@ def download_my_data(request):
         ],
         "survey_answers": [
             {"survey": str(r.survey), "date": r.created_at.isoformat(),
-             "answers": {str(a.question): a.value for a in r.answers.select_related("question")}}
+             "answers": {str(a.question): str(a.get_value_display()) for a in r.answers.select_related("question")}}
             for r in user.survey_responses.select_related("survey")
         ],
         "certificates": [

@@ -61,6 +61,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "surveys.registration.RegistrationQuestionnaireMiddleware",  # needs the user and the language
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",  # keep last
 ]
@@ -209,6 +210,7 @@ UNFOLD = {
                     {"title": _("Invite codes"), "icon": "key", "link": reverse_lazy("admin:accounts_invitecode_changelist")},
                     {"title": _("Referrals"), "icon": "handshake", "link": reverse_lazy("admin:mentoring_referral_changelist")},
                     {"title": _("Mentor requests"), "icon": "support_agent", "link": reverse_lazy("admin:mentoring_mentorrequest_changelist")},
+                    {"title": _("Learning progress"), "icon": "school", "link": reverse_lazy("admin:learning_attempt_changelist")},
                     {"title": _("Survey answers"), "icon": "forum", "link": reverse_lazy("admin:surveys_surveyresponse_changelist")},
                 ],
             },
@@ -216,9 +218,11 @@ UNFOLD = {
                 "title": _("Content"),
                 "items": [
                     {"title": _("Tracks"), "icon": "route", "link": reverse_lazy("admin:learning_track_changelist")},
+                    {"title": _("Levels"), "icon": "stairs", "link": reverse_lazy("admin:learning_level_changelist")},
                     {"title": _("Activities"), "icon": "quiz", "link": reverse_lazy("admin:learning_activity_changelist")},
                     {"title": _("Minecraft sessions"), "icon": "sports_esports", "link": reverse_lazy("admin:learning_minecraftsession_changelist")},
                     {"title": _("Paperwork guides"), "icon": "description", "link": reverse_lazy("admin:guides_guide_changelist")},
+                    {"title": _("Help organisations"), "icon": "volunteer_activism", "link": reverse_lazy("admin:core_resource_changelist")},
                     {"title": _("Surveys"), "icon": "ballot", "link": reverse_lazy("admin:surveys_survey_changelist")},
                 ],
             },

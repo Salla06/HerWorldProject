@@ -1,0 +1,2 @@
+{% load i18n %}{# One sentence saying what opens a locked topic. Expects `lock` (learning/access.py) and `track`. #}
+{% if lock == "quiz" %}{% blocktranslate with quiz=track.required_quiz.title percent=track.required_quiz.pass_percent %}Opens when you pass the quiz “{{ quiz }}” with at least {{ percent }}% right on the first try.{% endblocktranslate %}{% else %}{% translate "This topic is for members. Create a free account to continue." %}{% endif %}

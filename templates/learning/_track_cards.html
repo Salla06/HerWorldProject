@@ -2,9 +2,10 @@
 <ul class="topics">
 {% for t in tracks %}
   <li><a class="topic" href="{% if t.next and t.done %}{{ t.next.get_absolute_url }}{% else %}{{ t.track.get_absolute_url }}{% endif %}">
-    <span class="num">{{ t.number|stringformat:"02d" }}{% if user.is_authenticated and t.total and t.done == t.total %}<span class="badge done">✓ {% translate "Done" %}</span>{% endif %}</span>
+    <span class="num">{{ t.number|stringformat:"02d" }}{% if user.is_authenticated and t.total and t.done == t.total %}<span class="badge done">✓ {% translate "Done" %}</span>{% elif t.lock %}<span class="badge todo">{% translate "Locked" %}</span>{% endif %}</span>
     <span class="title">{{ t.track.title }}</span>
     <span class="summary">{{ t.track.summary }}</span>
+    {% if t.lock %}<span class="lock-note">{% include "learning/_lock_reason.html" with lock=t.lock track=t.track %}</span>{% endif %}
     {% if user.is_authenticated %}
       <span class="progress {% if t.percent == 100 %}leaf{% endif %}" aria-hidden="true"><span style="width:{{ t.percent }}%"></span></span>
     {% endif %}

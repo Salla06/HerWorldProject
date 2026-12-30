@@ -17,7 +17,7 @@ from django.utils import timezone
 from accounts.models import InviteCode
 from core.models import Resource
 from guides.models import Guide, GuideSource, GuideStep
-from learning.models import Activity, Choice, MinecraftSession, Question, Track
+from learning.models import Activity, Choice, Level, MinecraftSession, Question, Track
 from surveys.models import Survey, SurveyQuestion
 
 
@@ -188,6 +188,12 @@ def phrase_choice(hy, en, ru, correct, feedback):
     # In Armenian the phrase is shown once (text = phrase); in ru/en the translation appears below it.
     return c(T(en, ru, hy), correct, feedback, phrase=hy)
 
+
+# (code, order, pass mark, open without an account, name). The 90% was agreed by the team (30 Dec 2026).
+LEVELS = [
+    ("introductory", 1, 60, True, T("Introductory", "Начальный", "Սկսնակ")),
+    ("advanced", 2, 90, False, T("Advanced", "Продвинутый", "Առաջադեմ")),
+]
 
 TRACKS = [
     {
@@ -520,13 +526,28 @@ CONFIDENCE_QUESTIONS = [
 WORK_NOW = ("work_now", T("Do you currently have paid work?", "Есть ли у вас сейчас оплачиваемая работа?",
                           "Ներկայումս վճարովի աշխատանք ունե՞ք։"))
 
+# The device she uses for the site and access to a computer are two questions on purpose: many women
+# visit on a phone and still have a computer somewhere, which the Minecraft simulations need (30 Dec 2026).
+DEVICE_QUESTIONS = [
+    ("device_main", T("Which device do you use most often to visit this website?",
+                      "С какого устройства вы чаще всего заходите на этот сайт?",
+                      "Ո՞ր սարքով եք ամենից հաճախ այցելում այս կայքը։"), "device"),
+    ("computer_access", T("Do you have access to a computer for the Minecraft Education simulations? It can be your own, "
+                          "or one you can use at home, at work or somewhere else. A laptop counts.",
+                          "Есть ли у вас доступ к компьютеру для симуляций в Minecraft Education? Это может быть ваш "
+                          "компьютер или тот, которым вы можете пользоваться дома, на работе или в другом месте. Ноутбук тоже подходит.",
+                          "Հասանելի՞ է ձեզ համակարգիչ՝ Minecraft Education-ի սիմուլյացիաներին մասնակցելու համար։ Այն կարող է լինել ձերը "
+                          "կամ մեկը, որից կարող եք օգտվել տանը, աշխատավայրում կամ այլ տեղ։ Նոութբուքը նույնպես հարմար է։"), "yesno"),
+]
+
 SURVEYS = [
     {"slug": "starting-questionnaire", "kind": "baseline", "open": False,
      "title": T("Starting questionnaire", "Анкета в начале программы", "Մեկնարկային հարցաթերթիկ"),
      "intro": T("How do you feel today? There are no right or wrong answers.",
                 "Как вы себя чувствуете сегодня? Здесь нет правильных и неправильных ответов.",
                 "Ինչպե՞ս եք ձեզ զգում այսօր։ Ճիշտ կամ սխալ պատասխաններ չկան։"),
-     "questions": [(code, text, "scale") for code, text in CONFIDENCE_QUESTIONS] + [(*WORK_NOW, "yesno")]},
+     "questions": [(code, text, "scale") for code, text in CONFIDENCE_QUESTIONS] + [(*WORK_NOW, "yesno")]
+     + DEVICE_QUESTIONS},
     {"slug": "end-of-programme-questionnaire", "kind": "endline", "open": False,
      "title": T("End-of-programme questionnaire", "Анкета в конце программы", "Ծրագրի ավարտի հարցաթերթիկ"),
      "intro": T("The same questions as at the start, so we can see what changed for you.",
@@ -593,8 +614,8 @@ DRAFT_GUIDES = [
             "0 8000 0025։ Այնտեղ տեղեկություն են տալիս ՄԱԿ ՓԳՀ-ի և գործընկերների օգնության ծրագրերի մասին։ [Թիմին՝ ստուգել աշխատանքային ժամերը։]")),
          (T("Ask a HERworld mentor to come with you or help you prepare", "Попросите наставницу HERworld помочь подготовиться",
             "Խնդրեք HERworld-ի մենթորին օգնել պատրաստվել"),
-          T("Use the 'Ask for a mentor' button on your path page.", "Нажмите «Попросить наставницу» на странице вашего пути.",
-            "Օգտագործեք «Խնդրել մենթոր» կոճակը ձեր ուղու էջում։")),
+          T("Use the 'Ask for a consultation' button on your path page.", "Нажмите «Попросить о консультации» на странице вашего пути.",
+            "Օգտագործեք «Խնդրել խորհրդատվություն» կոճակը ձեր ուղու էջում։")),
      ],
      "sources": [("UNHCR HELP Armenia: Partners and contact information",
                   "https://help.unhcr.org/armenia/partners-and-contact-info/")]},
@@ -616,11 +637,19 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        for code, order, percent, is_open, name in LEVELS:
+            Level.objects.get_or_create(code=code, defaults=fields(
+                order=order, pass_percent=percent, open_to_visitors=is_open, name=name))
         slugs = {}
         for t in TRACKS:
-            track, _ = Track.objects.update_or_create(slug=t["slug"], defaults=fields(
+            values = fields(
                 title=t["title"], summary=t["summary"], icon=t["icon"], step=t["step"], order=t["order"],
-                category=t["category"], required_for_certificate=t["required"], is_published=True))
+                category=t["category"], required_for_certificate=t["required"], is_published=True)
+            # Every starter topic is introductory. The level is only set on creation, so running this
+            # again keeps the level and the required quiz the team chose in the admin.
+            track, _ = Track.objects.update_or_create(
+                slug=t["slug"], defaults=values,
+                create_defaults={**values, "level": Level.objects.get(code="introductory")})
             for i, a in enumerate(t["activities"], start=1):
                 act, _ = Activity.objects.update_or_create(slug=a["slug"], defaults=fields(
                     track=track, order=i, kind=a["kind"], title=a["title"], intro=a.get("intro", T("", "", "")),
@@ -661,10 +690,15 @@ class Command(BaseCommand):
         for s in SURVEYS:
             survey, _ = Survey.objects.update_or_create(slug=s["slug"], defaults=fields(
                 title=s["title"], intro=s["intro"], kind=s["kind"], is_active=True, open_to_learners=s["open"]))
+            # Once someone has answered, existing questions stay as they are (deleting one would delete its
+            # answers) and only questions that are missing are added.
             if not survey.responses.exists():
                 survey.questions.all().delete()
-                for i, (code, text, kind) in enumerate(s["questions"], start=1):
-                    SurveyQuestion.objects.create(survey=survey, order=i, code=code, kind=kind, **tr("text", text))
+            known = set(survey.questions.values_list("code", flat=True))
+            for i, (code, text, kind) in enumerate(s["questions"], start=1):
+                if code not in known:
+                    SurveyQuestion.objects.create(survey=survey, order=i, code=code, kind=kind,
+                                                  is_required=s["kind"] == "baseline", **tr("text", text))
 
         for i, r in enumerate(RESOURCES, start=1):
             Resource.objects.update_or_create(url=r["url"], defaults=fields(
