@@ -4,6 +4,56 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-30 · Levels, and topics that open when a quiz is passed
+
+- **Context:** the owner's brief: topics of different difficulty, introductory ones open to everyone,
+  harder ones locked until a prerequisite quiz is passed, about 90% for harder quizzes, configurable,
+  unlimited retakes, enforced on the server.
+- **Decision:** a `Level` table (name, order, pass mark, open to visitors), edited in the admin, with
+  two rows to start: Introductory (60%, open to visitors) and Advanced (90%, members only). Each topic
+  has a level and, optionally, one quiz to pass first (`Track.required_quiz`). `learning/access.py`
+  is the only place that decides, and every learning address goes through it.
+- **The score is the share of questions answered right on the first try.** Since 20 Dec a learner must
+  find every right answer to finish a quiz, so the final result is always 100% and cannot be the measure.
+  With 3 questions, 90% means 3 of 3.
+- **Once passed, always passed** (`Attempt.passed_at`): a worse retake or a stricter pass mark never
+  closes a topic again. The best score is kept and attempts are counted.
+- **Not told she failed:** the quiz end says what opens the next topic and offers a retake, in line
+  with the project lead's rules.
+- **Visitors now read introductory lessons without an account.** This replaces the members-only
+  lessons of 18 Dec. Minecraft sessions, Help, progress and certificates still need an account.
+- **Chosen by the developer, to confirm:** the 60% of the Introductory level; all existing topics are
+  Introductory, so nothing is locked until the team marks a topic Advanced or gives it a quiz.
+- **Limit:** results are saved for accepted participants only (20 Dec), so an applicant cannot
+  unlock a topic before the team accepts her.
+- **Alternatives:** a fixed list of levels in the code (not extensible by the team); several required
+  quizzes per topic (not asked, one is enough for a chain).
+- **Approval:** requested by the owner, 30 Dec 2026.
+
+## 2026-12-30 · The registration questionnaire is compulsory
+
+- **Context:** the owner's brief: no account is complete without it, no way round it, the validated
+  questions are kept, and two device questions are added.
+- **Decision:** the starting questionnaire is the last step after the email code. A middleware
+  (`surveys/registration.py`) sends a learner who has not answered it back to it from every page,
+  except log out, privacy, contact, download my data and delete my account. The team and mentors are
+  not asked. Accounts created earlier are asked at their next visit.
+- **Applications reach the team only once it is answered** (the dashboard counts the unfinished ones).
+- **Alternatives:** a check in each view (one forgotten page is a way round); putting the questions in
+  the sign-up form (a lost code would lose the answers, and the survey tools would not be reused).
+- **Privacy:** the answers are now a condition of joining, and two facts are new (device mainly used,
+  access to a computer). The privacy notice says so. How long answers are kept is still to decide.
+- **Approval:** requested by the owner, 30 Dec 2026.
+
+## 2026-12-30 · Dashboard figures count learners, once each
+
+- **Context:** the owner asked for accurate statistics. Four figures were wrong: "started" counted
+  only finished activities, activity completion included team accounts, satisfaction counted answers
+  instead of women, and confidence compared all starting answers with the few end answers.
+- **Decision:** figures count accepted participants only, one per woman; the confidence change is
+  computed on the women who answered both questionnaires.
+- **Approval:** correction within the owner's request.
+
 ## 2026-12-25 · The Minecraft world and the website scenes are two different things
 
 - **Context:** the site said the Minecraft world was a street with a passport office, a workplace and a

@@ -23,7 +23,7 @@ TEMPLATES = {
 def send_application_result(user):
     """Email `user` the team's decision. Returns True if the email was handed to the mail server."""
     base = TEMPLATES.get(user.application_status)
-    if base is None or not user.email:
+    if base is None or not user.email or not settings.EMAIL_READY:
         return False
     with translation.override(user.preferred_language):
         context = {"user": user, "login_url": settings.SITE_URL + reverse("accounts:login")}

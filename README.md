@@ -32,8 +32,8 @@ Open **http://localhost:8000**: the site. Open **http://localhost:8000/admin/**:
 > certificate shows an error, follow https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows.
 > Everything else works without it.
 
-Run the automatic checks any time with `python manage.py test` (31 tests: the main participant journey,
-admin permissions, login lockout, survey answers and the pilot exports).
+Run the automatic checks any time with `python manage.py test` (163 tests: the participant journey,
+locked topics, the registration questionnaire, admin permissions, login lockout and the pilot exports).
 
 ---
 
@@ -67,9 +67,12 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
   career advising). It can show a scenario's dialogue on its page (*scene script*); none is linked today,
   because the website scenes are not part of the Minecraft world. Add dates under *Minecraft sessions*; after the workshop tick who attended.
 
+**Levels:** each track has a level (*Levels* in the admin: pass mark, open without an account). To lock a
+track, choose its *quiz to pass first*. The rules are in `learning/access.py`.
+
 A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
 they depend on attending). There is no approval step: a learner can
-use the whole site once she has confirmed her email with the 6-digit code.
+use the whole site once she has confirmed her email with the 6-digit code and answered the registration questionnaire.
 
 ---
 
@@ -89,7 +92,7 @@ use the whole site once she has confirmed her email with the 6-digit code.
    content is still written in HY / RU / EN tabs.
 3. **Forgotten passwords**: participants reset them from the login page (the link is emailed).
    If that fails: open the participant in the admin → *Password* → set a temporary one.
-4. **Surveys**: the starting questionnaire appears at step 1. At the end of the pilot, tick
+4. **Surveys**: the starting questionnaire is the compulsory last step of registration. At the end of the pilot, tick
    *show on learners' page* for the end-of-programme and satisfaction surveys.
    Read the answers under *Survey answers* (open one response to see every answer, including
    free text). To export: filter by survey, tick the responses (or "select all"), then choose
@@ -110,8 +113,8 @@ use the whole site once she has confirmed her email with the 6-digit code.
 2. Create a **Render** account → *New* → *Blueprint* → choose the repository. `render.yaml` creates
    the website (Docker, Frankfurt), a PostgreSQL database and a 1 GB disk for uploaded audio/photos.
    Check current prices on render.com/pricing before confirming.
-3. In Render → *herworld* → *Environment*, fill `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`
-   and `SITE_URL` (see `.env.example`), plus the email settings (Brevo free plan works).
+3. The site is online at its free `….onrender.com` address with nothing to type. Registration says "opens soon"
+   until the email settings are filled in Render → *herworld* → *Environment* (see `docs/DEPLOYMENT.md`).
    `TRUSTED_PROXY_COUNT` defaults to 1 (Render's proxy); set it to 2 if you turn on Cloudflare proxying
    (orange cloud), otherwise the login lockout cannot see visitors' real addresses.
 4. Render → *Shell*: run `python manage.py seed_content` and `python manage.py createsuperuser`.

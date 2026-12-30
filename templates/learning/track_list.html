@@ -8,7 +8,7 @@
     <span class="kicker">{% translate "Learn" %}</span>
     <h1>{% translate "Learning pathways" %}</h1>
     <p class="lead">{% translate "Choose what you need today. You can start anywhere." %}</p>
-    <div class="notice info">{% translate "Quizzes and everyday scenes are open to everyone. To read the lessons," %} <a href="{% url 'accounts:register' %}">{% translate "create a free account" %}</a>. {% translate "It takes 2 minutes." %}</div>
+    <div class="notice info">{% translate "Introductory topics are open to everyone. To go further and save your progress," %} <a href="{% url 'accounts:register' %}">{% translate "create a free account" %}</a>.</div>
     {% for p in pathways %}
     <section class="pathway" aria-labelledby="pathway-{{ forloop.counter }}">
       <div>
@@ -20,7 +20,11 @@
         {% for t in p.tracks %}
         <div class="pathway-topic">
           <h3><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></h3>
+          <p class="small"><span class="badge">{{ t.level.name }}</span>{% if t.lock %} <span class="badge todo">{% translate "Locked" %}</span>{% endif %}</p>
           <p class="muted">{{ t.summary }}</p>
+          {% if t.lock %}
+          <p class="lock-note">{% include "learning/_lock_reason.html" with lock=t.lock track=t %}</p>
+          {% else %}
           <ol class="activity-list">
             {% for a in t.open_activities %}
             <li><a href="{{ a.get_absolute_url }}">
@@ -30,6 +34,7 @@
             </a></li>
             {% endfor %}
           </ol>
+          {% endif %}
         </div>
         {% endfor %}
       </div>

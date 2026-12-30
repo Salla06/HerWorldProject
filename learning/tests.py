@@ -5,8 +5,9 @@ from django.urls import reverse
 from django.utils import translation
 
 from accounts.models import User
+from surveys.testing import complete_registration
 
-from .models import Activity, Attempt, Question, Track
+from .models import Activity, Attempt, Level, Question, Track
 from .pathways import DESCRIPTIONS
 
 
@@ -16,9 +17,9 @@ class QuizRulesTests(TestCase):
         call_command("seed_content", verbosity=0)
         cls.quiz = Activity.objects.get(slug="civic-basics-quiz")
         cls.questions = list(cls.quiz.questions.prefetch_related("choices"))
-        cls.member = User.objects.create_user(
+        cls.member = complete_registration(User.objects.create_user(
             email="ani@example.com", password="apricot-river-7", display_name="Ani", goals="citizenship",
-            application_status=User.Application.ACCEPTED)
+            application_status=User.Application.ACCEPTED))
 
     def setUp(self):
         # Pages are checked in English; the default language (Armenian) would also prefix URLs.
@@ -124,8 +125,8 @@ class QuizRulesTests(TestCase):
         self.assertEqual(attempt.score, 3)
 
     def test_pending_applicant_practises_without_saving(self):
-        pending = User.objects.create_user(email="new@example.com", password="apricot-river-7",
-                                           display_name="New", goals="work")
+        pending = complete_registration(User.objects.create_user(email="new@example.com", password="apricot-river-7",
+                                           display_name="New", goals="work"))
         self.client.force_login(pending)
         r = self.finish()
         self.assertContains(r, "until the team accepts you into the pilot")
@@ -147,9 +148,9 @@ class SceneRulesTests(TestCase):
         call_command("seed_content", verbosity=0)
         cls.sim = Activity.objects.get(slug="everyday-conversations")
         cls.scenes = list(cls.sim.questions.prefetch_related("choices"))
-        cls.member = User.objects.create_user(
+        cls.member = complete_registration(User.objects.create_user(
             email="mari@example.com", password="apricot-river-7", display_name="Mari", goals="everyday",
-            application_status=User.Application.ACCEPTED)
+            application_status=User.Application.ACCEPTED))
 
     def setUp(self):
         translation.activate("en")
@@ -252,9 +253,9 @@ class MinecraftDescriptionTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.member = User.objects.create_user(
+        cls.member = complete_registration(User.objects.create_user(
             email="ani@example.com", password="apricot-river-7", display_name="Ani", goals="everyday",
-            application_status=User.Application.ACCEPTED)
+            application_status=User.Application.ACCEPTED))
 
     def setUp(self):
         self.addCleanup(translation.deactivate)
@@ -301,7 +302,7 @@ class LearningPathwayTests(TestCase):
             self.assertNotContains(self.client.get(url), "Entrepreneurship")
 
     def test_pathway_appears_with_its_first_published_topic(self):
-        topic = Track.objects.create(title_en="My small business", slug="my-small-business",
+        topic = Track.objects.create(title_en="My small business", level=Level.objects.get(code="introductory"), slug="my-small-business",
                                      category=Track.Category.ENTREPRENEURSHIP, is_published=False)
         self.assertNotIn("Entrepreneurship", self.names())
         topic.is_published = True
@@ -331,9 +332,9 @@ class LearningPathwayTests(TestCase):
         self.assertContains(self.client.get("/ru/learn/"), "Направления обучения")
 
     def test_learners_home_uses_the_same_pathways(self):
-        self.client.force_login(User.objects.create_user(
+        self.client.force_login(complete_registration(User.objects.create_user(
             email="lia@example.com", password="apricot-river-7", display_name="Lia", goals="work",
-            application_status=User.Application.ACCEPTED))
+            application_status=User.Application.ACCEPTED)))
         r = self.client.get("/en/my-path/")
         self.assertEqual([p["name"] for p in r.context["pathways"]], self.names_for_visitors)
         self.assertNotContains(r, "Entrepreneurship")

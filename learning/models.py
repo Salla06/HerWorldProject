@@ -1,7 +1,38 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+
+
+class Level(models.Model):
+    """How hard a topic or quiz is, and what that means for access (owner's brief, 30 Dec 2026).
+
+    A table rather than fixed choices, so the team can add a level or change a pass mark in the
+    admin without a developer. The rules themselves are applied in learning/access.py.
+    """
+
+    code = models.SlugField(_("short code"), unique=True)
+    name = models.CharField(_("name"), max_length=60)
+    order = models.PositiveIntegerField(_("order"), default=0, help_text=_("Easiest first."))
+    pass_percent = models.PositiveSmallIntegerField(
+        _("pass mark (%)"), validators=[MinValueValidator(1), MaxValueValidator(100)],
+        help_text=_("Share of questions she must get right on the first try to pass a quiz of this level. "
+                    "Passing is only needed when the quiz opens another topic."),
+    )
+    open_to_visitors = models.BooleanField(
+        _("open without an account"), default=False,
+        help_text=_("Tick for introductory levels only: anyone can then open these topics without signing in."),
+    )
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = _("level")
+        verbose_name_plural = _("levels")
+
+    def __str__(self):
+        return self.name
 
 
 class Track(models.Model):
@@ -37,6 +68,14 @@ class Track(models.Model):
         help_text=_("Groups the topics on the home page, the Learn page and a learner's Home. A pathway shows up "
                     "once it has a published topic."),
     )
+    level = models.ForeignKey(Level, on_delete=models.PROTECT, related_name="tracks", verbose_name=_("level"))
+    # PROTECT: deleting a quiz that guards a topic would silently open the topic to every member.
+    required_quiz = models.ForeignKey(
+        "Activity", on_delete=models.PROTECT, null=True, blank=True, related_name="unlocks",
+        limit_choices_to={"kind": "quiz"}, verbose_name=_("quiz to pass first"),
+        help_text=_("Empty = no quiz needed. Otherwise the topic stays locked until she passes this quiz, "
+                    "with the pass mark of the quiz's level."),
+    )
     order = models.PositiveIntegerField(_("order"), default=0)
     required_for_certificate = models.BooleanField(_("required for the certificate"), default=True)
     is_published = models.BooleanField(_("published"), default=True)
@@ -52,6 +91,16 @@ class Track(models.Model):
     def get_absolute_url(self):
         return reverse("learning:track", args=[self.slug])
 
+    def clean(self):
+        # Two topics waiting for each other's quiz could never be opened by anyone.
+        quiz, seen = self.required_quiz, set()
+        while quiz is not None:
+            if quiz.track_id == self.pk or quiz.track_id in seen:
+                raise ValidationError({"required_quiz": _(
+                    "This quiz is inside this topic, or behind it, so nobody could ever open the topic.")})
+            seen.add(quiz.track_id)
+            quiz = quiz.track.required_quiz
+
     def published_activities(self):
         return self.activities.filter(is_published=True)
 
@@ -63,15 +112,21 @@ class Activity(models.Model):
         SCENARIO = "scenario", _("Everyday scenario (simulation)")
         MINECRAFT = "minecraft", _("Minecraft Education session")
 
-    # Quizzes and scenes can be tried by anyone, in practice mode (owner's decision, 20 Dec 2026):
-    # only accepted pilot participants have results saved. Lessons and Minecraft stay for members.
-    KINDS_OPEN_TO_VISITORS = (Kind.QUIZ, Kind.SCENARIO)
+    # Visitors can use everything in an introductory topic except Minecraft sessions, whose places are
+    # booked by name (owner's brief, 30 Dec 2026; lessons needed an account before). Only accepted
+    # pilot participants have results saved. Topics of other levels: see learning/access.py.
+    KINDS_OPEN_TO_VISITORS = (Kind.LESSON, Kind.QUIZ, Kind.SCENARIO)
 
     track = models.ForeignKey(Track, on_delete=models.CASCADE, related_name="activities", verbose_name=_("track"))
     order = models.PositiveIntegerField(_("order"), default=0)
     kind = models.CharField(_("type"), max_length=20, choices=Kind.choices, default=Kind.LESSON)
     title = models.CharField(_("title"), max_length=160)
     slug = models.SlugField(_("web address"), unique=True)
+    level = models.ForeignKey(
+        Level, on_delete=models.PROTECT, null=True, blank=True, related_name="activities",
+        verbose_name=_("quiz level"),
+        help_text=_("Quizzes only. Empty = the level of the topic. The level sets the pass mark."),
+    )
     intro = models.TextField(_("introduction"), blank=True, help_text=_("One or two short sentences."))
     body = models.TextField(
         _("content"), blank=True,
@@ -116,6 +171,10 @@ class Activity(models.Model):
     @property
     def is_open_to_visitors(self):
         return self.kind in self.KINDS_OPEN_TO_VISITORS
+
+    @property
+    def pass_percent(self):
+        return (self.level or self.track.level).pass_percent
 
     def next_activity(self):
         return (self.track.published_activities()
@@ -222,13 +281,21 @@ class MinecraftSession(models.Model):
 
 
 class Attempt(models.Model):
-    """A learner's progress on one activity (the best result is kept)."""
+    """A learner's progress on one activity (the best result is kept).
+
+    `score` out of `total` is what she got right on the first try, in her best run. Everyone who
+    finishes a quiz has found every answer, so this is the only score that says anything.
+    """
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="attempts")
     activity = models.ForeignKey(Activity, on_delete=models.CASCADE, related_name="attempts")
     score = models.PositiveIntegerField(default=0)
     total = models.PositiveIntegerField(default=0)
+    tries = models.PositiveIntegerField(_("attempts"), default=0,
+                                        help_text=_("How many times she finished this quiz or these scenes."))
     completed_at = models.DateTimeField(null=True, blank=True)
+    # Set once and never cleared: a worse retake or a stricter pass mark must not lock a topic again.
+    passed_at = models.DateTimeField(_("quiz passed on"), null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

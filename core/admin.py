@@ -13,9 +13,13 @@ class TeamMemberAdmin(ModelAdmin, TabbedTranslationAdmin):
 
 @admin.register(Resource)
 class ResourceAdmin(ModelAdmin, TabbedTranslationAdmin):
-    list_display = ("name", "category", "city", "is_published")
+    list_display = ("name", "category", "city", "has_logo", "is_published")
     list_filter = ("category", "is_published")
     search_fields = ("name", "description")
+
+    @admin.display(description="logo", boolean=True)
+    def has_logo(self, obj):
+        return bool(obj.logo)
 
 
 @admin.register(Vacancy)

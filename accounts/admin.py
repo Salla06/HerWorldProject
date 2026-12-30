@@ -1,9 +1,13 @@
 from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
+
+from surveys.models import Survey, SurveyResponse
+from surveys.registration import registration_survey
 
 from .forms import GoalsField
 from .models import EmailVerification, InviteCode, PilotApplication, User
@@ -193,7 +197,8 @@ class PilotApplicationAdmin(GoalsDisplayMixin, ModelAdmin):
     """The team's list of people who applied to join the pilot, with the two decisions.
 
     Only learners who confirmed their email are listed: an unconfirmed address may not be hers,
-    and the result email would go to a stranger. Nothing here can be edited by hand; the actions
+    and the result email would go to a stranger. A waiting application appears once she has answered
+    the registration questionnaire, which is the last step of signing up. Nothing here can be edited by hand; the actions
     record who decided and when, and email her the result in her language.
     """
 
@@ -208,9 +213,13 @@ class PilotApplicationAdmin(GoalsDisplayMixin, ModelAdmin):
     readonly_fields = fields
 
     def get_queryset(self, request):
-        return (super().get_queryset(request)
-                .filter(role=User.Role.LEARNER, is_staff=False, email_verified_at__isnull=False)
-                .select_related("application_decided_by"))
+        applications = (super().get_queryset(request)
+                        .filter(role=User.Role.LEARNER, is_staff=False, email_verified_at__isnull=False)
+                        .select_related("application_decided_by"))
+        if registration_survey() is not None:
+            answered = SurveyResponse.objects.filter(survey__kind=Survey.Kind.BASELINE).values("user")
+            applications = applications.exclude(~Q(pk__in=answered), application_status=User.Application.PENDING)
+        return applications
 
     def has_add_permission(self, request):
         return False  # people apply through the sign-up page

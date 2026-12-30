@@ -3,7 +3,7 @@ services:
   - type: web
     name: herworld
     runtime: docker
-    plan: starter            # a paid plan is needed for the disk below (uploaded audio and photos)
+    plan: 0.5c-512mb         # a paid plan is needed for the disk below (uploaded audio and photos)
     region: frankfurt        # closest Render region to Armenia
     healthCheckPath: /robots.txt
     disk:
@@ -21,15 +21,14 @@ services:
         fromDatabase:
           name: herworld-db
           property: connectionString
-      - key: DJANGO_ALLOWED_HOSTS
-        sync: false           # you type it in Render: your domain + herworld.onrender.com
-      - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        sync: false
-      - key: SITE_URL
-        sync: false
+      # Nothing to type to start: the site finds its own herworld-xxxx.onrender.com address.
+      # Add later, in Render > herworld > Environment (see docs/DEPLOYMENT.md):
+      #   EMAIL_HOST, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL  (registration opens then)
+      #   DJANGO_ALLOWED_HOSTS, DJANGO_CSRF_TRUSTED_ORIGINS, SITE_URL           (with a bought web address)
 
 databases:
   - name: herworld-db
-    plan: basic-256mb
+    plan: 0.1c-256mb
+    diskSizeGB: 1
     region: frankfurt
     databaseName: herworld

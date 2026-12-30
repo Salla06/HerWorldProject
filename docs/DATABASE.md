@@ -37,12 +37,15 @@ Deleted once the email is confirmed.
 **InviteCode**: `code` (unique, 6 characters), `cohort`, `uses_left`, `expires_on`, `note`.
 
 ### learning
+- **Level**: `code` (unique), `name`†, `order`, `pass_percent` (0 to 100), `open_to_visitors`. Two rows are
+  created by migration `0007`: Introductory (60, open) and Advanced (90, members).
 - **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning pathway:
-  everyday / digital / career / entrepreneurship / personal), `order`,
+  everyday / digital / career / entrepreneurship / personal), `level` → Level (required, protected),
+  `required_quiz` → Activity (optional; the quiz that opens the topic; protected from deletion; loops refused), `order`,
   `required_for_certificate`, `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
-  in a Minecraft session), `counts_for_certificate`, `notice`† (short message shown before a quiz), `source_label`†,
+  in a Minecraft session), `level` → Level (optional, a quiz harder or easier than its topic), `counts_for_certificate`, `notice`† (short message shown before a quiz), `source_label`†,
   `source_url` (where the quiz facts come from), `is_published`.
 - **Question** → Activity: `character`†, `character_line` (Armenian), `scene_title`†, `image` (scene picture, `media/scenes/`), `image_alt`†
   (picture description, shown in words while there is no picture), `prompt`†, `explanation`† (shown
@@ -52,7 +55,8 @@ Deleted once the email is confirmed.
 - **Choice** → Question: `text`†, `phrase` (Armenian), `is_correct`, `feedback`†, `order`.
 - **MinecraftSession** → Activity: `starts_at`, `place`, `join_instructions`†, `capacity`,
   `facilitator` → User, `registered` ↔ User, `attended` ↔ User.
-- **Attempt**: User × Activity (unique together), `score`, `total`, `completed_at` (best score kept). A row with an empty
+- **Attempt**: User × Activity (unique together), `score`, `total`, `completed_at` (best score kept), `tries` (finished runs),
+  `passed_at` (first time the pass mark was reached; never cleared). A row with an empty
   `completed_at` means "in progress": it is created when an accepted participant starts a quiz or scene.
 
 ### guides
@@ -74,7 +78,7 @@ Deleted once the email is confirmed.
 - **Survey**: `title`†, `slug`, `kind` (baseline, endline, satisfaction, follow-ups, other),
   `intro`†, `is_active`, `open_to_learners`.
 - **SurveyQuestion** → Survey: `code` (same code in baseline and endline = compared), `text`†,
-  `kind` (scale 1–5 / yes-no / text).
+  `kind` (scale 1–5 / yes-no / text / device), `is_required`.
 - **SurveyResponse**: Survey × User (unique together). **SurveyAnswer** → Response, Question: `value`.
 
 ### certificates
@@ -82,7 +86,7 @@ Deleted once the email is confirmed.
 `issued_on`, `is_revoked`. `public_name` (property) = first name, shown on the public check page.
 
 ### core
-**TeamMember** (`role`†, `bio`†, `location`†, `photo`), **Resource** (`name`†, `description`†,
+**TeamMember** (`role`†, `bio`†, `location`†, `photo`), **Resource** (`name`†, `description`†, `logo` (optional, `media/logos/`),
 `category`, `url`, `phone`, `city`, `is_published`), **Vacancy** (`title`†, `description`†,
 `employer`, `url`, `closes_on`, `is_published`), **Feedback** (`name`, `rating`, `message`, `page`,
 `is_handled`).
@@ -95,8 +99,9 @@ responses and answers, and certificates. Minecraft registrations/attendance rows
 `facilitator`, `mentor` and `logged_by` links are set to empty.
 
 ## Migrations
-`accounts 0001`, `certificates 0001`, `core 0001`, `guides 0001`, `learning 0001–0002`,
-`mentoring 0001`, `surveys 0001`. They run automatically at container start (`Dockerfile`).
+30 Dec 2026: `learning 0006` to `0008` (levels; existing topics become Introductory, existing results count
+as one attempt), `surveys 0002` and `0003` (device kind, required questions), `core 0002` (logo). They only add
+columns and tables. Migrations run automatically at container start (`Dockerfile`).
 Check with `python manage.py makemigrations --check` before committing model changes.
 
 ## Personal data

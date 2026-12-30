@@ -1,6 +1,6 @@
 # Security and privacy
 
-Status as of 18 Dec 2026. Only protections that exist in the code are described as in place.
+Status as of 30 Dec 2026. Only protections that exist in the code are described as in place.
 
 ## Authentication
 - Sign-up with an email address and a password (minimum 8 characters, not common,
@@ -26,14 +26,19 @@ Status as of 18 Dec 2026. Only protections that exist in the code are described 
 ## Roles and access
 | Who | How they get it | Can |
 |---|---|---|
-| Visitor | none | home, About (with team), topic overview, topic pages, quizzes and scenes in practice mode, privacy, Contact us, check a certificate. Lessons and the Help page (guides, help near you, jobs) redirect to sign-up (owner decisions, 18 and 21 Dec 2026) |
+| Visitor | none | home, About (with team), topic overview, topics of a level open to visitors (lessons, quizzes and scenes in practice mode), privacy, Contact us, check a certificate. The Help page and Minecraft sessions redirect to sign-up; other topics show why they are locked (owner decisions, 21 and 30 Dec 2026) |
 | Account with unconfirmed email | sign-up | nothing beyond the public pages: cannot log in until the code is entered |
-| Applicant (pending or waitlisted) | sign-up + email code | learning path and lessons for practice; nothing is saved; no questionnaires, Minecraft booking, mentor request or certificate |
+| Account without the questionnaire | sign-up + email code | only the questionnaire, log out, privacy, contact, download or delete her data; not yet shown to the team as an application |
+| Applicant (pending or waitlisted) | sign-up + email code + questionnaire | learning path and lessons for practice; nothing is saved; no other questionnaires, Minecraft booking, mentor request or certificate |
 | Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, own data; certificate and mentor request once the 3 activities are done |
 | Mentor | role set in admin | appears in mentor matching (no admin access by itself) |
 | Facilitator (staff + "Facilitators" group) | superuser | dashboard; view/add/change participants, invite codes, mentoring, referrals, Minecraft sessions, feedback; view progress, survey responses, certificates |
 | Content editor (staff + "Content editors" group) | superuser | dashboard; add/change/delete tracks, activities, questions, guides, resources, vacancies, team members, surveys |
 | Superuser | `createsuperuser` | everything |
+
+Locked topics are decided in `learning/access.py` on the server for every address and form of a topic
+(lesson, quiz, scene, mark as done, session booking), never only hidden on the page. The questionnaire is
+enforced by a middleware, so a new page is covered without extra code.
 
 Guard rails in `accounts/admin.py`: only superusers can change staff status, superuser status,
 groups, permissions, or give the facilitator/admin role; non-superusers cannot edit, delete or reset
@@ -57,7 +62,8 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Language, goals (one or more), cohort | personalise the path, pilot reporting | team | same |
 | Consent and email confirmation dates | proof of consent, account status | team | same |
 | Progress and quiz scores | save progress, certificate | learner, team | same |
-| Survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
+| Registration questionnaire (compulsory since 30 Dec 2026): confidence, paid work, device mainly used, access to a computer | know who the site serves, prepare the Minecraft sessions, measure the pilot | as survey answers | not decided yet |
+| Other survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
 | Mentor request (site form since 21 Dec 2026): chosen specialist, optional message (max 1,000 characters; the form asks her not to write document numbers, address or legal status), date, status; the team replies by email to her account address | arrange mentoring, count requests for the pilot | team in the admin (facilitators and superusers), assigned mentor | while the account is open; deleted with the account. A shorter period for closed requests is not decided yet |
 | Referrals and outcomes (entered by the team) | pilot reporting | team | same |
 | Full name on the certificate | printed on the PDF | learner; team; **first name only** on the public check page | same |
@@ -72,6 +78,7 @@ email or phone.
 
 ## Known limitations
 - No Content-Security-Policy header.
+- Uploaded files (lesson audio included) can be opened by anyone who has their exact address, even for a locked topic.
 - Uploaded media is served by Django itself in production (acceptable for the pilot).
 - No error alerting; logs go to the console only.
 - No "shared device" short-session option at login.
@@ -83,4 +90,5 @@ email or phone.
 - Review of the privacy notice by the partner organisation; confirm compliance with the Republic of
   Armenia Law on Protection of Personal Data (2015) and, if relevant, GDPR.
 - Retention period for feedback messages and for survey answers after the pilot.
+- Legal review of making the questionnaire a condition of joining (30 Dec 2026).
 - Whether facilitators should see individual survey answers, or only totals.

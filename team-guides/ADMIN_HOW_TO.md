@@ -48,6 +48,7 @@ The menu on the left is organised in two groups. If you do not see it, click the
 | Invite codes | Codes that place a woman in a group (cohort) when she signs up. |
 | Referrals | When the team sends a participant to an employer, a course, an NGO, legal help. You record the outcome. |
 | Mentor requests | Requests from participants who want a mentor. You assign a mentor and follow up. |
+| Learning progress | Each participant's results: best score, number of attempts, quiz passed or not. |
 | Survey answers | What participants answered in the surveys. You can export them. |
 
 **Content** (what participants see on the site)
@@ -57,6 +58,8 @@ The menu on the left is organised in two groups. If you do not see it, click the
 | Tracks | The big learning topics, for example "Life in Armenia: the basics". |
 | Activities | The lessons, quizzes, everyday scenarios and Minecraft sessions inside each track. |
 | Minecraft sessions | Dates and places of Minecraft sessions, who registered, who came. |
+| Levels | Introductory, Advanced...: the pass mark, and if the topics open without an account. |
+| Help organisations | The organisations shown on the Help page, with their logo. |
 | Paperwork guides | Step by step guides (documents, work, health, school...). |
 | Surveys | The questionnaires (start of programme, end of programme, satisfaction, follow up). |
 
@@ -101,7 +104,7 @@ The very first superuser account is created by the developer on the server (it c
 
 ## 5. Pilot applications: accept or waitlist
 
-This is the main daily task. Every woman who signs up and confirms her email with the 6-digit code appears here, waiting for a decision. Until she is accepted, she can look around and practise, but nothing is saved and she cannot get a certificate, a mentor or the questionnaires.
+This is the main daily task. Every woman who signs up and confirms her email with the 6-digit code and answers the registration questionnaire appears here, waiting for a decision. Until she is accepted, she can look around and practise, but nothing is saved and she cannot get a certificate, a mentor or the other questionnaires.
 
 ![Pilot applications, with two people selected and the Accept action chosen](images/pilot-applications.jpg)
 
@@ -120,6 +123,7 @@ She receives an email in the language she chose (Armenian, Russian or English). 
 - You can change your mind: select a waitlisted person and run **Accept**. She gets a new email.
 - Nothing here can be edited by hand, so the email always matches the decision.
 - If a yellow message says that some emails **could not be sent**, the decision is saved anyway. Check with the developer that email is working, then run the same action again on these people to resend.
+- Women who have **not finished the questionnaire** are not in this list yet. The dashboard shows how many.
 - Women who have **not yet entered their code** are not in this list. They appear on the dashboard under "Email not confirmed yet".
 
 ## 6. Helping a participant
@@ -177,6 +181,8 @@ You can also change the status directly in the list and click Save.
 
 **Languages.** Every text field has three buttons **HY**, **RU** and **EN**. Click one to write that language. Fill in all three: a participant reading in Russian sees the Russian text. Armenian is the main language of the site.
 
+**Levels and locked topics.** Each track has a **Level**. Introductory tracks open for everybody, even without an account. Advanced tracks need an account. To open a track only after a quiz, choose this quiz in **Quiz to pass first**. The participant must reach the pass mark of the quiz's level (Advanced: 90%), counting the questions she gets right on the first try. She can try again as often as she wants, and a topic that is open stays open. Change the pass mark in **Levels**.
+
 **Learning pathway.** Each track belongs to one pathway: Everyday life, Digital skills, Career development, Entrepreneurship or Personal development. Choose it when you add a track (the menu starts on Everyday life). A pathway appears on the home page, the Learn page and each learner's Home by itself once it has a published track, and disappears if it has none.
 
 **Tracks** are the topics. **Activities** are inside a track, shown in the **Order** you give (1, 2, 3...). An activity can be:
@@ -208,7 +214,7 @@ You can also change the status directly in the list and click Save.
 - **Publish only after someone has checked every step against the official source.** Fill in **last checked on** and **checked by**. The team can preview a guide that is not published yet on the public site; participants cannot see it.
 - Check published guides regularly: rules and fees change.
 
-**Community resources** (All applications, HERworld): organisations shown in "Help near you", with category, city, website and phone.
+**Community resources** (All applications, HERworld): organisations shown in "Help near you", with category, city, website, phone and logo (optional, use the official one).
 
 **Vacancies** (All applications, HERworld): job offers with employer, city, languages needed, closing date and the link to apply. Untick Published when a job is closed.
 
@@ -221,6 +227,7 @@ You can also change the status directly in the list and click Save.
 - Questions can be **Scale 1 to 5**, **Yes / No** or **Free text**.
 - Give the **same question code** in the baseline and the endline (for example `conf_interview`) so the dashboard can compare before and after.
 - **Active** turns a survey on or off. **Open to learners** lists it for participants; untick it for the baseline (shown automatically at the start) or for a survey you send at a specific time.
+- **The starting questionnaire is compulsory.** A woman cannot use the site with her account before answering it. Untick **Active** only if you want to stop asking it.
 - Avoid changing questions once people have answered: the answers would no longer match.
 
 **Reading answers** (menu: Survey answers). Click a line to see every answer of that person. Answers cannot be edited.
@@ -246,6 +253,8 @@ You can also change the status directly in the list and click Save.
 It shows the pilot targets (30 participants, 90% completion, at least 15 referrals, 75% satisfied) and where you are:
 
 - participants accepted, applications waiting, waitlisted, emails not confirmed,
+- **registration questionnaire**: the answers to each question, the main device, and who has access to a computer,
+- **quiz results**: how many women finished and passed each quiz, average score and attempts,
 - completion, certificates, referrals and their outcomes,
 - confidence at the start versus the end (from the surveys),
 - mentor requests and Minecraft attendance,
@@ -269,6 +278,8 @@ The women using HERworld may be in a fragile situation. Please:
 | Question | Answer |
 |---|---|
 | A woman signed up but is not in Pilot applications. | She has not entered her 6-digit code yet. See section 6. |
+| A woman says the site always shows the questionnaire. | She must answer every question once. Then the site opens. |
+| How do I lock a topic? | Tracks, open it, choose the Level and the **Quiz to pass first**. See section 10. |
 | I accepted someone but she got no email. | The decision is saved. Check email is working, then run Accept again on her. |
 | I cannot see a menu item a colleague sees. | Your account is not in the right group. Ask a superuser. |
 | I am blocked after wrong passwords. | Wait 1 hour, or ask a superuser to clear it in Axes (Access attempts). |

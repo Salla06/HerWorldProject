@@ -205,6 +205,8 @@ strong, b { font-weight: 700; }
 .lang a { padding: .35rem .6rem; text-decoration: none; font-size: .85rem; font-weight: 700; color: var(--ink); }
 .lang a:hover { background: var(--tint); color: var(--wine); }
 .lang a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.insta { display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--wine); flex: none; }
+.insta:hover { color: var(--ink); background: var(--tint); }
 .menu-toggle { display: none; }
 
 /* Phones and tablets: one menu button. */
@@ -222,6 +224,9 @@ strong, b { font-weight: 700; }
   .mobile-nav .lang { margin: 1.1rem 0 0; width: fit-content; max-width: 100%; flex-wrap: wrap; }
   .mobile-nav .lang a { border: 0; min-height: 0; padding: .5rem .9rem; font-size: 1rem; }
   .mobile-nav .lang a[aria-current="true"] { color: var(--paper); } /* the current language stayed ink on ink */
+  .mobile-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.1rem; }
+  .mobile-nav .mobile-tools .lang { margin: 0; }
+  .mobile-nav .mobile-tools a.insta { display: inline-grid; padding: 0; border: 0; min-height: 48px; width: 48px; }
   .mobile-nav .btn { margin-top: 1.1rem; width: 100%; }
 }
 /* Learner account menu (desktop): initial + first name, opens a small list. */
@@ -453,6 +458,14 @@ strong, b { font-weight: 700; }
 /* Tabs inside "Guides & help" (paperwork, help near you, jobs). They wrap on narrow phones, so all three stay visible. */
 
 /* Activity list */
+/* Locked topics: what opens them, in full ink so it reads as information and not as disabled text */
+.lock-note { display: block; font-size: .98rem; color: var(--ink); margin: 0 0 1.25rem; padding-left: .8rem; border-left: 3px solid var(--wine); }
+.summary-facts { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin: 1.25rem 0; }
+.summary-facts dt { font-size: .92rem; color: var(--muted); }
+.summary-facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.org-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; }
+.org-head h4 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.org-logo { width: 72px; height: 56px; object-fit: contain; flex: none; background: #fff; }
 .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
 .activity-list a { display: flex; align-items: center; gap: 1rem; padding: 1.1rem .5rem; background: var(--white); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); min-height: 72px; }
 .activity-list a:hover { background: var(--tint); }

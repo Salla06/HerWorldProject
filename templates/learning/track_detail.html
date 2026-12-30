@@ -5,18 +5,29 @@
 <section class="section">
   <div class="wrap narrow">
     <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li>{% if user.is_authenticated %}<a href="{% url 'learning:path' %}">{% translate "Home" %}</a>{% else %}<a href="{% url 'learning:tracks' %}">{% translate "All topics" %}</a>{% endif %}</li><li><span aria-current="page">{{ track.title }}</span></li></ol></nav>
-    <span class="kicker">{{ track.get_step_display }}</span>
+    <span class="kicker">{{ track.get_step_display }} · {{ track.level.name }}</span>
     <h1>{{ track.title }}</h1>
     <p class="lead" style="margin-bottom:2rem">{{ track.summary }}</p>
+    {% if lock %}
+    <div class="notice info">
+      <p><strong>{% translate "This topic is locked for now." %}</strong> {% include "learning/_lock_reason.html" %}</p>
+      {% if lock == "quiz" and not user.is_participant %}<p>{% translate "Quiz results are saved once the team has accepted you into the pilot group." %}</p>{% endif %}
+      <div class="btn-row">
+      {% if lock == "quiz" %}<a class="btn primary" href="{{ track.required_quiz.get_absolute_url }}">{% translate "Go to the quiz" %} <span class="arrow" aria-hidden="true">→</span></a>
+      {% else %}<a class="btn primary" href="{% url 'accounts:register' %}?next={{ request.path|urlencode }}">{% translate "Join for free" %}</a> <a class="btn" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in" %}</a>{% endif %}
+      </div>
+    </div>
+    {% else %}
     <ol class="activity-list">
       {% for item in activities %}{% with a=item.activity %}
       <li><a href="{{ a.get_absolute_url }}">
         <span class="kind" aria-hidden="true">{% include "learning/_kind_icon.html" %}</span>
-        <span><span class="title">{{ a.title }}</span><span class="small muted">{{ a.get_kind_display }} · {{ a.minutes }} {% translate "min" %}</span></span>
+        <span><span class="title">{{ a.title }}</span><span class="small muted">{{ a.get_kind_display }} · {{ a.minutes }} {% translate "min" %}{% if item.attempt.tries %}<br>{% blocktranslate with score=item.attempt.score total=item.attempt.total %}Best result: {{ score }} of {{ total }} right on the first try{% endblocktranslate %} · {% blocktranslate count n=item.attempt.tries %}{{ n }} attempt{% plural %}{{ n }} attempts{% endblocktranslate %}{% endif %}</span></span>
         <span class="meta">{% if item.done %}<span class="badge done">✓ {% translate "Done" %}</span>{% else %}<span class="badge todo">{{ forloop.counter|stringformat:"02d" }}</span> →{% endif %}</span>
       </a></li>
       {% endwith %}{% endfor %}
     </ol>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

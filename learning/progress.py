@@ -1,22 +1,34 @@
 """Progress helpers shared by the learner path, certificates and the team dashboard."""
+from django.db import transaction
 from django.utils import timezone
 
+from .access import lock_for, passed_quiz_ids, reaches
 from .models import Activity, Attempt, Track
 
 
-def record_completion(user, activity, score=0, total=0):
+def record_completion(user, activity, score=0, total=0, finished_run=False):
     """Mark an activity as done for a learner, keeping their best score.
+
+    `finished_run` counts one more attempt: the quiz and scene pages set it once per run.
 
     Only accepted pilot participants (and team accounts) have progress saved; for anyone else
     this returns None and the page tells her the result was practice only.
     """
     if not user.is_authenticated or not user.is_participant:
         return None
-    attempt, created = Attempt.objects.get_or_create(user=user, activity=activity)
-    if created or score >= attempt.score or not attempt.completed_at:
-        attempt.score = max(score, attempt.score)
-        attempt.total = total
-        attempt.completed_at = attempt.completed_at or timezone.now()
+    now = timezone.now()
+    with transaction.atomic():
+        Attempt.objects.get_or_create(user=user, activity=activity)
+        attempt = Attempt.objects.select_for_update().get(user=user, activity=activity)
+        # Compared as shares, because the team may add or remove questions between two attempts.
+        if not attempt.total or score * attempt.total >= attempt.score * total:
+            attempt.score, attempt.total = score, total
+        attempt.completed_at = attempt.completed_at or now
+        if finished_run:
+            attempt.tries += 1
+        if (activity.kind == Activity.Kind.QUIZ and not attempt.passed_at
+                and reaches(score, total, activity.pass_percent)):
+            attempt.passed_at = now
         attempt.save()
     return attempt
 
@@ -61,12 +73,13 @@ def programme_activities(user):
     This is the project lead's "Completed activities: n of 3" list. The 3 is not hard-coded:
     it is whatever the team marks as counting for the certificate in the admin.
     """
-    done, started = completed_ids(user), started_ids(user)
+    done, started, passed = completed_ids(user), started_ids(user), passed_quiz_ids(user)
     rows = []
-    for activity in (certificate_activities().select_related("track")
+    for activity in (certificate_activities()
+                     .select_related("track__level", "track__required_quiz__track")
                      .order_by("track__order", "track__id", "order", "id")):
         state = "done" if activity.id in done else "active" if activity.id in started else "todo"
-        rows.append({"activity": activity, "state": state})
+        rows.append({"activity": activity, "state": state, "lock": lock_for(user, activity.track, passed)})
     return rows
 
 
@@ -87,20 +100,52 @@ def is_certificate_ready(user):
 
 
 def tracks_with_progress(user, step=None):
-    done = completed_ids(user)
-    tracks = Track.objects.filter(is_published=True).prefetch_related("activities")
+    done, passed = completed_ids(user), passed_quiz_ids(user)
+    tracks = (Track.objects.filter(is_published=True)
+              .select_related("level", "required_quiz__track").prefetch_related("activities"))
     if step:
         tracks = tracks.filter(step=step)
     result = []
     for track in tracks:
         acts = [a for a in track.activities.all() if a.is_published]
         n_done = sum(1 for a in acts if a.id in done)
-        next_act = next((a for a in acts if a.id not in done), None)
+        lock = lock_for(user, track, passed)
+        # A locked topic has no "next" activity, so "Continue" never points to a closed page.
+        next_act = None if lock else next((a for a in acts if a.id not in done), None)
         result.append({
             "track": track,
+            "lock": lock,
             "total": len(acts),
             "done": n_done,
             "percent": round(100 * n_done / len(acts)) if acts else 0,
             "next": next_act,
         })
     return result
+
+
+def _course_activities(track):
+    """What she must finish for a topic to count as completed: everything published except Minecraft
+    sessions, which depend on dates and places she does not control."""
+    return [a for a in track.activities.all() if a.is_published and a.kind != Activity.Kind.MINECRAFT]
+
+
+def published_courses():
+    """Load once and pass to learning_summary when summarising many learners."""
+    return list(Track.objects.filter(is_published=True)
+                .select_related("level", "required_quiz__track").prefetch_related("activities"))
+
+
+def learning_summary(user, courses=None):
+    """Her overall progress in numbers, for her Home and for the team's export."""
+    courses = published_courses() if courses is None else courses
+    done, passed = completed_ids(user), passed_quiz_ids(user)
+    needed = {t.id: [a.id for a in _course_activities(t)] for t in courses}
+    quizzes = {a.id for t in courses for a in _course_activities(t) if a.kind == Activity.Kind.QUIZ}
+    return {
+        "courses": len(courses),
+        "courses_completed": sum(1 for ids in needed.values() if ids and done.issuperset(ids)),
+        "courses_open": sum(1 for t in courses if lock_for(user, t, passed) is None),
+        "quizzes": len(quizzes),
+        "quizzes_completed": len(quizzes & done),
+        "quizzes_passed": len(quizzes & passed),
+    }

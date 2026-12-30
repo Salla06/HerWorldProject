@@ -38,6 +38,8 @@ class Resource(models.Model):
     category = models.CharField(_("category"), max_length=20, choices=Category.choices)
     description = models.TextField(_("what they offer"))
     url = models.URLField(_("website"), blank=True)
+    logo = models.ImageField(_("logo"), upload_to="logos/", blank=True,
+                             help_text=_("The organisation's own logo, as PNG or JPG. Shown next to its name."))
     phone = models.CharField(_("phone"), max_length=40, blank=True)
     city = models.CharField(_("city"), max_length=80, blank=True)
     is_published = models.BooleanField(_("published"), default=True)

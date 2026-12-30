@@ -1,4 +1,4 @@
-"""Helpers for django-axes (login lockout).
+"""Helpers for django-axes (login lockout), and the check on "take me back to this page" addresses.
 
 Two things matter for a fair lockout on HERworld:
 
@@ -12,8 +12,17 @@ Two things matter for a fair lockout on HERworld:
    so "Ani@Mail.com" and "ani@mail.com" count against one account.
 """
 from django.conf import settings
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from .models import looks_like_email
+
+
+def safe_next(request):
+    """The page to go back to after a form (`next`), or None if it is missing or points off-site."""
+    next_url = request.POST.get("next") or request.GET.get("next")
+    if next_url and url_has_allowed_host_and_scheme(next_url, {request.get_host()}):
+        return next_url
+    return None
 
 
 def client_ip(request):

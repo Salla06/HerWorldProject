@@ -24,9 +24,17 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-m
 if not DEBUG and SECRET_KEY.startswith("dev-only"):
     raise RuntimeError("Set DJANGO_SECRET_KEY in production.")
 
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
-CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
-SITE_URL = os.environ.get("SITE_URL", "http://localhost:8000").rstrip("/")
+# Render tells every web service its own free address (herworld-xxxx.onrender.com), so the site works
+# there with nothing to type. The three variables below are only needed for a bought web address.
+RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get(
+    "DJANGO_ALLOWED_HOSTS", "" if RENDER_HOST else "localhost,127.0.0.1,testserver").split(",") if h.strip()]
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
+if RENDER_HOST:
+    ALLOWED_HOSTS.append(RENDER_HOST)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_HOST}")
+SITE_URL = (os.environ.get("SITE_URL")
+            or (f"https://{RENDER_HOST}" if RENDER_HOST else "http://localhost:8000")).rstrip("/")
 
 INSTALLED_APPS = [
     # Admin theme must come before django.contrib.admin
@@ -61,6 +69,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "surveys.registration.RegistrationQuestionnaireMiddleware",  # needs the user and the language
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",  # keep last
 ]
@@ -164,6 +173,9 @@ if os.environ.get("EMAIL_HOST"):
     EMAIL_USE_TLS = True
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+# Online without an email service, nobody could receive her code: registration and password reset show
+# "opens soon" instead (accounts/decorators.py), and nothing is written in the server's log.
+EMAIL_READY = DEBUG or bool(os.environ.get("EMAIL_HOST"))
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "HERworld <hello@herworld.example>")
 
 # --- Security in production ----------------------------------------------
@@ -209,6 +221,7 @@ UNFOLD = {
                     {"title": _("Invite codes"), "icon": "key", "link": reverse_lazy("admin:accounts_invitecode_changelist")},
                     {"title": _("Referrals"), "icon": "handshake", "link": reverse_lazy("admin:mentoring_referral_changelist")},
                     {"title": _("Mentor requests"), "icon": "support_agent", "link": reverse_lazy("admin:mentoring_mentorrequest_changelist")},
+                    {"title": _("Learning progress"), "icon": "school", "link": reverse_lazy("admin:learning_attempt_changelist")},
                     {"title": _("Survey answers"), "icon": "forum", "link": reverse_lazy("admin:surveys_surveyresponse_changelist")},
                 ],
             },
@@ -216,9 +229,11 @@ UNFOLD = {
                 "title": _("Content"),
                 "items": [
                     {"title": _("Tracks"), "icon": "route", "link": reverse_lazy("admin:learning_track_changelist")},
+                    {"title": _("Levels"), "icon": "stairs", "link": reverse_lazy("admin:learning_level_changelist")},
                     {"title": _("Activities"), "icon": "quiz", "link": reverse_lazy("admin:learning_activity_changelist")},
                     {"title": _("Minecraft sessions"), "icon": "sports_esports", "link": reverse_lazy("admin:learning_minecraftsession_changelist")},
                     {"title": _("Paperwork guides"), "icon": "description", "link": reverse_lazy("admin:guides_guide_changelist")},
+                    {"title": _("Help organisations"), "icon": "volunteer_activism", "link": reverse_lazy("admin:core_resource_changelist")},
                     {"title": _("Surveys"), "icon": "ballot", "link": reverse_lazy("admin:surveys_survey_changelist")},
                 ],
             },

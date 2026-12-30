@@ -57,18 +57,14 @@ class AnswerInline(TabularInline):
 
     @admin.display(description=_("answer"))
     def answer(self, obj):
-        if not obj.value:
-            return "-"  # questions are optional
-        if obj.question.kind == SurveyQuestion.Kind.YESNO:
-            return {"yes": _("Yes"), "no": _("No")}.get(obj.value, obj.value)
-        return obj.value
+        return obj.get_value_display() or "-"  # some questions are optional
 
 
 @admin.register(SurveyResponse)
 class SurveyResponseAdmin(ModelAdmin):
     list_display = ("survey", "user", "created_at", "n_answered")
     list_filter = ("survey", "survey__kind", "user__cohort")
-    search_fields = ("user__display_name",)
+    search_fields = ("user__display_name", "user__email")
     date_hierarchy = "created_at"
     fields = ("survey", "user", "created_at")
     readonly_fields = fields
