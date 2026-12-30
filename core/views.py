@@ -13,10 +13,10 @@ from django.views.decorators.http import require_GET
 
 from accounts.models import User
 from certificates.models import Certificate
-from guides.models import Guide
 from learning.access import reaches
 from learning.models import Activity, Attempt, MinecraftSession
 from learning.pathways import learning_pathways
+from learning.tree import growing_blossoms
 from learning.progress import completed_ids, is_certificate_ready, learning_summary, published_courses
 from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey, SurveyAnswer, SurveyQuestion
@@ -36,7 +36,7 @@ def home(request):
         return redirect("learning:path")
     return render(request, "core/home.html", {
         "pathways": learning_pathways(request.user),
-        "guides": Guide.objects.filter(is_published=True)[:3],
+        "blossoms": growing_blossoms(5),  # one per step of "How it grows"
     })
 
 

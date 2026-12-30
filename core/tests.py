@@ -390,6 +390,24 @@ class HomePageTests(TestCase):
         self.assertContains(r, "Life in Armenia: the basics")
         self.assertContains(r, 'href="/en/join/"')
 
+    def test_branch_has_a_growing_blossom_for_each_step(self):  # 30 Dec 2026
+        blossoms = self.client.get("/en/").context["blossoms"]
+        opened = [sum(f["symbol"] == "flower" for f in b) for b in blossoms]
+        self.assertEqual(len(blossoms), 5)
+        self.assertEqual(opened, sorted(opened))
+        self.assertEqual(opened[-1], len(blossoms[-1]))  # full bloom at the last step
+
+    def test_pathway_panels_link_to_their_topics_and_say_what_is_locked(self):
+        r = self.client.get("/en/")
+        for pathway in r.context["pathways"]:
+            self.assertContains(r, f"<h3>{pathway['name']}</h3>")
+            for topic in pathway["tracks"]:
+                self.assertContains(r, f'href="{topic.get_absolute_url()}"')
+        locked = sum(bool(t.lock) for p in r.context["pathways"] for t in p["tracks"])
+        self.assertGreater(locked, 0)
+        self.assertContains(r, "<small>Locked</small>", count=locked)
+        self.assertContains(r, '<details name="pathway" open>', count=1)
+
     def test_survey_figures_are_on_about_and_not_on_the_welcome_page(self):  # owner's request, 30 Dec 2026
         for page, times in (("/en/", 0), ("/en/about/", 1)):
             r = self.client.get(page)

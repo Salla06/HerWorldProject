@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:21+0400\n"
+"POT-Creation-Date: 2026-12-31 00:29+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1049,7 +1049,7 @@ msgstr ""
 msgid "Lesson (read or listen)"
 msgstr "Урок (читать или слушать)"
 
-#: learning/models.py:114 templates/core/home.html:63
+#: learning/models.py:114 templates/core/home.html:71
 #: templates/core/team_dashboard.html:90
 msgid "Quiz"
 msgstr "Викторина"
@@ -1762,11 +1762,11 @@ msgstr "Возможно, ссылка устарела или страница 
 msgid "Back to home"
 msgstr "На главную"
 
-#: templates/accounts/_auth_base.html:20
+#: templates/_motion_button.html:3
 msgid "Stop movement"
 msgstr "Остановить движение"
 
-#: templates/accounts/_auth_base.html:20
+#: templates/_motion_button.html:3
 msgid "Start movement"
 msgstr "Включить движение"
 
@@ -2219,7 +2219,7 @@ msgid "My certificate"
 msgstr "Мой сертификат"
 
 #: templates/base.html:57 templates/base.html:84 templates/core/home.html:22
-#: templates/core/home.html:110 templates/learning/quiz.html:56
+#: templates/core/home.html:143 templates/learning/quiz.html:56
 #: templates/learning/scenes.html:52 templates/learning/track_detail.html:17
 msgid "Join for free"
 msgstr "Присоединиться бесплатно"
@@ -2239,14 +2239,14 @@ msgid "Welcome"
 msgstr "Главная"
 
 #: templates/base.html:73 templates/base.html:98 templates/base.html:124
-#: templates/core/home.html:62 templates/learning/activity.html:8
+#: templates/core/home.html:66 templates/learning/activity.html:8
 #: templates/learning/quiz.html:15 templates/learning/scenes.html:15
 #: templates/learning/track_list.html:8
 msgid "Learn"
 msgstr "Учиться"
 
 #: templates/base.html:75 templates/base.html:99 templates/base.html:125
-#: templates/core/home.html:65 templates/guides/list.html:7
+#: templates/core/home.html:81 templates/guides/list.html:7
 #: templates/guides/list.html:12
 msgid "Help"
 msgstr "Помощь"
@@ -2277,7 +2277,7 @@ msgid "Explore"
 msgstr "Разделы"
 
 #: templates/base.html:127 templates/certificates/verify.html:2
-#: templates/core/home.html:95
+#: templates/core/home.html:128
 msgid "Check a certificate"
 msgstr "Проверить сертификат"
 
@@ -2726,15 +2726,16 @@ msgstr "<strong>Наставница</strong> рядом с вами"
 msgid "<strong>A certificate</strong> employers can check"
 msgstr "<strong>Сертификат</strong>, который проверят работодатели"
 
-#: templates/core/home.html:56
-msgid "When you join"
-msgstr "Когда вы присоединитесь"
+#: templates/core/home.html:58
+#| msgid "How to join"
+msgid "How it grows"
+msgstr "Как это растёт"
 
-#: templates/core/home.html:57
+#: templates/core/home.html:59
 msgid "Everything you get, <em>for free</em>"
 msgstr "Всё, что вы получаете, <em>бесплатно</em>"
 
-#: templates/core/home.html:58
+#: templates/core/home.html:60
 msgid ""
 "Create your account with an email address and a short questionnaire (about 5"
 " minutes). Then everything below opens for you."
@@ -2742,11 +2743,11 @@ msgstr ""
 "Создайте аккаунт: нужны электронная почта и короткая анкета (около 5 минут)."
 " После этого вам откроется всё, что ниже."
 
-#: templates/core/home.html:59
+#: templates/core/home.html:61
 msgid "Create my account"
 msgstr "Создать аккаунт"
 
-#: templates/core/home.html:62
+#: templates/core/home.html:67
 msgid ""
 "Short lessons about life in Armenia, staying safe online and finding work. "
 "Read them or listen to them."
@@ -2754,7 +2755,7 @@ msgstr ""
 "Короткие уроки о жизни в Армении, безопасности в интернете и поиске работы. "
 "Их можно читать или слушать."
 
-#: templates/core/home.html:63
+#: templates/core/home.html:72
 msgid ""
 "Check what you learned after each lesson. Try again as often as you like: we"
 " keep your best score."
@@ -2762,12 +2763,12 @@ msgstr ""
 "Проверьте, что вы узнали, после каждого урока. Пробовать можно сколько "
 "угодно раз: мы сохраняем ваш лучший результат."
 
-#: templates/core/home.html:64 templates/learning/_lesson_side.html:19
+#: templates/core/home.html:76 templates/learning/_lesson_side.html:19
 #: templates/learning/path.html:112
 msgid "Practise"
 msgstr "Практиковаться"
 
-#: templates/core/home.html:64
+#: templates/core/home.html:77
 msgid ""
 "Rehearse real situations in the practice world: the passport office, a first"
 " day at work, a shop."
@@ -2775,7 +2776,7 @@ msgstr ""
 "Отрабатывайте реальные ситуации в мире практики: паспортный стол, первый "
 "рабочий день, магазин."
 
-#: templates/core/home.html:65
+#: templates/core/home.html:82
 msgid ""
 "Paperwork step by step, organisations near you and job openings, checked by "
 "our team."
@@ -2783,11 +2784,11 @@ msgstr ""
 "Документы шаг за шагом, организации рядом с вами и вакансии, проверенные "
 "нашей командой."
 
-#: templates/core/home.html:66
+#: templates/core/home.html:86
 msgid "A mentor"
 msgstr "Наставница"
 
-#: templates/core/home.html:66
+#: templates/core/home.html:87
 msgid ""
 "One-to-one support from a professional woman, for your paperwork, your job "
 "search or your own business."
@@ -2795,20 +2796,20 @@ msgstr ""
 "Личная поддержка от женщины-профессионала: с документами, поиском работы или"
 " собственным делом."
 
-#: templates/core/home.html:76 templates/learning/track_list.html:3
+#: templates/core/home.html:99 templates/learning/track_list.html:3
 #: templates/learning/track_list.html:9
 msgid "Learning pathways"
 msgstr "Направления обучения"
 
-#: templates/core/home.html:76
+#: templates/core/home.html:99
 msgid "What you can learn"
 msgstr "Чему можно научиться"
 
-#: templates/core/home.html:77
+#: templates/core/home.html:100
 msgid "See all pathways"
 msgstr "Все направления"
 
-#: templates/core/home.html:81
+#: templates/core/home.html:105
 #, python-format
 msgid "%(n)s topic"
 msgid_plural "%(n)s topics"
@@ -2816,22 +2817,27 @@ msgstr[0] "%(n)s тема"
 msgstr[1] "%(n)s темы"
 msgstr[2] "%(n)s тем"
 
-#: templates/core/home.html:93
+#: templates/core/home.html:110 templates/learning/_topic_state.html:2
+#: templates/learning/path.html:81 templates/learning/track_list.html:23
+msgid "Locked"
+msgstr "Закрыто"
+
+#: templates/core/home.html:126
 msgid "Earn a certificate"
 msgstr "Получите сертификат"
 
-#: templates/core/home.html:94
+#: templates/core/home.html:127
 msgid ""
 "Finish your path and receive a certificate that employers can check online."
 msgstr ""
 "Пройдите путь и получите сертификат, который работодатели могут проверить "
 "онлайн."
 
-#: templates/core/home.html:99
+#: templates/core/home.html:132
 msgid "Your information stays safe"
 msgstr "Ваши данные в безопасности"
 
-#: templates/core/home.html:100
+#: templates/core/home.html:133
 msgid ""
 "We ask for a name, an email address and a short questionnaire. We never ask "
 "for your documents or legal status. You can delete your account at any time."
@@ -2840,11 +2846,11 @@ msgstr ""
 "никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить "
 "аккаунт в любой момент."
 
-#: templates/core/home.html:101
+#: templates/core/home.html:134
 msgid "How we use your information"
 msgstr "Как мы используем ваши данные"
 
-#: templates/core/home.html:109
+#: templates/core/home.html:142
 msgid "Ready for a new start?"
 msgstr "Готовы к новому началу?"
 
@@ -3557,11 +3563,6 @@ msgstr "Продолжить"
 msgid "Start"
 msgstr "Начать"
 
-#: templates/learning/_topic_state.html:2 templates/learning/path.html:81
-#: templates/learning/track_list.html:23
-msgid "Locked"
-msgstr "Закрыто"
-
 #: templates/learning/_topic_state.html:2
 #, python-format
 msgid "%(done)s of %(total)s done"
@@ -4055,6 +4056,9 @@ msgstr "Завершить регистрацию"
 #: templates/surveys/take.html:19
 msgid "Send my answers"
 msgstr "Отправить ответы"
+
+#~ msgid "When you join"
+#~ msgstr "Когда вы присоединитесь"
 
 #, python-format
 #~ msgid "%(n)s activity"

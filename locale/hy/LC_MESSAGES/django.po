@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:21+0400\n"
+"POT-Creation-Date: 2026-12-31 00:29+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1049,7 +1049,7 @@ msgstr ""
 msgid "Lesson (read or listen)"
 msgstr "Դաս (կարդալ կամ լսել)"
 
-#: learning/models.py:114 templates/core/home.html:63
+#: learning/models.py:114 templates/core/home.html:71
 #: templates/core/team_dashboard.html:90
 msgid "Quiz"
 msgstr "Վիկտորինա"
@@ -1761,11 +1761,11 @@ msgstr "Հնարավոր է՝ հղումը հին է, կամ էջը տեղափո
 msgid "Back to home"
 msgstr "Գլխավոր էջ"
 
-#: templates/accounts/_auth_base.html:20
+#: templates/_motion_button.html:3
 msgid "Stop movement"
 msgstr "Կանգնեցնել շարժումը"
 
-#: templates/accounts/_auth_base.html:20
+#: templates/_motion_button.html:3
 msgid "Start movement"
 msgstr "Միացնել շարժումը"
 
@@ -2217,7 +2217,7 @@ msgid "My certificate"
 msgstr "Իմ վկայականը"
 
 #: templates/base.html:57 templates/base.html:84 templates/core/home.html:22
-#: templates/core/home.html:110 templates/learning/quiz.html:56
+#: templates/core/home.html:143 templates/learning/quiz.html:56
 #: templates/learning/scenes.html:52 templates/learning/track_detail.html:17
 msgid "Join for free"
 msgstr "Միանալ անվճար"
@@ -2237,14 +2237,14 @@ msgid "Welcome"
 msgstr "Գլխավոր"
 
 #: templates/base.html:73 templates/base.html:98 templates/base.html:124
-#: templates/core/home.html:62 templates/learning/activity.html:8
+#: templates/core/home.html:66 templates/learning/activity.html:8
 #: templates/learning/quiz.html:15 templates/learning/scenes.html:15
 #: templates/learning/track_list.html:8
 msgid "Learn"
 msgstr "Սովորել"
 
 #: templates/base.html:75 templates/base.html:99 templates/base.html:125
-#: templates/core/home.html:65 templates/guides/list.html:7
+#: templates/core/home.html:81 templates/guides/list.html:7
 #: templates/guides/list.html:12
 msgid "Help"
 msgstr "Օգնություն"
@@ -2274,7 +2274,7 @@ msgid "Explore"
 msgstr "Բաժիններ"
 
 #: templates/base.html:127 templates/certificates/verify.html:2
-#: templates/core/home.html:95
+#: templates/core/home.html:128
 msgid "Check a certificate"
 msgstr "Ստուգել վկայականը"
 
@@ -2727,15 +2727,16 @@ msgstr "<strong>Մենթոր</strong> ձեր կողքին"
 msgid "<strong>A certificate</strong> employers can check"
 msgstr "<strong>Վկայական</strong>, որը գործատուները կարող են ստուգել"
 
-#: templates/core/home.html:56
-msgid "When you join"
-msgstr "Երբ միանաք"
+#: templates/core/home.html:58
+#| msgid "How to join"
+msgid "How it grows"
+msgstr "Ինչպես է այն աճում"
 
-#: templates/core/home.html:57
+#: templates/core/home.html:59
 msgid "Everything you get, <em>for free</em>"
 msgstr "Այն ամենը, ինչ ստանում եք՝ <em>անվճար</em>"
 
-#: templates/core/home.html:58
+#: templates/core/home.html:60
 msgid ""
 "Create your account with an email address and a short questionnaire (about 5"
 " minutes). Then everything below opens for you."
@@ -2743,11 +2744,11 @@ msgstr ""
 "Ստեղծեք հաշիվ՝ էլ. հասցեով և կարճ հարցաթերթիկով (մոտ 5 րոպե)։ Դրանից հետո "
 "ձեզ համար կբացվի ստորև նշված ամեն ինչ։"
 
-#: templates/core/home.html:59
+#: templates/core/home.html:61
 msgid "Create my account"
 msgstr "Ստեղծել հաշիվ"
 
-#: templates/core/home.html:62
+#: templates/core/home.html:67
 msgid ""
 "Short lessons about life in Armenia, staying safe online and finding work. "
 "Read them or listen to them."
@@ -2755,7 +2756,7 @@ msgstr ""
 "Կարճ դասեր Հայաստանում կյանքի, առցանց անվտանգության և աշխատանք գտնելու "
 "մասին։ Կարող եք կարդալ կամ լսել դրանք։"
 
-#: templates/core/home.html:63
+#: templates/core/home.html:72
 msgid ""
 "Check what you learned after each lesson. Try again as often as you like: we"
 " keep your best score."
@@ -2763,12 +2764,12 @@ msgstr ""
 "Յուրաքանչյուր դասից հետո ստուգեք՝ ինչ եք սովորել։ Կարող եք փորձել այնքան, "
 "որքան ցանկանում եք․ մենք պահում ենք ձեր լավագույն արդյունքը։"
 
-#: templates/core/home.html:64 templates/learning/_lesson_side.html:19
+#: templates/core/home.html:76 templates/learning/_lesson_side.html:19
 #: templates/learning/path.html:112
 msgid "Practise"
 msgstr "Վարժվել"
 
-#: templates/core/home.html:64
+#: templates/core/home.html:77
 msgid ""
 "Rehearse real situations in the practice world: the passport office, a first"
 " day at work, a shop."
@@ -2776,7 +2777,7 @@ msgstr ""
 "Վարժվեք իրական իրավիճակներում՝ անձնագրային բաժին, առաջին աշխատանքային օր, "
 "խանութ։"
 
-#: templates/core/home.html:65
+#: templates/core/home.html:82
 msgid ""
 "Paperwork step by step, organisations near you and job openings, checked by "
 "our team."
@@ -2784,11 +2785,11 @@ msgstr ""
 "Փաստաթղթեր՝ քայլ առ քայլ, ձեր մոտակա կազմակերպություններ և աշխատատեղեր՝ "
 "ստուգված մեր թիմի կողմից։"
 
-#: templates/core/home.html:66
+#: templates/core/home.html:86
 msgid "A mentor"
 msgstr "Մենթոր"
 
-#: templates/core/home.html:66
+#: templates/core/home.html:87
 msgid ""
 "One-to-one support from a professional woman, for your paperwork, your job "
 "search or your own business."
@@ -2796,41 +2797,46 @@ msgstr ""
 "Անհատական աջակցություն պրոֆեսիոնալ կնոջից՝ փաստաթղթերի, աշխատանքի որոնման "
 "կամ սեփական բիզնեսի հարցում։"
 
-#: templates/core/home.html:76 templates/learning/track_list.html:3
+#: templates/core/home.html:99 templates/learning/track_list.html:3
 #: templates/learning/track_list.html:9
 msgid "Learning pathways"
 msgstr "Ուսումնական ուղղություններ"
 
-#: templates/core/home.html:76
+#: templates/core/home.html:99
 msgid "What you can learn"
 msgstr "Ինչ կարող եք սովորել"
 
-#: templates/core/home.html:77
+#: templates/core/home.html:100
 msgid "See all pathways"
 msgstr "Բոլոր ուղղությունները"
 
-#: templates/core/home.html:81
+#: templates/core/home.html:105
 #, python-format
 msgid "%(n)s topic"
 msgid_plural "%(n)s topics"
 msgstr[0] "%(n)s թեմա"
 msgstr[1] "%(n)s թեմա"
 
-#: templates/core/home.html:93
+#: templates/core/home.html:110 templates/learning/_topic_state.html:2
+#: templates/learning/path.html:81 templates/learning/track_list.html:23
+msgid "Locked"
+msgstr "Փակ է"
+
+#: templates/core/home.html:126
 msgid "Earn a certificate"
 msgstr "Ստացեք վկայական"
 
-#: templates/core/home.html:94
+#: templates/core/home.html:127
 msgid ""
 "Finish your path and receive a certificate that employers can check online."
 msgstr ""
 "Ավարտեք ուղին և ստացեք վկայական, որը գործատուները կարող են ստուգել առցանց։"
 
-#: templates/core/home.html:99
+#: templates/core/home.html:132
 msgid "Your information stays safe"
 msgstr "Ձեր տվյալներն ապահով են"
 
-#: templates/core/home.html:100
+#: templates/core/home.html:133
 msgid ""
 "We ask for a name, an email address and a short questionnaire. We never ask "
 "for your documents or legal status. You can delete your account at any time."
@@ -2839,11 +2845,11 @@ msgstr ""
 "երբեք չենք խնդրում ձեր փաստաթղթերը կամ իրավական կարգավիճակը։ Կարող եք ջնջել "
 "ձեր հաշիվը ցանկացած պահի։"
 
-#: templates/core/home.html:101
+#: templates/core/home.html:134
 msgid "How we use your information"
 msgstr "Ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/core/home.html:109
+#: templates/core/home.html:142
 msgid "Ready for a new start?"
 msgstr "Պատրա՞ստ եք նոր սկզբի"
 
@@ -3560,11 +3566,6 @@ msgstr "Շարունակել"
 msgid "Start"
 msgstr "Սկսել"
 
-#: templates/learning/_topic_state.html:2 templates/learning/path.html:81
-#: templates/learning/track_list.html:23
-msgid "Locked"
-msgstr "Փակ է"
-
 #: templates/learning/_topic_state.html:2
 #, python-format
 msgid "%(done)s of %(total)s done"
@@ -4059,6 +4060,9 @@ msgstr "Ավարտել գրանցումը"
 #: templates/surveys/take.html:19
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
+
+#~ msgid "When you join"
+#~ msgstr "Երբ միանաք"
 
 #, python-format
 #~ msgid "%(n)s activity"

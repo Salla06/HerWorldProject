@@ -1,5 +1,5 @@
-/* The cherry tree on Log in and Join (templates/accounts/_auth_base.html) and on a learner's Home
- * (templates/learning/_tree.html).
+/* The cherry tree on Log in and Join (templates/accounts/_auth_base.html), on a learner's Home
+ * (templates/learning/_tree.html) and on the welcome page (templates/core/home.html).
  *
  * 1. Petals: a few petals leave the branches, swing down like a leaf, rest on the ground and fade.
  * 2. "Stop movement" button: stops the petals and the swaying tree, and remembers the choice.
@@ -7,6 +7,7 @@
  *    never blocks the form, and the server checks every answer.
  * 4. Learner's Home: choosing a topic on the tree shows it in the panel below (from 1200px; on
  *    smaller screens topics are plain links), and a topic that has just opened is celebrated once.
+ * 5. Welcome page: the branch beside the five steps is drawn as she scrolls.
  *
  * Nothing moves when the device asks for reduced motion, when the tab is hidden, or when the tree
  * is off screen. Loaded once from base.html: hx-boost swaps the body without reloading scripts, so
@@ -194,8 +195,31 @@
     }, 1900);
   }
 
+  /* ---- Welcome page: the branch grows as she scrolls ---- */
+  // It only ever grows: scrolling back up leaves it as it is.
+  function growBranch() {
+    var branch = document.querySelector("[data-branch]");
+    if (!branch) return;
+    if (still()) { branch.classList.remove("is-growing"); return; }
+    var box = branch.getBoundingClientRect();
+    var length = Math.max(branch.herworldGrown || 0, Math.min(box.height + 40, innerHeight * .78 - box.top));
+    branch.herworldGrown = length;
+    branch.style.setProperty("--grown", length + "px");
+    branch.classList.add("is-growing");
+    Array.from(branch.children).forEach(function (step) {
+      if (step.offsetTop + 110 < length) step.classList.add("is-open");
+    });
+  }
+  var waiting = false;
+  function onScroll() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(function () { waiting = false; growBranch(); });
+  }
+
   function setUp() {
     showMotion();
+    growBranch();
     openBuds(document);
     document.querySelectorAll("canvas[data-petals]").forEach(startPetals);
     setPickers();
@@ -225,6 +249,11 @@
     event.preventDefault();
     pick(event.target.closest("[data-pick]"));
   });
+  document.addEventListener("animationend", function (event) {
+    if (event.animationName === "title-rise" && event.target.matches(":last-child")) root.classList.add("title-shown");
+  });
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
   wide.addEventListener("change", setUp);
   document.addEventListener("visibilitychange", setUp);
   document.addEventListener("htmx:load", setUp);

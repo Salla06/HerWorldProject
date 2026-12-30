@@ -3,7 +3,7 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 207
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 209
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -11,7 +11,8 @@ merged).
 - 30 Dec 2026: "living tree" direction approved by the owner, to be built in steps. Step 1 done: Log in and Join under a
   cherry tree (same questions and rules as before), survey figures removed from the welcome page (kept on About).
   Step 2 done: the learner's Home as a tree of her topics, with the moment a topic opens and a flower per finished quiz.
-  Next steps, each reviewed by the owner first: welcome page, questionnaire and results, lessons and
+  Step 3 done: the welcome page, with a branch that grows beside the five steps and pathway panels that open.
+  Next steps, each reviewed by the owner first: questionnaire and results, lessons and
   Help, stories (needs a decision: the site has no blog).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,

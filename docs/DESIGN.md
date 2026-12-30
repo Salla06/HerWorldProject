@@ -118,7 +118,8 @@ and on the footer). Animations stop under `prefers-reduced-motion`. Check every 
 (iPhone 13), 1024px and 1366px, in Armenian as well as English.
 
 ## The living tree (direction approved by the owner, 30 Dec 2026)
-A cherry tree that grows with the learner. It is built one step at a time: step 1 Log in and Join, step 2 the learner's Home.
+A cherry tree that grows with the learner. It is built one step at a time: step 1 Log in and Join, step 2 the learner's Home,
+step 3 the welcome page.
 - **Meaning:** a bud = not started, a flower = done. Petals fall only on arrival (Log in, Join) or on a
   success. No blossom on lessons, quizzes, Help, Contact or Privacy. Pixel art stays for the practice world only.
 - **Movement rules:** text being read never moves; no petal crosses a form; movement can always be stopped
@@ -138,6 +139,12 @@ A cherry tree that grows with the learner. It is built one step at a time: step 
 - **What changed since her last visit** plays once: new flowers open; for a topic that has just opened, a light runs from
   the quiz's topic and petals fly. What she saw last is kept in her session, not in the database.
 - **Pressed flowers:** one per finished quiz, one petal per question, dark when right on the first try.
+- **Welcome page** (`templates/core/home.html`): a branch beside the five steps is drawn as she scrolls, and each step's
+  cluster is fuller than the one before (`growing_blossoms` in `learning/tree.py`). It never shrinks back, the text does
+  not move, and without JavaScript or with reduced motion it is complete from the start. `stem.svg` stretches to the height
+  of the list, so longer languages need no new drawing; `stem-side.svg` is the version under 960px, coming in from the
+  left edge. No petals fall on this page. The stop button on the pixel scene stops everything on the page.
+- **Stop button:** `templates/_motion_button.html`, one component for every picture that keeps moving.
 - **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, three layers of one tree, about 60 KB
   compressed together), `static/js/living-tree.js` (petals, stop button, buds; no library), styles under
   "Log in and Join" in `style.css`.
@@ -166,9 +173,10 @@ have no line; white panels keep their wine lines. The rules are in the "Colour b
 ## Home page (approved 18 Dec 2026, new message and pathways 25 Dec 2026)
 For visitors only (learners are redirected to My path). Order: wine hero with
 the practice world; blush strip of three facts; "Everything you get, for free" (sticky
-call to join beside a numbered list); learning pathways as a numbered list on raspberry;
+call to join beside the growing branch); learning pathways as wide panels on raspberry, one open at a time on wine
+(native `<details name>`), with a bud per topic, dark and marked "Locked" when it is locked;
 certificate and privacy side by side; ink "Ready for a new start?" band above the footer.
 Styles: the "Home page" block in `style.css` (classes `home-*`). Headings that emphasise a word
 carry `<em>` inside the translated string, so each language places it correctly. The title is three
-sentences, one per line; in English each fits on one line from 900px, Armenian and Russian may wrap.
+sentences, one per line, which rise into place once per visit; in English each fits on one line from 900px, Armenian and Russian may wrap.
 The survey figures ("What women told us") left this page on 30 Dec 2026 at the owner's request; they are on About.
