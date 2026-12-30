@@ -53,6 +53,10 @@ login · secret key required when `DEBUG` is off · in production: HTTPS redirec
 secure session and CSRF cookies, nosniff, strict referrer policy · fonts and scripts self-hosted
 (no third-party requests) · no advertising trackers.
 
+**Contact form:** the automatic reply goes to whatever address was typed, so it never repeats the name or the message,
+and it stops after 3 replies to one address or 100 in all within 24 hours. The message is stored all the same. Errors
+are logged without the address.
+
 ## Personal data collected
 | Data | Why | Who sees it | Kept |
 |---|---|---|---|
@@ -67,7 +71,7 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Mentor request (site form since 21 Dec 2026): chosen specialist, optional message (max 1,000 characters; the form asks her not to write document numbers, address or legal status), date, status; the team replies by email to her account address | arrange mentoring, count requests for the pilot | team in the admin (facilitators and superusers), assigned mentor | while the account is open; deleted with the account. A shorter period for closed requests is not decided yet |
 | Referrals and outcomes (entered by the team) | pilot reporting | team | same |
 | Full name on the certificate (Latin and, optionally, Armenian letters) | printed on the PDF | learner; team; **first name only** on the public check page | same |
-| Feedback form (name optional) | improve the site | team | not limited yet |
+| Contact form: message, optional name, rating and (since 30 Dec 2026) email address | answer her, improve the site | facilitators and superusers | not limited yet; not linked to an account, so not deleted with it |
 
 Never collected: legal status, ID or passport numbers, nationality, home address.
 
@@ -89,6 +93,6 @@ email or phone.
 ## Open privacy questions (owner)
 - Review of the privacy notice by the partner organisation; confirm compliance with the Republic of
   Armenia Law on Protection of Personal Data (2015) and, if relevant, GDPR.
-- Retention period for feedback messages and for survey answers after the pilot.
+- Retention period for contact messages (they can now hold an email address) and for survey answers after the pilot.
 - Legal review of making the questionnaire a condition of joining (30 Dec 2026).
 - Whether facilitators should see individual survey answers, or only totals.

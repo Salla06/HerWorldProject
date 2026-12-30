@@ -89,8 +89,9 @@ Deleted once the email is confirmed.
 ### core
 **TeamMember** (`role`†, `bio`†, `location`†, `photo`), **Resource** (`name`†, `description`†, `logo` (optional, `media/logos/`),
 `category`, `url`, `phone`, `city`, `is_published`), **Vacancy** (`title`†, `description`†,
-`employer`, `url`, `closes_on`, `is_published`), **Feedback** (`name`, `rating`, `message`, `page`,
-`is_handled`).
+`employer`, `url`, `closes_on`, `is_published`), **Feedback** (`name`, `email` (optional), `rating`, `message`, `page`,
+`is_handled`, `acknowledged_at` = automatic reply sent, `submission_key` (unique hash of the page load and the text, so a
+double click is stored once)).
 
 Third-party tables: django-axes (`AccessAttempt`, `AccessFailureLog`, `AccessLog`), sessions, auth groups and permissions.
 

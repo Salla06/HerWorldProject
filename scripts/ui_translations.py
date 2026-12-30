@@ -10,6 +10,31 @@ Format:  "English text": ("Русский", "Հայերեն"),
 """
 
 UI = {
+    # --- Contact form with automatic reply (30 Dec 2026). Drafted by AI, to review. ---
+    "Your email address (optional)": (
+        "Ваша электронная почта (необязательно)",
+        "Ձեր էլ. հասցեն (ըստ ցանկության)"),
+    "Fill it in if you would like a reply.": (
+        "Укажите её, если хотите получить ответ.",
+        "Լրացրեք, եթե ցանկանում եք պատասխան ստանալ։"),
+    "Thank you! We have received your message. A member of the team will reply to you by email.": (
+        "Спасибо! Мы получили ваше сообщение. Участник команды ответит вам по электронной почте.",
+        "Շնորհակալություն։ Մենք ստացել ենք ձեր հաղորդագրությունը։ Թիմի անդամը կպատասխանի ձեզ էլ. փոստով։"),
+    "If you write to us with the contact form: your message and, if you want a reply, your email address.": (
+        "Если вы пишете нам через форму на сайте: ваше сообщение и, если хотите получить ответ, адрес электронной почты.",
+        "Եթե գրում եք մեզ կայքի ձևով՝ ձեր հաղորդագրությունը և, եթե ցանկանում եք պատասխան ստանալ, ձեր էլ. հասցեն։"),
+    "We've received your message": (
+        "Мы получили ваше сообщение",
+        "Մենք ստացել ենք ձեր հաղորդագրությունը"),
+    "Thank you for writing to HERworld. We have received your message, and a member of our team will reply to you personally as soon as possible.": (
+        "Спасибо, что написали в HERworld. Мы получили ваше сообщение, и участник нашей команды лично ответит вам как можно скорее.",
+        "Շնորհակալություն HERworld-ին գրելու համար։ Մենք ստացել ենք ձեր հաղորդագրությունը, և մեր թիմի անդամը հնարավորինս շուտ անձամբ կպատասխանի ձեզ։"),
+    "If you need help with your account, please tell us the email address you registered with.": (
+        "Если вам нужна помощь с аккаунтом, укажите адрес электронной почты, с которым вы зарегистрировались.",
+        "Եթե ձեզ օգնություն է պետք ձեր հաշվի հետ կապված, նշեք այն էլ. հասցեն, որով գրանցվել եք։"),
+    "The HERworld team": (
+        "Команда HERworld",
+        "HERworld-ի թիմ"),
     # --- Levels, registration questionnaire, consultation wording (30 Dec 2026). Drafted by AI, to review. ---
     "HERworld on Instagram": (
         "HERworld в Instagram",

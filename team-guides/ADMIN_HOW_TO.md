@@ -292,7 +292,7 @@ The women using HERworld may be in a fragile situation. Please:
 | I am blocked after wrong passwords. | Wait 1 hour, or ask a superuser to clear it in Axes (Access attempts). |
 | I changed a text but the site still shows the old one. | Check you edited the right language (HY / RU / EN) and clicked Save. Reload the page. |
 | A lesson disappeared from the site. | Check that both the activity and its track are **Published**. |
-| Where do I see feedback sent from the site? | All applications, HERworld, Feedback messages. Tick **handled** once dealt with. |
+| Where do I see feedback sent from the site? | All applications, HERworld, Feedback messages. If she left an email address, write to her from the team's mailbox: the automatic reply only says that her message arrived. Tick **handled** once dealt with. |
 
 ## 17. What the admin cannot do
 

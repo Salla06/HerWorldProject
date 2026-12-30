@@ -19,6 +19,7 @@ from accounts.models import InviteCode, User
 from surveys.registration import registration_survey
 from surveys.testing import complete_registration, questionnaire_data
 from certificates.models import Certificate
+from core.models import Feedback
 from core.templatetags.herworld import rich
 from learning.models import Activity, Attempt, Track
 from learning.progress import certificate_activities
@@ -526,7 +527,6 @@ class SimplerSiteTests(TestCase):
         self.assertContains(r, "Madlen")
 
     def test_contact_form_saves_a_message(self):
-        from core.models import Feedback
         r = self.client.post("/en/contact/", {"message": "The quiz is great", "rating": "5", "website": ""})
         self.assertRedirects(r, "/en/contact/")
         self.assertEqual(Feedback.objects.get().message, "The quiz is great")
@@ -539,6 +539,97 @@ class SimplerSiteTests(TestCase):
         self.assertContains(self.client.get("/ru/"), ">Помощь</a>")
         self.assertContains(self.client.get("/hy/contact/"), "Կապ մեզ հետ")
         self.assertContains(self.client.get("/ru/contact/"), "Связаться с нами")
+
+
+class ContactReplyTests(TestCase):
+    """The contact form stores the message and answers once, automatically (core/contact.py)."""
+
+    def send(self, lang="en", **data):
+        return self.client.post(f"/{lang}/contact/", {
+            "message": "How do I join?", "email": "ani@example.org", "token": "page-1", **data})
+
+    def test_one_message_gets_exactly_one_reply(self):
+        r = self.client.post("/en/contact/", {"message": "How do I join?", "email": "ani@example.org",
+                                              "token": "page-1"}, follow=True)
+        self.assertContains(r, "A member of the team will reply to you by email.")
+        self.send()  # the same form again: a double click
+        feedback = Feedback.objects.get()
+        self.assertEqual(feedback.email, "ani@example.org")
+        self.assertIsNotNone(feedback.acknowledged_at)
+        self.assertEqual(len(mail.outbox), 1)
+        email = mail.outbox[0]
+        self.assertEqual(email.to, ["ani@example.org"])
+        self.assertEqual(email.subject, "We've received your message")
+        self.assertEqual(email.reply_to, [settings.CONTACT_EMAIL])
+        self.assertEqual(email.extra_headers["Auto-Submitted"], "auto-replied")
+        for body in (email.body, email.alternatives[0][0]):
+            self.assertIn("a member of our team will reply to you personally", body)
+            self.assertIn("the email address you registered with", body)
+
+    def test_a_changed_message_from_the_same_page_is_a_new_message(self):
+        self.send()
+        self.send(message="One more question")
+        self.assertEqual(Feedback.objects.count(), 2)
+        self.assertEqual(len(mail.outbox), 2)
+
+    def test_every_page_load_has_its_own_token(self):
+        tokens = {self.client.get("/en/contact/").context["form"]["token"].value() for _ in range(2)}
+        self.assertEqual(len(tokens), 2)
+
+    def test_reply_uses_the_language_of_the_page(self):
+        self.send("hy")
+        self.send("ru", token="page-2")
+        self.assertIn("Մենք ստացել ենք", mail.outbox[0].subject)
+        self.assertIn("лично ответит вам", mail.outbox[1].body)
+
+    def test_reply_never_repeats_what_was_typed(self):
+        # Otherwise anyone could use the site to send their own text to someone else.
+        self.send(name="BUY-NOW", message="http://spam.example")
+        email = mail.outbox[0]
+        for part in (email.subject, email.body, email.alternatives[0][0]):
+            self.assertNotIn("BUY-NOW", part)
+            self.assertNotIn("spam.example", part)
+
+    def test_without_an_address_the_message_is_kept_and_nothing_is_sent(self):
+        self.send(email="")
+        self.assertEqual(Feedback.objects.count(), 1)
+        self.assertEqual(mail.outbox, [])
+
+    def test_wrong_address_is_refused_and_spam_gets_no_reply(self):
+        r = self.send(email="ani@")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.context["form"].errors["email"])
+        self.assertContains(r, "How do I join?")  # what she wrote is still there
+        self.send(website="http://spam.example")
+        self.assertEqual(Feedback.objects.count(), 0)
+        self.assertEqual(mail.outbox, [])
+
+    def test_limits_stop_the_replies_but_never_the_messages(self):
+        for n in range(5):
+            self.send(token=f"page-{n}", email="Ani@example.org" if n % 2 else "ani@example.org")
+        self.assertEqual(len(mail.outbox), 3)
+        with mock.patch("core.contact.REPLIES_PER_DAY", 3):
+            self.send(token="other", email="lena@example.org")
+        self.assertEqual(len(mail.outbox), 3)
+        self.assertEqual(Feedback.objects.count(), 6)
+
+    def test_mail_failure_keeps_the_message_and_logs_no_address(self):
+        with mock.patch("core.contact.send_designed", side_effect=OSError("ani@example.org refused")), \
+                self.assertLogs("core.contact", "ERROR") as logs:
+            self.assertEqual(self.send().status_code, 302)
+        self.assertNotIn("ani@example.org", "".join(logs.output))
+        self.assertIsNone(Feedback.objects.get().acknowledged_at)
+
+    @override_settings(EMAIL_READY=False)
+    def test_without_an_email_service_the_message_is_kept(self):
+        self.send()
+        self.assertIsNone(Feedback.objects.get().acknowledged_at)
+        self.assertEqual(mail.outbox, [])
+
+    def test_the_team_sees_the_address_in_the_admin(self):
+        self.send()
+        self.client.force_login(User.objects.create_superuser("boss", password="x"))
+        self.assertContains(self.client.get("/admin/core/feedback/"), "ani@example.org")
 
 
 class InstagramAndHelpLogoTests(TestCase):
