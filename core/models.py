@@ -86,12 +86,18 @@ class Vacancy(models.Model):
 
 
 class Feedback(models.Model):
+    """A message from the public "Contact us" form. The automatic reply is in `core/contact.py`."""
+
     name = models.CharField(_("name (optional)"), max_length=80, blank=True)
+    email = models.EmailField(_("email (if she wants a reply)"), blank=True)
     rating = models.PositiveSmallIntegerField(_("rating"), null=True, blank=True)
     message = models.TextField(_("message"))
     page = models.CharField(max_length=200, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     is_handled = models.BooleanField(_("handled"), default=False)
+    acknowledged_at = models.DateTimeField(_("automatic reply sent"), null=True, blank=True)
+    # Same page load + same text = same key, so a double click is stored and answered once.
+    submission_key = models.CharField(max_length=64, unique=True, null=True, editable=False)
 
     class Meta:
         ordering = ["-created_at"]

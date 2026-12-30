@@ -189,6 +189,10 @@ else:
 # "opens soon" instead (accounts/decorators.py), and nothing is written in the server's log.
 EMAIL_READY = DEBUG or bool(os.environ.get("EMAIL_HOST"))
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "HERworld <hello@herworld.example>")
+# Emails are sent while the page loads: a mail server that does not answer must not hold the page.
+EMAIL_TIMEOUT = 10  # seconds
+# The team's inbox. When someone answers the automatic reply of the contact form, it arrives there.
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "contact.herworldarm@gmail.com").strip()
 
 # --- Security in production ----------------------------------------------
 if not DEBUG:

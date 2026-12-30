@@ -1,0 +1,7 @@
+{% autoescape off %}{% load i18n %}{% translate "Hello," %}
+
+{% translate "Thank you for writing to HERworld. We have received your message, and a member of our team will reply to you personally as soon as possible." %}
+
+{% translate "If you need help with your account, please tell us the email address you registered with." %}
+
+{% translate "The HERworld team" %}{% endautoescape %}

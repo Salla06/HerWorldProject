@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:01+0400\n"
+"POT-Creation-Date: 2026-12-31 00:29+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -529,74 +529,94 @@ msgstr ""
 msgid "Congratulations! Your certificate is ready."
 msgstr "Поздравляем! Ваш сертификат готов."
 
-#: config/settings.py:228
+#: config/settings.py:232
 msgid "Pilot"
 msgstr ""
 
-#: config/settings.py:230 templates/core/team_dashboard.html:2
+#: config/settings.py:234 templates/core/team_dashboard.html:2
 #: templates/core/team_dashboard.html:8
 msgid "Pilot dashboard"
 msgstr ""
 
-#: config/settings.py:231
+#: config/settings.py:235
 msgid "Pilot applications"
 msgstr ""
 
-#: config/settings.py:232
+#: config/settings.py:236
 msgid "Participants"
 msgstr ""
 
-#: config/settings.py:233
+#: config/settings.py:237
 msgid "Invite codes"
 msgstr ""
 
-#: config/settings.py:234
+#: config/settings.py:238
 msgid "Referrals"
 msgstr ""
 
-#: config/settings.py:235 templates/core/team_dashboard.html:82
+#: config/settings.py:239 templates/core/team_dashboard.html:82
 msgid "Mentor requests"
 msgstr ""
 
-#: config/settings.py:236
+#: config/settings.py:240
 msgid "Learning progress"
 msgstr ""
 
-#: config/settings.py:237
+#: config/settings.py:241
 msgid "Survey answers"
 msgstr ""
 
-#: config/settings.py:241 learning/admin.py:52
+#: config/settings.py:245 learning/admin.py:52
 msgid "Content"
 msgstr ""
 
-#: config/settings.py:243
+#: config/settings.py:247
 msgid "Tracks"
 msgstr ""
 
-#: config/settings.py:244
+#: config/settings.py:248
 msgid "Levels"
 msgstr ""
 
-#: config/settings.py:245
+#: config/settings.py:249
 msgid "Activities"
 msgstr ""
 
-#: config/settings.py:246 learning/models.py:276
+#: config/settings.py:250 learning/models.py:276
 msgid "Minecraft sessions"
 msgstr ""
 
-#: config/settings.py:247
+#: config/settings.py:251
 msgid "Paperwork guides"
 msgstr "Гиды по документам"
 
-#: config/settings.py:248
+#: config/settings.py:252
 msgid "Help organisations"
 msgstr ""
 
-#: config/settings.py:249
+#: config/settings.py:253
 msgid "Surveys"
 msgstr ""
+
+#: core/contact.py:38
+msgid "How useful is HERworld for you?"
+msgstr "Насколько HERworld вам полезен?"
+
+#: core/contact.py:50
+msgid "Your message"
+msgstr "Ваше сообщение"
+
+#: core/contact.py:50
+msgid "Your name (optional)"
+msgstr "Ваше имя (необязательно)"
+
+#: core/contact.py:51
+msgid "Your email address (optional)"
+msgstr "Ваша электронная почта (необязательно)"
+
+#: core/contact.py:52
+msgid "Fill it in if you would like a reply."
+msgstr "Укажите её, если хотите получить ответ."
 
 #: core/models.py:6 core/models.py:41 learning/models.py:17
 msgid "name"
@@ -737,43 +757,47 @@ msgstr ""
 msgid "vacancies"
 msgstr ""
 
-#: core/models.py:89
+#: core/models.py:91
 msgid "name (optional)"
 msgstr ""
 
-#: core/models.py:90
+#: core/models.py:92
+msgid "email (if she wants a reply)"
+msgstr ""
+
+#: core/models.py:93
 msgid "rating"
 msgstr ""
 
-#: core/models.py:91 mentoring/models.py:37
+#: core/models.py:94 mentoring/models.py:37
 msgid "message"
 msgstr "сообщение"
 
-#: core/models.py:94
+#: core/models.py:97
 msgid "handled"
 msgstr ""
 
 #: core/models.py:98
+msgid "automatic reply sent"
+msgstr ""
+
+#: core/models.py:104
 msgid "feedback message"
 msgstr ""
 
-#: core/models.py:99
+#: core/models.py:105
 msgid "feedback messages"
 msgstr ""
 
-#: core/views.py:54
-msgid "How useful is HERworld for you?"
-msgstr "Насколько HERworld вам полезен?"
+#: core/views.py:66
+msgid ""
+"Thank you! We have received your message. A member of the team will reply to"
+" you by email."
+msgstr ""
+"Спасибо! Мы получили ваше сообщение. Участник команды ответит вам по "
+"электронной почте."
 
-#: core/views.py:63
-msgid "Your message"
-msgstr "Ваше сообщение"
-
-#: core/views.py:63
-msgid "Your name (optional)"
-msgstr "Ваше имя (необязательно)"
-
-#: core/views.py:81
+#: core/views.py:68
 msgid "Thank you! The team reads every message."
 msgstr "Спасибо! Команда читает каждое сообщение."
 
@@ -1989,6 +2013,8 @@ msgstr ""
 
 #: templates/accounts/password_reset_email.html:2
 #: templates/accounts/password_reset_email.txt:1
+#: templates/core/contact_reply_email.html:4
+#: templates/core/contact_reply_email.txt:1
 msgid "Hello,"
 msgstr "Здравствуйте!"
 
@@ -2559,15 +2585,15 @@ msgid ""
 "Something not working? An idea? You can write without giving your name."
 msgstr "Что-то не работает? Есть идея? Можно написать без имени."
 
-#: templates/core/contact.html:27
+#: templates/core/contact.html:28
 msgid "Send"
 msgstr "Отправить"
 
-#: templates/core/contact.html:33
+#: templates/core/contact.html:34
 msgid "Or message us on Instagram"
 msgstr "Или напишите нам в Instagram"
 
-#: templates/core/contact.html:34
+#: templates/core/contact.html:35
 msgid ""
 "Follow @herworldproject for group updates. To ask a question privately, "
 "choose a message below and send it to us on Instagram."
@@ -2575,13 +2601,13 @@ msgstr ""
 "Следите за @herworldproject, чтобы узнавать новости групп. Чтобы задать "
 "вопрос лично, выберите сообщение ниже и отправьте его нам в Instagram."
 
-#: templates/core/contact.html:36
+#: templates/core/contact.html:37
 msgid "Hello! When does the next HERworld group start, and how can I join?"
 msgstr ""
 "Здравствуйте! Когда начинается следующая группа HERworld и как к ней "
 "присоединиться?"
 
-#: templates/core/contact.html:37
+#: templates/core/contact.html:38
 msgid ""
 "Hello! I would like to volunteer as a mentor. My area of expertise is … How "
 "can I get involved?"
@@ -2589,7 +2615,7 @@ msgstr ""
 "Здравствуйте! Я хотела бы стать наставником-волонтёром. Моя область: … Как я"
 " могу помочь?"
 
-#: templates/core/contact.html:38
+#: templates/core/contact.html:39
 msgid ""
 "Hello! I represent … We have an opportunity for HERworld participants. Where"
 " can I send the details?"
@@ -2597,25 +2623,52 @@ msgstr ""
 "Здравствуйте! Я представляю … У нас есть предложение для участниц HERworld. "
 "Куда отправить подробности?"
 
-#: templates/core/contact.html:40
+#: templates/core/contact.html:41
 msgid "Join a group"
 msgstr "Присоединиться к группе"
 
-#: templates/core/contact.html:44
+#: templates/core/contact.html:45
 msgid "Become a mentor"
 msgstr "Стать наставником"
 
-#: templates/core/contact.html:48
+#: templates/core/contact.html:49
 msgid "Offer a course or vacancy"
 msgstr "Предложить курс или вакансию"
 
-#: templates/core/contact.html:52
+#: templates/core/contact.html:53
 msgid ""
 "Can't open Instagram? Search for @herworldproject in the app, or use the "
 "form above."
 msgstr ""
 "Не открывается Instagram? Найдите @herworldproject в приложении или "
 "воспользуйтесь формой выше."
+
+#: templates/core/contact_reply_email.html:6
+#: templates/core/contact_reply_email.txt:3
+msgid ""
+"Thank you for writing to HERworld. We have received your message, and a "
+"member of our team will reply to you personally as soon as possible."
+msgstr ""
+"Спасибо, что написали в HERworld. Мы получили ваше сообщение, и участник "
+"нашей команды лично ответит вам как можно скорее."
+
+#: templates/core/contact_reply_email.html:7
+#: templates/core/contact_reply_email.txt:5
+msgid ""
+"If you need help with your account, please tell us the email address you "
+"registered with."
+msgstr ""
+"Если вам нужна помощь с аккаунтом, укажите адрес электронной почты, с "
+"которым вы зарегистрировались."
+
+#: templates/core/contact_reply_email.html:8
+#: templates/core/contact_reply_email.txt:7
+msgid "The HERworld team"
+msgstr "Команда HERworld"
+
+#: templates/core/contact_reply_subject.txt:1
+msgid "We've received your message"
+msgstr "Мы получили ваше сообщение"
 
 #: templates/core/home.html:4
 msgid ""
@@ -2857,6 +2910,14 @@ msgstr ""
 
 #: templates/core/privacy.html:17
 msgid ""
+"If you write to us with the contact form: your message and, if you want a "
+"reply, your email address."
+msgstr ""
+"Если вы пишете нам через форму на сайте: ваше сообщение и, если хотите "
+"получить ответ, адрес электронной почты."
+
+#: templates/core/privacy.html:18
+msgid ""
 "If you get a certificate: the full name you want printed on it. The public "
 "page where employers check a certificate shows only your first name."
 msgstr ""
@@ -2864,11 +2925,11 @@ msgstr ""
 "На публичной странице, где работодатели проверяют сертификат, видно только "
 "ваше имя."
 
-#: templates/core/privacy.html:19
+#: templates/core/privacy.html:20
 msgid "What we never ask for"
 msgstr "Что мы никогда не просим"
 
-#: templates/core/privacy.html:20
+#: templates/core/privacy.html:21
 msgid ""
 "We do not ask for your passport, ID number, legal status, nationality or "
 "home address on this website. Please do not write them in messages."
@@ -2876,19 +2937,19 @@ msgstr ""
 "На этом сайте мы не просим паспорт, номер удостоверения, правовой статус, "
 "гражданство или домашний адрес. Пожалуйста, не пишите их в сообщениях."
 
-#: templates/core/privacy.html:22
+#: templates/core/privacy.html:23
 msgid "Why we use it"
 msgstr "Зачем мы это используем"
 
-#: templates/core/privacy.html:24
+#: templates/core/privacy.html:25
 msgid "To save your progress and give you a certificate."
 msgstr "Чтобы сохранять прогресс и выдать сертификат."
 
-#: templates/core/privacy.html:25
+#: templates/core/privacy.html:26
 msgid "To connect you with a mentor if you ask for one."
 msgstr "Чтобы познакомить вас с наставницей, если вы попросите."
 
-#: templates/core/privacy.html:26
+#: templates/core/privacy.html:27
 msgid ""
 "To understand if HERworld helps, so we can improve it. In our reports, "
 "nobody can be identified: we use numbers, not names."
@@ -2896,11 +2957,11 @@ msgstr ""
 "Чтобы понять, помогает ли HERworld, и улучшать его. В отчётах никого нельзя "
 "узнать: мы используем цифры, а не имена."
 
-#: templates/core/privacy.html:29
+#: templates/core/privacy.html:30
 msgid "Who can see it"
 msgstr "Кто это видит"
 
-#: templates/core/privacy.html:30
+#: templates/core/privacy.html:31
 msgid ""
 "Only the HERworld team and, if you ask for one, your mentor. We do not sell "
 "or share your information with anyone else, and we do not use advertising "
@@ -2909,11 +2970,11 @@ msgstr ""
 "Только команда HERworld и, если вы попросите, ваша наставница. Мы не продаём"
 " и не передаём ваши данные никому и не используем рекламные трекеры."
 
-#: templates/core/privacy.html:32
+#: templates/core/privacy.html:33
 msgid "How long we keep it"
 msgstr "Как долго мы храним данные"
 
-#: templates/core/privacy.html:33
+#: templates/core/privacy.html:34
 msgid ""
 "While your account is open. If you do not log in for two years, we delete "
 "your account."
@@ -2921,10 +2982,15 @@ msgstr ""
 "Пока ваш аккаунт открыт. Если вы не входите два года, мы удаляем аккаунт."
 
 #: templates/core/privacy.html:35
+msgid "Messages sent with the contact form are deleted after 12 months."
+msgstr ""
+"Сообщения, отправленные через форму на сайте, удаляются через 12 месяцев."
+
+#: templates/core/privacy.html:37
 msgid "Your rights"
 msgstr "Ваши права"
 
-#: templates/core/privacy.html:36
+#: templates/core/privacy.html:38
 msgid ""
 "On your account page you can download all your information and delete your "
 "account. You can also write to us and ask a question at any time."
@@ -2932,7 +2998,7 @@ msgstr ""
 "На странице аккаунта можно скачать все свои данные и удалить аккаунт. Также "
 "вы можете в любой момент написать нам и задать вопрос."
 
-#: templates/core/privacy.html:37
+#: templates/core/privacy.html:39
 msgid ""
 "This notice follows the Law of the Republic of Armenia on Protection of "
 "Personal Data."
@@ -2940,7 +3006,7 @@ msgstr ""
 "Это уведомление соответствует Закону Республики Армения «О защите "
 "персональных данных»."
 
-#: templates/core/privacy.html:38
+#: templates/core/privacy.html:40
 msgid "Ask the team a question"
 msgstr "Задать вопрос команде"
 

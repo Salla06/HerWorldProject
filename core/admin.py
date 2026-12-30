@@ -30,7 +30,8 @@ class VacancyAdmin(ModelAdmin, TabbedTranslationAdmin):
 
 @admin.register(Feedback)
 class FeedbackAdmin(ModelAdmin):
-    list_display = ("message", "rating", "name", "page", "created_at", "is_handled")
+    list_display = ("message", "email", "rating", "name", "created_at", "acknowledged_at", "is_handled")
     list_filter = ("is_handled", "rating")
+    search_fields = ("message", "email", "name")
     list_editable = ("is_handled",)
-    readonly_fields = ("name", "rating", "message", "page", "created_at")
+    readonly_fields = ("name", "email", "rating", "message", "page", "created_at", "acknowledged_at")
