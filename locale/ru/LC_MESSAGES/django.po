@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:19+0400\n"
+"POT-Creation-Date: 2026-12-31 00:01+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -396,7 +396,7 @@ msgstr ""
 msgid "email confirmation codes"
 msgstr ""
 
-#: accounts/views.py:74
+#: accounts/views.py:69
 msgid ""
 "We could not send the email just now. Please try \"Send me a new code\" in a"
 " minute."
@@ -404,15 +404,15 @@ msgstr ""
 "Сейчас не удалось отправить письмо. Через минуту нажмите «Отправить новый "
 "код»."
 
-#: accounts/views.py:126
+#: accounts/views.py:121
 msgid "Log in with your email and password to confirm your account."
 msgstr "Войдите с почтой и паролем, чтобы подтвердить аккаунт."
 
-#: accounts/views.py:132
+#: accounts/views.py:127
 msgid "This code no longer works. Ask for a new code below."
 msgstr "Этот код больше не действует. Запросите новый код ниже."
 
-#: accounts/views.py:135
+#: accounts/views.py:130
 msgid ""
 "This code is not right, and it is now blocked after too many tries. Ask for "
 "a new code below."
@@ -420,41 +420,41 @@ msgstr ""
 "Код неверный, и после многих попыток он заблокирован. Запросите новый код "
 "ниже."
 
-#: accounts/views.py:138
+#: accounts/views.py:133
 msgid "This code is not right. Please check the email and try again."
 msgstr "Код неверный. Проверьте письмо и попробуйте ещё раз."
 
-#: accounts/views.py:146
+#: accounts/views.py:141
 msgid "Your email is confirmed."
 msgstr "Ваш адрес подтверждён."
 
-#: accounts/views.py:162
+#: accounts/views.py:157
 msgid ""
 "We just sent you a code. Please wait a minute before asking for another one."
 msgstr ""
 "Мы только что отправили вам код. Подождите минуту, прежде чем просить новый."
 
-#: accounts/views.py:164
+#: accounts/views.py:159
 msgid "We sent you a new code. Check your inbox and your spam folder."
 msgstr "Мы отправили вам новый код. Проверьте входящие и папку «Спам»."
 
-#: accounts/views.py:166
+#: accounts/views.py:161
 msgid "We could not send the email just now. Please try again in a minute."
 msgstr "Сейчас не удалось отправить письмо. Попробуйте ещё раз через минуту."
 
-#: accounts/views.py:206
+#: accounts/views.py:201
 msgid "You are logged out. See you soon!"
 msgstr "Вы вышли. До скорой встречи!"
 
-#: accounts/views.py:220
+#: accounts/views.py:215
 msgid "Your details are saved."
 msgstr "Ваши данные сохранены."
 
-#: accounts/views.py:228
+#: accounts/views.py:223
 msgid "Your password is changed."
 msgstr "Пароль изменён."
 
-#: accounts/views.py:283
+#: accounts/views.py:278
 msgid "Your account and all your information have been deleted."
 msgstr "Ваш аккаунт и все ваши данные удалены."
 
@@ -529,72 +529,72 @@ msgstr ""
 msgid "Congratulations! Your certificate is ready."
 msgstr "Поздравляем! Ваш сертификат готов."
 
-#: config/settings.py:219
+#: config/settings.py:228
 msgid "Pilot"
 msgstr ""
 
-#: config/settings.py:221 templates/core/team_dashboard.html:2
+#: config/settings.py:230 templates/core/team_dashboard.html:2
 #: templates/core/team_dashboard.html:8
 msgid "Pilot dashboard"
 msgstr ""
 
-#: config/settings.py:222
+#: config/settings.py:231
 msgid "Pilot applications"
 msgstr ""
 
-#: config/settings.py:223
+#: config/settings.py:232
 msgid "Participants"
 msgstr ""
 
-#: config/settings.py:224
+#: config/settings.py:233
 msgid "Invite codes"
 msgstr ""
 
-#: config/settings.py:225
+#: config/settings.py:234
 msgid "Referrals"
 msgstr ""
 
-#: config/settings.py:226 templates/core/team_dashboard.html:82
+#: config/settings.py:235 templates/core/team_dashboard.html:82
 msgid "Mentor requests"
 msgstr ""
 
-#: config/settings.py:227
+#: config/settings.py:236
 msgid "Learning progress"
 msgstr ""
 
-#: config/settings.py:228
+#: config/settings.py:237
 msgid "Survey answers"
 msgstr ""
 
-#: config/settings.py:232 learning/admin.py:52
+#: config/settings.py:241 learning/admin.py:52
 msgid "Content"
 msgstr ""
 
-#: config/settings.py:234
+#: config/settings.py:243
 msgid "Tracks"
 msgstr ""
 
-#: config/settings.py:235
+#: config/settings.py:244
 msgid "Levels"
 msgstr ""
 
-#: config/settings.py:236
+#: config/settings.py:245
 msgid "Activities"
 msgstr ""
 
-#: config/settings.py:237 learning/models.py:276
+#: config/settings.py:246 learning/models.py:276
 msgid "Minecraft sessions"
 msgstr ""
 
-#: config/settings.py:238
+#: config/settings.py:247
 msgid "Paperwork guides"
 msgstr "Гиды по документам"
 
-#: config/settings.py:239
+#: config/settings.py:248
 msgid "Help organisations"
 msgstr ""
 
-#: config/settings.py:240
+#: config/settings.py:249
 msgid "Surveys"
 msgstr ""
 
@@ -1025,7 +1025,7 @@ msgstr ""
 msgid "Lesson (read or listen)"
 msgstr "Урок (читать или слушать)"
 
-#: learning/models.py:114 templates/core/home.html:63
+#: learning/models.py:114 templates/core/home.html:71
 #: templates/core/team_dashboard.html:90
 msgid "Quiz"
 msgstr "Викторина"
@@ -1738,11 +1738,11 @@ msgstr "Возможно, ссылка устарела или страница 
 msgid "Back to home"
 msgstr "На главную"
 
-#: templates/accounts/_auth_base.html:20
+#: templates/_motion_button.html:3
 msgid "Stop movement"
 msgstr "Остановить движение"
 
-#: templates/accounts/_auth_base.html:20
+#: templates/_motion_button.html:3
 msgid "Start movement"
 msgstr "Включить движение"
 
@@ -1788,17 +1788,12 @@ msgstr "Удалить мой аккаунт"
 msgid "Log out"
 msgstr "Выйти"
 
-#: templates/accounts/application_accepted_email.txt:1
-#: templates/accounts/application_waitlisted_email.txt:1
-#: templates/accounts/verification_email.txt:1
-#, python-format
-msgid "Hello %(name)s,"
-msgstr "Здравствуйте, %(name)s!"
-
+#: templates/accounts/application_accepted_email.html:3
 #: templates/accounts/application_accepted_email.txt:3
 msgid "Good news: the HERworld team has accepted you into the pilot group."
 msgstr "Хорошая новость: команда HERworld приняла вас в пилотную группу."
 
+#: templates/accounts/application_accepted_email.html:4
 #: templates/accounts/application_accepted_email.txt:5
 msgid ""
 "From now on, your lessons, quizzes and scenes are saved in your account. "
@@ -1807,6 +1802,24 @@ msgid ""
 msgstr ""
 "Теперь ваши уроки, викторины и сценки сохраняются в аккаунте. Когда вы их "
 "закончите, сможете получить сертификат и попросить о встрече с наставницей."
+
+#: templates/accounts/application_accepted_email.html:5
+#: templates/accounts/application_waitlisted_email.html:6
+#: templates/accounts/login.html:2 templates/accounts/login.html:10
+#: templates/accounts/password_reset_complete.html:5
+#: templates/accounts/register.html:40 templates/base.html:56
+#: templates/base.html:83 templates/core/home.html:22
+#: templates/learning/quiz.html:24 templates/learning/scenes.html:24
+#: templates/learning/track_detail.html:17
+msgid "Log in"
+msgstr "Войти"
+
+#: templates/accounts/application_accepted_email.txt:1
+#: templates/accounts/application_waitlisted_email.txt:1
+#: templates/accounts/verification_email.txt:1 templates/emails/base.html:18
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "Здравствуйте, %(name)s!"
 
 #: templates/accounts/application_accepted_email.txt:7
 #: templates/accounts/application_waitlisted_email.txt:9
@@ -1817,6 +1830,7 @@ msgstr "Войти можно здесь:"
 msgid "You are in the HERworld pilot"
 msgstr "Вы в пилотной группе HERworld"
 
+#: templates/accounts/application_waitlisted_email.html:3
 #: templates/accounts/application_waitlisted_email.txt:3
 msgid ""
 "Thank you for applying to HERworld. Our pilot group is full right now, so "
@@ -1825,6 +1839,7 @@ msgstr ""
 "Спасибо за заявку в HERworld. Сейчас наша пилотная группа заполнена, поэтому"
 " вы в листе ожидания."
 
+#: templates/accounts/application_waitlisted_email.html:4
 #: templates/accounts/application_waitlisted_email.txt:5
 msgid ""
 "After the pilot, HERworld will open to every woman, and we will email you "
@@ -1833,6 +1848,7 @@ msgstr ""
 "После пилота HERworld откроется для всех женщин, и мы сообщим вам об этом по"
 " электронной почте."
 
+#: templates/accounts/application_waitlisted_email.html:5
 #: templates/accounts/application_waitlisted_email.txt:7
 msgid ""
 "While you wait, you can still log in and practise the lessons and scenes. "
@@ -1901,15 +1917,6 @@ msgstr ""
 "Для вашей безопасности после нескольких неверных паролей вход приостановлен "
 "на час. Попробуйте позже или попросите ведущую помочь сбросить пароль."
 
-#: templates/accounts/login.html:2 templates/accounts/login.html:10
-#: templates/accounts/password_reset_complete.html:5
-#: templates/accounts/register.html:40 templates/base.html:56
-#: templates/base.html:83 templates/core/home.html:22
-#: templates/learning/quiz.html:24 templates/learning/scenes.html:24
-#: templates/learning/track_detail.html:17
-msgid "Log in"
-msgstr "Войти"
-
 #: templates/accounts/login.html:4
 msgid "Welcome back"
 msgstr "С возвращением"
@@ -1951,6 +1958,7 @@ msgid "Your password is changed"
 msgstr "Пароль изменён"
 
 #: templates/accounts/password_reset_confirm.html:5
+#: templates/accounts/password_reset_email.html:5
 msgid "Choose a new password"
 msgstr "Выберите новый пароль"
 
@@ -1979,10 +1987,12 @@ msgstr ""
 "Если аккаунт с этим email существует, ссылка уже в пути. Проверьте также "
 "папку «Спам»."
 
+#: templates/accounts/password_reset_email.html:2
 #: templates/accounts/password_reset_email.txt:1
 msgid "Hello,"
 msgstr "Здравствуйте!"
 
+#: templates/accounts/password_reset_email.html:4
 #: templates/accounts/password_reset_email.txt:3
 msgid ""
 "Someone asked to reset the password of your HERworld account. To choose a "
@@ -1991,6 +2001,7 @@ msgstr ""
 "Кто-то запросил сброс пароля вашего аккаунта HERworld. Чтобы выбрать новый "
 "пароль, откройте ссылку:"
 
+#: templates/accounts/password_reset_email.html:6
 #: templates/accounts/password_reset_email.txt:7
 msgid "If you did not ask for this, you can ignore this email."
 msgstr "Если вы этого не запрашивали, просто проигнорируйте письмо."
@@ -2080,6 +2091,7 @@ msgstr "Отправить заявку"
 msgid "Already have an account?"
 msgstr "Уже есть аккаунт?"
 
+#: templates/accounts/verification_email.html:3
 #: templates/accounts/verification_email.txt:3
 msgid ""
 "Welcome to HERworld! To confirm your email address, type this code on the "
@@ -2088,6 +2100,7 @@ msgstr ""
 "Добро пожаловать в HERworld! Чтобы подтвердить почту, введите этот код на "
 "сайте:"
 
+#: templates/accounts/verification_email.html:6
 #: templates/accounts/verification_email.txt:7
 #, python-format
 msgid "The code works for %(hours)s hour."
@@ -2096,6 +2109,7 @@ msgstr[0] "Код действует %(hours)s час."
 msgstr[1] "Код действует %(hours)s часа."
 msgstr[2] "Код действует %(hours)s часов."
 
+#: templates/accounts/verification_email.html:7
 #: templates/accounts/verification_email.txt:9
 msgid "If you did not create a HERworld account, you can ignore this email."
 msgstr ""
@@ -2179,7 +2193,7 @@ msgid "My certificate"
 msgstr "Мой сертификат"
 
 #: templates/base.html:57 templates/base.html:84 templates/core/home.html:22
-#: templates/core/home.html:110 templates/learning/quiz.html:56
+#: templates/core/home.html:143 templates/learning/quiz.html:56
 #: templates/learning/scenes.html:52 templates/learning/track_detail.html:17
 msgid "Join for free"
 msgstr "Присоединиться бесплатно"
@@ -2199,14 +2213,14 @@ msgid "Welcome"
 msgstr "Главная"
 
 #: templates/base.html:73 templates/base.html:98 templates/base.html:124
-#: templates/core/home.html:62 templates/learning/activity.html:8
+#: templates/core/home.html:66 templates/learning/activity.html:8
 #: templates/learning/quiz.html:15 templates/learning/scenes.html:15
 #: templates/learning/track_list.html:8
 msgid "Learn"
 msgstr "Учиться"
 
 #: templates/base.html:75 templates/base.html:99 templates/base.html:125
-#: templates/core/home.html:65 templates/guides/list.html:7
+#: templates/core/home.html:81 templates/guides/list.html:7
 #: templates/guides/list.html:12
 msgid "Help"
 msgstr "Помощь"
@@ -2237,7 +2251,7 @@ msgid "Explore"
 msgstr "Разделы"
 
 #: templates/base.html:127 templates/certificates/verify.html:2
-#: templates/core/home.html:95
+#: templates/core/home.html:128
 msgid "Check a certificate"
 msgstr "Проверить сертификат"
 
@@ -2659,15 +2673,16 @@ msgstr "<strong>Наставница</strong> рядом с вами"
 msgid "<strong>A certificate</strong> employers can check"
 msgstr "<strong>Сертификат</strong>, который проверят работодатели"
 
-#: templates/core/home.html:56
-msgid "When you join"
-msgstr "Когда вы присоединитесь"
+#: templates/core/home.html:58
+#| msgid "How to join"
+msgid "How it grows"
+msgstr "Как это растёт"
 
-#: templates/core/home.html:57
+#: templates/core/home.html:59
 msgid "Everything you get, <em>for free</em>"
 msgstr "Всё, что вы получаете, <em>бесплатно</em>"
 
-#: templates/core/home.html:58
+#: templates/core/home.html:60
 msgid ""
 "Create your account with an email address and a short questionnaire (about 5"
 " minutes). Then everything below opens for you."
@@ -2675,11 +2690,11 @@ msgstr ""
 "Создайте аккаунт: нужны электронная почта и короткая анкета (около 5 минут)."
 " После этого вам откроется всё, что ниже."
 
-#: templates/core/home.html:59
+#: templates/core/home.html:61
 msgid "Create my account"
 msgstr "Создать аккаунт"
 
-#: templates/core/home.html:62
+#: templates/core/home.html:67
 msgid ""
 "Short lessons about life in Armenia, staying safe online and finding work. "
 "Read them or listen to them."
@@ -2687,7 +2702,7 @@ msgstr ""
 "Короткие уроки о жизни в Армении, безопасности в интернете и поиске работы. "
 "Их можно читать или слушать."
 
-#: templates/core/home.html:63
+#: templates/core/home.html:72
 msgid ""
 "Check what you learned after each lesson. Try again as often as you like: we"
 " keep your best score."
@@ -2695,12 +2710,12 @@ msgstr ""
 "Проверьте, что вы узнали, после каждого урока. Пробовать можно сколько "
 "угодно раз: мы сохраняем ваш лучший результат."
 
-#: templates/core/home.html:64 templates/learning/_lesson_side.html:19
+#: templates/core/home.html:76 templates/learning/_lesson_side.html:19
 #: templates/learning/path.html:112
 msgid "Practise"
 msgstr "Практиковаться"
 
-#: templates/core/home.html:64
+#: templates/core/home.html:77
 msgid ""
 "Rehearse real situations in the practice world: the passport office, a first"
 " day at work, a shop."
@@ -2708,7 +2723,7 @@ msgstr ""
 "Отрабатывайте реальные ситуации в мире практики: паспортный стол, первый "
 "рабочий день, магазин."
 
-#: templates/core/home.html:65
+#: templates/core/home.html:82
 msgid ""
 "Paperwork step by step, organisations near you and job openings, checked by "
 "our team."
@@ -2716,11 +2731,11 @@ msgstr ""
 "Документы шаг за шагом, организации рядом с вами и вакансии, проверенные "
 "нашей командой."
 
-#: templates/core/home.html:66
+#: templates/core/home.html:86
 msgid "A mentor"
 msgstr "Наставница"
 
-#: templates/core/home.html:66
+#: templates/core/home.html:87
 msgid ""
 "One-to-one support from a professional woman, for your paperwork, your job "
 "search or your own business."
@@ -2728,20 +2743,20 @@ msgstr ""
 "Личная поддержка от женщины-профессионала: с документами, поиском работы или"
 " собственным делом."
 
-#: templates/core/home.html:76 templates/learning/track_list.html:3
+#: templates/core/home.html:99 templates/learning/track_list.html:3
 #: templates/learning/track_list.html:9
 msgid "Learning pathways"
 msgstr "Направления обучения"
 
-#: templates/core/home.html:76
+#: templates/core/home.html:99
 msgid "What you can learn"
 msgstr "Чему можно научиться"
 
-#: templates/core/home.html:77
+#: templates/core/home.html:100
 msgid "See all pathways"
 msgstr "Все направления"
 
-#: templates/core/home.html:81
+#: templates/core/home.html:105
 #, python-format
 msgid "%(n)s topic"
 msgid_plural "%(n)s topics"
@@ -2749,22 +2764,27 @@ msgstr[0] "%(n)s тема"
 msgstr[1] "%(n)s темы"
 msgstr[2] "%(n)s тем"
 
-#: templates/core/home.html:93
+#: templates/core/home.html:110 templates/learning/_topic_state.html:2
+#: templates/learning/path.html:81 templates/learning/track_list.html:23
+msgid "Locked"
+msgstr "Закрыто"
+
+#: templates/core/home.html:126
 msgid "Earn a certificate"
 msgstr "Получите сертификат"
 
-#: templates/core/home.html:94
+#: templates/core/home.html:127
 msgid ""
 "Finish your path and receive a certificate that employers can check online."
 msgstr ""
 "Пройдите путь и получите сертификат, который работодатели могут проверить "
 "онлайн."
 
-#: templates/core/home.html:99
+#: templates/core/home.html:132
 msgid "Your information stays safe"
 msgstr "Ваши данные в безопасности"
 
-#: templates/core/home.html:100
+#: templates/core/home.html:133
 msgid ""
 "We ask for a name, an email address and a short questionnaire. We never ask "
 "for your documents or legal status. You can delete your account at any time."
@@ -2773,11 +2793,11 @@ msgstr ""
 "никогда не спрашиваем ваши документы или правовой статус. Вы можете удалить "
 "аккаунт в любой момент."
 
-#: templates/core/home.html:101
+#: templates/core/home.html:134
 msgid "How we use your information"
 msgstr "Как мы используем ваши данные"
 
-#: templates/core/home.html:109
+#: templates/core/home.html:142
 msgid "Ready for a new start?"
 msgstr "Готовы к новому началу?"
 
@@ -3477,11 +3497,6 @@ msgstr "Продолжить"
 msgid "Start"
 msgstr "Начать"
 
-#: templates/learning/_topic_state.html:2 templates/learning/path.html:81
-#: templates/learning/track_list.html:23
-msgid "Locked"
-msgstr "Закрыто"
-
 #: templates/learning/_topic_state.html:2
 #, python-format
 msgid "%(done)s of %(total)s done"
@@ -3614,7 +3629,6 @@ msgid "A new topic is open for you:"
 msgstr "Для вас открыта новая тема:"
 
 #: templates/learning/path.html:54
-#| msgid "Your progress"
 msgid "Your pressed flowers"
 msgstr "Ваш гербарий"
 
@@ -3976,6 +3990,9 @@ msgstr "Завершить регистрацию"
 #: templates/surveys/take.html:19
 msgid "Send my answers"
 msgstr "Отправить ответы"
+
+#~ msgid "When you join"
+#~ msgstr "Когда вы присоединитесь"
 
 #, python-format
 #~ msgid "%(n)s activity"

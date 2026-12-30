@@ -1,0 +1,2 @@
+{# One cluster of buds and flowers. Expects `blossom` from learning/tree.py. The page must include _flower_symbols.html. Decorative. #}
+<svg viewBox="-52 -52 104 104" width="104" height="104" aria-hidden="true" focusable="false">{% for f in blossom %}<g transform="{{ f.transform }}"><use class="fl" style="--i:{{ f.order }}" href="#hw-{{ f.symbol }}" fill="{{ f.colour }}"/></g>{% endfor %}</svg>
