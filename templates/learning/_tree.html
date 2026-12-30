@@ -1,0 +1,23 @@
+{% load i18n %}{# Her topics on a tree. Expects `pathways` after learning.tree.grow, and `picked`. #}
+{# Under 1200px: a list along a stem, and each topic is a plain link. From 1200px: the drawing, and choosing #}
+{# a topic shows it in the panel under the tree (static/js/living-tree.js). Without JavaScript it stays a link. #}
+<div class="mytree"><div class="mytree-in">
+  <svg class="sap" viewBox="0 0 1200 700" aria-hidden="true" focusable="false"><path pathLength="1" d=""/></svg>
+  {% for p in pathways %}
+  <section class="bough">
+    <h2>{{ p.name }}</h2>
+    <ul>
+      {% for row in p.tracks %}
+      <li class="node is-{{ row.state }}{% if not row.place %} no-place{% endif %}"{% if row.change %} data-change="{{ row.change }}"{% endif %}{% if row.place %} style="--x:{{ row.place.0 }};--y:{{ row.place.1 }}" data-x="{{ row.place.0 }}" data-y="{{ row.place.1 }}"{% endif %}{% if row.lock == "quiz" or row.change == "opened" %} data-after="{{ row.track.required_quiz.track_id }}"{% endif %} data-topic="{{ row.track.pk }}">
+        <a href="{% if row.next and row.done %}{{ row.next.get_absolute_url }}{% else %}{{ row.track.get_absolute_url }}{% endif %}" data-pick="topic-{{ row.track.pk }}">
+          <svg viewBox="-52 -52 104 104" width="104" height="104" aria-hidden="true" focusable="false">{% for f in row.blossom %}<g transform="{{ f.transform }}"><use class="fl" style="--i:{{ f.order }}" href="#hw-{{ f.symbol }}" fill="{{ f.colour }}"/></g>{% endfor %}</svg>
+          <span class="t">{{ row.track.title }}</span>
+          <small>{% include "learning/_topic_state.html" %}</small>
+          {% if row.lock %}<span class="why">{% include "learning/_lock_reason.html" with lock=row.lock track=row.track %}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div></div>

@@ -118,7 +118,7 @@ and on the footer). Animations stop under `prefers-reduced-motion`. Check every 
 (iPhone 13), 1024px and 1366px, in Armenian as well as English.
 
 ## The living tree (direction approved by the owner, 30 Dec 2026)
-A cherry tree that grows with the learner. It is built one step at a time; step 1 is Log in and Join.
+A cherry tree that grows with the learner. It is built one step at a time: step 1 Log in and Join, step 2 the learner's Home.
 - **Meaning:** a bud = not started, a flower = done. Petals fall only on arrival (Log in, Join) or on a
   success. No blossom on lessons, quizzes, Help, Contact or Privacy. Pixel art stays for the practice world only.
 - **Movement rules:** text being read never moves; no petal crosses a form; movement can always be stopped
@@ -130,12 +130,20 @@ A cherry tree that grows with the learner. It is built one step at a time; step 
   changes places (`hx-swap="... transition:true"` and the `view-transition-name` rules).
 - **Join** is one page in three parts (`.part`): account, goals, privacy. The bud beside each title
   (`accounts/_flower.html`) opens when the part is filled in. It never blocks the form.
+- **Learner's Home** (`templates/learning/path.html`, `_tree.html`): every topic is a blossom. Dark buds = locked, light
+  buds = not started, some open flowers = started, full bloom = finished; the state is always written too. From 1200px
+  the topics sit on a drawing (`home-tree.svg`) and choosing one shows it in the panel below; on smaller screens they
+  follow a stem and are plain links, as they are without JavaScript. Places on the drawing: `PLACES` in
+  `learning/tree.py`. A topic without a place is shown under the tree. Check Armenian labels when changing a place.
+- **What changed since her last visit** plays once: new flowers open; for a topic that has just opened, a light runs from
+  the quiz's topic and petals fly. What she saw last is kept in her session, not in the database.
+- **Pressed flowers:** one per finished quiz, one petal per question, dark when right on the first try.
 - **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, three layers of one tree, about 60 KB
   compressed together), `static/js/living-tree.js` (petals, stop button, buds; no library), styles under
   "Log in and Join" in `style.css`.
 
 ## Practice world motion
-The pixel scene (`.scene-panel`, home hero, My path, practice cards) has small loops: the woman bobs
+The pixel scene (`.scene-panel`, home hero, practice cards) has small loops: the woman bobs
 in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Բարև" bubble pops in and
 out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under
 `prefers-reduced-motion: reduce`. The scene is decorative (`aria-hidden`).
