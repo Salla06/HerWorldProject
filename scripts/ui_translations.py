@@ -762,6 +762,13 @@ UI = {
     "<strong>A certificate</strong> employers can check": ("<strong>Сертификат</strong>, который проверят работодатели", "<strong>Վկայական</strong>, որը գործատուները կարող են ստուգել"),
     "When you join": ("Когда вы присоединитесь", "Երբ միանաք"),
     "Everything you get, <em>for free</em>": ("Всё, что вы получаете, <em>бесплатно</em>", "Այն ամենը, ինչ ստանում եք՝ <em>անվճար</em>"),
+    "Registration opens soon": ("Регистрация скоро откроется", "Գրանցումը շուտով կբացվի"),
+    "We are finishing the last preparations. You can already read the introductory lessons and try the quizzes without an account.": (
+        "Мы завершаем последние приготовления. Вводные уроки и викторины уже доступны без аккаунта.",
+        "Ավարտում ենք վերջին նախապատրաստությունները։ Ներածական դասերն ու վիկտորինաներն արդեն հասանելի են առանց հաշվի։"),
+    "Forgot your password? Write to us on Instagram and the team will help you.": (
+        "Забыли пароль? Напишите нам в Instagram, и команда вам поможет.",
+        "Մոռացե՞լ եք գաղտնաբառը։ Գրեք մեզ Instagram-ում, և թիմը կօգնի ձեզ։"),
     "Create your account with an email address and a short questionnaire (about 5 minutes). Then everything below opens for you.": (
         "Создайте аккаунт: нужны электронная почта и короткая анкета (около 5 минут). После этого вам откроется всё, что ниже.",
         "Ստեղծեք հաշիվ՝ էլ. հասցեով և կարճ հարցաթերթիկով (մոտ 5 րոպե)։ Դրանից հետո ձեզ համար կբացվի ստորև նշված ամեն ինչ։"),

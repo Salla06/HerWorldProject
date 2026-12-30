@@ -525,3 +525,23 @@ class BrokenEmailBackend:
 
     def send_messages(self, messages):
         raise ConnectionError("SMTP server unreachable")
+
+
+@override_settings(EMAIL_READY=False)
+class NoEmailServiceTests(TestCase):
+    """Online before the email service exists (owner's order, 30 Dec 2026): nobody waits for a code."""
+
+    def test_registration_and_reset_say_opens_soon_and_create_nothing(self):
+        for url in ("/en/join/", "/en/join/confirm/", "/en/password-reset/"):
+            self.assertContains(self.client.get(url), "Registration opens soon")
+        self.client.post("/en/join/", {
+            "display_name": "Ani", "email": "ani@example.org", "password": "apricot-river-7",
+            "password_confirm": "apricot-river-7", "preferred_language": "en", "goals": ["work"],
+            "is_adult": "on", "consent": "on"})
+        self.assertFalse(User.objects.exists())
+        self.assertEqual(mail.outbox, [])
+
+    def test_the_team_can_log_in(self):
+        User.objects.create_superuser(username="mame", email="team@example.org", password="apricot-river-7")
+        r = self.client.post("/en/login/", {"identifier": "team@example.org", "password": "apricot-river-7"})
+        self.assertRedirects(r, "/team/dashboard/")

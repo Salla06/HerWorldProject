@@ -113,8 +113,8 @@ use the whole site once she has confirmed her email with the 6-digit code and an
 2. Create a **Render** account → *New* → *Blueprint* → choose the repository. `render.yaml` creates
    the website (Docker, Frankfurt), a PostgreSQL database and a 1 GB disk for uploaded audio/photos.
    Check current prices on render.com/pricing before confirming.
-3. In Render → *herworld* → *Environment*, fill `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`
-   and `SITE_URL` (see `.env.example`), plus the email settings (Brevo free plan works).
+3. The site is online at its free `….onrender.com` address with nothing to type. Registration says "opens soon"
+   until the email settings are filled in Render → *herworld* → *Environment* (see `docs/DEPLOYMENT.md`).
    `TRUSTED_PROXY_COUNT` defaults to 1 (Render's proxy); set it to 2 if you turn on Cloudflare proxying
    (orange cloud), otherwise the login lockout cannot see visitors' real addresses.
 4. Render → *Shell*: run `python manage.py seed_content` and `python manage.py createsuperuser`.

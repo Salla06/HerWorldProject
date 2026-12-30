@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 18:51+0400\n"
+"POT-Creation-Date: 2026-12-30 19:07+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -397,22 +397,22 @@ msgstr ""
 msgid "email confirmation codes"
 msgstr ""
 
-#: accounts/views.py:73
+#: accounts/views.py:74
 msgid ""
 "We could not send the email just now. Please try \"Send me a new code\" in a"
 " minute."
 msgstr ""
 "Այս պահին չհաջողվեց ուղարկել նամակը։ Մեկ րոպեից սեղմեք «Ուղարկել նոր կոդ»։"
 
-#: accounts/views.py:123
+#: accounts/views.py:126
 msgid "Log in with your email and password to confirm your account."
 msgstr "Մուտք գործեք էլ. հասցեով և գաղտնաբառով՝ հաշիվը հաստատելու համար։"
 
-#: accounts/views.py:129
+#: accounts/views.py:132
 msgid "This code no longer works. Ask for a new code below."
 msgstr "Այս կոդն այլևս չի գործում։ Խնդրեք նոր կոդ ստորև։"
 
-#: accounts/views.py:132
+#: accounts/views.py:135
 msgid ""
 "This code is not right, and it is now blocked after too many tries. Ask for "
 "a new code below."
@@ -420,43 +420,43 @@ msgstr ""
 "Կոդը սխալ է, և չափազանց շատ փորձերից հետո այն արգելափակվել է։ Խնդրեք նոր կոդ"
 " ստորև։"
 
-#: accounts/views.py:135
+#: accounts/views.py:138
 msgid "This code is not right. Please check the email and try again."
 msgstr "Կոդը սխալ է։ Ստուգեք նամակը և փորձեք կրկին։"
 
-#: accounts/views.py:143
+#: accounts/views.py:146
 msgid "Your email is confirmed."
 msgstr "Ձեր էլ. հասցեն հաստատված է։"
 
-#: accounts/views.py:158
+#: accounts/views.py:162
 msgid ""
 "We just sent you a code. Please wait a minute before asking for another one."
 msgstr ""
 "Մենք հենց նոր ձեզ կոդ ուղարկեցինք։ Սպասեք մեկ րոպե՝ նորը խնդրելուց առաջ։"
 
-#: accounts/views.py:160
+#: accounts/views.py:164
 msgid "We sent you a new code. Check your inbox and your spam folder."
 msgstr ""
 "Մենք ձեզ նոր կոդ ուղարկեցինք։ Ստուգեք մուտքային նամակները և «Սպամ» "
 "թղթապանակը։"
 
-#: accounts/views.py:162
+#: accounts/views.py:166
 msgid "We could not send the email just now. Please try again in a minute."
 msgstr "Այս պահին չհաջողվեց ուղարկել նամակը։ Փորձեք կրկին մեկ րոպեից։"
 
-#: accounts/views.py:202
+#: accounts/views.py:206
 msgid "You are logged out. See you soon!"
 msgstr "Դուք դուրս եկաք։ Մինչ նոր հանդիպում։"
 
-#: accounts/views.py:216
+#: accounts/views.py:220
 msgid "Your details are saved."
 msgstr "Ձեր տվյալները պահպանված են։"
 
-#: accounts/views.py:224
+#: accounts/views.py:228
 msgid "Your password is changed."
 msgstr "Գաղտնաբառը փոխված է։"
 
-#: accounts/views.py:279
+#: accounts/views.py:283
 msgid "Your account and all your information have been deleted."
 msgstr "Ձեր հաշիվը և ձեր բոլոր տվյալները ջնջված են։"
 
@@ -500,72 +500,72 @@ msgstr ""
 msgid "Congratulations! Your certificate is ready."
 msgstr "Շնորհավորում ենք։ Ձեր վկայականը պատրաստ է։"
 
-#: config/settings.py:205
+#: config/settings.py:216
 msgid "Pilot"
 msgstr ""
 
-#: config/settings.py:207 templates/core/team_dashboard.html:2
+#: config/settings.py:218 templates/core/team_dashboard.html:2
 #: templates/core/team_dashboard.html:8
 msgid "Pilot dashboard"
 msgstr ""
 
-#: config/settings.py:208
+#: config/settings.py:219
 msgid "Pilot applications"
 msgstr ""
 
-#: config/settings.py:209
+#: config/settings.py:220
 msgid "Participants"
 msgstr ""
 
-#: config/settings.py:210
+#: config/settings.py:221
 msgid "Invite codes"
 msgstr ""
 
-#: config/settings.py:211
+#: config/settings.py:222
 msgid "Referrals"
 msgstr ""
 
-#: config/settings.py:212 templates/core/team_dashboard.html:82
+#: config/settings.py:223 templates/core/team_dashboard.html:82
 msgid "Mentor requests"
 msgstr ""
 
-#: config/settings.py:213
+#: config/settings.py:224
 msgid "Learning progress"
 msgstr ""
 
-#: config/settings.py:214
+#: config/settings.py:225
 msgid "Survey answers"
 msgstr ""
 
-#: config/settings.py:218 learning/admin.py:51
+#: config/settings.py:229 learning/admin.py:51
 msgid "Content"
 msgstr ""
 
-#: config/settings.py:220
+#: config/settings.py:231
 msgid "Tracks"
 msgstr ""
 
-#: config/settings.py:221
+#: config/settings.py:232
 msgid "Levels"
 msgstr ""
 
-#: config/settings.py:222
+#: config/settings.py:233
 msgid "Activities"
 msgstr ""
 
-#: config/settings.py:223 learning/models.py:273
+#: config/settings.py:234 learning/models.py:273
 msgid "Minecraft sessions"
 msgstr ""
 
-#: config/settings.py:224
+#: config/settings.py:235
 msgid "Paperwork guides"
 msgstr "Ուղեցույցներ փաստաթղթերի համար"
 
-#: config/settings.py:225
+#: config/settings.py:236
 msgid "Help organisations"
 msgstr ""
 
-#: config/settings.py:226
+#: config/settings.py:237
 msgid "Surveys"
 msgstr ""
 
@@ -1803,6 +1803,36 @@ msgstr "Այո, ջնջել ամեն ինչ"
 msgid "Cancel"
 msgstr "Չեղարկել"
 
+#: templates/accounts/email_not_ready.html:2
+#: templates/accounts/email_not_ready.html:5
+msgid "Registration opens soon"
+msgstr "Գրանցումը շուտով կբացվի"
+
+#: templates/accounts/email_not_ready.html:6
+msgid ""
+"We are finishing the last preparations. You can already read the "
+"introductory lessons and try the quizzes without an account."
+msgstr ""
+"Ավարտում ենք վերջին նախապատրաստությունները։ Ներածական դասերն ու "
+"վիկտորինաներն արդեն հասանելի են առանց հաշվի։"
+
+#: templates/accounts/email_not_ready.html:8 templates/core/home.html:19
+msgid "Explore learning pathways"
+msgstr "Դիտել ուսումնական ուղղությունները"
+
+#: templates/accounts/email_not_ready.html:9
+#: templates/includes/instagram_link.html:2
+msgid "HERworld on Instagram"
+msgstr "HERworld-ը Instagram-ում"
+
+#: templates/accounts/email_not_ready.html:11
+#| msgid ""
+#| "Signed up with a phone number? Contact your facilitator or write to us on "
+#| "Instagram: the team will help you set a new password."
+msgid ""
+"Forgot your password? Write to us on Instagram and the team will help you."
+msgstr "Մոռացե՞լ եք գաղտնաբառը։ Գրեք մեզ Instagram-ում, և թիմը կօգնի ձեզ։"
+
 #: templates/accounts/locked.html:4
 msgid "Too many attempts"
 msgstr "Չափազանց շատ փորձեր"
@@ -2518,10 +2548,6 @@ msgstr ""
 " ձեռք բերել գործնական գիտելիքներ, թվային հմտություններ և աշխատանքի համար "
 "անհրաժեշտ վստահություն։"
 
-#: templates/core/home.html:19
-msgid "Explore learning pathways"
-msgstr "Դիտել ուսումնական ուղղությունները"
-
 #: templates/core/home.html:20
 msgid "Discover HERworld"
 msgstr "Ծանոթանալ HERworld-ին"
@@ -2555,9 +2581,6 @@ msgid "Everything you get, <em>for free</em>"
 msgstr "Այն ամենը, ինչ ստանում եք՝ <em>անվճար</em>"
 
 #: templates/core/home.html:58
-#| msgid ""
-#| "Create your account in 2 minutes with an email address. Then everything "
-#| "below opens for you."
 msgid ""
 "Create your account with an email address and a short questionnaire (about 5"
 " minutes). Then everything below opens for you."
@@ -2661,9 +2684,6 @@ msgid "Your information stays safe"
 msgstr "Ձեր տվյալներն ապահով են"
 
 #: templates/core/home.html:115
-#| msgid ""
-#| "We only ask for a name and an email address. We never ask for your documents"
-#| " or legal status. You can delete your account at any time."
 msgid ""
 "We ask for a name, an email address and a short questionnaire. We never ask "
 "for your documents or legal status. You can delete your account at any time."
@@ -3295,10 +3315,6 @@ msgstr "Ցույց տալ գաղտնաբառը"
 #: templates/includes/field.html:18
 msgid "Hide password"
 msgstr "Թաքցնել գաղտնաբառը"
-
-#: templates/includes/instagram_link.html:2
-msgid "HERworld on Instagram"
-msgstr "HERworld-ը Instagram-ում"
 
 #: templates/learning/_lesson_head.html:3
 #, python-format

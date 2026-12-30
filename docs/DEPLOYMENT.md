@@ -18,18 +18,19 @@ start runs `migrate` and gunicorn (2 workers).
 | `DJANGO_SECRET_KEY` | random | render.yaml (generated) |
 | `DATABASE_URL` | from the Render database | render.yaml |
 | `MEDIA_ROOT` | `/var/data/media` | render.yaml |
-| `DJANGO_ALLOWED_HOSTS` | `your-domain,herworld.onrender.com` | owner, in Render |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://your-domain,https://herworld.onrender.com` | owner |
-| `SITE_URL` | `https://your-domain` | owner |
+| `RENDER_EXTERNAL_HOSTNAME` | the free `….onrender.com` address, always accepted | Render, automatically |
+| `DJANGO_ALLOWED_HOSTS` | `your-domain` | owner, only with a bought address |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://your-domain` | owner, only with a bought address |
+| `SITE_URL` | `https://your-domain` | owner, only with a bought address |
 | `TRUSTED_PROXY_COUNT` | `1` (default); `2` if Cloudflare proxying is on | owner if needed |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Brevo SMTP. **Required:** without it nobody can join. Render asks for them | owner |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Brevo SMTP. Until `EMAIL_HOST` is set, the join and password-reset pages say "Registration opens soon" and no email is written to the log | owner |
 | `ANALYTICS_SCRIPT_URL`, `ANALYTICS_DOMAIN` | optional, Plausible | owner |
 
 ## Procedure (first time)
-1. Owner: Render account; check prices (web "starter" plan is needed for the disk, database "basic-256mb").
+1. Owner: Render account; check prices (plans `0.5c-512mb` for the site, needed for the disk, and `0.1c-256mb` for the database).
 2. Render → New → Blueprint → this repository → confirm.
-3. Fill the variables marked "owner" above.
-4. Render Shell: `python manage.py seed_content` and `python manage.py createsuperuser`.
+3. Render Shell: `python manage.py seed_content` and `python manage.py createsuperuser`. Log in at `/admin/`.
+4. Email: create the SMTP account, then fill the email variables. Registration opens at the next restart.
 5. Domain: buy it, add it under Settings → Custom domains; HTTPS is automatic.
 6. Google Search Console: add the domain, submit `/sitemap.xml`.
 

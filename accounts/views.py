@@ -17,6 +17,7 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from .decorators import email_needed
 from .forms import DeleteAccountForm, LoginForm, ProfileForm, RegisterForm, VerifyCodeForm
 from .models import EmailVerification, InviteCode, User
 from .security import safe_next
@@ -84,6 +85,7 @@ def _pending_user(request):
     return user
 
 
+@email_needed
 def register(request):
     if request.user.is_authenticated:
         return redirect("learning:path")
@@ -114,6 +116,7 @@ def register(request):
     return render(request, "accounts/register.html", {"form": form, "next": request.GET.get("next", "")})
 
 
+@email_needed
 def verify_email(request):
     """Ask for the 6-digit code; a right code confirms the email and logs her in."""
     if request.user.is_authenticated:
@@ -149,6 +152,7 @@ def verify_email(request):
 
 
 @require_POST
+@email_needed
 def resend_code(request):
     user = _pending_user(request)
     if user is None:
