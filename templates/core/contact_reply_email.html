@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}{% load i18n %}
+{% comment %} Automatic reply to the contact form. Never add her name or message here (see core/contact.py). {% endcomment %}
+{% block greeting %}{% translate "Hello," %}{% endblock %}
+{% block content %}
+{% translate "Thank you for writing to HERworld. We have received your message, and a member of our team will reply to you personally as soon as possible." as text %}{% include "emails/_text.html" %}
+{% translate "If you need help with your account, please tell us the email address you registered with." as text %}{% include "emails/_text.html" %}
+{% translate "The HERworld team" as text %}{% include "emails/_text.html" %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% comment %} Notice to the team, in English like the admin. Never add the message, name or address (see core/contact.py). {% endcomment %}
+{% block greeting %}Hello,{% endblock %}
+{% block content %}
+{% include "emails/_text.html" with text="Someone wrote to HERworld with the contact form. Read the message in the admin (log in with your team account)." %}
+{% include "emails/_button.html" with url=admin_url label="Read the message" %}
+{% include "emails/_note.html" with text="To protect privacy, the message is not included in this email. Once you have answered, tick “handled” there." %}
+{% endblock %}

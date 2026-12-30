@@ -1,7 +1,6 @@
 import csv
 from statistics import mean
 
-from django import forms
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count, Q, Sum
@@ -9,7 +8,7 @@ from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy
+from django.utils.translation import get_language
 from django.views.decorators.http import require_GET
 
 from accounts.models import User
@@ -24,6 +23,7 @@ from surveys.models import Survey, SurveyAnswer, SurveyQuestion
 from surveys.registration import registration_survey
 from surveys.stats import learner_accounts, registration_results
 
+from .contact import FeedbackForm, receive
 from .models import Feedback, TeamMember
 
 # Targets from the HERworld pilot plan (deck, page 4)
@@ -49,20 +49,6 @@ def privacy(request):
     return render(request, "core/privacy.html")
 
 
-class FeedbackForm(forms.ModelForm):
-    rating = forms.TypedChoiceField(
-        label=gettext_lazy("How useful is HERworld for you?"), required=False, coerce=int, empty_value=None,
-        choices=[(i, str(i)) for i in range(1, 6)], widget=forms.RadioSelect,
-    )
-    website = forms.CharField(required=False, widget=forms.HiddenInput)  # spam trap: humans leave it empty
-
-    class Meta:
-        model = Feedback
-        fields = ["rating", "message", "name"]
-        widgets = {"message": forms.Textarea(attrs={"rows": 5})}
-        labels = {"message": gettext_lazy("Your message"), "name": gettext_lazy("Your name (optional)")}
-
-
 def contact(request):
     """"Contact us": the message form and the three pre-written Instagram messages on one page.
 
@@ -70,15 +56,16 @@ def contact(request):
     21 Dec 2026, to keep the site small for women with little web experience; no redirects from the
     old addresses). Public on purpose: it is how a woman asks about the next group, and how
     volunteers and partners reach the team. Instagram messages are copied and sent by her; only the
-    form is stored, as Feedback.
+    form is stored, as Feedback. With an email address she also gets the automatic reply.
     """
     form = FeedbackForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         if not form.cleaned_data.get("website"):
-            fb = form.save(commit=False)
-            fb.page = request.META.get("HTTP_REFERER", "")[:200]
-            fb.save()
-        messages.success(request, _("Thank you! The team reads every message."))
+            receive(form, page=request.META.get("HTTP_REFERER", ""), language=get_language())
+        if form.cleaned_data.get("email"):
+            messages.success(request, _("Thank you! We have received your message. A member of the team will reply to you by email."))
+        else:
+            messages.success(request, _("Thank you! The team reads every message."))
         return redirect("core:contact")
     return render(request, "core/contact.html", {"form": form})
 

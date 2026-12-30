@@ -42,6 +42,7 @@ The first merged version of `render.yaml` used the free plan. To move that deplo
 | `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` | extra addresses, not needed in the usual case | owner, optional |
 | `TRUSTED_PROXY_COUNT` | `1` (default); `2` if Cloudflare proxying is on | owner if needed |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Brevo SMTP. `EMAIL_PORT` is 587 by default. Until `EMAIL_HOST` is set, the join and password-reset pages say "Registration opens soon" and no email is written to the log | owner |
+| `CONTACT_EMAIL` | the team's inbox, where notices of new contact messages and answers to the automatic reply arrive. Default: `contact.herworldarm@gmail.com` | owner, only to change it |
 | `ANALYTICS_SCRIPT_URL`, `ANALYTICS_DOMAIN` | optional, Plausible | owner |
 
 ## Procedure (first time)

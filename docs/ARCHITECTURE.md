@@ -21,7 +21,7 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
 | `mentoring` | mentor requests and sessions, referrals and outcomes | `MentorRequest`, `MentorSession`, `Referral` |
 | `surveys` | baseline / endline / satisfaction / follow-up questionnaires | `Survey`, `SurveyQuestion`, `SurveyResponse`, `SurveyAnswer` |
 | `certificates` | claim, PDF (WeasyPrint + QR), public check | `Certificate` |
-| `core` | public pages (home, about with team, contact us, privacy), resources, vacancies, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
+| `core` | public pages (home, about with team, contact us with its automatic reply, team notice and 12-month deletion in `core/contact.py`, privacy), resources, vacancies, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
 
 Shared logic: `learning/access.py` (who may open a topic), `surveys/registration.py` (the compulsory
 questionnaire), `surveys/stats.py` (its totals), `surveys/testing.py` (helpers for tests only), `learning/pathways.py` (published topics grouped by category, for the home page, the
