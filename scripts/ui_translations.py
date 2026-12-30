@@ -853,6 +853,30 @@ UI = {
     "While you wait, you can still log in and practise the lessons and scenes. Your answers are not saved until you join a group.": (
         "Пока вы ждёте, можно входить на сайт и практиковаться в уроках и сценках. Ответы сохраняются, только когда вы присоединитесь к группе.",
         "Սպասելու ընթացքում կարող եք մուտք գործել և վարժվել դասերով ու տեսարաններով։ Ձեր պատասխանները կպահպանվեն, երբ միանաք խմբին։"),
+    # Help sections and the Academy certificate (30 Dec 2026)
+    "Safety and protection": ("Безопасность и защита", "Անվտանգություն և պաշտպանություն"),
+    "Find a phone number or address": ("Найти телефон или адрес", "Գտնել հեռախոսահամար կամ հասցե"),
+    "Social support and housing": ("Социальная помощь и жильё", "Սոցիալական աջակցություն և կացարան"),
+    "Migration and documentation": ("Миграция и документы", "Միգրացիա և փաստաթղթեր"),
+    "Legal help and workplace rights": ("Юридическая помощь и трудовые права", "Իրավական օգնություն և աշխատանքային իրավունքներ"),
+    "Hospitals and medical centres": ("Больницы и медицинские центры", "Հիվանդանոցներ և բժշկական կենտրոններ"),
+    "Family, health and education": ("Семья, здоровье и образование", "Ընտանիք, առողջություն և կրթություն"),
+    "Jobs and training": ("Работа и обучение", "Աշխատանք և ուսուցում"),
+    "Women’s initiatives and funding": ("Женские инициативы и финансирование", "Կանանց նախաձեռնություններ և ֆինանսավորում"),
+    "In danger now?": ("Вы сейчас в опасности?", "Հիմա վտանգի մե՞ջ եք։"),
+    "Police and rescue": ("Полиция и спасатели", "Ոստիկանություն և փրկարարներ"),
+    "Ambulance": ("Скорая помощь", "Շտապօգնություն"),
+    "Domestic abuse support": ("Помощь при домашнем насилии", "Աջակցություն ընտանեկան բռնության դեպքում"),
+    "Confirm fees, eligibility and availability directly with each service. Logos identify the services and do not mean a partnership with HERworld.": ("Уточняйте стоимость, условия и часы работы напрямую в каждой службе. Логотипы обозначают службы и не означают партнёрства с HERworld.", "Վճարները, պայմանները և հասանելիությունը ճշտեք անմիջապես յուրաքանչյուր ծառայությունից։ Պատկերանշանները ցույց են տալիս ծառայությունները և չեն նշանակում գործընկերություն HERworld-ի հետ։"),
+    "HERworld Academy certificate": ("Сертификат HERworld Academy", "HERworld ակադեմիայի վկայական"),
+    "HERworld Academy": ("HERworld Academy", "HERworld ակադեմիա"),
+    "HERworld path": ("Путь HERworld", "HERworld-ի ուղի"),
+    "For the job search course and the course on women’s rights.": ("За курс по поиску работы и курс о правах женщин.", "Աշխատանքի որոնման և կանանց իրավունքների դասընթացների համար։"),
+    "With an approved account, finish the lessons and quizzes of these courses and pass the final quiz:": ("С одобренным аккаунтом закончите уроки и тесты этих курсов и сдайте итоговый тест:", "Հաստատված հաշվով ավարտեք այս դասընթացների դասերն ու թեստերը և հանձնեք ամփոփիչ թեստը."),
+    "Your full name in Latin letters": ("Ваше полное имя латинскими буквами", "Ձեր անուն-ազգանունը լատինատառ"),
+    "Your full name in Armenian letters": ("Ваше полное имя армянскими буквами", "Ձեր անուն-ազգանունը հայատառ"),
+    "Optional. If you leave it empty, both halves show the name above.": ("Необязательно. Если оставить пустым, на обеих половинах будет имя, указанное выше.", "Պարտադիր չէ։ Եթե դատարկ թողնեք, երկու կեսերում էլ կգրվի վերևի անունը։"),
+    "%(name)s completed the HERworld Academy course on %(date)s.": ("%(name)s прошла курс HERworld Academy %(date)s.", "%(name)s-ն ավարտել է HERworld ակադեմիայի դասընթացը %(date)s-ին։"),
 }
 
 PLURALS = {

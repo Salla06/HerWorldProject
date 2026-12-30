@@ -168,7 +168,8 @@ class UnlockingTests(TestCase):
         self.assertIsNone(r.context["resume"])
         self.assertContains(r, "Opens when you pass the quiz “Harder quiz”")
         summary = learning_summary(self.member)
-        self.assertEqual((summary["courses"], summary["courses_completed"], summary["courses_open"]), (5, 4, 4))
+        n = Track.objects.count()  # this topic and the job course's final are the two closed ones
+        self.assertEqual((summary["courses"], summary["courses_completed"], summary["courses_open"]), (n, n - 1, n - 2))
 
     def test_seeding_again_keeps_the_teams_level_and_required_quiz(self):
         Track.objects.filter(slug="digital-confidence").update(level=self.advanced, required_quiz=self.quiz)

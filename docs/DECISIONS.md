@@ -4,6 +4,35 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-30 · The team's courses and organisations are loaded once, then belong to the admin
+
+- **Context:** teammates supplied an Academy course (six weeks), a women's rights module, a guide to useful
+  apps and a guide to support services with logos. The owner asked for a CV course from this material.
+- **Decision:** the texts are files in `core/content/` (`courses.json`, `help_organisations.py`, `logos/`).
+  `seed_content` creates what is missing and never changes what exists, so edits in the admin are kept.
+  Each Academy week is its own topic under Career development, which makes "Write a CV" a course on its own.
+  Weeks 1 to 5 are Introductory; week 6 is Advanced and opens with the week 5 quiz.
+- **The older starter topics still follow the code:** running `seed_content` again rewrites those texts.
+- **Not from the team:** the Russian text (drafted by AI, to be reviewed) and one sentence changed in the
+  final review (it said no certificate is issued automatically).
+- **Text format:** `[text](address)`, `> ` framed example and `! Title` hidden answer were added to the simple
+  format of `core/templatetags/herworld.py`. Everything typed is still escaped.
+- **Approval:** requested by the owner, 30 Dec 2026.
+
+## 2026-12-30 · A second certificate, next to the first
+
+- **Context:** the team's template certifies the job course and the course on women's rights; the existing
+  certificate covers the three pilot activities. The owner chose to keep both.
+- **Decision:** `Certificate.kind` (`pathway` or `academy`) and `Track.counts_for_academy`. The Academy
+  certificate follows the template (Armenian and English side by side) and adds the code and QR used by the public check.
+- **Rule:** every lesson and quiz finished, and the final quiz passed. The weekly and safety quizzes need only
+  be finished, because the team's course says they are for practice. **To confirm:** the final quiz has the
+  Advanced pass mark (90%, so 8 of 8 on the first try, unlimited retakes); the team's own scoring guide suggests 75% with
+  practical work marked by a mentor, which the site does not record.
+- **Signature lines** stay empty, to be signed by hand. The names of the signatories were not supplied.
+- **The first certificate still opens the mentor request**; the Academy one does not.
+- **Approval:** owner, 30 Dec 2026 (keep both).
+
 ## 2026-12-30 · Levels, and topics that open when a quiz is passed
 
 - **Context:** the owner's brief: topics of different difficulty, introductory ones open to everyone,

@@ -99,6 +99,40 @@ def is_certificate_ready(user):
     return user.is_authenticated and user.is_participant and needed > 0 and done >= needed
 
 
+def academy_progress(user):
+    """Return (done, needed) activities for the HERworld Academy certificate.
+
+    The team's course says the weekly quizzes and the safety quiz are for practice only, so finishing
+    them is enough. The final quiz must be passed: any quiz of a level that is not open to visitors.
+    """
+    needed = list(_academy_activities())
+    done, passed = completed_ids(user), passed_quiz_ids(user)
+    return sum(1 for a in needed if a.id in (passed if _must_pass(a) else done)), len(needed)
+
+
+def _must_pass(activity):
+    return activity.kind == Activity.Kind.QUIZ and not (activity.level or activity.track.level).open_to_visitors
+
+
+def _academy_activities():
+    return Activity.objects.filter(
+        is_published=True, track__is_published=True, track__counts_for_academy=True,
+    ).exclude(kind=Activity.Kind.MINECRAFT).select_related("level", "track__level")
+
+
+def academy_completion_date(user):
+    """The day of the last activity that counted: the date printed on the certificate."""
+    attempts = (user.attempts.filter(activity__in=_academy_activities(), completed_at__isnull=False)
+                .select_related("activity__level", "activity__track__level"))
+    dates = [(a.passed_at if _must_pass(a.activity) else None) or a.completed_at for a in attempts]
+    return timezone.localdate(max(dates)) if dates else timezone.localdate()
+
+
+def is_academy_ready(user):
+    done, needed = academy_progress(user)
+    return user.is_authenticated and user.is_participant and needed > 0 and done >= needed
+
+
 def tracks_with_progress(user, step=None):
     done, passed = completed_ids(user), passed_quiz_ids(user)
     tracks = (Track.objects.filter(is_published=True)

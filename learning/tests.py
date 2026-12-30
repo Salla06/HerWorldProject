@@ -319,9 +319,9 @@ class LearningPathwayTests(TestCase):
             for track in pathway["tracks"]:
                 for activity in track.open_activities:
                     r = self.client.get(f"/en/activity/{activity.slug}/")
-                    self.assertEqual(r.status_code, 200 if activity.is_open_to_visitors else 302, activity.slug)
+                    self.assertEqual(r.status_code, 200 if activity.is_open_to_visitors and not track.required_quiz else 302, activity.slug)
                     checked += 1
-        self.assertEqual(checked, 8)
+        self.assertEqual(checked, Activity.objects.filter(is_published=True).count())
 
     def test_unpublished_activity_is_not_listed(self):
         Activity.objects.filter(slug="stay-safe-online-quiz").update(is_published=False)
@@ -339,4 +339,4 @@ class LearningPathwayTests(TestCase):
         self.assertEqual([p["name"] for p in r.context["pathways"]], self.names_for_visitors)
         self.assertNotContains(r, "Entrepreneurship")
         numbers = [t["number"] for p in r.context["pathways"] for t in p["tracks"]]
-        self.assertEqual(numbers, [1, 2, 3, 4])  # not from 01 again in each pathway
+        self.assertEqual(numbers, list(range(1, Track.objects.filter(is_published=True).count() + 1)))  # not from 01 again in each pathway

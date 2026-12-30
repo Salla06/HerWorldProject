@@ -3,8 +3,8 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 163
-automated tests pass on SQLite and PostgreSQL. Critical security issues found in the initial assessment are fixed (PR #1,
+Week-1 foundation built; runs locally; **not deployed**. The full learner journey works. 175
+automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
@@ -93,6 +93,10 @@ merged).
   previous version with answers and results in it. After the update run `python manage.py seed_content` once
   (adds the two device questions).
 
+- 30 Dec 2026 (team content): CV and job search course in six weeks, women's rights course, useful apps, 41
+  organisations with logos on Help, HERworld Academy certificate. On an existing database run
+  `python manage.py seed_content` once after the update. 175 automated tests pass.
+
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
   3 Learn page and topic page (Learn, Check, Practise), 4 lesson and quiz screens with a results screen,
@@ -100,7 +104,8 @@ merged).
 
 ## Remaining work (by priority)
 **HIGH**
-- Help links and logos, new learning content, certificate templates: to be provided by the team.
+- Logos missing for 12 organisations; names of the certificate's signatories; a quiz for the useful apps topic, if wanted.
+- Confirm the pass mark of the Academy's final quiz (now 90%).
 - Which topics are Advanced, and which quiz opens each (admin, no code).
 - Content: native review of Armenian and Russian (interface and content); write and fact-check
   paperwork guides; team profiles; vacancies; real Minecraft session dates.

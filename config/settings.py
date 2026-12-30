@@ -6,6 +6,7 @@ environment variables (see .env.example). Locally, nothing needs setting:
 the site runs in DEBUG mode with a SQLite database.
 """
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -152,7 +153,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    # Tests load the starter content, logos included: keep those files in memory, not in media/.
+    "default": {"BACKEND": "django.core.files.storage.InMemoryStorage" if "test" in sys.argv[1:2]
+                else "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
         if not DEBUG

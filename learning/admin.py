@@ -23,7 +23,8 @@ class LevelAdmin(ModelAdmin, TabbedTranslationAdmin):
 
 @admin.register(Track)
 class TrackAdmin(ModelAdmin, TabbedTranslationAdmin):
-    list_display = ("title", "category", "level", "required_quiz", "step", "order", "required_for_certificate", "is_published")
+    list_display = ("title", "category", "level", "required_quiz", "step", "order", "required_for_certificate", "counts_for_academy",
+                    "is_published")
     list_filter = ("category", "level", "is_published")
     list_select_related = ("level", "required_quiz")
     list_editable = ("order", "is_published")

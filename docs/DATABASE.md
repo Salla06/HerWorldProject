@@ -42,7 +42,7 @@ Deleted once the email is confirmed.
 - **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning pathway:
   everyday / digital / career / entrepreneurship / personal), `level` → Level (required, protected),
   `required_quiz` → Activity (optional; the quiz that opens the topic; protected from deletion; loops refused), `order`,
-  `required_for_certificate`, `is_published`.
+  `required_for_certificate`, `counts_for_academy`, `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
   in a Minecraft session), `level` → Level (optional, a quiz harder or easier than its topic), `counts_for_certificate`, `notice`† (short message shown before a quiz), `source_label`†,
@@ -82,7 +82,8 @@ Deleted once the email is confirmed.
 - **SurveyResponse**: Survey × User (unique together). **SurveyAnswer** → Response, Question: `value`.
 
 ### certificates
-**Certificate** → User: `name_on_certificate` (full name), `code` (unique, `HW-XXXXX-XXXXX`),
+**Certificate** → User: `kind` (`pathway` / `academy`), `name_on_certificate` (full name),
+`name_in_armenian` (optional, Academy only), `code` (unique, `HW-XXXXX-XXXXX`),
 `issued_on`, `is_revoked`. `public_name` (property) = first name, shown on the public check page.
 
 ### core
@@ -101,7 +102,8 @@ responses and answers, and certificates. Minecraft registrations/attendance rows
 ## Migrations
 30 Dec 2026: `learning 0006` to `0008` (levels; existing topics become Introductory, existing results count
 as one attempt), `surveys 0002` and `0003` (device kind, required questions), `core 0002` (logo). They only add
-columns and tables. Migrations run automatically at container start (`Dockerfile`).
+columns and tables. Same day: `learning 0009` and `certificates 0002` add columns; `core 0003` moves the old Help categories
+(training to jobs, childcare to family). Migrations run automatically at container start (`Dockerfile`).
 Check with `python manage.py makemigrations --check` before committing model changes.
 
 ## Personal data

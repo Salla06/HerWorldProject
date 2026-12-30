@@ -2,19 +2,21 @@
 
 Run with:  python manage.py test
 """
-from django.conf import settings
-from django.core.management import call_command
-from django.test import TestCase, override_settings
-
+import io
+import json
 import re
 
+from django.conf import settings
 from django.core import mail
+from django.core.management import call_command
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from accounts.models import InviteCode, User
 from surveys.registration import registration_survey
 from surveys.testing import complete_registration, questionnaire_data
 from certificates.models import Certificate
-from learning.models import Activity, Attempt
+from core.templatetags.herworld import rich
+from learning.models import Activity, Attempt, Track
 from learning.progress import certificate_activities
 
 
@@ -238,7 +240,8 @@ class RedesignedPagesTests(TestCase):
     def test_home_uses_official_logo_and_pathway_counts(self):
         r = self.client.get("/en/")
         self.assertContains(r, "herworld-logo-320.webp")
-        self.assertContains(r, "2 topics")
+        n = Track.objects.filter(category="career", is_published=True).count()
+        self.assertContains(r, f"{n} topics")
 
     def test_path_offers_to_continue_where_left_off(self):
         first = Activity.objects.get(slug="armenia-at-a-glance")
@@ -547,7 +550,82 @@ class InstagramAndHelpLogoTests(TestCase):
         self.client.force_login(complete_registration(User.objects.create_user(
             email="h@example.org", password="x-pass-1234", display_name="H")))
         Resource.objects.all().update(is_published=True)
+        Resource.objects.update(logo="")
         self.assertNotContains(self.client.get("/en/guides/"), "org-logo")
         first = Resource.objects.first()
         Resource.objects.filter(pk=first.pk).update(logo="logos/example.png")
         self.assertContains(self.client.get("/en/guides/"), 'src="/media/logos/example.png"', count=1)
+
+
+class TeamContentTests(TestCase):
+    """Organisations and courses supplied by the team on 30 Dec 2026 (core/content/)."""
+
+    def seed(self):
+        call_command("seed_content", verbosity=0, stdout=io.StringIO())
+
+    def member(self):
+        return complete_registration(User.objects.create_user(
+            email="h@example.org", password="x-pass-1234", display_name="H"))
+
+    def test_every_organisation_and_course_text_exists_in_three_languages(self):
+        from core.content.help_organisations import ORGANISATIONS
+        for o in ORGANISATIONS:
+            for field in ("name", "description"):
+                self.assertTrue(all(o[field].values()), o["name"]["en"])
+        for t in json.loads((settings.BASE_DIR / "core/content/courses.json").read_text(encoding="utf-8")):
+            texts = [t["title"], t["summary"]]
+            for a in t["activities"]:
+                texts += [a["title"]] + ([a["body"]] if "body" in a else [])
+                for q in a.get("questions", []):
+                    texts += [q["prompt"], q["explanation"], *q["choices"]]
+            for text in texts:
+                self.assertEqual({k for k, v in text.items() if v.strip()}, {"en", "ru", "hy"}, t["slug"])
+
+    def test_loading_twice_keeps_what_the_team_changed(self):
+        from core.models import Resource
+        self.seed()
+        resources, tracks = Resource.objects.count(), Track.objects.count()
+        Track.objects.filter(slug="write-your-cv").update(title_en="My CV course")
+        Resource.objects.filter(name_en="Mission Armenia").update(description_en="Edited by the team")
+        self.seed()
+        self.assertEqual((Resource.objects.count(), Track.objects.count()), (resources, tracks))
+        self.assertTrue(Track.objects.filter(slug="write-your-cv", title_en="My CV course").exists())
+        self.assertTrue(Resource.objects.filter(description_en="Edited by the team").exists())
+
+    def test_entries_of_the_first_version_are_replaced_not_duplicated(self):
+        from core.models import Resource
+        old = Resource.objects.create(name_en="UNHCR HELP Armenia", category="support",
+                                      url="https://help.unhcr.org/armenia/", description_en="Old")
+        self.seed()
+        old.refresh_from_db()
+        self.assertEqual(old.name_en, "UNHCR Armenia: Help")
+        self.assertTrue(old.logo)
+
+    def test_help_shows_emergency_numbers_and_sections_in_the_guides_order(self):
+        self.seed()
+        self.client.force_login(self.member())
+        r = self.client.get("/en/guides/")
+        for tel in ("112", "103", "+37499887808"):
+            self.assertContains(r, f'href="tel:{tel}"')
+        html = r.content.decode()
+        self.assertLess(html.index("Safety and protection</h3>"), html.index("Jobs and training</h3>"))
+
+    def test_the_cv_course_is_open_and_the_final_waits_for_week_five(self):
+        self.seed()
+        self.assertContains(self.client.get("/en/activity/academy-week-3/"), "Sample CV")
+        final = Track.objects.get(slug="academy-final")
+        self.assertEqual(final.required_quiz.slug, "academy-week-5-quiz")
+        self.assertEqual(self.client.get("/en/activity/academy-week-6/").status_code, 302)
+
+
+class RichTextTests(SimpleTestCase):
+    def test_links_quotes_and_hidden_answers(self):
+        self.assertIn('<a href="https://a.example/?x=1&amp;y=2" target="_blank" rel="noopener nofollow">here</a>',
+                      rich("Look [here](https://a.example/?x=1&y=2)."))
+        self.assertIn("<blockquote><p>One<br>Two</p></blockquote>", rich("> One\n> Two"))
+        self.assertIn("<details><summary>Answer</summary>", rich("! Answer\n> Yes"))
+
+    def test_nothing_typed_becomes_html_or_a_script_link(self):
+        out = rich('[x](javascript:alert(1)) <b>\n\n> <script>\n\n[a"b](https://e.example/"onclick=x)')
+        for bad in ("<script", "<b>", 'href="javascript', '" onclick', '"onclick'):
+            self.assertNotIn(bad, out)

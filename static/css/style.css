@@ -502,6 +502,13 @@ strong, b { font-weight: 700; }
 .prose li::marker { color: var(--rose); }
 .prose h2 { margin-top: 2rem; font-size: 1.9rem; }
 .prose blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--rose-50); border-left: 4px solid var(--rose); }
+.prose blockquote p { margin: 0; }
+.prose a { overflow-wrap: anywhere; }
+/* Long Armenian words must not make the column wider than a 360px phone. */
+.layout-main-side > *, .layout-main-side .card, .help-part .card { min-width: 0; }
+.lesson-card h1, .lesson-card h2, .layout-main-side .card, .help-part h4, .help-part .card p { overflow-wrap: anywhere; }
+.prose details { margin: 1.25rem 0; }
+.prose summary { cursor: pointer; font-weight: 700; color: var(--wine); padding: .6rem 0; min-height: 44px; }
 audio { width: 100%; margin: .5rem 0 0; }
 .listen { background: var(--rose-50); padding: .9rem 1.1rem; margin-bottom: 1.4rem; }
 

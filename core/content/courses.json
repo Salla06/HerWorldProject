@@ -1,0 +1,1677 @@
+[
+ {
+  "slug": "choose-a-role",
+  "category": "career",
+  "level": "introductory",
+  "order": 5,
+  "icon": "💼",
+  "academy": true,
+  "title": {
+   "en": "Choose a role and prove a skill",
+   "hy": "Ընտրեք աշխատանք և օրինակով ցույց տվեք ձեր հմտությունը",
+   "ru": "Выберите работу и покажите свой навык"
+  },
+  "summary": {
+   "en": "Week 1 of 6. Match your experience with what an employer asks for.",
+   "hy": "Շաբաթ 1՝ 6-ից։ Համադրեք ձեր փորձը գործատուի պահանջների հետ։",
+   "ru": "Неделя 1 из 6. Сопоставьте свой опыт с тем, что просит работодатель."
+  },
+  "activities": [
+   {
+    "slug": "academy-start",
+    "kind": "lesson",
+    "minutes": 5,
+    "title": {
+     "en": "How the course works",
+     "hy": "Ինչպես է կառուցված դասընթացը",
+     "ru": "Как устроен курс"
+    },
+    "body": {
+     "en": "Build a CV, write an application and practise an interview in Armenian. You can start with experience from paid work, volunteering, study or a family business. You choose which parts of your story to share.\n\n## Your six-week route\n\nSix 90-minute sessions, nine hours in total. Split each session into 15 minutes of reading, 20 minutes studying the example, 30 minutes of practice, 15 minutes for the quiz and 10 minutes to revise. In week six use the example time to prepare the new case independently.\n\nWork on your phone, on paper or with a partner. Keep a private folder with six pieces of work. Use invented contact details here. No personal history, document upload or real application is required. Save your notes before closing the page.\n\nEach of the first five weekly quizzes has four questions. Aim for three correct answers and revisit missed items. The final case has eight questions. Your practical work carries most of the final score. All vacancies, people and amounts in the exercises are fictional.",
+     "hy": "Կազմեք ինքնակենսագրական (CV), գրեք դիմում-նամակ և փորձեք հայերենով անցնել աշխատանքային հարցազրույց։ Կարող եք սկսել վարձատրվող աշխատանքից, կամավորությունից, ուսումից կամ ընտանեկան գործում ձեր մասնակցությունից։ Դուք եք որոշում՝ ձեր պատմությունից ինչով կիսվել։\n\n## Ձեր վեցշաբաթյա ծրագիրը\n\nՎեց հանդիպում՝ յուրաքանչյուրը 90 րոպե, ընդհանուր՝ 9 ժամ։ Յուրաքանչյուր հանդիպումից 15 րոպե հատկացրեք ընթերցմանը, 20-ը՝ օրինակի քննարկմանը, 30-ը՝ գործնական աշխատանքին, 15-ը՝ թեստին, 10-ը՝ շտկումներին։ Վեցերորդ շաբաթվա ընթացքում օրինակի քննարկման փոխարեն ինքնուրույն ուսումնասիրեք նոր առաջադրանքը։\n\nԱշխատեք հեռախոսով, թղթի վրա կամ զույգով։ Ձեր վեց աշխատանքները պահեք առանձին թղթապանակում։ Վարժություններում օգտագործեք հորինված կոնտակտային տվյալներ։ Անձնական պատմություն ներկայացնելու, փաստաթուղթ վերբեռնելու կամ իրական դիմում ուղարկելու կարիք չկա։ Էջը փակելուց առաջ պահպանեք նշումները։\n\nԱռաջին հինգ շաբաթների յուրաքանչյուր թեստում կա չորս հարց։ Փորձեք ճիշտ պատասխանել առնվազն երեքին և վերանայել սխալները։ Ամփոփիչ թեստն ունի ութ հարց։ Վերջնական գնահատականի մեծ մասը կազմում է գործնական աշխատանքը։ Վարժությունների բոլոր աշխատատեղերը, անձինք և գումարները հորինված են։",
+     "ru": "Составьте резюме, напишите отклик и потренируйтесь проходить собеседование на армянском языке. Начать можно с опыта оплачиваемой работы, волонтёрства, учёбы или семейного дела. Вы сами решаете, какими частями своей истории делиться.\n\n## Ваш план на шесть недель\n\nШесть занятий по 90 минут, всего девять часов. На каждом занятии: 15 минут чтения, 20 минут разбора примера, 30 минут практики, 15 минут на тест и 10 минут на исправления. На шестой неделе вместо разбора примера самостоятельно подготовьте новое задание.\n\nРаботайте на телефоне, на бумаге или в паре. Храните шесть своих работ в отдельной папке. В упражнениях используйте вымышленные контактные данные. Не нужно рассказывать личную историю, загружать документы или отправлять настоящий отклик. Сохраните заметки, прежде чем закрыть страницу.\n\nВ каждом из первых пяти недельных тестов четыре вопроса. Постарайтесь правильно ответить на три и вернитесь к ошибкам. В итоговом задании восемь вопросов. Большую часть итоговой оценки даёт практическая работа. Все вакансии, люди и суммы в упражнениях вымышлены."
+    }
+   },
+   {
+    "slug": "academy-week-1",
+    "kind": "lesson",
+    "minutes": 75,
+    "title": {
+     "en": "Choose a role and prove a skill",
+     "hy": "Ընտրեք աշխատանք և օրինակով ցույց տվեք ձեր հմտությունը",
+     "ru": "Выберите работу и покажите свой навык"
+    },
+    "body": {
+     "en": "## Starting questionnaire · Repeat in week six\n\nRate each statement from 0 to 3. Give yourself 0 if you have yet to try, 1 if you need guidance, 2 if you can do it alone and 3 if you can explain it to someone else. Keep the six scores separately. This is ungraded.\n\n- I can compare a vacancy with my available hours.\n- I can find a vacancy and verify where to apply.\n- I can describe my own contribution in one CV line.\n- I can attach the right file and write a short application.\n- I can ask for clarification in Armenian during a call.\n- I can answer an interview question with an example.\n\n## Practice vacancy A · Registration assistant, Gyumri\n\nA community learning centre needs someone on site Tuesday to Saturday, 10:00–16:00. Duties include answering calls in Armenian, updating a spreadsheet and confirming appointments. Saturday availability and basic spreadsheet skills are required. Russian and six months of reception experience are preferred.\n\nSend one Armenian PDF CV by Friday at 17:00, Armenia time. Use the exact subject «Գրանցումներ – Գյումրի – 07». Include your earliest start date in the email. Pay is unspecified.\n\n## Meet Anahit\n\nAnahit volunteered at a neighbourhood reading club for four months. For eight Saturdays she recorded 12–18 bookings per session in a shared spreadsheet and called families in Armenian. Her group hosted 120 visitors. She can work the posted hours and start on 3 March. She has no formal reception experience.\n\nBuild three columns. Write the employer’s requirement, one thing you did and what still needs checking. For example, “Update a spreadsheet → entered bookings for eight sessions → practise filtering by date.” Label each row required, preferred or unknown. A preferred skill can strengthen an application. It does not automatically disqualify you if missing.\n\n## Portfolio 1 · Your role map\n\nChoose one role. Write three rows, a schedule you can keep and one question for the employer. If you have no figures, identify a record, a person who saw your work or a sample you can recreate without personal details.",
+     "hy": "## Մեկնարկային հարցաթերթիկ · Լրացրեք նաև վեցերորդ շաբաթում\n\nՅուրաքանչյուր պնդում գնահատեք 0-ից 3 միավորով։ 0՝ դեռ չեմ փորձել, 1՝ օգնության կարիք ունեմ, 2՝ կարող եմ ինքնուրույն, 3՝ կարող եմ նաև ուրիշին բացատրել։ Վեց գնահատականները գրանցեք առանձին։ Դրանք չեն ազդում վերջնական միավորի վրա։\n\n- Կարող եմ պարզել՝ արդյոք առաջարկվող աշխատանքային գրաֆիկն ինձ հարմար է։\n- Կարող եմ գտնել հայտարարություն և ստուգել՝ ուր ուղարկել դիմումը։\n- Կարող եմ ինքնակենսագրականում մեկ տողով ներկայացնել անձամբ իմ կատարած աշխատանքը։\n- Կարող եմ կցել ճիշտ ֆայլը և գրել կարճ դիմում-նամակ։\n- Կարող եմ հեռախոսազրույցի ընթացքում հայերենով ճշտող հարց տալ։\n- Կարող եմ հարցազրույցում հարցին պատասխանել կոնկրետ օրինակով։\n\n## Ուսումնական հայտարարություն Ա · Գրանցումների պատասխանատու, Գյումրի\n\nՀամայնքային ուսումնական կենտրոնը փնտրում է աշխատակից։ Աշխատանքը տեղում է՝ երեքշաբթիից շաբաթ, ժամը 10։00–16։00։ Պարտականություններն են հայերենով պատասխանել զանգերին, թարմացնել էլեկտրոնային աղյուսակը և հաստատել այցելությունների ժամերը։ Շաբաթ օրերին աշխատելու հնարավորությունն ու աղյուսակներով աշխատելու տարրական հմտությունները պարտադիր են։ Ռուսերենի իմացությունն ու ընդունարանում վեց ամսվա աշխատանքային փորձը կդիտվեն որպես առավելություն։\n\nՄինչև ուրբաթ՝ Հայաստանի ժամանակով ժամը 17։00, ուղարկեք մեկ ինքնակենսագրական՝ հայերեն, PDF ձևաչափով։ Նամակի թեմայի դաշտում բառացի գրեք «Գրանցումներ – Գյումրի – 07»։ Նամակում նշեք՝ ամենաշուտը որ օրվանից կարող եք սկսել։ Աշխատավարձը նշված չէ։\n\n## Ծանոթացեք Անահիտի հետ\n\nԱնահիտը չորս ամիս կամավոր է եղել թաղամասի ընթերցանության ակումբում։ Ութ շաբաթ օր շարունակ նա յուրաքանչյուր հանդիպման համար ընդհանուր էլեկտրոնային աղյուսակում գրանցել է 12–18 ամրագրում և հայերենով զանգահարել ընտանիքներին։ Ակումբի թիմն ընդունել է 120 այցելուի։ Անահիտին հարմար է նշված գրաֆիկը։ Նա կարող է սկսել մարտի 3-ից։ Ընդունարանում նախկինում չի աշխատել։\n\nԿազմեք երեք սյունակ՝ գործատուի պահանջը, ձեր կատարած աշխատանքը և ճշտելու կամ սովորելու հարցը։ Օրինակ՝ «Թարմացնել աղյուսակը → գրանցել եմ ութ հանդիպումների ամրագրումները → սովորել զտել տողերն ըստ ամսաթվի»։ Յուրաքանչյուր տողի դիմաց նշեք՝ պարտադիր, ցանկալի կամ դեռ պարզ չէ։ Ցանկալի հմտության բացակայությունն ինքնին չի նշանակում, որ չեք կարող դիմել։\n\n## Աշխատանք 1 · Պահանջներն ու ձեր փորձը\n\nԸնտրեք մեկ աշխատանք։ Լրացրեք երեք տող, նշեք ձեզ հարմար գրաֆիկը և մեկ հարց գործատուին։ Եթե թվեր չունեք, նշեք՝ ինչ գրառումով, ձեր աշխատանքին ծանոթ մարդու վկայությամբ կամ անձնական տվյալներից զերծ նմուշով կարող եք հիմնավորել ձեր փորձը։",
+     "ru": "## Начальная анкета · Повторите на шестой неделе\n\nОцените каждое утверждение от 0 до 3: 0, если вы ещё не пробовали; 1, если нужна помощь; 2, если справляетесь сами; 3, если можете объяснить другому. Запишите шесть оценок отдельно. На итог они не влияют.\n\n- Я могу сравнить вакансию со своим свободным временем.\n- Я могу найти вакансию и проверить, куда отправлять отклик.\n- Я могу описать свой вклад одной строкой в резюме.\n- Я могу приложить правильный файл и написать короткий отклик.\n- Я могу попросить уточнить что-то по-армянски во время звонка.\n- Я могу ответить на вопрос собеседования с примером.\n\n## Учебная вакансия A · Ассистентка по регистрации, Гюмри\n\nОбщественному учебному центру нужна сотрудница на месте со вторника по субботу, 10:00–16:00. Обязанности: отвечать на звонки на армянском, обновлять таблицу и подтверждать записи. Обязательны работа в субботу и базовые навыки работы с таблицами. Желательны русский язык и шесть месяцев опыта на ресепшене.\n\nОтправьте одно резюме на армянском в PDF до пятницы, 17:00 по времени Армении. Тема письма точно такая: «Գրանցումներ – Գյումրի – 07». В письме укажите ближайшую дату, когда вы можете начать. Зарплата не указана.\n\n## Познакомьтесь с Анаит\n\nАнаит четыре месяца была волонтёром в читательском клубе своего района. Восемь суббот она вносила по 12–18 записей за встречу в общую таблицу и звонила семьям на армянском. Её группа приняла 120 посетителей. Она может работать в указанные часы и начать 3 марта. Официального опыта на ресепшене у неё нет.\n\nСделайте три столбца: требование работодателя, что сделали вы, что ещё нужно проверить. Например: «Обновлять таблицу → вносила записи на восьми встречах → потренироваться фильтровать по дате». Пометьте каждую строку: обязательно, желательно или неизвестно. Желательный навык усиливает отклик, но его отсутствие не исключает вас автоматически.\n\n## Портфолио 1 · Карта вашей роли\n\nВыберите одну роль. Напишите три строки, график, который вам подходит, и один вопрос работодателю. Если у вас нет цифр, укажите запись, человека, который видел вашу работу, или образец, который можно воссоздать без личных данных."
+    }
+   },
+   {
+    "slug": "academy-week-1-quiz",
+    "kind": "quiz",
+    "minutes": 15,
+    "title": {
+     "en": "Quiz · Choose a role and prove a skill",
+     "hy": "Թեստ · Ընտրեք աշխատանք և օրինակով ցույց տվեք ձեր հմտությունը",
+     "ru": "Тест · Выберите работу и покажите свой навык"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "Which detail should Anahit lead with for vacancy A?",
+       "hy": "Ա հայտարարության համար ո՞ր տեղեկությունն արժե ընդգծել առաջին հերթին։",
+       "ru": "С чего Анаит лучше начать в отклике на вакансию A?"
+      },
+      "explanation": {
+       "en": "Her records show two duties. Calling volunteering paid reception work would change the facts.",
+       "hy": "Գրանցումներն ու զանգերը երկու պահանջ են հիմնավորում։ Կամավորությունը որպես ընդունարանում վարձատրվող աշխատանք ներկայացնելը կխեղաթյուրի փաստերը։",
+       "ru": "Записи подтверждают две обязанности. Назвать волонтёрство оплачиваемой работой на ресепшене значит изменить факты."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "The club’s total attendance alone",
+        "hy": "Միայն ակումբի այցելուների ընդհանուր թիվը",
+        "ru": "С общего числа посетителей клуба"
+       },
+       {
+        "en": "Her interest in books",
+        "hy": "Սերը գրքերի հանդեպ",
+        "ru": "С интереса к книгам"
+       },
+       {
+        "en": "Four months of reception employment",
+        "hy": "Չորս ամսվա աշխատանքը որպես ընդունարանի աշխատակից",
+        "ru": "С четырёх месяцев работы на ресепшене"
+       },
+       {
+        "en": "Her booking records and calls",
+        "hy": "Ամրագրումների գրանցումն ու զանգերը",
+        "ru": "С её записей и звонков"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A second applicant is free Monday to Friday only. What needs resolution first?",
+       "hy": "Երկրորդ թեկնածուն ազատ է միայն երկուշաբթիից ուրբաթ։ Նախ ի՞նչ պետք է ճշտի։",
+       "ru": "Другая кандидатка свободна только с понедельника по пятницу. Что нужно решить первым?"
+      },
+      "explanation": {
+       "en": "Saturday is an explicit condition. Ask before promising availability.",
+       "hy": "Շաբաթ օրն աշխատելը պարտադիր է։ Նախ ճշտեք գրաֆիկը, ապա խոստացեք ներկայանալ։",
+       "ru": "Суббота прямо указана в условиях. Спросите, прежде чем обещать."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "Whether Saturday cover can be changed",
+        "hy": "Հնարավո՞ր է փոխել շաբաթ օրվա հերթափոխը",
+        "ru": "Можно ли изменить работу в субботу"
+       },
+       {
+        "en": "Whether Russian is tested",
+        "hy": "Ռուսերենի ստուգում լինելո՞ւ է",
+        "ru": "Проверяют ли русский язык"
+       },
+       {
+        "en": "Whether to use a two-page CV",
+        "hy": "Երկու էջանոց CV կազմե՞լ",
+        "ru": "Делать ли резюме на две страницы"
+       },
+       {
+        "en": "Whether to list hobbies",
+        "hy": "Նշե՞լ հետաքրքրությունները",
+        "ru": "Писать ли об увлечениях"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which figure can Anahit attribute to herself?",
+       "hy": "Ո՞ր թիվը կարող է Անահիտը վերագրել իր աշխատանքին։",
+       "ru": "Какую цифру Анаит может отнести к себе?"
+      },
+      "explanation": {
+       "en": "Bookings, calls and arrivals measure different things. Only the booking range is hers.",
+       "hy": "Ամրագրումները, զանգերն ու փաստացի այցելությունները տարբեր ցուցանիշներ են։ Հայտնի է միայն նրա գրանցած ամրագրումների միջակայքը։",
+       "ru": "Записи, звонки и посещения показывают разное. Ей принадлежит только число записей."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "120 calls per week",
+        "hy": "Շաբաթական 120 զանգ",
+        "ru": "120 звонков в неделю"
+       },
+       {
+        "en": "120 unique registrations she made",
+        "hy": "Անձամբ գրանցած 120 տարբեր մասնակից",
+        "ru": "120 отдельных регистраций, которые сделала она"
+       },
+       {
+        "en": "12–18 bookings per session",
+        "hy": "12–18 ամրագրում յուրաքանչյուր հանդիպման համար",
+        "ru": "12–18 записей за встречу"
+       },
+       {
+        "en": "18 confirmed arrivals every Saturday",
+        "hy": "Ամեն շաբաթ օր 18 այցելու",
+        "ru": "18 подтверждённых посетителей каждую субботу"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which gap can be noted without ruling Anahit out?",
+       "hy": "Ո՞ր բացը չի խանգարում Անահիտին դիմել այս աշխատանքին։",
+       "ru": "Какой пробел можно отметить, но он не исключает Анаит?"
+      },
+      "explanation": {
+       "en": "The six months are preferred. The other choices conflict with the duties or schedule.",
+       "hy": "Վեց ամսվա փորձը ցանկալի է։ Մյուս տարբերակները հակասում են պարտականություններին կամ գրաֆիկին։",
+       "ru": "Шесть месяцев желательны. Остальное противоречит обязанностям или графику."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "No Saturday availability",
+        "hy": "Շաբաթ օրն աշխատելու անհնարինությունը",
+        "ru": "Не может работать в субботу"
+       },
+       {
+        "en": "Less than six months of reception experience",
+        "hy": "Ընդունարանում վեց ամսից պակաս փորձը",
+        "ru": "Меньше шести месяцев опыта на ресепшене"
+       },
+       {
+        "en": "Unable to answer calls in Armenian",
+        "hy": "Հայերենով զանգերին պատասխանելու անկարողությունը",
+        "ru": "Не может отвечать на звонки на армянском"
+       },
+       {
+        "en": "Unable to enter data",
+        "hy": "Տվյալներ մուտքագրելու անկարողությունը",
+        "ru": "Не может вводить данные"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "find-vacancies",
+  "category": "career",
+  "level": "introductory",
+  "order": 6,
+  "icon": "💼",
+  "academy": true,
+  "title": {
+   "en": "Find vacancies and support in Armenia",
+   "hy": "Որտեղ փնտրել աշխատանք և աջակցություն Հայաստանում",
+   "ru": "Найдите вакансии и поддержку в Армении"
+  },
+  "summary": {
+   "en": "Week 2 of 6. Where to look, who to ask, and how to compare two offers.",
+   "hy": "Շաբաթ 2՝ 6-ից։ Որտեղ փնտրել, ում դիմել և ինչպես համեմատել երկու առաջարկ։",
+   "ru": "Неделя 2 из 6. Где искать, кого спросить и как сравнить два предложения."
+  },
+  "activities": [
+   {
+    "slug": "academy-week-2",
+    "kind": "lesson",
+    "minutes": 75,
+    "title": {
+     "en": "Find vacancies and support in Armenia",
+     "hy": "Որտեղ փնտրել աշխատանք և աջակցություն Հայաստանում",
+     "ru": "Найдите вакансии и поддержку в Армении"
+    },
+    "body": {
+     "en": "## Search by task, then by title\n\nTry «գրանցումների պատասխանատու», «ընդունարանի աշխատակից», «օպերատոր» and “receptionist” separately. For each, narrow by town and working hours. If results are sparse, remove one filter at a time. Check whether “remote” includes mandatory office days or training in another town.\n\n## Where to go and what to ask\n\n- [staff.am](https://staff.am/) · Look up two job titles. Copy a recurring duty into your notes. Check the original vacancy before applying.\n- [Job.am](https://job.am/hy/jobs) · Compare the location and schedule of two openings. Save the employer’s name, deadline and application instructions.\n- [Unified Social Service](https://socservice.am/) · Find your territorial centre. Ask about job-search assistance, vocational training, eligibility and the documents to bring.\n- [UNHCR Armenia · Work and income](https://help.unhcr.org/armenia/topics/work/) · Start here for refugee employment information and service contacts. For individual status questions use the [legal assistance directory](https://help.unhcr.org/armenia/topics/legal-assistance/).\n- [AGBU Women Entrepreneurs](https://agbu.am/women-entrepreneurs) · Considering a small business? Check the latest intake, geographic coverage and whether applicants need an existing business.\n\nThese are external resources. Availability and eligibility can change. A listing here implies no HERworld affiliation or guaranteed placement.\n\n## Compare the real cost\n\nTwo offers quote monthly take-home pay. A pays AMD 185,000 and requires 20 return trips at AMD 800 each. B pays AMD 175,000 and requires eight at AMD 600. After travel A leaves 169,000 and B leaves 170,200. Before choosing, compare paid hours, travel time and other costs. If one figure is before deductions, ask for comparable figures first.\n\n## Portfolio 2 · Two leads and a backup\n\nLog two ads with source, date checked, employer, town, hours, pay basis, deadline, required skills, missing information and next action. Pick one and defend your choice in two sentences. Name a service to contact if neither works. Offline, use the two offers above and mark missing details unknown.",
+     "hy": "## Փնտրեք ըստ պարտականության, ապա՝ ըստ պաշտոնի\n\nԱռանձին որոնեք «գրանցումների պատասխանատու», «ընդունարանի աշխատակից», «օպերատոր» և «receptionist» բառերով։ Յուրաքանչյուր որոնման արդյունքները սահմանափակեք ըստ քաղաքի և աշխատաժամերի։ Եթե առաջարկները քիչ են, հերթով հանեք մեկական զտիչ։ Հեռավար աշխատանքի դեպքում ճշտեք՝ պարտադի՞ր է երբեմն գրասենյակ ներկայանալ կամ այլ քաղաքում վերապատրաստում անցնել։\n\n## Որտեղ դիմել և ինչ հարցնել\n\n- [staff.am](https://staff.am/) · Որոնեք երկու պաշտոնի անվանում։ Դուրս գրեք կրկնվող պարտականություններից մեկը։ Դիմելուց առաջ ստուգեք սկզբնական հայտարարությունը։\n- [Job.am](https://job.am/hy/jobs) · Համեմատեք երկու առաջարկի վայրը և աշխատանքային գրաֆիկը։ Գրանցեք գործատուի անունը, դիմելու վերջնաժամկետն ու կարգը։\n- [Միասնական սոցիալական ծառայություն](https://socservice.am/) · Գտեք ձեր տարածքային կենտրոնը։ Ճշտեք աշխատանքի տեղավորման աջակցության և մասնագիտական ուսուցման հնարավորությունները, մասնակցության պայմաններն ու անհրաժեշտ փաստաթղթերի ցանկը։\n- [ՄԱԿ ՓԳՀ Հայաստան · Աշխատանք և եկամուտ](https://help.unhcr.org/armenia/topics/work/) · Այստեղ կգտնեք փախստականների զբաղվածությանն առնչվող տեղեկություններ և ծառայությունների կոնտակտներ։ Ձեր կարգավիճակին վերաբերող հարցերով օգտվեք [իրավաբանական աջակցության բաժնից](https://help.unhcr.org/armenia/topics/legal-assistance/)։\n- [ՀԲԸՄ «Կին ձեռներեցներ»](https://agbu.am/women-entrepreneurs) · Ցանկանո՞ւմ եք սեփական գործ սկսել։ Ճշտեք ընդունելության ժամկետները, ընդգրկված բնակավայրերն ու գործող բիզնես ունենալու պահանջը։\n\nՍրանք արտաքին աղբյուրներ են։ Ծրագրերն ու մասնակցության պայմանները կարող են փոխվել։ Ցանկում ընդգրկվելը չի նշանակում համագործակցություն HERworld-ի հետ կամ աշխատանքի տեղավորման երաշխիք։\n\n## Համեմատեք փաստացի ծախսերը\n\nԵրկու առաջարկներում էլ նշված է ամսական առձեռն ստացվող գումարը։ Ա-ն առաջարկում է 185 000 դրամ։ Ամսական 20 օր ճանապարհի երկկողմանի ծախսը օրական 800 դրամ է։ Բ-ն առաջարկում է 175 000 դրամ՝ 8 օր, օրական 600 դրամ ճանապարհածախսով։ Ա-ի դեպքում մնում է 169 000, Բ-ի դեպքում՝ 170 200 դրամ։ Համեմատեք նաև վճարվող ժամերը, ճանապարհի տևողությունն ու այլ ծախսերը։ Եթե գումարներից մեկը նշված է մինչև պահումները, նախ խնդրեք համադրելի թվեր։\n\n## Աշխատանք 2 · Երկու առաջարկ և պահեստային տարբերակ\n\nԵրկու հայտարարության համար գրանցեք աղբյուրը, ստուգման օրը, գործատուին, քաղաքը, ժամերը, աշխատավարձի հաշվարկման ձևը, վերջնաժամկետը, պահանջվող հմտությունները, բացակայող տվյալներն ու հաջորդ քայլը։ Երկու նախադասությամբ հիմնավորեք ընտրությունը։ Նշեք՝ որ ծառայությանը կդիմեք, եթե երկուսն էլ չհամապատասխանեն։ Առանց ինտերնետի օգտվեք վերը նշված օրինակներից և բացերը նշեք «անհայտ»։",
+     "ru": "## Ищите по задаче, потом по должности\n\nПопробуйте по отдельности «գրանցումների պատասխանատու», «ընդունարանի աշխատակից», «օպերատոր» и “receptionist”. Каждый раз уточняйте город и часы работы. Если результатов мало, убирайте фильтры по одному. Проверьте, не включает ли «удалённая работа» обязательные дни в офисе или обучение в другом городе.\n\n## Куда обратиться и что спросить\n\n- [staff.am](https://staff.am/) · Найдите две должности. Выпишите обязанность, которая повторяется. Перед откликом проверьте исходное объявление.\n- [Job.am](https://job.am/hy/jobs) · Сравните место и график двух вакансий. Сохраните название работодателя, срок подачи и инструкции.\n- [Единая социальная служба](https://socservice.am/) · Найдите свой территориальный центр. Спросите о помощи в поиске работы, профессиональном обучении, условиях и нужных документах.\n- [УВКБ ООН в Армении · Работа и доход](https://help.unhcr.org/armenia/topics/work/) · Начните здесь: информация о работе для беженцев и контакты служб. По личным вопросам о статусе используйте [справочник юридической помощи](https://help.unhcr.org/armenia/topics/legal-assistance/).\n- [AGBU Women Entrepreneurs](https://agbu.am/women-entrepreneurs) · Думаете о своём небольшом деле? Узнайте о ближайшем наборе, регионах и о том, нужен ли уже действующий бизнес.\n\nЭто внешние ресурсы. Доступность и условия могут измениться. Их присутствие в списке не означает связи с HERworld или гарантии трудоустройства.\n\n## Сравните реальные расходы\n\nВ двух предложениях указана сумма «на руки» за месяц. A платит 185 000 драмов и требует 20 поездок туда и обратно по 800 драмов. B платит 175 000 драмов и требует восемь поездок по 600. После дороги у A остаётся 169 000, у B 170 200. Перед выбором сравните оплачиваемые часы, время в пути и другие расходы. Если одна сумма указана до вычетов, сначала попросите сопоставимые цифры.\n\n## Портфолио 2 · Два варианта и запасной план\n\nЗапишите два объявления: источник, дату проверки, работодателя, город, часы, форму оплаты, срок подачи, нужные навыки, чего не хватает и следующий шаг. Выберите одно и объясните выбор в двух предложениях. Назовите службу, куда обратиться, если ни одно не подойдёт. Без интернета используйте два предложения выше, а недостающее пометьте как неизвестное."
+    },
+    "intro": {
+     "en": "“A” below is practice vacancy A from week 1: a registration assistant at a community learning centre in Gyumri.",
+     "ru": "«A» ниже: учебная вакансия A из недели 1, ассистент по регистрации в общинном учебном центре в Гюмри.",
+     "hy": "Ստորև «A»-ն 1-ին շաբաթվա ուսումնական աշխատատեղն է՝ գրանցման օգնական Գյումրիի համայնքային ուսումնական կենտրոնում։"
+    }
+   },
+   {
+    "slug": "academy-week-2-quiz",
+    "kind": "quiz",
+    "minutes": 15,
+    "title": {
+     "en": "Quiz · Find vacancies and support in Armenia",
+     "hy": "Թեստ · Որտեղ փնտրել աշխատանք և աջակցություն Հայաստանում",
+     "ru": "Тест · Найдите вакансии и поддержку в Армении"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "How much more remains with B after travel?",
+       "hy": "Ճանապարհածախսից հետո Բ-ի դեպքում որքա՞ն ավելի է մնում։",
+       "ru": "На сколько больше остаётся в варианте B после дороги?"
+      },
+      "explanation": {
+       "en": "B saves 11,200 on travel but pays 10,000 less. The difference is 1,200.",
+       "hy": "Բ-ի դեպքում ճանապարհածախսը 11 200 դրամով պակաս է, իսկ աշխատավարձը՝ 10 000-ով։ Տարբերությունը 1 200 դրամ է։",
+       "ru": "B экономит на дороге 11 200, но платит на 10 000 меньше. Разница 1 200."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "AMD 10,000",
+        "hy": "10 000 դրամ",
+        "ru": "10 000 драмов"
+       },
+       {
+        "en": "AMD 11,200",
+        "hy": "11 200 դրամ",
+        "ru": "11 200 драмов"
+       },
+       {
+        "en": "AMD 4,800",
+        "hy": "4 800 դրամ",
+        "ru": "4 800 драмов"
+       },
+       {
+        "en": "AMD 1,200",
+        "hy": "1 200 դրամ",
+        "ru": "1 200 драмов"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A repost says Sunday. The employer page says Friday. What is the best plan?",
+       "hy": "Վերահրապարակման մեջ նշված է կիրակի, գործատուի էջում՝ ուրբաթ։ Ի՞նչ անել։",
+       "ru": "В репосте указано воскресенье, на странице работодателя пятница. Какой план лучше?"
+      },
+      "explanation": {
+       "en": "Protect the earlier deadline while checking whether an extension is genuine.",
+       "hy": "Պահպանեք ավելի վաղ ժամկետը, մինչ ճշտում եք՝ այն իսկապես երկարաձգվե՞լ է։",
+       "ru": "Держитесь более раннего срока, пока проверяете, действительно ли его продлили."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "Use Sunday because the post is newer",
+        "hy": "Ընտրել կիրակին, քանի որ գրառումն ավելի նոր է",
+        "ru": "Ориентироваться на воскресенье, потому что пост новее"
+       },
+       {
+        "en": "Average the dates",
+        "hy": "Ընտրել միջանկյալ օրը",
+        "ru": "Взять середину между датами"
+       },
+       {
+        "en": "Send separate applications on both days",
+        "hy": "Երկու օրն էլ առանձին դիմել",
+        "ru": "Отправить два отклика в оба дня"
+       },
+       {
+        "en": "Plan for Friday and verify through the employer",
+        "hy": "Նախատեսել դիմել մինչև ուրբաթ և ճշտել գործատուից",
+        "ru": "Готовиться к пятнице и уточнить у работодателя"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "You want local public employment counselling and information on training. Where first?",
+       "hy": "Ուզում եք տեղում ստանալ զբաղվածության պետական ծառայությունների և ուսուցման վերաբերյալ խորհրդատվություն։ Ո՞ւր դիմել նախ։",
+       "ru": "Вам нужна местная государственная консультация о работе и информация об обучении. Куда сначала?"
+      },
+      "explanation": {
+       "en": "The centre can explain available services and eligibility.",
+       "hy": "Տարածքային կենտրոնում կարող են ներկայացնել հասանելի ծառայություններն ու մասնակցության պայմանները։",
+       "ru": "Центр расскажет об услугах и условиях."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "Unified Social Service territorial centre",
+        "hy": "Միասնական սոցիալական ծառայության տարածքային կենտրոն",
+        "ru": "В территориальный центр Единой социальной службы"
+       },
+       {
+        "en": "A job board’s technical support",
+        "hy": "Աշխատանքի կայքի տեխնիկական աջակցությանը",
+        "ru": "В техподдержку сайта вакансий"
+       },
+       {
+        "en": "An employer’s payroll department",
+        "hy": "Գործատուի հաշվապահություն",
+        "ru": "В бухгалтерию работодателя"
+       },
+       {
+        "en": "A business competition jury",
+        "hy": "Բիզնես մրցույթի ժյուրիին",
+        "ru": "К жюри бизнес-конкурса"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "One ad says AMD 200,000 gross and another AMD 175,000 net. Which conclusion holds?",
+       "hy": "Մի առաջարկում նշված է 200 000 դրամ մինչև պահումները, մյուսում՝ 175 000 դրամ պահումներից հետո։ Ի՞նչ կարելի է եզրակացնել։",
+       "ru": "В одном объявлении 200 000 драмов до вычетов, в другом 175 000 на руки. Какой вывод верен?"
+      },
+      "explanation": {
+       "en": "Gross refers to pay before deductions. Net refers to what remains after deductions.",
+       "hy": "Պետք է երկու գումարներն էլ դիտարկել կա՛մ մինչև պահումները, կա՛մ դրանցից հետո։",
+       "ru": "Сумма до вычетов (gross) и сумма на руки (net) показывают разное."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "The first leaves exactly 25,000 more",
+        "hy": "Առաջինից մնում է ուղիղ 25 000 դրամ ավելի",
+        "ru": "В первом останется ровно на 25 000 больше"
+       },
+       {
+        "en": "You need comparable figures before ranking pay",
+        "hy": "Աշխատավարձերը համեմատելու համար պետք են նույն հիմքով հաշվարկված թվեր",
+        "ru": "Чтобы сравнить оплату, нужны сопоставимые цифры"
+       },
+       {
+        "en": "The second always pays more",
+        "hy": "Երկրորդը միշտ ավելի բարձր է",
+        "ru": "Второе всегда платит больше"
+       },
+       {
+        "en": "Travel costs alone settle it",
+        "hy": "Բավական է համեմատել ճանապարհածախսը",
+        "ru": "Всё решают только расходы на дорогу"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "write-your-cv",
+  "category": "career",
+  "level": "introductory",
+  "order": 7,
+  "icon": "📄",
+  "academy": true,
+  "title": {
+   "en": "Write a CV for an Armenian employer",
+   "hy": "Կազմեք ինքնակենսագրական Հայաստանում աշխատանքի դիմելու համար",
+   "ru": "Составьте резюме для работодателя в Армении"
+  },
+  "summary": {
+   "en": "Week 3 of 6. Build a one-page CV, with a sample and an exercise.",
+   "hy": "Շաբաթ 3՝ 6-ից։ Կազմեք մեկ էջանոց ինքնակենսագրական՝ օրինակով և վարժությամբ։",
+   "ru": "Неделя 3 из 6. Составьте резюме на одну страницу: с примером и упражнением."
+  },
+  "activities": [
+   {
+    "slug": "academy-week-3",
+    "kind": "lesson",
+    "minutes": 75,
+    "title": {
+     "en": "Write a CV for an Armenian employer",
+     "hy": "Կազմեք ինքնակենսագրական Հայաստանում աշխատանքի դիմելու համար",
+     "ru": "Составьте резюме для работодателя в Армении"
+    },
+    "body": {
+     "en": "## The first screen\n\nLook at the ad before choosing a language or file format. If the employer asks for Armenian, write the CV in Armenian even if the company uses an English name. If instructions are silent, use the language of the ad or ask. A clear one-page CV is a useful starting point for this exercise. Employers may request a different format.\n\nPut your name, target role, town, reachable phone and email at the top. Follow with two lines linking experience to the role. List recent relevant work first. Label unpaid work accurately. Add education or courses with institution, dates and completion status, then tools and languages you can demonstrate.\n\nFor this application leave out passport numbers, bank details, full home address, marital status and reasons for relocation. No photo is requested in A. If you want to explain a break, a short line such as “Career break, 2024–2025” is enough. Include only dates that are true for you.\n\n## Sample CV · Anahit’s application\n\n> Anahit Sargsyan • Registration assistant • Gyumri • +374 XX XX XX XX • anahit@example.org\n> Profile • Four months of volunteer experience managing bookings at a reading club. I record appointments in a shared spreadsheet and confirm times with families by phone in Armenian.\n> Experience • Volunteer, neighbourhood reading club, Gyumri • September–December 2026\n> • Entered 12–18 bookings per session in a shared spreadsheet across eight Saturday sessions.\n> • Called families to confirm appointment times and recorded changes for the next volunteer.\n> Education • Secondary education, Gyumri, 2022. Skills • Spreadsheet data entry and editing. Armenian • Phone calls and written confirmations. Availability • Tuesday–Saturday, 10:00–16:00.\n\n## Rewrite lab\n\n“I helped at the shop” hides the task. “I checked delivery notes against the stock list and flagged missing items to the owner” identifies the action, method and recipient. Add a number only if you can explain how you counted. If a result is uncertain, describe the output you handed over.\n\n## Portfolio 3 · One-page CV\n\nDraft your CV for A or your own vacancy. Underline two duties in the ad and circle the matching evidence in the CV. Trade copies with contact details removed. Give your partner 20 seconds to name the role and two strengths. Revise anything they missed. Open the exported PDF on a phone and check Armenian characters, line breaks and selectable text.",
+     "hy": "## Առաջին հայացքից\n\nԼեզուն ու ֆայլի ձևաչափն ընտրելուց առաջ կարդացեք հայտարարությունը։ Եթե գործատուն պահանջում է հայերեն CV, կազմեք այն հայերեն, նույնիսկ եթե ընկերության անունն անգլերեն է։ Եթե պահանջ չկա, ընտրեք հայտարարության լեզուն կամ ճշտեք։ Այս վարժության համար սկսեք մեկ էջից։ Գործատուն կարող է այլ ձևաչափ պահանջել։\n\nՎերևում նշեք անունը, ազգանունը, ցանկալի պաշտոնը, բնակավայրը, գործող հեռախոսահամարն ու էլեկտրոնային հասցեն։ Երկու տողով կապեք ձեր փորձը տվյալ աշխատանքի հետ։ Սկսեք վերջին համապատասխան փորձից։ Հստակ նշեք կամավոր աշխատանքը։ Կրթության կամ դասընթացների բաժնում գրեք հաստատությունը, ամսաթվերն ու ավարտած լինելու հանգամանքը։ Ապա նշեք ծրագրերն ու լեզուները, որոնցից կարող եք գործնականում օգտվել։\n\nԱյս դիմումում մի ներառեք անձնագրի համար, բանկային տվյալներ, տան ամբողջական հասցեն, ընտանեկան դրությունը կամ տեղափոխվելու պատճառները։ Ա հայտարարությամբ լուսանկար չի պահանջվում։ Եթե ցանկանում եք նշել աշխատանքային դադարը, բավական է գրել, օրինակ, «Աշխատանքային դադար, 2024–2025 թթ.»։ Նշեք միայն իրական ամսաթվերը։\n\n## Ինքնակենսագրականի օրինակ · Անահիտի դիմումը\n\n> Անահիտ Սարգսյան • Գրանցումների պատասխանատու • Գյումրի • +374 XX XX XX XX • anahit@example.org\n> Մասնագիտական ամփոփում • Չորս ամիս որպես կամավոր զբաղվել եմ ընթերցանության ակումբի ամրագրումներով։ Այցելությունների ժամերը գրանցում եմ ընդհանուր էլեկտրոնային աղյուսակում և հայերենով հեռախոսազրույցի ընթացքում հաստատում ընտանիքների հետ։\n> Փորձ • Կամավոր, թաղամասի ընթերցանության ակումբ, Գյումրի • սեպտեմբեր–դեկտեմբեր 2026 թ․\n> • Ութ շաբաթ օրերի ընթացքում յուրաքանչյուր հանդիպման համար ընդհանուր էլեկտրոնային աղյուսակում գրանցել եմ 12–18 ամրագրում։\n> • Զանգահարել եմ ընտանիքներին՝ այցելության ժամը հաստատելու համար, և փոփոխությունները գրանցել եմ հաջորդ հերթափոխի կամավորի համար։\n> Կրթություն • Միջնակարգ կրթություն, Գյումրի, 2022 թ․։ Հմտություններ • Տվյալների մուտքագրում և խմբագրում էլեկտրոնային աղյուսակում։ Հայերեն • Հեռախոսազրույցներ և գրավոր հաստատումներ։ Հասանելիություն • Երեքշաբթիից շաբաթ՝ 10։00–16։00։\n\n## Խմբագրման վարժություն\n\n«Օգնել եմ խանութում» ձևակերպումից պարզ չէ՝ ինչ եք արել։ «Առաքման փաստաթղթերը համեմատել եմ ապրանքացանկի հետ և պակասող ապրանքների մասին հայտնել սեփականատիրոջը» ձևակերպումը ցույց է տալիս գործողությունը, եղանակն ու հասցեատիրոջը։ Թիվ նշեք միայն այն դեպքում, երբ կարող եք բացատրել հաշվարկը։ Եթե վերջնական արդյունքը չգիտեք, նկարագրեք՝ ինչ եք հանձնել։\n\n## Աշխատանք 3 · Մեկ էջանոց CV\n\nԿազմեք CV Ա հայտարարության կամ ձեր ընտրած աշխատանքի համար։ Ընդգծեք երկու պարտականություն և CV-ում շրջանակի մեջ առեք դրանց համապատասխան փորձը։ Հեռացրեք կոնտակտային տվյալներն ու փոխանակեք օրինակները։ Զուգընկերոջը տվեք 20 վայրկյան՝ պաշտոնն ու ձեր երկու ուժեղ կողմերը նշելու համար։ Հստակեցրեք աննկատ մնացած հատվածները։ Հեռախոսով բացեք PDF-ը և ստուգեք հայերեն տառերը, տողադարձերն ու տեքստը նշելու հնարավորությունը։",
+     "ru": "## Первый экран\n\nПрежде чем выбрать язык и формат файла, посмотрите объявление. Если работодатель просит армянский, пишите резюме по-армянски, даже если у компании английское название. Если указаний нет, используйте язык объявления или спросите. Для этого упражнения удобно начать с понятного резюме на одну страницу. Работодатель может попросить другой формат.\n\nВверху укажите имя, желаемую должность, город, рабочий телефон и почту. Затем две строки, которые связывают ваш опыт с этой ролью. Сначала перечислите недавнюю подходящую работу. Неоплачиваемую работу называйте честно. Добавьте образование или курсы с названием, датами и статусом, затем программы и языки, которые вы можете показать на деле.\n\nДля этого отклика не указывайте номер паспорта, банковские данные, полный домашний адрес, семейное положение и причины переезда. В вакансии A фото не просят. Если хотите объяснить перерыв, достаточно короткой строки, например «Перерыв в карьере, 2024–2025». Указывайте только верные для вас даты.\n\n## Пример резюме · Отклик Анаит\n\n> Анаит Саргсян • Ассистентка по регистрации • Гюмри • +374 XX XX XX XX • anahit@example.org\n> О себе • Четыре месяца волонтёрского опыта: вела записи в читательском клубе. Вношу записи в общую таблицу и подтверждаю время с семьями по телефону на армянском.\n> Опыт • Волонтёр, районный читательский клуб, Гюмри • сентябрь–декабрь 2026\n> • Вносила по 12–18 записей за встречу в общую таблицу на восьми субботних встречах.\n> • Звонила семьям, чтобы подтвердить время, и отмечала изменения для следующего волонтёра.\n> Образование • Среднее, Гюмри, 2022. Навыки • Ввод и правка данных в таблицах. Армянский • Телефонные звонки и письменные подтверждения. График • вторник–суббота, 10:00–16:00.\n\n## Мастерская: перепишите фразу\n\n«Я помогала в магазине» скрывает, что вы делали. «Я сверяла накладные со списком товара и сообщала владельцу о недостающем» показывает действие, способ и кому вы сообщали. Добавляйте цифру, только если можете объяснить, как считали. Если результат неизвестен, опишите, что вы передали.\n\n## Портфолио 3 · Резюме на одну страницу\n\nСоставьте резюме для вакансии A или для своей. Подчеркните две обязанности в объявлении и обведите подтверждение в резюме. Обменяйтесь копиями без контактных данных. Дайте напарнице 20 секунд, чтобы назвать роль и две сильные стороны. Исправьте то, что она не заметила. Откройте готовый PDF на телефоне и проверьте армянские буквы, переносы строк и можно ли выделить текст."
+    },
+    "intro": {
+     "en": "“A” below is practice vacancy A from week 1: a registration assistant at a community learning centre in Gyumri.",
+     "ru": "«A» ниже: учебная вакансия A из недели 1, ассистент по регистрации в общинном учебном центре в Гюмри.",
+     "hy": "Ստորև «A»-ն 1-ին շաբաթվա ուսումնական աշխատատեղն է՝ գրանցման օգնական Գյումրիի համայնքային ուսումնական կենտրոնում։"
+    }
+   },
+   {
+    "slug": "academy-week-3-quiz",
+    "kind": "quiz",
+    "minutes": 15,
+    "title": {
+     "en": "Quiz · Write a CV for an Armenian employer",
+     "hy": "Թեստ · Կազմեք ինքնակենսագրական Հայաստանում աշխատանքի դիմելու համար",
+     "ru": "Тест · Составьте резюме для работодателя в Армении"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "Eight sessions had 12–18 bookings each. Which conclusion follows?",
+       "hy": "Ութ հանդիպումներից յուրաքանչյուրի համար գրանցվել է 12–18 ամրագրում։ Ի՞նչ է դրանից հետևում։",
+       "ru": "На восьми встречах было по 12–18 записей. Какой вывод верен?"
+      },
+      "explanation": {
+       "en": "Multiply both endpoints by eight. Entries do not establish attendance or uniqueness.",
+       "hy": "Երկու սահմաններն էլ բազմապատկեք ութով։ Գրառումներից չի պարզվում՝ քանի տարբեր մարդ է ներկա եղել։",
+       "ru": "Умножьте обе границы на восемь. Записи не доказывают, что люди пришли или что они разные."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "96–144 booking entries, possibly repeat visitors",
+        "hy": "96–144 գրառում, հնարավոր են կրկնվող այցելուներ",
+        "ru": "96–144 записи, возможно, с повторными посетителями"
+       },
+       {
+        "en": "Exactly 120 unique visitors",
+        "hy": "Ուղիղ 120 տարբեր այցելու",
+        "ru": "Ровно 120 разных посетителей"
+       },
+       {
+        "en": "At least 144 bookings",
+        "hy": "Առնվազն 144 ամրագրում",
+        "ru": "Не менее 144 записей"
+       },
+       {
+        "en": "96–144 people attended",
+        "hy": "Ներկա է եղել 96–144 մարդ",
+        "ru": "Пришли 96–144 человека"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "You entered data but never built formulas. Which skills line can you defend?",
+       "hy": "Տվյալներ մուտքագրել եք, բայց բանաձևեր չեք կազմել։ Ո՞ր հմտությունը կարող եք հիմնավորել։",
+       "ru": "Вы вводили данные, но никогда не писали формулы. Какую строку о навыках вы сможете подтвердить?"
+      },
+      "explanation": {
+       "en": "Name the operation you could demonstrate in a practical test.",
+       "hy": "Նշեք այն գործողությունը, որը կարող եք կատարել գործնական ստուգման ժամանակ։",
+       "ru": "Назовите действие, которое сможете показать на практике."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "Advanced Excel analysis",
+        "hy": "Տվյալների խորացված վերլուծություն Excel-ով",
+        "ru": "Продвинутый анализ в Excel"
+       },
+       {
+        "en": "Automated reporting",
+        "hy": "Հաշվետվությունների ավտոմատացում",
+        "ru": "Автоматические отчёты"
+       },
+       {
+        "en": "Spreadsheet entry and record updates",
+        "hy": "Տվյալների մուտքագրում և գրառումների թարմացում",
+        "ru": "Ввод данных в таблицу и обновление записей"
+       },
+       {
+        "en": "Spreadsheet design and formulas",
+        "hy": "Աղյուսակների նախագծում և բանաձևերի կազմում",
+        "ru": "Создание таблиц и формул"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A course is still in progress. Which entry is most accurate?",
+       "hy": "Դասընթացը դեռ շարունակվում է։ Ո՞ր գրառումն է ճշգրիտ։",
+       "ru": "Курс ещё не закончен. Какая запись точнее?"
+      },
+      "explanation": {
+       "en": "Separate the expected end date from a qualification already earned.",
+       "hy": "Սպասվող ավարտը տարբերեք արդեն ստացած որակավորումից։",
+       "ru": "Отделяйте ожидаемую дату окончания от уже полученной квалификации."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "Certificate awarded with a future date",
+        "hy": "«Վկայականը տրված է»՝ ապագա ամսաթվով",
+        "ru": "Сертификат получен, с будущей датой"
+       },
+       {
+        "en": "Course name, provider, in progress, expected finish",
+        "hy": "Անունը, կազմակերպիչը, «ընթացքի մեջ է», ավարտի նախատեսվող ժամկետը",
+        "ru": "Название курса, организатор, в процессе, ожидаемое окончание"
+       },
+       {
+        "en": "Completed, certificate pending",
+        "hy": "«Ավարտված է, սպասում եմ վկայականին»",
+        "ru": "Окончен, сертификат ожидается"
+       },
+       {
+        "en": "List it as work experience",
+        "hy": "Նշել որպես աշխատանքային փորձ",
+        "ru": "Указать как опыт работы"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Your Armenian PDF looks correct on your computer but letters become boxes on a phone. What next?",
+       "hy": "Համակարգչում PDF-ը ճիշտ է երևում, իսկ հեռախոսում տառերի փոխարեն վանդակներ են։ Ի՞նչ անել։",
+       "ru": "Армянский PDF хорошо выглядит на компьютере, но на телефоне вместо букв квадраты. Что дальше?"
+      },
+      "explanation": {
+       "en": "The export must be readable on another device and still meet the requested format.",
+       "hy": "Ֆայլը պետք է ընթեռնելի լինի նաև այլ սարքում և համապատասխանի պահանջված ձևաչափին։",
+       "ru": "Файл должен читаться на другом устройстве и оставаться в нужном формате."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "Rename the file",
+        "hy": "Փոխել ֆայլի անունը",
+        "ru": "Переименовать файл"
+       },
+       {
+        "en": "Send the English version alone",
+        "hy": "Ուղարկել միայն անգլերեն տարբերակը",
+        "ru": "Отправить только английскую версию"
+       },
+       {
+        "en": "Use an Armenian Unicode font, embed it on export and retest",
+        "hy": "Ընտրել հայերեն աջակցող Unicode տառատեսակ, այն ներառել PDF-ում և նորից ստուգել",
+        "ru": "Взять армянский шрифт Unicode, встроить его при экспорте и проверить снова"
+       },
+       {
+        "en": "Paste a screenshot into the email instead",
+        "hy": "Նամակում տեղադրել էկրանի նկարը",
+        "ru": "Вставить в письмо снимок экрана"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "apply-and-call",
+  "category": "career",
+  "level": "introductory",
+  "order": 8,
+  "icon": "💼",
+  "academy": true,
+  "title": {
+   "en": "Send an application and handle a call",
+   "hy": "Ուղարկեք դիմում և պատասխանեք գործատուի զանգին",
+   "ru": "Отправьте отклик и ответьте на звонок"
+  },
+  "summary": {
+   "en": "Week 4 of 6. Write a short application and answer the phone in Armenian.",
+   "hy": "Շաբաթ 4՝ 6-ից։ Գրեք կարճ դիմում և հայերենով պատասխանեք հեռախոսազանգին։",
+   "ru": "Неделя 4 из 6. Напишите короткий отклик и ответьте на звонок на армянском."
+  },
+  "activities": [
+   {
+    "slug": "academy-week-4",
+    "kind": "lesson",
+    "minutes": 75,
+    "title": {
+     "en": "Send an application and handle a call",
+     "hy": "Ուղարկեք դիմում և պատասխանեք գործատուի զանգին",
+     "ru": "Отправьте отклик и ответьте на звонок"
+    },
+    "body": {
+     "en": "## A four-part email\n\nName the vacancy. Give one example that matches a duty. Answer the employer’s specific request. Close with the attachment and a way to reach you. The English version below explains the Armenian model. For A, send the Armenian version only.\n\n> Subject • Գրանցումներ – Գյումրի – 07\n> Dear recruitment team, I am applying for the registration assistant position in Gyumri. At a reading club I recorded 12–18 bookings per session and confirmed times by phone with families. I can work Tuesday through Saturday and start on 3 March. My CV is attached as a PDF. You can reach me at the number listed there. Kind regards, Anahit Sargsyan\n\n## Before you press send\n\nCheck the address against the original ad. Open the actual attachment, for example Anahit_Sargsyan_CV_HY.pdf. Check the subject, date and name inside. Record when you applied. If a recruiter asks for a payment to reserve an interview, stop and verify the company through a separately located official contact. Never send a banking code. [Job scam guidance](https://consumer.ftc.gov/articles/job-scams)\n\n## Armenian workplace questionnaire · Answer in Armenian\n\nA caller says «Բարև ձեզ։ Կարո՞ղ եք վաղը՝ ժամը երեքին, մոտենալ մեր կենտրոն։ Ձեզ հետ բերեք փաստաթղթերը»։ Write or say your replies before opening the model. The caller has not specified the date, address or documents.\n\n- 1. Ինչպե՞ս կներկայանաք և կճշտեք՝ որ հաստիքի մասին է խոսքը։ (Introduce yourself and check the role.)\n- 2. Ինչպե՞ս կճշտեք հանդիպման օրն ու ժամը։ (Confirm the date and time.)\n- 3. Ինչպե՞ս կխնդրեք ուղարկել ճշգրիտ հասցեն։ (Request the exact address.)\n- 4. Ինչպե՞ս կճշտեք՝ ինչ փաստաթղթեր են անհրաժեշտ և ինչ նպատակով։ (Ask which documents and why.)\n- 5. Ժամը 15։00-ին զբաղված եք։ Ի՞նչ այլ ժամ կառաջարկեք։ (Offer another time.)\n- 6. Ինչպե՞ս գրավոր կհաստատեք նոր պայմանավորվածությունը։ (Confirm the revised arrangement in writing.)\n\n! Model replies · One point per clear request or confirmation. Aim for 5/6. Different polite wording is welcome.\n> 1. Բարև ձեզ, Անահիտ Սարգսյանն է։ Խոսքը գրանցումների պատասխանատուի հաստիքի մասի՞ն է։\n> 2. Ճի՞շտ հասկացա՝ ամսի 12-ին՝ ժամը 15։00-ին։\n> 3. Կխնդրեմ հաղորդագրությամբ ուղարկել շենքի հասցեն և սենյակի համարը։\n> 4. Կասե՞ք՝ ինչ փաստաթղթեր են պետք և ինչի համար։ Պատճենները բավարա՞ր են։\n> 5. Ցավոք, ժամը 15։00-ին չեմ կարող ներկայանալ։ Ձեզ հարմար կլինի՞ նույն օրը՝ ժամը 16։30-ին։\n> 6. Շնորհակալ եմ։ Հաստատում եմ, որ մարտի 12-ին՝ ժամը 16։30-ին, կներկայանամ հարցազրույցի ձեր նշած հասցեում։\n\n## Portfolio 4 · Draft and rehearse\n\nPrepare an unsent email and the six replies. Ask a mentor or peer to change the time once during the call. Read back the final agreement. If working alone, record a voice note privately or write the dialogue.",
+     "hy": "## Դիմում-նամակի չորս մասերը\n\nՆշեք պաշտոնը։ Բերեք պարտականություններից մեկին համապատասխան օրինակ։ Պատասխանեք գործատուի կոնկրետ հարցին։ Վերջում նշեք կցված ֆայլն ու կապի միջոցը։ Ստորև բերված անգլերենը հայերեն օրինակի թարգմանությունն է։ Ա հայտարարության համար ուղարկեք միայն հայերեն տարբերակը։\n\n> Թեմա • Գրանցումներ – Գյումրի – 07\n> Հարգելի՛ գործընկերներ, դիմում եմ Գյումրիում գրանցումների պատասխանատուի թափուր պաշտոնի համար։ Ընթերցանության ակումբում յուրաքանչյուր հանդիպման համար գրանցել եմ 12–18 ամրագրում և հեռախոսով հաստատել այցելության ժամերն ընտանիքների հետ։ Կարող եմ աշխատել երեքշաբթիից շաբաթ և աշխատանքի անցնել մարտի 3-ից։ Կից ուղարկում եմ իմ ինքնակենսագրականը PDF ձևաչափով։ Կարող եք զանգահարել այնտեղ նշված հեռախոսահամարով։ Հարգանքով՝ Անահիտ Սարգսյան\n\n## Նախքան ուղարկելը\n\nՀասցեն համեմատեք սկզբնական հայտարարության հետ։ Բացեք հենց կցված ֆայլը, օրինակ՝ Anahit_Sargsyan_CV_HY.pdf։ Ստուգեք թեման, ամսաթիվն ու ֆայլում նշված անունը։ Գրանցեք՝ երբ եք դիմել։ Եթե հարցազրույցի ժամ ամրագրելու համար գումար են պահանջում, դադարեցրեք շփումը և ստուգեք տեղեկությունն ինքնուրույն գտած պաշտոնական կապուղով։ Բանկային հաստատման կոդ մի փոխանցեք։ [Ինչպես ճանաչել կեղծ առաջարկները․ անգլերեն](https://consumer.ftc.gov/articles/job-scams)\n\n## Գործնական հայերենի հարցաթերթիկ · Պատասխանեք հայերեն\n\nՁեզ զանգահարում են․ «Բարև ձեզ։ Կարո՞ղ եք վաղը՝ ժամը երեքին, մոտենալ մեր կենտրոն։ Ձեզ հետ բերեք փաստաթղթերը»։ Մինչև օրինակը բացելը գրեք կամ բարձրաձայն ասեք ձեր պատասխանները։ Զանգահարողը չի հստակեցրել ամսաթիվը, հասցեն և փաստաթղթերի ցանկը։\n\n- 1. Ինչպե՞ս կներկայանաք և կճշտեք՝ որ հաստիքի մասին է խոսքը։\n- 2. Ինչպե՞ս կճշտեք հանդիպման օրն ու ժամը։\n- 3. Ինչպե՞ս կխնդրեք ուղարկել ճշգրիտ հասցեն։\n- 4. Ինչպե՞ս կճշտեք՝ ինչ փաստաթղթեր են անհրաժեշտ և ինչ նպատակով։\n- 5. Ժամը 15։00-ին զբաղված եք։ Ի՞նչ այլ ժամ կառաջարկեք։\n- 6. Ինչպե՞ս գրավոր կհաստատեք նոր պայմանավորվածությունը։\n\n! Պատասխանների օրինակներ · Յուրաքանչյուր հստակ հարցի կամ հաստատման համար՝ մեկ միավոր։ Նպատակը՝ 5/6։ Ընդունելի են նաև այլ քաղաքավարի ձևակերպումներ։\n> 1. Բարև ձեզ, Անահիտ Սարգսյանն է։ Խոսքը գրանցումների պատասխանատուի հաստիքի մասի՞ն է։\n> 2. Ճի՞շտ հասկացա՝ ամսի 12-ին՝ ժամը 15։00-ին։\n> 3. Կխնդրեմ հաղորդագրությամբ ուղարկել շենքի հասցեն և սենյակի համարը։\n> 4. Կասե՞ք՝ ինչ փաստաթղթեր են պետք և ինչի համար։ Պատճենները բավարա՞ր են։\n> 5. Ցավոք, ժամը 15։00-ին չեմ կարող ներկայանալ։ Ձեզ հարմար կլինի՞ նույն օրը՝ ժամը 16։30-ին։\n> 6. Շնորհակալ եմ։ Հաստատում եմ, որ մարտի 12-ին՝ ժամը 16։30-ին, կներկայանամ հարցազրույցի ձեր նշած հասցեում։\n\n## Աշխատանք 4 · Գրեք և փորձարկեք\n\nՊատրաստեք նամակի սևագիրն ու վեց պատասխանները։ Խնդրեք մենթորին կամ զուգընկերոջը զրույցի ընթացքում մեկ անգամ փոխել ժամը։ Վերջում կրկնեք պայմանավորվածությունը։ Եթե մենակ եք աշխատում, ձայնագրեք ձեր պատասխանը միայն ձեզ համար կամ գրեք երկխոսությունը։",
+     "ru": "## Письмо из четырёх частей\n\nНазовите вакансию. Приведите один пример, который подходит к обязанности. Ответьте на конкретную просьбу работодателя. В конце упомяните вложение и способ связи. Русский вариант ниже объясняет армянский образец. Для вакансии A отправляют только армянский текст.\n\n> Тема • Գրանցումներ – Գյումրի – 07\n> Здравствуйте! Откликаюсь на вакансию ассистентки по регистрации в Гюмри. В читательском клубе я вносила по 12–18 записей за встречу и подтверждала время с семьями по телефону. Могу работать со вторника по субботу и начать 3 марта. Прилагаю резюме в PDF. Со мной можно связаться по указанному там номеру. С уважением, Анаит Саргсян\n\n## Перед отправкой\n\nСверьте адрес с исходным объявлением. Откройте само вложение, например Anahit_Sargsyan_CV_HY.pdf. Проверьте тему, дату и имя внутри. Запишите, когда вы отправили отклик. Если за запись на собеседование просят деньги, остановитесь и проверьте компанию через официальный контакт, который нашли сами. Никогда не отправляйте банковский код. [Как распознать мошенничество с работой](https://consumer.ftc.gov/articles/job-scams)\n\n## Рабочая анкета на армянском · Отвечайте по-армянски\n\nВам звонят и говорят: «Բարև ձեզ։ Կարո՞ղ եք վաղը՝ ժամը երեքին, մոտենալ մեր կենտրոն։ Ձեզ հետ բերեք փաստաթղթերը»։ Напишите или скажите ответы, прежде чем открыть образец. Звонящий не назвал дату, адрес и документы.\n\n- 1. Ինչպե՞ս կներկայանաք և կճշտեք՝ որ հաստիքի մասին է խոսքը։ (Представьтесь и уточните должность.)\n- 2. Ինչպե՞ս կճշտեք հանդիպման օրն ու ժամը։ (Подтвердите дату и время.)\n- 3. Ինչպե՞ս կխնդրեք ուղարկել ճշգրիտ հասցեն։ (Попросите точный адрес.)\n- 4. Ինչպե՞ս կճշտեք՝ ինչ փաստաթղթեր են անհրաժեշտ և ինչ նպատակով։ (Спросите, какие документы и зачем.)\n- 5. Ժամը 15։00-ին զբաղված եք։ Ի՞նչ այլ ժամ կառաջարկեք։ (Предложите другое время.)\n- 6. Ինչպե՞ս գրավոր կհաստատեք նոր պայմանավորվածությունը։ (Письменно подтвердите новую договорённость.)\n\n! Образцы ответов · Один балл за каждую ясную просьбу или подтверждение. Цель: 5 из 6. Подойдут и другие вежливые формулировки.\n> 1. Բարև ձեզ, Անահիտ Սարգսյանն է։ Խոսքը գրանցումների պատասխանատուի հաստիքի մասի՞ն է։\n> 2. Ճի՞շտ հասկացա՝ ամսի 12-ին՝ ժամը 15։00-ին։\n> 3. Կխնդրեմ հաղորդագրությամբ ուղարկել շենքի հասցեն և սենյակի համարը։\n> 4. Կասե՞ք՝ ինչ փաստաթղթեր են պետք և ինչի համար։ Պատճենները բավարա՞ր են։\n> 5. Ցավոք, ժամը 15։00-ին չեմ կարող ներկայանալ։ Ձեզ հարմար կլինի՞ նույն օրը՝ ժամը 16։30-ին։\n> 6. Շնորհակալ եմ։ Հաստատում եմ, որ մարտի 12-ին՝ ժամը 16։30-ին, կներկայանամ հարցազրույցի ձեր նշած հասցեում։\n\n## Портфолио 4 · Подготовьте и отрепетируйте\n\nПодготовьте письмо, не отправляя его, и шесть ответов. Попросите наставницу или напарницу один раз поменять время во время звонка. Повторите вслух итоговую договорённость. Если вы занимаетесь одна, запишите голосовую заметку для себя или напишите диалог."
+    },
+    "intro": {
+     "en": "“A” below is practice vacancy A from week 1: a registration assistant at a community learning centre in Gyumri.",
+     "ru": "«A» ниже: учебная вакансия A из недели 1, ассистент по регистрации в общинном учебном центре в Гюмри.",
+     "hy": "Ստորև «A»-ն 1-ին շաբաթվա ուսումնական աշխատատեղն է՝ գրանցման օգնական Գյումրիի համայնքային ուսումնական կենտրոնում։"
+    }
+   },
+   {
+    "slug": "academy-week-4-quiz",
+    "kind": "quiz",
+    "minutes": 15,
+    "title": {
+     "en": "Quiz · Send an application and handle a call",
+     "hy": "Թեստ · Ուղարկեք դիմում և պատասխանեք գործատուի զանգին",
+     "ru": "Тест · Отправьте отклик и ответьте на звонок"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "Which subject complies with A exactly?",
+       "hy": "Ո՞ր թեման է բառացի համապատասխանում Ա հայտարարությանը։",
+       "ru": "Какая тема письма точно соответствует вакансии A?"
+      },
+      "explanation": {
+       "en": "Both order and the leading zero matter when an exact subject is specified.",
+       "hy": "Պահպանեք թե՛ հերթականությունը, թե՛ սկզբի զրոն։",
+       "ru": "Если тема задана точно, важны и порядок, и ноль в начале."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "Գրանցումներ – Գյումրի – 07",
+        "hy": "Գրանցումներ – Գյումրի – 07",
+        "ru": "Գրանցումներ – Գյումրի – 07"
+       },
+       {
+        "en": "Գրանցումներ – 07 – Գյումրի",
+        "hy": "Գրանցումներ – 07 – Գյումրի",
+        "ru": "Գրանցումներ – 07 – Գյումրի"
+       },
+       {
+        "en": "Գրանցումների պատասխանատու – Գյումրի",
+        "hy": "Գրանցումների պատասխանատու – Գյումրի",
+        "ru": "Գրանցումների պատասխանատու – Գյումրի"
+       },
+       {
+        "en": "Գրանցումներ – Գյումրի – 7",
+        "hy": "Գրանցումներ – Գյումրի – 7",
+        "ru": "Գրանցումներ – Գյումրի – 7"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Your CV says “available from March.” What is still missing for A?",
+       "hy": "CV-ում գրել եք «կարող եմ սկսել մարտից»։ Ի՞նչ է դեռ պակասում Ա դիմումում։",
+       "ru": "В резюме написано «могу начать с марта». Чего ещё не хватает для вакансии A?"
+      },
+      "explanation": {
+       "en": "The request specifies a date and where to put it.",
+       "hy": "Պահանջում նշված է՝ ինչ ամսաթիվ գրել և որտեղ։",
+       "ru": "В объявлении просят указать дату и сказано, где её написать."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "A salary request in the subject",
+        "hy": "Աշխատավարձի ակնկալիքը թեմայի դաշտում",
+        "ru": "Желаемой зарплаты в теме письма"
+       },
+       {
+        "en": "Exact earliest start date in the email",
+        "hy": "Աշխատանքը սկսելու ամենավաղ ամսաթիվը նամակում",
+        "ru": "Точной ближайшей даты начала в тексте письма"
+       },
+       {
+        "en": "A second CV in English",
+        "hy": "Երկրորդ CV անգլերենով",
+        "ru": "Второго резюме на английском"
+       },
+       {
+        "en": "A copy of your diploma",
+        "hy": "Դիպլոմի պատճենը",
+        "ru": "Копии диплома"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which Armenian reply proposes a change without assuming it is approved?",
+       "hy": "Ո՞ր պատասխանում եք նոր ժամ առաջարկում՝ առանց այն համաձայնեցված համարելու։",
+       "ru": "Какой армянский ответ предлагает изменение, не считая его уже согласованным?"
+      },
+      "explanation": {
+       "en": "The question invites confirmation. A unilateral change can cause a missed interview.",
+       "hy": "Հարցը հնարավորություն է տալիս հաստատելու ժամը։ Միակողմանի փոփոխության դեպքում հանդիպումը կարող է չկայանալ։",
+       "ru": "Вопрос просит подтверждения. Если изменить время самой, можно пропустить собеседование."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "Ուրեմն կգամ ժամը 16։30-ին։",
+        "hy": "Ուրեմն կգամ ժամը 16։30-ին։",
+        "ru": "Ուրեմն կգամ ժամը 16։30-ին։"
+       },
+       {
+        "en": "Ժամը փոխել եմ։",
+        "hy": "Ժամը փոխել եմ։",
+        "ru": "Ժամը փոխել եմ։"
+       },
+       {
+        "en": "Ձեզ հարմար կլինի՞ նույն օրը՝ ժամը 16։30-ին։",
+        "hy": "Ձեզ հարմար կլինի՞ նույն օրը՝ ժամը 16։30-ին։",
+        "ru": "Ձեզ հարմար կլինի՞ նույն օրը՝ ժամը 16։30-ին։"
+       },
+       {
+        "en": "Կփորձեմ մի կերպ հասցնել։",
+        "hy": "Կփորձեմ մի կերպ հասցնել։",
+        "ru": "Կփորձեմ մի կերպ հասցնել։"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A message using the company logo demands a refundable booking fee. What is the safest first action?",
+       "hy": "Ընկերության տարբերանշանով հաղորդագրությամբ պահանջում են վերադարձվող ամրագրման վճար։ Ո՞րն է առաջին անվտանգ քայլը։",
+       "ru": "В сообщении с логотипом компании требуют возвращаемый взнос за запись. Что безопаснее сделать первым?"
+      },
+      "explanation": {
+       "en": "A real listing can be copied. Verify the sender through a separate channel.",
+       "hy": "Իրական հայտարարությունը կարող են պատճենել։ Ուղարկողին ստուգեք առանձին կապուղով։",
+       "ru": "Настоящее объявление могут скопировать. Проверьте отправителя по другому каналу."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "Ask for a receipt before paying",
+        "hy": "Վճարելուց առաջ կտրոն խնդրել",
+        "ru": "Попросить чек до оплаты"
+       },
+       {
+        "en": "Pause and contact the company independently",
+        "hy": "Կանգ առնել և ինքնուրույն գտած կապուղով դիմել ընկերությանը",
+        "ru": "Остановиться и самой связаться с компанией"
+       },
+       {
+        "en": "Pay only half",
+        "hy": "Վճարել կեսը",
+        "ru": "Заплатить только половину"
+       },
+       {
+        "en": "Trust the logo if the vacancy exists",
+        "hy": "Վստահել տարբերանշանին, եթե հաստիքն իրական է",
+        "ru": "Поверить логотипу, если вакансия существует"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "interview-practice-course",
+  "category": "career",
+  "level": "introductory",
+  "order": 9,
+  "icon": "💼",
+  "academy": true,
+  "title": {
+   "en": "Interview practice and feedback",
+   "hy": "Հարցազրույցի փորձ և հետադարձ կապ",
+   "ru": "Практика собеседования и обратная связь"
+  },
+  "summary": {
+   "en": "Week 5 of 6. Answer with examples and practise both sides of an interview.",
+   "hy": "Շաբաթ 5՝ 6-ից։ Պատասխանեք օրինակներով և փորձեք հարցազրույցի երկու դերերը։",
+   "ru": "Неделя 5 из 6. Отвечайте с примерами и потренируйтесь в обеих ролях."
+  },
+  "activities": [
+   {
+    "slug": "academy-week-5",
+    "kind": "lesson",
+    "minutes": 75,
+    "title": {
+     "en": "Interview practice and feedback",
+     "hy": "Հարցազրույցի փորձ և հետադարձ կապ",
+     "ru": "Практика собеседования и обратная связь"
+    },
+    "body": {
+     "en": "## Build a 60-second answer\n\nUse STAR for questions about past events. Give the situation in one sentence, identify your task, describe two actions you personally took and finish with an observable result. If the question asks what you would do, explain the order of your decisions. Keep hypothetical actions separate from past experience.\n\n## Interview bank · Practise both sides\n\n- 1. Tell us about yourself. In 30 seconds connect your current skill, one example and the job you want.\n- 2. Why this centre? Name a duty from the ad and explain why it suits you. Avoid inventing facts about the organisation.\n- 3. Tell us about a mistake. How did you find it, who needed to know and what changed afterward?\n- 4. A visitor is waiting, the phone rings and a colleague requests a report. What comes first? Explain urgency and what you communicate to each person.\n- 5. You have been away from paid work. What prepares you to return? Choose what to disclose and give one recent example of practice.\n- 6. Which spreadsheet task would you need help with? Name one limit and how you would check your first attempt.\n- 7. What salary do you expect? Clarify hours, monthly versus hourly pay and deductions before giving a range you can accept.\n- 8. What would you like to ask us? Ask how success is assessed in the first month and when to expect a decision.\n\n! Three model answers · Adapt only details that are true for you\n> 1 • I handle registrations and telephone confirmations. At a reading club I entered 12–18 bookings each Saturday we met. I would like to use that experience to keep the centre’s schedule accurate and help visitors know when to arrive.\n> 3 • At the club I once entered the same booking twice. I was responsible for the final list. I compared the entries with the original request and confirmed the time with the family. I marked the duplicate and told the next volunteer. The final list showed one booking, and I added a duplicate check before handover.\n> 7 • May I check whether the amount is monthly and before or after deductions? Does it cover the full Tuesday–Saturday schedule? For those hours my preferred monthly take-home range is [X–Y] AMD.\n\n## Simulation · Two names, one time slot\n\nAt 11:55 two visitors show confirmations for noon. One says, “Show me the other person’s message.” Your colleague is away. You can see the booking history but cannot authorise extra appointments. Say your first two sentences aloud, then choose your next action in the quiz.\n\n## Portfolio 5 · Mentor rehearsal\n\nIn pairs, answer questions 1, 3 and 7, then run the simulation. The listener asks “What did you do yourself?” and “How did you know it worked?” Record one phrase to keep, one missing detail and a revised answer. Swap roles. Alone, compare your first and second written versions. An accent is not a scoring criterion.",
+     "hy": "## Կազմեք 60 վայրկյանանոց պատասխան\n\nԱնցած դեպքերի մասին խոսելիս կիրառեք STAR մեթոդը։ Մեկ նախադասությամբ նկարագրեք իրավիճակը, նշեք ձեր խնդիրը, ձեր կատարած երկու քայլն ու տեսանելի արդյունքը։ Եթե հարցնում են՝ ինչ կանեիք, բացատրեք որոշումների հերթականությունը։ Ենթադրական քայլերն առանձնացրեք իրական փորձից։\n\n## Հարցազրույցի հարցաշար · Փորձեք երկու դերերն էլ\n\n- 1. Պատմեք ձեր մասին։ 30 վայրկյանում կապեք ձեր հմտությունը, մեկ օրինակ և ցանկալի աշխատանքը։\n- 2. Ինչո՞ւ հենց մեր կենտրոնը։ Նշեք մի պարտականություն և բացատրեք՝ ինչու է այն ձեզ հարմար։ Կազմակերպության մասին փաստեր մի հորինեք։\n- 3. Պատմեք ձեր թույլ տված սխալի մասին։ Ինչպե՞ս նկատեցիք, ո՞ւմ տեղեկացրիք, ի՞նչ փոխեցիք հետո։\n- 4. Այցելուն սպասում է, հեռախոսը զանգում է, գործընկերը հաշվետվություն է խնդրում։ Ինչի՞ց կսկսեք։ Բացատրեք հրատապությունը և ինչ կասեք յուրաքանչյուրին։\n- 5. Որոշ ժամանակ վարձատրվող աշխատանք չեք ունեցել։ Ի՞նչն է օգնել ձեզ պատրաստվել վերադառնալուն։ Ինքներդ որոշեք՝ ինչ պատմել։ Բերեք վերջերս կիրառած հմտության օրինակ։\n- 6. Աղյուսակով աշխատելիս ո՞ր հարցում օգնության կարիք կունենաք։ Նշեք մի դժվարություն և բացատրեք՝ ինչպես կստուգեք առաջին փորձը։\n- 7. Ի՞նչ աշխատավարձ եք ակնկալում։ Նախ ճշտեք ժամերը, վճարման ամսական կամ ժամային կարգը և պահումները, ապա նշեք ձեզ ընդունելի միջակայքը։\n- 8. Ի՞նչ հարցեր ունեք մեզ։ Ճշտեք՝ ինչպես են գնահատելու ձեր առաջին ամսվա աշխատանքը և երբ սպասել պատասխանի։\n\n! Երեք պատասխանի օրինակ · Օգտագործեք միայն ձեզ համապատասխանող փաստերը\n> 1 • Զբաղվել եմ գրանցումներով և հեռախոսով հաստատել այցելությունների ժամերը։ Ընթերցանության ակումբում շաբաթօրյա յուրաքանչյուր հանդիպման համար գրանցել եմ 12–18 ամրագրում։ Կցանկանայի այդ փորձն օգտագործել, որպեսզի կենտրոնի ժամանակացույցը ճշգրիտ լինի, իսկ այցելուներն իմանան՝ երբ ներկայանալ։\n> 3 • Մի անգամ ակումբում նույն ամրագրումը երկու անգամ էի գրանցել։ Վերջնական ցուցակի պատասխանատուն ես էի։ Գրառումները համեմատեցի սկզբնական հայտի հետ ու ընտանիքից ճշտեցի ժամը։ Նշեցի կրկնվող գրառումը և տեղեկացրի հաջորդ կամավորին։ Վերջնական ցուցակում մնաց մեկ ամրագրում։ Դրանից հետո հերթափոխը հանձնելուց առաջ միշտ ստուգում էի՝ կրկնություններ կա՞ն։\n> 7 • Կճշտե՞ք՝ նշված գումարն ամսակա՞ն է, և խոսքը մինչև պահումնե՞րը, թե՞ պահումներից հետո ստացվող գումարի մասին է։ Այն ներառո՞ւմ է երեքշաբթիից շաբաթ ամբողջ գրաֆիկը։ Այդ ժամերի համար կցանկանայի ամսական ստանալ [X–Y] դրամ՝ պահումներից հետո։\n\n## Դերախաղ · Երկու անուն, մեկ ժամ\n\nԺամը 11։55-ին երկու այցելու ցույց են տալիս ժամը 12։00-ի իրենց հաստատումները։ Մեկն ասում է․ «Ցույց տվեք մյուսի հաղորդագրությունը»։ Գործընկերը տեղում չէ։ Տեսնում եք ամրագրումների պատմությունը, բայց լրացուցիչ ժամ տրամադրելու լիազորություն չունեք։ Բարձրաձայն ասեք ձեր առաջին երկու նախադասությունը, ապա թեստում ընտրեք հաջորդ քայլը։\n\n## Աշխատանք 5 · Փորձ մենթորի հետ\n\nԶույգերով պատասխանեք 1-ին, 3-րդ և 7-րդ հարցերին, ապա խաղարկեք իրավիճակը։ Լսողը հարցնում է․ «Անձամբ ի՞նչ արեցիք» և «Ինչպե՞ս հասկացաք, որ ստացվեց»։ Գրանցեք մեկ հաջող ձևակերպում, մեկ բաց թողած մանրամասն և շտկված պատասխանը։ Փոխեք դերերը։ Մենակ աշխատելիս համեմատեք ձեր երկու գրավոր տարբերակները։ Առոգանությունը չի գնահատվում։",
+     "ru": "## Составьте ответ на 60 секунд\n\nНа вопросы о прошлом отвечайте по методу STAR. Опишите ситуацию одним предложением, назовите свою задачу, расскажите о двух действиях, которые сделали лично вы, и закончите видимым результатом. Если спрашивают, что бы вы сделали, объясните порядок решений. Не смешивайте предполагаемые действия с реальным опытом.\n\n## Вопросы собеседования · Потренируйтесь в обеих ролях\n\n- 1. Расскажите о себе. За 30 секунд свяжите ваш навык, один пример и желаемую работу.\n- 2. Почему именно этот центр? Назовите обязанность из объявления и объясните, почему она вам подходит. Не придумывайте фактов об организации.\n- 3. Расскажите об ошибке. Как вы её нашли, кому нужно было знать и что потом изменилось?\n- 4. Посетитель ждёт, звонит телефон, а коллега просит отчёт. Что сначала? Объясните, что срочно и что вы скажете каждому.\n- 5. У вас был перерыв в оплачиваемой работе. Что готовит вас к возвращению? Решите, чем делиться, и приведите один недавний пример практики.\n- 6. С какой задачей в таблице вам понадобится помощь? Назовите одно ограничение и как вы проверите первую попытку.\n- 7. Какую зарплату вы ожидаете? Уточните часы, оплату в месяц или за час и вычеты, а потом назовите приемлемый диапазон.\n- 8. О чём вы хотите спросить нас? Спросите, как оценивают работу в первый месяц и когда ждать решения.\n\n! Три примера ответов · Берите только то, что верно для вас\n> 1 • Я занимаюсь регистрацией и подтверждениями по телефону. В читательском клубе каждую субботу, когда мы встречались, я вносила 12–18 записей. Хочу использовать этот опыт, чтобы расписание центра было точным, а посетители знали, когда приходить.\n> 3 • Однажды в клубе я дважды внесла одну и ту же запись. За итоговый список отвечала я. Я сравнила записи с исходной заявкой и подтвердила время с семьёй. Отметила повтор и сообщила следующему волонтёру. В итоговом списке осталась одна запись, а перед передачей я стала проверять повторы.\n> 7 • Можно уточнить, это сумма за месяц, до или после вычетов? Она за полный график со вторника по субботу? За эти часы я хотела бы получать на руки [X–Y] драмов в месяц.\n\n## Ситуация · Два имени, одно время\n\nВ 11:55 два посетителя показывают подтверждения на полдень. Один говорит: «Покажите мне сообщение другого человека». Ваш коллега отсутствует. Вы видите историю записей, но не можете разрешать дополнительные приёмы. Скажите вслух первые два предложения, затем выберите следующее действие в тесте.\n\n## Портфолио 5 · Репетиция с наставницей\n\nВ паре ответьте на вопросы 1, 3 и 7, затем разыграйте ситуацию. Слушающая спрашивает: «Что сделали лично вы?» и «Как вы поняли, что это сработало?» Запишите одну фразу, которую стоит оставить, одну недостающую деталь и исправленный ответ. Поменяйтесь ролями. Если вы одна, сравните первую и вторую письменные версии. Акцент не оценивается."
+    }
+   },
+   {
+    "slug": "academy-week-5-quiz",
+    "kind": "quiz",
+    "minutes": 15,
+    "title": {
+     "en": "Quiz · Interview practice and feedback",
+     "hy": "Թեստ · Հարցազրույցի փորձ և հետադարձ կապ",
+     "ru": "Тест · Практика собеседования и обратная связь"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "What is the best first action in the simulation?",
+       "hy": "Դերախաղում ո՞րն է լավագույն առաջին քայլը։",
+       "ru": "Какое первое действие в этой ситуации лучшее?"
+      },
+      "explanation": {
+       "en": "A timestamp helps investigate. It does not grant authority to cancel or share another person’s details.",
+       "hy": "Գրանցման ժամը օգնում է պարզել կատարվածը, բայց մյուսի տվյալները ցույց տալու կամ այցը չեղարկելու իրավունք չի տալիս։",
+       "ru": "Время записи помогает разобраться, но не даёт права отменять её или показывать чужие данные."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "Show only the other visitor’s first name and message",
+        "hy": "Ցույց տալ միայն մյուսի անունն ու հաղորդագրությունը",
+        "ru": "Показать только имя и сообщение другого посетителя"
+       },
+       {
+        "en": "Promise two appointments immediately",
+        "hy": "Անմիջապես խոստանալ ընդունել երկուսին",
+        "ru": "Сразу пообещать два приёма"
+       },
+       {
+        "en": "Cancel the later entry without checking",
+        "hy": "Առանց ճշտելու չեղարկել ավելի ուշ արված գրառումը",
+        "ru": "Отменить более позднюю запись без проверки"
+       },
+       {
+        "en": "Acknowledge the delay, check records privately and seek an authorised decision",
+        "hy": "Ներողություն խնդրել ուշացման համար, առանձին ստուգել գրառումները և դիմել լիազորված աշխատակցին",
+        "ru": "Признать задержку, проверить записи, не показывая их, и получить решение того, кто имеет право"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "The supervisor will call in ten minutes. Which promise is within your control?",
+       "hy": "Ղեկավարը կզանգի տասը րոպեից։ Ո՞ր խոստումն է կախված ձեզանից։",
+       "ru": "Руководитель позвонит через десять минут. Какое обещание зависит от вас?"
+      },
+      "explanation": {
+       "en": "At 11:55 you can commit to an update in ten minutes without promising the decision.",
+       "hy": "Ժամը 11։55-ին կարող եք խոստանալ տասը րոպեից տեղեկություն տալ՝ առանց որոշումը կանխորոշելու։",
+       "ru": "В 11:55 можно пообещать новости через десять минут, но не само решение."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "You will both be seen by 12:05",
+        "hy": "Մինչև 12։05 երկուսիդ էլ կընդունեն",
+        "ru": "Вас обоих примут до 12:05"
+       },
+       {
+        "en": "The supervisor will approve a second slot",
+        "hy": "Ղեկավարը կհաստատի ևս մեկ ժամ",
+        "ru": "Руководитель разрешит второй приём"
+       },
+       {
+        "en": "I will update you at 12:05 even if we are still checking",
+        "hy": "Ժամը 12։05-ին կտեղեկացնեմ ընթացքի մասին, նույնիսկ եթե դեռ ճշտում ենք",
+        "ru": "В 12:05 я сообщу вам новости, даже если мы ещё проверяем"
+       },
+       {
+        "en": "The system will fix itself",
+        "hy": "Համակարգն ինքն իրեն կուղղվի",
+        "ru": "Система сама всё исправит"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "“We corrected the list and everyone was happy.” Which follow-up best tests personal contribution?",
+       "hy": "«Ցուցակը շտկեցինք, և բոլորը գոհ էին»։ Ո՞ր հարցն է լավագույնս բացահայտում անձնական ներդրումը։",
+       "ru": "«Мы исправили список, и все были довольны». Какой вопрос лучше показывает личный вклад?"
+      },
+      "explanation": {
+       "en": "A specific action and source make the account verifiable.",
+       "hy": "Կոնկրետ գործողությունն ու աղբյուրը պատասխանը դարձնում են ստուգելի։",
+       "ru": "Конкретное действие и источник позволяют проверить рассказ."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "How large was the building?",
+        "hy": "Շենքը որքա՞ն մեծ էր։",
+        "ru": "Какого размера было здание?"
+       },
+       {
+        "en": "Which entry did you check, and against what source?",
+        "hy": "Ո՞ր գրառումն եք ստուգել և ինչի՞ հետ համեմատել։",
+        "ru": "Какую запись вы проверили и по какому источнику?"
+       },
+       {
+        "en": "Was the team friendly?",
+        "hy": "Թիմը համերա՞շխ էր։",
+        "ru": "Команда была дружной?"
+       },
+       {
+        "en": "Would you call yourself careful?",
+        "hy": "Ձեզ ուշադի՞ր եք համարում։",
+        "ru": "Вы считаете себя внимательной?"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which sentence supplies the result in the duplicate story?",
+       "hy": "Կրկնվող ամրագրման պատմության ո՞ր նախադասությունն է ներկայացնում արդյունքը։",
+       "ru": "Какое предложение показывает результат в истории о повторной записи?"
+      },
+      "explanation": {
+       "en": "Responsibility is the task. Checking and calling are actions. The corrected list is the result.",
+       "hy": "Պատասխանատվությունը խնդիրն է, ստուգելն ու զանգելը՝ գործողությունները, շտկված ցուցակը՝ արդյունքը։",
+       "ru": "Ответственность: это задача. Проверка и звонок: действия. Исправленный список: результат."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "I was responsible for the list",
+        "hy": "Ես էի ցուցակի պատասխանատուն։",
+        "ru": "Я отвечала за список"
+       },
+       {
+        "en": "The final list contained one booking",
+        "hy": "Վերջնական ցուցակում մնաց մեկ ամրագրում։",
+        "ru": "В итоговом списке осталась одна запись"
+       },
+       {
+        "en": "I checked the request",
+        "hy": "Ստուգեցի հայտը։",
+        "ru": "Я проверила заявку"
+       },
+       {
+        "en": "I called the family",
+        "hy": "Զանգահարեցի ընտանիքին։",
+        "ru": "Я позвонила семье"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "academy-final",
+  "category": "career",
+  "level": "advanced",
+  "order": 10,
+  "icon": "🏁",
+  "academy": true,
+  "required_quiz": "academy-week-5-quiz",
+  "title": {
+   "en": "Final challenge in a new workplace",
+   "hy": "Ամփոփիչ առաջադրանք նոր աշխատավայրում",
+   "ru": "Итоговое задание на новом месте работы"
+  },
+  "summary": {
+   "en": "Week 6 of 6. Handle a new vacancy on your own, then review your work.",
+   "hy": "Շաբաթ 6՝ 6-ից։ Ինքնուրույն դիմեք նոր աշխատատեղի, ապա վերանայեք ձեր աշխատանքը։",
+   "ru": "Неделя 6 из 6. Самостоятельно откликнитесь на новую вакансию и проверьте свою работу."
+  },
+  "activities": [
+   {
+    "slug": "academy-week-6",
+    "kind": "lesson",
+    "minutes": 75,
+    "title": {
+     "en": "Final challenge in a new workplace",
+     "hy": "Ամփոփիչ առաջադրանք նոր աշխատավայրում",
+     "ru": "Итоговое задание на новом месте работы"
+    },
+    "body": {
+     "en": "## Vacancy B · Order coordinator, Vanadzor\n\nA workshop needs an on-site coordinator Monday, Wednesday and Friday, 09:00–15:00. Update orders in a spreadsheet, call customers in Armenian and flag missing stock before promising delivery. Basic formulas are preferred. The workshop offers AMD 144,000 per month after deductions. Assume 12 workdays this month and AMD 700 return travel per day.\n\nApply by 16:00 Armenia time on 18 April. Email one Armenian PDF CV with subject «Պատվերներ / Վանաձոր / 18». Put your available days and one example of correcting an error in the body. No cover letter attachment.\n\nMariam helped in a family bakery for six weekends. She entered 15 orders each weekend and called customers in Armenian. She found two duplicate rows, checked them against the messages and marked them before packing. She has never used formulas. She is available on all three days from 09:00 but must leave by 14:30 on Wednesdays.\n\n## Portfolio 6 · Independent submission\n\nAs Mariam, prepare a revised CV profile and two evidence lines, an Armenian email of 60–90 words and a 60-second interview answer about the duplicate rows. Ask about the schedule conflict explicitly. Then respond to this new problem. A customer needs 14 items tomorrow. Only nine are ready and the manager is unavailable. What can you promise now?\n\n## Endline and next step\n\nRepeat the six ratings from week one. Choose the largest change and show one piece of work that supports it. If confidence fell, identify the task you now understand better. Write one action for the next seven days, a date and a person or service you can contact. Applying for a real job is optional.",
+     "hy": "## Հայտարարություն Բ · Պատվերների համակարգող, Վանաձոր\n\nԱրհեստանոցը փնտրում է համակարգող՝ տեղում աշխատանքի համար, երկուշաբթի, չորեքշաբթի և ուրբաթ՝ 09։00–15։00։ Աղյուսակում թարմացրեք պատվերները, հայերենով զանգահարեք հաճախորդներին և նախքան առաքում խոստանալը հայտնեք պաշարի պակասի մասին։ Պարզ բանաձևերի իմացությունը ցանկալի է։ Ամսական առաջարկվում է 144 000 դրամ՝ պահումներից հետո։ Այս ամսվա համար հաշվեք 12 աշխատանքային օր, օրական 700 դրամ երկկողմանի ճանապարհածախս։\n\nԴիմեք մինչև ապրիլի 18-ը՝ Հայաստանի ժամանակով ժամը 16։00։ Էլեկտրոնային նամակով ուղարկեք մեկ հայերեն CV՝ PDF ձևաչափով։ Թեման՝ «Պատվերներ / Վանաձոր / 18»։ Նամակի տեքստում նշեք՝ որ օրերին կարող եք աշխատել և ինչպես եք ուղղել որևէ սխալ։ Առանձին ուղեկցող նամակ մի կցեք։\n\nՄարիամը վեց շաբաթավերջ օգնել է ընտանեկան փռում։ Յուրաքանչյուր շաբաթավերջին գրանցել է 15 պատվեր և հայերենով զանգահարել հաճախորդներին։ Հայտնաբերել է երկու կրկնվող տող, դրանք համեմատել հաղորդագրությունների հետ և նշել նախքան փաթեթավորումը։ Բանաձևեր չի օգտագործել։ Երեք օրն էլ կարող է սկսել ժամը 09։00-ին, բայց չորեքշաբթի պետք է հեռանա մինչև 14։30։\n\n## Աշխատանք 6 · Ինքնուրույն աշխատանք\n\nՄարիամի անունից կազմեք CV-ի նոր ամփոփում և փորձը հիմնավորող երկու տող, գրեք 60–90 բառանոց հայերեն նամակ ու պատրաստեք 60 վայրկյանանոց պատասխան կրկնվող տողերի մասին։ Անպայման ճշտեք գրաֆիկի անհամապատասխանությունը։ Ապա լուծեք նոր խնդիրը։ Հաճախորդին վաղվա համար անհրաժեշտ է 14 հատ ապրանք։ Պատրաստ է միայն ինը, իսկ ղեկավարն անհասանելի է։ Հիմա ի՞նչ կարող եք խոստանալ։\n\n## Ամփոփում և հաջորդ քայլ\n\nԿրկնեք առաջին շաբաթվա վեց ինքնագնահատումները։ Ընտրեք ամենամեծ փոփոխությունը և ցույց տվեք այն հիմնավորող աշխատանքը։ Եթե վստահությունը նվազել է, նշեք՝ որ առաջադրանքն եք հիմա ավելի լավ հասկանում։ Գրեք առաջիկա յոթ օրվա մեկ քայլ, ամսաթիվ և այն անձի կամ ծառայության անունը, որին կարող եք դիմել։ Իրական աշխատանքի դիմելը կամավոր է։",
+     "ru": "## Вакансия B · Координатор заказов, Ванадзор\n\nМастерской нужна координатор на месте в понедельник, среду и пятницу, 09:00–15:00. Обновлять заказы в таблице, звонить клиентам на армянском и сообщать о нехватке товара до того, как обещать доставку. Желательно знание простых формул. Мастерская предлагает 144 000 драмов в месяц после вычетов. Считайте, что в этом месяце 12 рабочих дней, а дорога туда и обратно стоит 700 драмов в день.\n\nПодайте отклик до 16:00 по времени Армении 18 апреля. Отправьте одно резюме на армянском в PDF с темой «Պատվերներ / Վանաձոր / 18». В тексте письма укажите дни, когда вы можете работать, и один пример исправленной ошибки. Сопроводительное письмо не прикладывайте.\n\nМариам шесть выходных помогала в семейной пекарне. Каждые выходные она вносила 15 заказов и звонила клиентам на армянском. Она нашла две повторяющиеся строки, сверила их с сообщениями и отметила до упаковки. Формулами она никогда не пользовалась. Она свободна во все три дня с 09:00, но по средам должна уходить в 14:30.\n\n## Портфолио 6 · Самостоятельная работа\n\nОт имени Мариам подготовьте новый раздел «О себе» и две строки с подтверждением опыта, письмо на армянском из 60–90 слов и ответ на собеседовании на 60 секунд о повторяющихся строках. Прямо спросите о несовпадении графика. Затем решите новую задачу: клиенту завтра нужно 14 изделий, готовы только девять, а руководителя нет. Что вы можете пообещать сейчас?\n\n## Итоговая анкета и следующий шаг\n\nСнова поставьте шесть оценок, как на первой неделе. Выберите самое большое изменение и покажите работу, которая его подтверждает. Если уверенности стало меньше, назовите задачу, которую вы теперь понимаете лучше. Запишите одно действие на ближайшие семь дней, дату и человека или службу, к которым можно обратиться. Откликаться на настоящую вакансию необязательно."
+    }
+   },
+   {
+    "slug": "academy-final-quiz",
+    "kind": "quiz",
+    "minutes": 15,
+    "title": {
+     "en": "Quiz · Final challenge in a new workplace",
+     "hy": "Թեստ · Ամփոփիչ առաջադրանք նոր աշխատավայրում",
+     "ru": "Тест · Итоговое задание на новом месте работы"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "How many scheduled hours would Mariam miss in four identical weeks?",
+       "hy": "Չորս նույնատիպ շաբաթում քանի՞ աշխատանքային ժամ կկորցնի Մարիամը։",
+       "ru": "Сколько часов по графику Мариам пропустит за четыре одинаковые недели?"
+      },
+      "explanation": {
+       "en": "Four Wednesdays multiplied by half an hour gives two hours.",
+       "hy": "Չորս չորեքշաբթի՝ կեսական ժամ, ընդհանուր՝ երկու ժամ։",
+       "ru": "Четыре среды по полчаса дают два часа."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "0.5",
+        "hy": "0,5",
+        "ru": "0,5"
+       },
+       {
+        "en": "4",
+        "hy": "4",
+        "ru": "4"
+       },
+       {
+        "en": "2",
+        "hy": "2",
+        "ru": "2"
+       },
+       {
+        "en": "6",
+        "hy": "6",
+        "ru": "6"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "What remains from the stated full monthly pay after travel alone?",
+       "hy": "Նշված ամբողջ ամսական գումարից միայն ճանապարհածախսը հանելուց հետո որքա՞ն կմնա։",
+       "ru": "Сколько остаётся от указанной полной месячной зарплаты, если вычесть только дорогу?"
+      },
+      "explanation": {
+       "en": "144,000 − 12 × 700 = 135,600. The fare already covers the return trip. A revised schedule may change pay.",
+       "hy": "144 000 − 12 × 700 = 135 600։ Ճանապարհածախսն արդեն երկկողմանի է։ Փոփոխված գրաֆիկը կարող է ազդել վճարի վրա։",
+       "ru": "144 000 − 12 × 700 = 135 600. Цена уже включает дорогу туда и обратно. При другом графике зарплата может измениться."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "AMD 135,600",
+        "hy": "135 600 դրամ",
+        "ru": "135 600 драмов"
+       },
+       {
+        "en": "AMD 127,200",
+        "hy": "127 200 դրամ",
+        "ru": "127 200 драмов"
+       },
+       {
+        "en": "AMD 143,300",
+        "hy": "143 300 դրամ",
+        "ru": "143 300 драмов"
+       },
+       {
+        "en": "AMD 136,300",
+        "hy": "136 300 դրամ",
+        "ru": "136 300 драмов"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which statement is fully supported?",
+       "hy": "Ո՞ր պնդումն է ամբողջությամբ հիմնավորված։",
+       "ru": "Какое утверждение полностью подтверждено?"
+      },
+      "explanation": {
+       "en": "Six times 15 supports the volume recorded. Delivery, financial effects and error rates were never measured.",
+       "hy": "6 × 15-ը հիմնավորում է գրանցումների ծավալը։ Առաքումները, ֆինանսական ազդեցությունն ու սխալների հաճախականությունը չեն չափվել։",
+       "ru": "Шесть раз по 15 подтверждает число записей. Доставку, деньги и долю ошибок никто не измерял."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "Delivered 90 unique orders",
+        "hy": "Առաքել եմ 90 տարբեր պատվեր",
+        "ru": "Доставила 90 разных заказов"
+       },
+       {
+        "en": "Prevented two confirmed financial losses",
+        "hy": "Կանխել եմ երկու հաստատված ֆինանսական կորուստ",
+        "ru": "Предотвратила два подтверждённых убытка"
+       },
+       {
+        "en": "Reduced errors by 90%",
+        "hy": "Սխալները նվազեցրել եմ 90 տոկոսով",
+        "ru": "Сократила ошибки на 90%"
+       },
+       {
+        "en": "Recorded 90 orders over six weekends and flagged two duplicate rows",
+        "hy": "Վեց շաբաթավերջում գրանցել եմ 90 պատվեր և նշել երկու կրկնվող տող",
+        "ru": "Внесла 90 заказов за шесть выходных и отметила две повторяющиеся строки"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which gap directly conflicts with a stated condition?",
+       "hy": "Ո՞ր հանգամանքն է ուղղակիորեն հակասում նշված պայմանին։",
+       "ru": "Какой пробел прямо противоречит указанному условию?"
+      },
+      "explanation": {
+       "en": "Formulas are preferred. Wednesday until 15:00 is part of the schedule.",
+       "hy": "Բանաձևերի իմացությունը ցանկալի է։ Չորեքշաբթի մինչև 15։00 աշխատանքը գրաֆիկի մաս է։",
+       "ru": "Формулы желательны. Среда до 15:00 входит в график."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "No formula experience",
+        "hy": "Բանաձևերով աշխատելու փորձի բացակայությունը",
+        "ru": "Нет опыта с формулами"
+       },
+       {
+        "en": "Leaving Wednesday at 14:30",
+        "hy": "Չորեքշաբթի ժամը 14։30-ին հեռանալը",
+        "ru": "Уход в среду в 14:30"
+       },
+       {
+        "en": "Experience in a family business",
+        "hy": "Ընտանեկան գործում ունեցած փորձը",
+        "ru": "Опыт в семейном деле"
+       },
+       {
+        "en": "No management title",
+        "hy": "Ղեկավար պաշտոն չունենալը",
+        "ru": "Нет руководящей должности"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which application meets the file and message instructions?",
+       "hy": "Ո՞ր դիմումն է համապատասխանում ֆայլի և նամակի պահանջներին։",
+       "ru": "Какой отклик соответствует указаниям о файле и письме?"
+      },
+      "explanation": {
+       "en": "The employer specifies one Armenian CV and two details in the body.",
+       "hy": "Պահանջվում է մեկ հայերեն CV և երկու տեղեկություն նամակի տեքստում։",
+       "ru": "Работодатель просит одно армянское резюме и две детали в тексте письма."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "One Armenian PDF containing CV and letter, blank email",
+        "hy": "Մեկ հայերեն PDF՝ CV ու նամակ միասին, նամակի դաշտը դատարկ",
+        "ru": "Один армянский PDF с резюме и письмом, пустое сообщение"
+       },
+       {
+        "en": "Two PDFs, days in the email",
+        "hy": "Երկու PDF, օրերը՝ նամակում",
+        "ru": "Два PDF, дни в тексте письма"
+       },
+       {
+        "en": "One Armenian PDF CV, days and error example in the email",
+        "hy": "Մեկ հայերեն PDF ինքնակենսագրական, օրերն ու սխալի օրինակը՝ նամակում",
+        "ru": "Одно армянское резюме в PDF, дни и пример с ошибкой в тексте письма"
+       },
+       {
+        "en": "One English PDF, Armenian message",
+        "hy": "Մեկ անգլերեն PDF, նամակը՝ հայերեն",
+        "ru": "Один английский PDF и армянское сообщение"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "At 15:40 on 18 April the employer has not replied about Wednesday. What can Mariam do while preserving the deadline?",
+       "hy": "Ապրիլի 18-ին՝ ժամը 15։40-ին, գործատուն դեռ չի պատասխանել չորեքշաբթիի հարցին։ Ինչպե՞ս պահպանել վերջնաժամկետը։",
+       "ru": "18 апреля, 15:40, работодатель не ответил о среде. Что может сделать Мариам, чтобы не пропустить срок?"
+      },
+      "explanation": {
+       "en": "She can apply transparently before the deadline. A change still needs agreement.",
+       "hy": "Կարելի է ժամանակին դիմել՝ հստակ ներկայացնելով պայմանները։ Փոփոխությունը դեռ պետք է համաձայնեցնել։",
+       "ru": "Она может честно откликнуться до срока. Изменение всё равно нужно согласовать."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "Apply now stating exact availability and ask if the adjustment is possible",
+        "hy": "Հիմա դիմել՝ նշելով ճշգրիտ ժամերը և հարցնելով՝ հնարավո՞ր է փոփոխությունը",
+        "ru": "Отправить отклик сейчас, точно указать свободное время и спросить, возможно ли изменение"
+       },
+       {
+        "en": "Claim full availability and negotiate later",
+        "hy": "Նշել լիարժեք հասանելիություն և հետո բանակցել",
+        "ru": "Написать, что свободна полностью, и договориться позже"
+       },
+       {
+        "en": "Wait until 16:10 and assume an extension",
+        "hy": "Սպասել մինչև 16։10՝ ենթադրելով, որ ժամկետը կերկարացվի",
+        "ru": "Ждать до 16:10 и считать, что срок продлят"
+       },
+       {
+        "en": "Omit Wednesday from the message",
+        "hy": "Չնշել չորեքշաբթին",
+        "ru": "Не упоминать среду"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "The customer needs 14 items. Which response protects accuracy?",
+       "hy": "Հաճախորդին հարկավոր է 14 հատ։ Ո՞ր պատասխանն է ճշգրիտ։",
+       "ru": "Клиенту нужно 14 изделий. Какой ответ точен?"
+      },
+      "explanation": {
+       "en": "State the known stock, the shortfall and a follow-up time you can keep.",
+       "hy": "Նշեք առկա քանակը, պակասը և այն ժամը, երբ իսկապես կարող եք տեղեկացնել։",
+       "ru": "Назовите, что есть, чего не хватает и когда вы точно сообщите новости."
+      },
+      "correct": 2,
+      "choices": [
+       {
+        "en": "All 14 will arrive tomorrow",
+        "hy": "Վաղը կստանաք բոլոր 14-ը։",
+        "ru": "Все 14 приедут завтра"
+       },
+       {
+        "en": "We must cancel the entire order",
+        "hy": "Պետք է ամբողջ պատվերը չեղարկենք։",
+        "ru": "Нам придётся отменить весь заказ"
+       },
+       {
+        "en": "Nine are ready. I will check the remaining five and update you by 15:00",
+        "hy": "Ինը պատրաստ է։ Մնացած հինգի հարցը կճշտեմ և մինչև 15։00 ձեզ կտեղեկացնեմ։",
+        "ru": "Девять готовы. Я проверю остальные пять и сообщу вам до 15:00"
+       },
+       {
+        "en": "I can offer a discount without checking",
+        "hy": "Առանց ճշտելու կարող եմ զեղչ առաջարկել։",
+        "ru": "Я могу дать скидку без проверки"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "Which follow-up best tests whether Mariam can repeat her error check?",
+       "hy": "Ո՞ր լրացուցիչ հարցը լավագույնս կստուգի՝ Մարիամը կարո՞ղ է կրկին հայտնաբերել սխալը։",
+       "ru": "Какой вопрос лучше проверит, сможет ли Мариам повторить свою проверку?"
+      },
+      "explanation": {
+       "en": "A repeated name alone is insufficient. Compare order references, timestamps and original requests before editing.",
+       "hy": "Միայն անվան կրկնությունը բավարար չէ։ Փոփոխելուց առաջ համեմատեք պատվերների համարները, ժամերն ու սկզբնական հայտերը։",
+       "ru": "Одного повторного имени мало. Сравните номер заказа, время и исходную просьбу, прежде чем править."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "How many customers liked the bakery?",
+        "hy": "Քանի՞ հաճախորդ էր սիրում փուռը։",
+        "ru": "Скольким клиентам понравилась пекарня?"
+       },
+       {
+        "en": "Are you detail-oriented?",
+        "hy": "Ուշադի՞ր եք մանրուքներին։",
+        "ru": "Вы внимательны к деталям?"
+       },
+       {
+        "en": "Would you like more work?",
+        "hy": "Կուզե՞ք ավելի շատ աշխատել։",
+        "ru": "Вы хотели бы больше работы?"
+       },
+       {
+        "en": "Show how you would distinguish two identical orders from one duplicated row",
+        "hy": "Ցույց տվեք՝ ինչպես կտարբերեք երկու նույնանման պատվերը կրկնված գրառումից։",
+        "ru": "Покажите, как вы отличите два одинаковых заказа от одной повторённой строки"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "slug": "academy-review",
+    "kind": "lesson",
+    "minutes": 20,
+    "title": {
+     "en": "Assessment · Mentor and self-review",
+     "hy": "Գնահատում · Մենթորի կարծիք և ինքնաստուգում",
+     "ru": "Оценка · С наставницей и самостоятельно"
+    },
+    "body": {
+     "en": "## Scoring guide\n\nThe eight final questions are worth five points each. Weekly quizzes, personal ratings and the safety quiz are for practice only. Score the six criteria below at 0, 5 or 10 each. Give 0 if both checks are missing or inaccurate, 5 if one is met and 10 if both are met.\n\n- CV • Names the target role and provides two supported examples.\n- Email • Follows subject, language and attachment instructions and describes the error correction.\n- Schedule • States exact availability and requests agreement on Wednesday.\n- Interview • Explains personal actions and gives a verifiable result.\n- Customer reply • Identifies the five missing items and gives a realistic update time without guaranteeing delivery.\n- Revision • Shows an earlier and revised answer and explains one change based on feedback.\n\nSuggested completion standard • 75/100 overall including at least 40/60 for practical work. Example: 6 correct answers and 45 practical points = 75. Retry missed questions and revise weak sections. A mentor can record the revised result separately. On this website you can ask for the certificate once you finish the lessons and quizzes and pass the final quiz.\n\n! Open after completing the final case · One possible submission\n> Order coordinator • Experience recording bakery orders and confirming details with customers in Armenian. Entered 90 orders across six weekends. Compared two suspected duplicates with original messages and flagged both before packing.\n> Պատվերներ / Վանաձոր / 18\n> Հարգելի՛ գործընկերներ, դիմում եմ Վանաձորում պատվերների համակարգողի հաստիքի համար։ Ընտանեկան փռում վեց շաբաթավերջի ընթացքում գրանցել եմ 90 պատվեր։ Մի անգամ նկատել եմ երկու կրկնվող տող, համեմատել դրանք հաճախորդների հաղորդագրությունների հետ և նշել մինչև փաթեթավորումը։ Երկուշաբթի և ուրբաթ կարող եմ աշխատել ժամը 09։00-ից 15։00-ը, իսկ չորեքշաբթի՝ մինչև 14։30։ Հնարավո՞ր է չորեքշաբթի կես ժամ շուտ սկսել աշխատանքը։ Կից ուղարկում եմ իմ ինքնակենսագրականը։ Շնորհակալ եմ ժամանակի համար։ Հարգանքով՝ Մարիամ\n> Interview • Before packing, I needed to make sure the list matched the customers’ requests. Two rows looked repeated. I went back to the original messages and marked both duplicate entries. The packing list then showed which entries needed attention. I cannot say how much money that saved.\n> Customer • Nine are ready. I need to confirm when the other five will be available. I will call by 15:00 with an update. Would a partial delivery be useful if we can arrange it?\n\n## Optional pilot feedback\n\nWhat did you change in your CV? Which Armenian phrase would you use tomorrow? Which task still needs a demonstration? Which support contact was difficult to locate? Skip any question. Mentors should record only agreed learning outcomes. Never solicit migration documents or accounts of violence for evaluation.",
+     "hy": "## Գնահատման կարգ\n\nԱմփոփիչ թեստի ութ հարցերից յուրաքանչյուրը հինգ միավոր է։ Շաբաթական թեստերը, ինքնագնահատումն ու անվտանգության թեստը միայն վարժվելու համար են։ Ստորև նշված վեց չափանիշներից յուրաքանչյուրը գնահատեք 0, 5 կամ 10 միավորով։ Երկու պահանջն էլ բացակայում են կամ սխալ են՝ 0, կատարված է մեկը՝ 5, երկուսն էլ՝ 10։\n\n- CV • Նշված է ցանկալի պաշտոնը և բերված են երկու հիմնավորված օրինակ։\n- Նամակ • Պահպանված են թեմայի, լեզվի ու կցորդի պահանջները և նկարագրված է սխալի շտկումը։\n- Գրաֆիկ • Հստակ նշված են հասանելի ժամերը և համաձայնություն է խնդրված չորեքշաբթիի համար։\n- Հարցազրույց • Ներկայացված են անձնական քայլերն ու ստուգելի արդյունքը։\n- Պատասխան հաճախորդին • Նշված է հինգ միավորի պակասը և տրված է իրատեսական ժամ՝ տեղեկացնելու համար՝ առանց առաքում երաշխավորելու։\n- Խմբագրում • Ներկայացված են պատասխանի նախնական և շտկված տարբերակները և բացատրված է արձագանքի հիման վրա արված մեկ փոփոխություն։\n\nԱվարտի առաջարկվող շեմը 75/100 է, որից առնվազն 40/60-ը՝ գործնական մասից։ Օրինակ՝ 6 ճիշտ պատասխան և 45 գործնական միավոր՝ ընդհանուր 75։ Վերանայեք սխալ պատասխաններն ու լրացրեք թույլ բաժինները։ Մենթորը կարող է առանձին գրանցել նոր արդյունքը։ Այս կայքում վկայականը կարող եք ստանալ, երբ ավարտեք դասերն ու թեստերը և հաջողությամբ հանձնեք ամփոփիչ թեստը։\n\n! Բացեք ամփոփիչ աշխատանքը կատարելուց հետո · Հնարավոր տարբերակ\n> Պատվերների համակարգող • Ունեմ փռի պատվերները գրանցելու և հաճախորդների հետ հայերենով մանրամասները ճշտելու փորձ։ Վեց շաբաթավերջում գրանցել եմ 90 պատվեր։ Երկու կասկածելի տող համեմատել եմ սկզբնական հաղորդագրությունների հետ և նախքան փաթեթավորումը նշել կրկնությունները։\n> Պատվերներ / Վանաձոր / 18\n> Հարգելի՛ գործընկերներ, դիմում եմ Վանաձորում պատվերների համակարգողի հաստիքի համար։ Ընտանեկան փռում վեց շաբաթավերջի ընթացքում գրանցել եմ 90 պատվեր։ Մի անգամ նկատել եմ երկու կրկնվող տող, համեմատել դրանք հաճախորդների հաղորդագրությունների հետ և նշել մինչև փաթեթավորումը։ Երկուշաբթի և ուրբաթ կարող եմ աշխատել ժամը 09։00-ից 15։00-ը, իսկ չորեքշաբթի՝ մինչև 14։30։ Հնարավո՞ր է չորեքշաբթի կես ժամ շուտ սկսել աշխատանքը։ Կից ուղարկում եմ իմ ինքնակենսագրականը։ Շնորհակալ եմ ժամանակի համար։ Հարգանքով՝ Մարիամ\n> Հարցազրույց • Փաթեթավորումից առաջ պետք է համոզվեի, որ ցուցակը համապատասխանում է հաճախորդների պատվերներին։ Երկու տող կրկնվող թվաց։ Վերադարձա սկզբնական հաղորդագրություններին և նշեցի երկու կրկնություններն էլ։ Ցուցակում արդեն երևում էր՝ որ տողերին պետք է ուշադրություն դարձնել։ Չեմ կարող ասել՝ դրանով որքան գումար խնայեցինք։\n> Հաճախորդին • Ինը հատն արդեն պատրաստ է։ Պետք է ճշտեմ՝ մյուս հինգը երբ պատրաստ կլինեն։ Մինչև ժամը 15։00 կզանգեմ և կտեղեկացնեմ։ Եթե կարողանանք կազմակերպել, ձեզ հարմար կլինի՞ պատվերը մասերով ստանալ։\n\n## Կամավոր հարցեր ծրագրի ավարտին\n\nԻ՞նչ փոխեցիք ձեր CV-ում։ Հայերեն ո՞ր արտահայտությունը կօգտագործեիք հենց վաղը։ Ո՞ր առաջադրանքի համար դեռ ցուցադրման կարիք ունեք։ Ո՞ր ծառայության կոնտակտն էր դժվար գտնել։ Ցանկացած հարց կարող եք բաց թողնել։ Մենթորները գրանցում են միայն համաձայնեցված ուսումնական արդյունքները։ Գնահատման համար երբեք մի պահանջեք միգրացիոն փաստաթղթեր կամ բռնության դեպքերի նկարագրություն։",
+     "ru": "## Как считать баллы\n\nВосемь итоговых вопросов дают по пять баллов. Недельные тесты, личные оценки и тест о безопасности нужны только для практики. Оцените шесть критериев ниже на 0, 5 или 10 баллов. 0: обе части отсутствуют или неверны; 5: выполнена одна; 10: выполнены обе.\n\n- Резюме • Названа желаемая должность и приведены два подтверждённых примера.\n- Письмо • Соблюдены указания о теме, языке и вложении, описано исправление ошибки.\n- График • Указано точное свободное время и есть просьба согласовать среду.\n- Собеседование • Объяснены личные действия и назван результат, который можно проверить.\n- Ответ клиенту • Названы пять недостающих изделий и реальное время новостей, доставка не гарантируется.\n- Исправление • Показаны первый и исправленный ответы и объяснено одно изменение после обратной связи.\n\nРекомендуемый уровень • 75 из 100 всего, из них не менее 40 из 60 за практическую работу. Пример: 6 правильных ответов и 45 баллов за практику = 75. Вернитесь к ошибкам и доработайте слабые части. Наставница может отдельно записать исправленный результат. На этом сайте сертификат можно получить, когда вы закончите уроки и тесты и сдадите итоговый тест.\n\n! Откройте после итогового задания · Один из возможных ответов\n> Координатор заказов • Опыт записи заказов в пекарне и уточнения деталей с клиентами на армянском. Внесла 90 заказов за шесть выходных. Сверила два возможных повтора с исходными сообщениями и отметила оба до упаковки.\n> Պատվերներ / Վանաձոր / 18\n> Հարգելի՛ գործընկերներ, դիմում եմ Վանաձորում պատվերների համակարգողի հաստիքի համար։ Ընտանեկան փռում վեց շաբաթավերջի ընթացքում գրանցել եմ 90 պատվեր։ Մի անգամ նկատել եմ երկու կրկնվող տող, համեմատել դրանք հաճախորդների հաղորդագրությունների հետ և նշել մինչև փաթեթավորումը։ Երկուշաբթի և ուրբաթ կարող եմ աշխատել ժամը 09։00-ից 15։00-ը, իսկ չորեքշաբթի՝ մինչև 14։30։ Հնարավո՞ր է չորեքշաբթի կես ժամ շուտ սկսել աշխատանքը։ Կից ուղարկում եմ իմ ինքնակենսագրականը։ Շնորհակալ եմ ժամանակի համար։ Հարգանքով՝ Մարիամ\n> Собеседование • Перед упаковкой мне нужно было убедиться, что список совпадает с просьбами клиентов. Две строки выглядели повторами. Я вернулась к исходным сообщениям и отметила обе повторяющиеся записи. После этого в списке было видно, на какие записи обратить внимание. Сколько денег это сэкономило, я сказать не могу.\n> Клиент • Девять готовы. Мне нужно уточнить, когда будут остальные пять. Я позвоню до 15:00 и сообщу новости. Подойдёт ли вам доставка по частям, если мы сможем её организовать?\n\n## Отзыв о пилоте по желанию\n\nЧто вы изменили в резюме? Какую армянскую фразу вы бы использовали завтра? Какое задание ещё нужно показать? Какой контакт поддержки было трудно найти? Любой вопрос можно пропустить. Наставницы записывают только согласованные результаты обучения. Никогда не просите для оценки миграционные документы или рассказы о насилии."
+    }
+   }
+  ]
+ },
+ {
+  "slug": "womens-rights",
+  "category": "everyday",
+  "level": "introductory",
+  "order": 11,
+  "icon": "🛡️",
+  "title": {
+   "en": "Women’s rights and safety in Armenia",
+   "hy": "Կանանց իրավունքներն ու անվտանգությունը Հայաստանում",
+   "ru": "Права и безопасность женщин в Армении"
+  },
+  "summary": {
+   "en": "Who to call, your right to work, your first contract, and support against harassment and violence.",
+   "hy": "Ում զանգահարել, աշխատելու իրավունքը, առաջին պայմանագիրը և աջակցություն ոտնձգության ու բռնության դեպքում։",
+   "ru": "Куда звонить, право на работу, первый договор и поддержка при домогательствах и насилии."
+  },
+  "activities": [
+   {
+    "slug": "rights-help-now",
+    "kind": "lesson",
+    "minutes": 10,
+    "title": {
+     "en": "If you need help now",
+     "hy": "Եթե հիմա օգնության կարիք ունեք",
+     "ru": "Если вам нужна помощь сейчас"
+    },
+    "body": {
+     "en": "Immediate danger in Armenia • Call [112](tel:112) if safe. Give your location first, describe the danger and say whether someone is hurt. Move to a safer place if possible. Do not delay for evidence. [Ministry of Internal Affairs](https://mia.gov.am/en/emergency-call-management)\n\n> «Իմ գտնվելու վայրն է՝ [հասցե կամ մոտակա նշանավոր վայր]։ Վտանգի մեջ եմ։ Խնդրում եմ ոստիկանություն ուղարկել։ [Կա վիրավոր։] Հայերեն քիչ եմ խոսում։ Կարո՞ղ եք օգնել [լեզու] լեզվով»։ • “I’m at [address or landmark]. I’m in danger. Please send police. [Someone is injured.] I speak little Armenian. Can you help in [language]?”\n\nWomen’s Support Center • [099 887 808](tel:+37499887808) or +374 99 887 808. Ask about safety planning, shelter options and legal or psychological support. The centre supports displaced and refugee women too. Use a safer device if someone monitors your calls. [Service directory](https://help.unhcr.org/armenia/partners-and-contact-info/)\n\nWorkplace questions • [Health and Labour Inspection Body](https://www.hlib.am/hotline/) hotline [8107](tel:8107). For individual legal advice, ask about eligibility through [UNHCR Armenia’s legal assistance page](https://help.unhcr.org/armenia/topics/legal-assistance/). A hotline call may not preserve a legal deadline. Ask promptly which procedure and deadline apply.",
+     "hy": "Հայաստանում անմիջական վտանգի դեպքում, եթե անվտանգ է, զանգահարեք [112](tel:112)։ Նախ հայտնեք ձեր գտնվելու վայրը, նկարագրեք վտանգը և ասեք՝ կա՞ տուժած։ Հնարավորության դեպքում տեղափոխվեք ավելի ապահով վայր։ Մի հետաձգեք օգնության դիմելը՝ ապացույցներ հավաքելու համար։ [ՀՀ ներքին գործերի նախարարություն](https://mia.gov.am/en/emergency-call-management)\n\n> «Իմ գտնվելու վայրն է՝ [հասցե կամ մոտակա նշանավոր վայր]։ Վտանգի մեջ եմ։ Խնդրում եմ ոստիկանություն ուղարկել։ [Կա վիրավոր։] Հայերեն քիչ եմ խոսում։ Կարո՞ղ եք օգնել [լեզու] լեզվով»։ Օգտագործեք ձեր իրավիճակին համապատասխան հատվածները։\n\nԿանանց աջակցման կենտրոն • [099 887 808](tel:+37499887808) կամ +374 99 887 808։ Հարցրեք անվտանգության պլանավորման, ապաստարանի հնարավորության, իրավաբանական կամ հոգեբանական աջակցության մասին։ Կենտրոնն աջակցում է նաև տեղահանված և փախստական կանանց։ Եթե ինչ-որ մեկը վերահսկում է ձեր զանգերը, հնարավորության դեպքում օգտվեք ավելի ապահով սարքից։ [Ծառայությունների ցանկ](https://help.unhcr.org/armenia/partners-and-contact-info/)\n\nԱշխատանքային հարցեր • [Առողջապահական և աշխատանքի տեսչական մարմնի](https://www.hlib.am/hotline/) թեժ գիծ՝ [8107](tel:8107)։ Անհատական իրավաբանական խորհրդատվության համար [ՄԱԿ ՓԳՀ-ի էջից](https://help.unhcr.org/armenia/topics/legal-assistance/) պարզեք՝ ինչ աջակցություն կարող եք ստանալ։ Թեժ գծին զանգելը կարող է չկասեցնել իրավական ժամկետը։ Անհապաղ ճշտեք դիմելու կարգն ու ժամկետը։",
+     "ru": "Непосредственная опасность в Армении • Позвоните [112](tel:112), если это безопасно. Сначала назовите, где вы находитесь, опишите опасность и скажите, есть ли пострадавшие. По возможности перейдите в более безопасное место. Не откладывайте звонок ради сбора доказательств. [Министерство внутренних дел](https://mia.gov.am/en/emergency-call-management)\n\n> «Իմ գտնվելու վայրն է՝ [հասցե կամ մոտակա նշանավոր վայր]։ Վտանգի մեջ եմ։ Խնդրում եմ ոստիկանություն ուղարկել։ [Կա վիրավոր։] Հայերեն քիչ եմ խոսում։ Կարո՞ղ եք օգնել [լեզու] լեզվով»։ • «Я нахожусь по адресу [адрес или ориентир]. Я в опасности. Пожалуйста, отправьте полицию. [Есть пострадавший.] Я плохо говорю по-армянски. Можете помочь на [язык]?»\n\nЦентр поддержки женщин (Women’s Support Center) • [099 887 808](tel:+37499887808) или +374 99 887 808. Спросите о плане безопасности, убежище, юридической или психологической поддержке. Центр помогает также перемещённым женщинам и беженкам. Если кто-то следит за вашими звонками, по возможности используйте более безопасное устройство. [Справочник услуг](https://help.unhcr.org/armenia/partners-and-contact-info/)\n\nВопросы о работе • Горячая линия [Инспекции по здравоохранению и труду](https://www.hlib.am/hotline/): [8107](tel:8107). Чтобы получить личную юридическую консультацию, узнайте об условиях на [странице юридической помощи УВКБ ООН в Армении](https://help.unhcr.org/armenia/topics/legal-assistance/). Звонок на горячую линию может не остановить юридический срок. Сразу уточните, какой порядок и какой срок действуют в вашем случае."
+    }
+   },
+   {
+    "slug": "rights-which-rule",
+    "kind": "lesson",
+    "minutes": 15,
+    "title": {
+     "en": "Know which rule applies to you",
+     "hy": "Պարզեք՝ որ կանոնն է վերաբերում ձեզ",
+     "ru": "Узнайте, какое правило относится к вам"
+    },
+    "body": {
+     "en": "Optional 60-minute clinic alongside week two • 15 minutes on status, 15 on workplace rights, 15 on protective services and 15 on fictional cases. Read privately or skip any part. No personal disclosure or role-play of violence. General information reviewed 29 December 2026. Check current rules before acting.\n\n- If you are an Armenian citizen who has been displaced, displacement alone does not make you a foreign worker. When seeking advice, start with your current citizenship and documents. Do not post copies in a group chat.\n- Asylum seekers and refugees granted asylum in Armenia may seek and undertake work on the same terms as citizens unless a law provides otherwise. Some posts require citizenship. Recognised refugees do not need a separate work permit. [Refugees and Asylum Law, Article 21](https://www.arlis.am/hy/acts/218661) · [UNHCR explanation](https://help.unhcr.org/armenia/rights-and-duties/rights-and-obligations-of-refugees/)\n- Temporary protection for people displaced from Nagorno-Karabakh who are covered by the relevant decision has been extended through 31 December 2027. Confirm your own coverage and document validity with the Migration and Citizenship Service. This date is specific to that measure. [Official notice](https://migration.mia.gov.am/articles/news/070-1)\n- Other foreign nationals • Before starting, ask the [Migration and Citizenship Service](https://migration.mia.gov.am/) what your citizenship, residence basis and proposed work require. Ask whether an exemption applies, who files and when work may begin. A job offer alone does not answer these questions.",
+     "hy": "Երկրորդ շաբաթվա լրացուցիչ 60 րոպեանոց պարապմունք՝ 15 րոպե կարգավիճակի, 15՝ աշխատանքային իրավունքների, 15՝ պաշտպանության ծառայությունների, 15՝ հորինված դեպքերի համար։ Կարող եք կարդալ առանձին կամ բաց թողնել ցանկացած հատված։ Անձնական դեպքեր պատմելու կամ բռնություն խաղարկելու կարիք չկա։ Ընդհանուր տեղեկությունները ստուգվել են 2026 թ․ դեկտեմբերի 29-ին։ Քայլ անելուց առաջ ճշտեք գործող կարգը։\n\n- Եթե ՀՀ քաղաքացի եք և տեղահանվել եք, տեղահանվելն ինքնին ձեզ չի դարձնում օտարերկրյա աշխատող։ Խորհրդատվության ժամանակ նախ նշեք ձեր ներկայիս քաղաքացիությունն ու փաստաթղթերի տեսակը։ Պատճենները մի տեղադրեք խմբային զրույցում։\n- Ապաստան հայցողները և Հայաստանում ապաստան ստացած փախստականները կարող են աշխատանք փնտրել ու աշխատել ՀՀ քաղաքացիների հետ նույն պայմաններով, եթե օրենքն այլ բան չի սահմանում։ Որոշ պաշտոնների համար քաղաքացիությունը պարտադիր է։ Փախստական ճանաչված անձին առանձին աշխատանքի թույլտվություն պետք չէ։ [«Փախստականների և ապաստանի մասին» օրենք, հոդ․ 21](https://www.arlis.am/hy/acts/218661) · [ՄԱԿ ՓԳՀ պարզաբանում](https://help.unhcr.org/armenia/rights-and-duties/rights-and-obligations-of-refugees/)\n- Համապատասխան որոշման շրջանակում ընդգրկված՝ Լեռնային Ղարաբաղից տեղահանված անձանց ժամանակավոր պաշտպանությունը երկարաձգվել է մինչև 2027 թ․ դեկտեմբերի 31-ը։ Միգրացիայի և քաղաքացիության ծառայությունից ճշտեք՝ որոշումը տարածվո՞ւմ է ձեզ վրա, և արդյոք ձեր փաստաթղթերը վավեր են։ Ժամկետը վերաբերում է հենց այս որոշմանը։ [Պաշտոնական հաղորդագրություն](https://migration.mia.gov.am/articles/news/070-1)\n- Այլ օտարերկրյա քաղաքացիներ • Նախքան աշխատանքը սկսելը [Միգրացիայի և քաղաքացիության ծառայությունից](https://migration.mia.gov.am/) ճշտեք պահանջները՝ հաշվի առնելով ձեր քաղաքացիությունը, կացության հիմքն ու աշխատանքի բնույթը։ Հարցրեք՝ կա՞ բացառություն, ով է դիմում և երբ կարող եք սկսել։ Միայն աշխատանքի առաջարկով դա որոշել հնարավոր չէ։",
+     "ru": "Дополнительное занятие на 60 минут во время второй недели • 15 минут о статусе, 15 о трудовых правах, 15 о службах защиты и 15 о вымышленных случаях. Можно читать отдельно или пропустить любую часть. Не нужно рассказывать о себе или разыгрывать сцены насилия. Общая информация проверена 29 декабря 2026 года. Прежде чем действовать, уточните текущие правила.\n\n- Если вы гражданка Армении и были перемещены, само по себе перемещение не делает вас иностранной работницей. Обращаясь за консультацией, сначала назовите своё нынешнее гражданство и документы. Не отправляйте копии в групповой чат.\n- Ищущие убежища и беженки, получившие убежище в Армении, могут искать работу и работать на тех же условиях, что и граждане, если закон не устанавливает иное. Для некоторых должностей нужно гражданство. Признанным беженкам отдельное разрешение на работу не требуется. [Закон о беженцах и убежище, статья 21](https://www.arlis.am/hy/acts/218661) · [Разъяснение УВКБ ООН](https://help.unhcr.org/armenia/rights-and-duties/rights-and-obligations-of-refugees/)\n- Временная защита для людей, перемещённых из Нагорного Карабаха, на которых распространяется соответствующее решение, продлена до 31 декабря 2027 года. Уточните в Службе миграции и гражданства, распространяется ли решение на вас и действительны ли ваши документы. Эта дата относится только к этой мере. [Официальное сообщение](https://migration.mia.gov.am/articles/news/070-1)\n- Другие иностранные граждане • Прежде чем начать работать, узнайте в [Службе миграции и гражданства](https://migration.mia.gov.am/), что требуется при вашем гражданстве, основании проживания и предлагаемой работе. Спросите, есть ли исключение, кто подаёт заявление и когда можно начать работать. Одно предложение работы на эти вопросы не отвечает."
+    }
+   },
+   {
+    "slug": "rights-first-shift",
+    "kind": "lesson",
+    "minutes": 15,
+    "title": {
+     "en": "Before your first shift",
+     "hy": "Առաջին հերթափոխից առաջ",
+     "ru": "Перед первой сменой"
+    },
+    "body": {
+     "en": "Check the employer’s legal name, duties, workplace, start date, duration, hours, pay, payment arrangements, leave and probation. Ask for the contract in a form you can keep and understand. Compare it with the offer. Pause if there are blank terms or pressure to sign a resignation in advance. Get independent help with translation.\n\nProbation must be agreed in the employment contract. Employees retain their rights during probation, including pay for work. If asked to cover normal shifts for free, ask for written terms and contact 8107. A short recruitment exercise may be different from performing regular duties. [Labour Code, Articles 84 and 91](https://www.arlis.am/hy/acts/208687/latest)\n\n> «Կխնդրեմ գրավոր նշել փորձաշրջանի տևողությունը, աշխատավարձը և վճարման օրը։ Կարո՞ղ եմ պայմանագրի օրինակը ստանալ նախքան ստորագրելը»։ • “Please put the probation period, pay and payday in writing. May I have a copy to review before signing?”\n\n## Discrimination and sexual harassment\n\nArmenian law prohibits employment discrimination and workplace violence or sexual harassment. Treating women less favourably because of pregnancy, family responsibilities or marital status, or paying differently for equivalent work because of sex, raises discrimination concerns. A difference in pay alone does not establish its cause. Ask for the criteria used. [Labour Code, Articles 3.1 and 3.3](https://www.arlis.am/hy/acts/208687/latest) · [Equal Rights Law](https://www.arlis.am/hy/acts/138982)\n\nIf asked about pregnancy plans, you can redirect the conversation. “I can cover the advertised hours. Are there additional shifts I should know about?” If a supervisor links shifts to unwanted sexual attention, you do not have to confront them alone. Seek support through a safe channel. If safe, keep existing messages, dates, hours, pay records and relevant names outside the employer’s system. Avoid copying unrelated customer data.",
+     "hy": "Ստուգեք գործատուի իրավաբանական անվանումը, պարտականությունները, աշխատանքի վայրը, մեկնարկը, տևողությունը, ժամերը, վարձատրությունը, վճարման կարգը, արձակուրդն ու փորձաշրջանը։ Խնդրեք պայմանագրի՝ ձեզ համար հասկանալի և պահպանելի օրինակ։ Համեմատեք առաջարկի հետ։ Եթե կան չլրացված կետեր կամ պահանջում են նախապես ստորագրել ազատման դիմում, մի շտապեք ստորագրել։ Թարգմանության համար դիմեք անկախ մասնագետի։\n\nՓորձաշրջանը կողմերը պետք է համաձայնեցնեն աշխատանքային պայմանագրով։ Փորձաշրջանում պահպանվում են աշխատողի իրավունքները, այդ թվում՝ կատարած աշխատանքի դիմաց վարձատրություն ստանալու իրավունքը։ Եթե առաջարկում են սովորական հերթափոխն անվճար աշխատել, խնդրեք գրավոր պայմաններ և զանգահարեք 8107։ Ընտրության կարճ առաջադրանքը կարող է տարբերվել սովորական պարտականություններ կատարելուց։ [Աշխատանքային օրենսգիրք, հոդ․ 84 և 91](https://www.arlis.am/hy/acts/208687/latest)\n\n> «Կխնդրեմ գրավոր նշել փորձաշրջանի տևողությունը, աշխատավարձը և վճարման օրը։ Կարո՞ղ եմ պայմանագրի օրինակը ստանալ նախքան ստորագրելը»։\n\n## Խտրականություն և սեռական ոտնձգություն\n\nՀՀ օրենսդրությունն արգելում է աշխատանքային խտրականությունը, աշխատավայրում բռնությունն ու սեռական ոտնձգությունը։ Հղիության, ընտանեկան պարտականությունների կամ ընտանեկան դրության պատճառով անհավասար վերաբերմունքը, ինչպես նաև սեռով պայմանավորված տարբեր վճարումը համարժեք աշխատանքի համար խտրականության նշաններ են։ Միայն աշխատավարձի տարբերությունը չի բացահայտում դրա պատճառը։ Ճշտեք կիրառված չափանիշները։ [Աշխատանքային օրենսգիրք, հոդ․ 3․1 և 3․3](https://www.arlis.am/hy/acts/208687/latest) · [Հավասար իրավունքների մասին օրենք](https://www.arlis.am/hy/acts/138982)\n\nԵթե հարցնում են հղիություն պլանավորելու մասին, կարող եք զրույցը վերադարձնել աշխատանքի պայմաններին․ «Կարող եմ աշխատել նշված ժամերին։ Լրացուցիչ հերթափոխեր նախատեսվո՞ւմ են»։ Եթե ղեկավարը հերթափոխ տրամադրելը պայմանավորում է անցանկալի սեռական բնույթի առաջարկ ընդունելով, պարտավոր չեք միայնակ առերեսվել նրա հետ։ Օգնության դիմեք անվտանգ եղանակով։ Եթե անվտանգ է, գործատուի համակարգից դուրս պահպանեք առկա հաղորդագրությունները, ամսաթվերը, աշխատաժամերը, վճարման տվյալներն ու առնչվող անձանց անունները։ Մի պատճենեք գործին չառնչվող հաճախորդների տվյալներ։",
+     "ru": "Проверьте юридическое название работодателя, обязанности, место работы, дату начала, срок, часы, зарплату, порядок выплаты, отпуск и испытательный срок. Попросите договор в таком виде, чтобы вы могли его понять и сохранить. Сравните его с предложением. Остановитесь, если в договоре есть пустые места или вас просят заранее подписать заявление об увольнении. За помощью с переводом обратитесь к независимому человеку.\n\nИспытательный срок должен быть согласован в трудовом договоре. Во время испытательного срока права работницы сохраняются, в том числе право на оплату труда. Если вам предлагают бесплатно отработать обычные смены, попросите письменные условия и позвоните 8107. Короткое задание при отборе может отличаться от выполнения обычных обязанностей. [Трудовой кодекс, статьи 84 и 91](https://www.arlis.am/hy/acts/208687/latest)\n\n> «Կխնդրեմ գրավոր նշել փորձաշրջանի տևողությունը, աշխատավարձը և վճարման օրը։ Կարո՞ղ եմ պայմանագրի օրինակը ստանալ նախքան ստորագրելը»։ • «Пожалуйста, укажите письменно испытательный срок, зарплату и день выплаты. Можно получить копию, чтобы прочитать её до подписания?»\n\n## Дискриминация и сексуальные домогательства\n\nЗакон Армении запрещает дискриминацию при найме и на работе, а также насилие и сексуальные домогательства на рабочем месте. Худшее отношение к женщине из-за беременности, семейных обязанностей или семейного положения и разная оплата за равноценную работу из-за пола могут быть признаками дискриминации. Сама по себе разница в оплате не доказывает её причину. Спросите, какие критерии применялись. [Трудовой кодекс, статьи 3.1 и 3.3](https://www.arlis.am/hy/acts/208687/latest) · [Закон о равных правах](https://www.arlis.am/hy/acts/138982)\n\nЕсли вас спрашивают о планах на беременность, можно вернуть разговор к работе: «Я могу работать в указанные часы. Есть ли дополнительные смены, о которых мне нужно знать?» Если руководитель связывает смены с нежелательным сексуальным вниманием, вы не обязаны выяснять это с ним наедине. Обратитесь за поддержкой безопасным способом. Если это безопасно, храните вне системы работодателя сообщения, даты, часы, данные об оплате и нужные имена. Не копируйте данные клиентов, которые не относятся к делу."
+    }
+   },
+   {
+    "slug": "rights-violence-money",
+    "kind": "lesson",
+    "minutes": 10,
+    "title": {
+     "en": "Violence at home and control of money",
+     "hy": "Բռնություն ընտանիքում և ֆինանսական վերահսկողություն",
+     "ru": "Насилие дома и контроль над деньгами"
+    },
+    "body": {
+     "en": "Armenian domestic violence law covers physical, sexual, psychological and economic violence and neglect. Taking your earnings against your will, controlling access to essential resources or threatening you over work can be warning signs. Ask a specialist about police emergency intervention and court protection orders. The appropriate measure depends on the facts. [Domestic violence law](https://www.arlis.am/en/acts/194267)\n\nIf someone keeps your passport, threatens you or prevents you from leaving work, prioritise getting help safely. Do not risk retrieving papers. If supporting a friend, ask “Is it safe to talk? How can I contact you safely?” Let her decide what to share. A browser or call history may remain visible on a shared device.\n\n## Optional practice · Choose a service\n\nUse fictional names only. Write one sentence naming the issue, one question for the relevant service and one safe way to follow up. You can skip this exercise without affecting completion.",
+     "hy": "ՀՀ օրենսդրությունն ընդգրկում է ընտանեկան և կենցաղային ֆիզիկական, սեռական, հոգեբանական ու տնտեսական բռնությունը, ինչպես նաև անտեսումը։ Ձեր կամքին հակառակ վաստակը վերցնելը, անհրաժեշտ միջոցներից զրկելը կամ աշխատելու պատճառով սպառնալը կարող են վտանգի նշաններ լինել։ Մասնագետից ճշտեք ոստիկանության անհետաձգելի միջամտության և դատարանի պաշտպանական որոշումների մասին։ Կիրառելի միջոցը կախված է հանգամանքներից։ [Ընտանեկան և կենցաղային բռնության մասին օրենք](https://www.arlis.am/en/acts/194267)\n\nԵթե որևէ մեկը պահում է ձեր անձնագիրը, սպառնում է կամ թույլ չի տալիս հեռանալ աշխատավայրից, նախ փորձեք անվտանգ օգնություն ստանալ։ Փաստաթղթերը վերցնելու համար ձեզ վտանգի մի ենթարկեք։ Ընկերուհուն աջակցելիս հարցրեք․ «Հիմա անվտա՞նգ է խոսել։ Ինչպե՞ս կարող եմ քեզ հետ անվտանգ կապվել»։ Թող ինքն ընտրի՝ ինչ պատմել։ Ընդհանուր սարքում դիտարկիչի կամ զանգերի պատմությունը կարող է տեսանելի մնալ։\n\n## Կամավոր վարժություն · Ընտրեք ծառայությունը\n\nՕգտագործեք միայն հորինված անուններ։ Մեկ նախադասությամբ նշեք խնդիրը, կազմեք մեկ հարց համապատասխան ծառայությանը և ընտրեք հետադարձ կապի մեկ անվտանգ եղանակ։ Վարժությունը բաց թողնելը չի ազդում դասընթացի ավարտի վրա։",
+     "ru": "Закон Армении о домашнем насилии охватывает физическое, сексуальное, психологическое и экономическое насилие, а также пренебрежение. Если у вас против воли забирают заработок, ограничивают доступ к необходимому или угрожают из-за работы, это может быть тревожным знаком. Спросите специалиста о срочном вмешательстве полиции и защитных решениях суда. Подходящая мера зависит от обстоятельств. [Закон о домашнем насилии](https://www.arlis.am/en/acts/194267)\n\nЕсли кто-то удерживает ваш паспорт, угрожает вам или не даёт уйти с работы, прежде всего постарайтесь безопасно получить помощь. Не рискуйте собой, чтобы забрать документы. Если вы поддерживаете подругу, спросите: «Сейчас безопасно говорить? Как с тобой безопасно связаться?» Пусть она сама решает, чем делиться. На общем устройстве история браузера или звонков может остаться видимой.\n\n## Практика по желанию · Выберите службу\n\nИспользуйте только вымышленные имена. Напишите одно предложение о проблеме, один вопрос подходящей службе и один безопасный способ получить ответ. Это упражнение можно пропустить, на завершение курса это не влияет."
+    }
+   },
+   {
+    "slug": "rights-quiz",
+    "kind": "quiz",
+    "minutes": 10,
+    "title": {
+     "en": "Quiz · Rights and safety",
+     "hy": "Թեստ · Իրավունքներ և անվտանգություն",
+     "ru": "Тест · Права и безопасность"
+    },
+    "questions": [
+     {
+      "prompt": {
+       "en": "A friend says every migrant can use the 2027 deadline. What should you check?",
+       "hy": "Ընկերուհին ասում է՝ 2027-ի ժամկետը բոլոր միգրանտների համար է։ Ի՞նչ ստուգել։",
+       "ru": "Подруга говорит, что срок до 2027 года действует для всех мигрантов. Что нужно проверить?"
+      },
+      "explanation": {
+       "en": "Temporary protection is tied to a defined group. Confirm individual coverage with the migration service.",
+       "hy": "Ժամանակավոր պաշտպանությունը տրվում է սահմանված խմբի։ Ճշտեք ձեր դեպքը միգրացիոն ծառայությունից։",
+       "ru": "Временная защита касается определённой группы. Уточните свой случай в миграционной службе."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "The specific decision, personal status and document validity",
+        "hy": "Որոշումը, անձի կարգավիճակն ու փաստաթղթերի վավերականությունը",
+        "ru": "Конкретное решение, свой статус и срок действия документов"
+       },
+       {
+        "en": "Only the date of arrival",
+        "hy": "Միայն ժամանման օրը",
+        "ru": "Только дату приезда"
+       },
+       {
+        "en": "Whether the employer agrees",
+        "hy": "Գործատուի համաձայնությունը",
+        "ru": "Согласен ли работодатель"
+       },
+       {
+        "en": "Whether a friend has a similar passport",
+        "hy": "Ընկերուհու անձնագրի նմանությունը",
+        "ru": "Похож ли паспорт подруги"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "An asylum seeker is told she cannot seek any work before a decision. Where can she check this claim?",
+       "hy": "Ապաստան հայցող կնոջն ասում են՝ մինչև որոշումը որևէ աշխատանք փնտրել չի կարող։ Որտե՞ղ ստուգել։",
+       "ru": "Ищущей убежища говорят, что до решения она не может искать никакую работу. Где это проверить?"
+      },
+      "explanation": {
+       "en": "Article 21 includes asylum seekers. Specific legal restrictions can apply.",
+       "hy": "21-րդ հոդվածն ընդգրկում է ապաստան հայցողներին։ Օրենքով առանձին սահմանափակումներ հնարավոր են։",
+       "ru": "Статья 21 относится и к ищущим убежища. Закон может устанавливать отдельные ограничения."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "The employer’s social page",
+        "hy": "Գործատուի սոցիալական էջում",
+        "ru": "На странице работодателя в соцсетях"
+       },
+       {
+        "en": "Only the temporary protection notice",
+        "hy": "Միայն ժամանակավոր պաշտպանության հաղորդագրությունում",
+        "ru": "Только в сообщении о временной защите"
+       },
+       {
+        "en": "A salary calculator",
+        "hy": "Աշխատավարձի հաշվիչում",
+        "ru": "В калькуляторе зарплаты"
+       },
+       {
+        "en": "Article 21 and a legal adviser for role-specific limits",
+        "hy": "21-րդ հոդվածում և իրավաբանի հետ՝ կոնկրետ պաշտոնի սահմանափակումների մասով",
+        "ru": "В статье 21 и у юриста, если есть ограничения для должности"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A shop offers five full unpaid shifts called probation. Which response addresses the issue?",
+       "hy": "Խանութն առաջարկում է հինգ ամբողջական անվճար հերթափոխ՝ անվանելով փորձաշրջան։ Ի՞նչ անել։",
+       "ru": "Магазин предлагает пять полных неоплачиваемых смен и называет это испытательным сроком. Какой ответ решает проблему?"
+      },
+      "explanation": {
+       "en": "Normal work during probation retains employment protections.",
+       "hy": "Փորձաշրջանում պահպանվում են աշխատանքային իրավունքները։",
+       "ru": "При обычной работе во время испытательного срока трудовые права сохраняются."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "Assume the label removes pay rights",
+        "hy": "Համարել, որ անվանումը վերացնում է վարձատրության իրավունքը",
+        "ru": "Считать, что такое название отменяет право на оплату"
+       },
+       {
+        "en": "Ask only about uniforms",
+        "hy": "Հարցնել միայն համազգեստի մասին",
+        "ru": "Спросить только о форме одежды"
+       },
+       {
+        "en": "Agree if transport is covered",
+        "hy": "Համաձայնել, եթե ճանապարհը վճարում են",
+        "ru": "Согласиться, если оплатят дорогу"
+       },
+       {
+        "en": "Request written pay and probation terms and consult 8107",
+        "hy": "Խնդրել վարձատրության ու փորձաշրջանի գրավոր պայմանները և դիմել 8107",
+        "ru": "Попросить письменные условия оплаты и испытательного срока и обратиться по номеру 8107"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "An interviewer asks about future children. Which reply keeps the focus on the job?",
+       "hy": "Հարցնում են՝ պատրաստվո՞ւմ եք երեխաներ ունենալ։ Ո՞ր պատասխանն է խոսակցությունը վերադարձնում աշխատանքին։",
+       "ru": "На собеседовании спрашивают о будущих детях. Какой ответ возвращает разговор к работе?"
+      },
+      "explanation": {
+       "en": "You can address availability without disclosing private plans.",
+       "hy": "Կարող եք հստակեցնել գրաֆիկը՝ առանց անձնական ծրագրերը բացահայտելու։",
+       "ru": "Можно говорить о графике, не раскрывая личных планов."
+      },
+      "correct": 1,
+      "choices": [
+       {
+        "en": "I will send family documents",
+        "hy": "Կուղարկեմ ընտանեկան փաստաթղթերը։",
+        "ru": "Я отправлю семейные документы"
+       },
+       {
+        "en": "I can work the listed hours. Are there additional shifts?",
+        "hy": "Կարող եմ աշխատել նշված ժամերին։ Լրացուցիչ հերթափոխեր կա՞ն։",
+        "ru": "Я могу работать в указанные часы. Есть ли дополнительные смены?"
+       },
+       {
+        "en": "I will guarantee no family changes",
+        "hy": "Երաշխավորում եմ, որ ընտանիքում փոփոխություններ չեն լինի։",
+        "ru": "Я гарантирую, что в семье ничего не изменится"
+       },
+       {
+        "en": "I can promise any hours",
+        "hy": "Կաշխատեմ ցանկացած ժամի։",
+        "ru": "Я могу обещать любые часы"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A manager demands sexual favours for shifts. There is no immediate danger. What is a safer option?",
+       "hy": "Ղեկավարը հերթափոխի դիմաց սեռական բնույթի պահանջ է ներկայացնում։ Անմիջական վտանգ չկա։ Ո՞ր տարբերակն է ավելի անվտանգ։",
+       "ru": "Начальник требует сексуальных услуг в обмен на смены. Непосредственной опасности нет. Что безопаснее?"
+      },
+      "explanation": {
+       "en": "You can seek support without confrontation or first collecting proof.",
+       "hy": "Կարող եք դիմել աջակցության առանց առերեսման կամ նախապես ապացույց հավաքելու։",
+       "ru": "За поддержкой можно обратиться без конфликта и без сбора доказательств."
+      },
+      "correct": 3,
+      "choices": [
+       {
+        "en": "Confront the manager alone tonight",
+        "hy": "Այսօր երեկոյան միայնակ առերեսվել ղեկավարի հետ",
+        "ru": "Сегодня вечером одной поговорить с начальником"
+       },
+       {
+        "en": "Publish all colleagues’ names",
+        "hy": "Հրապարակել բոլոր գործընկերների անունները",
+        "ru": "Опубликовать имена всех коллег"
+       },
+       {
+        "en": "Wait until there is a witness before asking for help",
+        "hy": "Նախ վկա գտնել և միայն հետո օգնություն խնդրել",
+        "ru": "Дождаться свидетеля и только потом просить о помощи"
+       },
+       {
+        "en": "Seek confidential advice and preserve messages only if safe",
+        "hy": "Դիմել գաղտնի խորհրդատվության և միայն անվտանգ լինելու դեպքում պահպանել հաղորդագրությունները",
+        "ru": "Получить конфиденциальную консультацию и сохранить сообщения, только если это безопасно"
+       }
+      ]
+     },
+     {
+      "prompt": {
+       "en": "A woman is trapped at work and threatened now. What takes priority?",
+       "hy": "Կնոջը հիմա սպառնում են և թույլ չեն տալիս հեռանալ աշխատավայրից։ Ո՞րն է առաջնահերթ։",
+       "ru": "Женщину сейчас не выпускают с работы и угрожают ей. Что важнее всего?"
+      },
+      "explanation": {
+       "en": "Immediate safety comes first. Workplace complaints can follow later.",
+       "hy": "Առաջնահերթը անվտանգությունն է։ Աշխատանքային բողոքին կարելի է անդրադառնալ ավելի ուշ։",
+       "ru": "Сначала безопасность. Жалобу о работе можно подать позже."
+      },
+      "correct": 0,
+      "choices": [
+       {
+        "en": "If safe, call 112 and give the location",
+        "hy": "Եթե անվտանգ է՝ զանգահարել 112 և հայտնել գտնվելու վայրը",
+        "ru": "Если безопасно, позвонить 112 и назвать место"
+       },
+       {
+        "en": "First collect pay records",
+        "hy": "Նախ հավաքել վճարման փաստաթղթերը",
+        "ru": "Сначала собрать данные об оплате"
+       },
+       {
+        "en": "Wait for a mentor session",
+        "hy": "Սպասել մենթորի հանդիպմանը",
+        "ru": "Ждать встречи с наставницей"
+       },
+       {
+        "en": "Negotiate for the passport alone",
+        "hy": "Միայնակ բանակցել անձնագիրը վերադարձնելու շուրջ",
+        "ru": "Одной договариваться о возврате паспорта"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "academy": true
+ },
+ {
+  "slug": "useful-apps",
+  "category": "everyday",
+  "level": "introductory",
+  "order": 12,
+  "icon": "📱",
+  "academy": false,
+  "title": {
+   "en": "Useful apps for your first weeks",
+   "hy": "Օգտակար հավելվածներ առաջին շաբաթների համար",
+   "ru": "Полезные приложения для первых недель"
+  },
+  "summary": {
+   "en": "Transport, payments, housing, jobs, public services and local contacts.",
+   "hy": "Տրանսպորտ, վճարումներ, բնակարան, աշխատանք, պետական ծառայություններ և տեղական կապեր։",
+   "ru": "Транспорт, оплата, жильё, работа, госуслуги и местные контакты."
+  },
+  "activities": [
+   {
+    "slug": "apps-transport",
+    "kind": "lesson",
+    "minutes": 5,
+    "title": {
+     "en": "Getting around and paying",
+     "hy": "Տրանսպորտ և վճարումներ",
+     "ru": "Транспорт и оплата"
+    },
+    "body": {
+     "en": "Start with your destination. The public transport instructions below apply to Yerevan. Check local options in other towns.\n\n## Yandex Maps\nEnter the address, select Directions and choose public transport. Check the stop name, route number and direction. Save your destination in Armenian so you can show it to someone if you miss your stop.\n\n- [Yerevan transport map](https://yandex.com/maps/10262/yerevan/transport/)\n\n## gg: order a ride\nSet the pickup pin at the entrance where you are waiting. Enter your destination and check the price and payment method before ordering. Match the car’s licence plate to the one in the app before getting in.\n\n- [gg for iPhone](https://apps.apple.com/am/app/gg-transportation-service/id852874923)\n- [gg for Android](https://play.google.com/store/apps/details?id=am.ggtaxi.main)\n\n## Telcell Wallet: Yerevan fares\nAfter activation, you can link a card and buy a ticket without full identity verification. For Instant QR, top up the wallet first. Open Tickets and scan the QR at the reader. Full wallet access requires an accepted ID card or passport and a face scan. Help line: 060 27 22 22.\n\n- [Verification](https://telcell.am/en/blog/tcw-identifiaction)\n- [Instant QR](https://telcell.am/en/blog/instant-qr)\n\n## MyAmeria: Ameriabank\nUse MyAmeria to check your balance, transfer money or pay bills. For online account opening with Armenian documents, have your original Armenian passport or ID card, email, phone and camera ready. If you hold another citizenship, check the separate requirements first.\n\n- [MyAmeria](https://ameriabank.am/en/personal/accounts/accounts-management/mobile-banking)\n- [Apply online](https://ameriabank.am/en/how-to-apply)\n- [Accounts for non-citizens](https://ameriabank.am/en/personal/accounts/accounts-management/accounts-for-non-residents)\n\n## Keep your verification codes private\nNever send a password, PIN or one-time code in a chat. For identity checks, open the official app yourself or visit a branch.",
+     "hy": "Նախ գտեք հասցեն։ Հանրային տրանսպորտի մասին ստորև նշված տեղեկությունները վերաբերում են Երևանին։ Այլ քաղաքներում ճշտեք վճարման տեղական կարգը։\n\n## Yandex Maps\nՄուտքագրեք հասցեն, ընտրեք երթուղին, ապա՝ հանրային տրանսպորտը։ Ստուգեք կանգառի անունը, երթուղու համարը և ուղղությունը։ Հասցեն պահեք նաև հայերենով, որ անհրաժեշտության դեպքում ցույց տաք անցորդին։\n\n- [Երևանի տրանսպորտային քարտեզ](https://yandex.com/maps/10262/yerevan/transport/)\n\n## gg․ տաքսի պատվիրել\nՔարտեզի վրա նշեք այն մուտքը, որտեղ սպասելու եք։ Մուտքագրեք նպատակակետի հասցեն։ Պատվիրելուց առաջ ստուգեք գինը և վճարման եղանակը։ Նստելուց առաջ համեմատեք մեքենայի համարանիշը հավելվածում նշվածի հետ։\n\n- [gg iPhone-ի համար](https://apps.apple.com/am/app/gg-transportation-service/id852874923)\n- [gg Android-ի համար](https://play.google.com/store/apps/details?id=am.ggtaxi.main)\n\n## Telcell Wallet․ ուղեվարձը Երևանում\nԱկտիվացումից հետո կարող եք քարտ կցել և տոմս գնել առանց ամբողջական նույնականացման։ Ակնթարթային QR-ի համար նախ համալրեք դրամապանակը։ «Տոմսեր» բաժնի QR կոդը մոտեցրեք սարքին։ Բոլոր գործառույթների համար անհրաժեշտ են ընդունելի անձնագիր կամ նույնականացման քարտ և դեմքի սկանավորում։ Օգնություն՝ 060 27 22 22։\n\n- [Նույնականացում](https://telcell.am/en/blog/tcw-identifiaction)\n- [Ակնթարթային QR](https://telcell.am/en/blog/instant-qr)\n\n## MyAmeria․ Ameriabank\nMyAmeria-ով կարող եք ստուգել մնացորդը, փոխանցումներ կատարել ու վճարել կոմունալ վճարները։ Առցանց դիմելու համար պատրաստեք ՀՀ անձնագրի կամ նույնականացման քարտի բնօրինակը, էլ․ հասցեն և տեսախցիկով հեռախոսը։ Եթե ՀՀ քաղաքացի չեք, նախ ճշտեք պահանջվող փաստաթղթերի ցանկը։\n\n- [MyAmeria](https://ameriabank.am/en/personal/accounts/accounts-management/mobile-banking)\n- [Առցանց դիմում](https://ameriabank.am/en/how-to-apply)\n- [ՀՀ քաղաքացի չհանդիսացողների համար](https://ameriabank.am/en/personal/accounts/accounts-management/accounts-for-non-residents)\n\n## Մի՛ փոխանցեք հաստատման կոդերը\nՈչ ոքի մի՛ հայտնեք գաղտնաբառը, PIN-ը կամ մեկանգամյա կոդը։ Նույնականացվեք պաշտոնական հավելվածով կամ մասնաճյուղում։",
+     "ru": "Начните с адреса. Советы об общественном транспорте ниже относятся к Еревану. В других городах уточните местный порядок.\n\n## Yandex Maps\nВведите адрес, выберите маршрут и общественный транспорт. Проверьте название остановки, номер маршрута и направление. Сохраните адрес на армянском, чтобы показать его прохожему, если пропустите остановку.\n\n- [Карта транспорта Еревана](https://yandex.com/maps/10262/yerevan/transport/)\n\n## gg: заказать такси\nПоставьте метку у входа, где вы ждёте. Введите адрес и до заказа проверьте цену и способ оплаты. Прежде чем сесть, сравните номер машины с номером в приложении.\n\n- [gg для iPhone](https://apps.apple.com/am/app/gg-transportation-service/id852874923)\n- [gg для Android](https://play.google.com/store/apps/details?id=am.ggtaxi.main)\n\n## Telcell Wallet: проезд в Ереване\nПосле активации можно привязать карту и купить билет без полной проверки личности. Для Instant QR сначала пополните кошелёк. Откройте раздел билетов и поднесите QR-код к считывателю. Для всех функций нужны подходящий паспорт или ID-карта и сканирование лица. Линия помощи: 060 27 22 22.\n\n- [Проверка личности](https://telcell.am/en/blog/tcw-identifiaction)\n- [Instant QR](https://telcell.am/en/blog/instant-qr)\n\n## MyAmeria: Ameriabank\nВ MyAmeria можно проверить баланс, перевести деньги и оплатить счета. Чтобы открыть счёт онлайн с армянскими документами, подготовьте оригинал паспорта или ID-карты Армении, почту и телефон с камерой. Если у вас другое гражданство, сначала уточните отдельные требования.\n\n- [MyAmeria](https://ameriabank.am/en/personal/accounts/accounts-management/mobile-banking)\n- [Подать заявку онлайн](https://ameriabank.am/en/how-to-apply)\n- [Счета для неграждан](https://ameriabank.am/en/personal/accounts/accounts-management/accounts-for-non-residents)\n\n## Никому не сообщайте коды подтверждения\nНикогда не отправляйте в чате пароль, PIN или одноразовый код. Для проверки личности сами откройте официальное приложение или придите в отделение."
+    }
+   },
+   {
+    "slug": "apps-housing-jobs",
+    "kind": "lesson",
+    "minutes": 5,
+    "title": {
+     "en": "Housing, jobs and public services",
+     "hy": "Բնակարան, աշխատանք և ծառայություններ",
+     "ru": "Жильё, работа и госуслуги"
+    },
+    "body": {
+     "en": "Compare the full cost of a rental, find a job that fits your hours and check what to bring to a public office.\n\n## List.am\nLook for a rental, second-hand furniture or household appliances. Narrow your search by area and price. For a flat, ask about the deposit, utilities and any agent’s fee. Visit the property and verify who can rent it to you before paying.\n\n- [List.am](https://www.list.am/)\n\n## staff.am\nSearch by job title, then filter by experience level and schedule. If you are returning to work, try two searches for the same skill, such as “sales assistant” and “customer support”. Save the closing date for each vacancy.\n\n- [Browse vacancies](https://staff.am/jobs)\n\n## Job.am\nFor a first job, look for openings marked “No experience”. For shorter hours, try “Part time”. Before applying, compare the work location, shift times and the cost of getting home.\n\n- [Job.am](https://job.am/en/jobs)\n\n## Hartak.am\nUse Armenia’s National Services Gateway to look up a public service. Read the steps, check which documents you need and see whether you can apply online or need to visit an office.\n\n- [Find a public service](https://english.hartak.am/)\n\n## A question to ask before viewing a flat\n“How much do I need to pay in total on move-in day?” Ask for each amount separately so you can compare two offers.",
+     "hy": "Համեմատեք բնակարանների վարձակալության ծախսերը, փնտրեք հարմար գրաֆիկով աշխատանք և ճշտեք՝ ինչ փաստաթղթեր են պետք։\n\n## List.am\nԱյստեղ կարող եք վարձով բնակարան, օգտագործված կահույք կամ կենցաղային տեխնիկա գտնել։ Ընտրեք տարածքն ու գինը։ Ճշտեք գրավի չափը, կոմունալ ծախսերը և միջնորդավճարը։ Վճարելուց առաջ տեսեք բնակարանը և ստուգեք՝ ով իրավունք ունի այն վարձով տալու։\n\n- [List.am](https://www.list.am/)\n\n## staff.am\nՓնտրեք ըստ պաշտոնի անվանման, ապա ընտրեք փորձի մակարդակն ու աշխատանքային գրաֆիկը։ Փորձեք հարակից տարբերակներ, օրինակ՝ «վաճառքի խորհրդատու» և «հաճախորդների սպասարկում»։ Նշեք դիմելու վերջնաժամկետը։\n\n- [Թափուր աշխատատեղեր](https://staff.am/jobs)\n\n## Job.am\nԱռաջին աշխատանքը փնտրելիս ընտրեք փորձ չպահանջող հայտարարությունները։ Եթե ուզում եք ավելի քիչ ժամեր աշխատել, փնտրեք կես դրույքով աշխատանք։ Դիմելուց առաջ համեմատեք աշխատանքի վայրը, հերթափոխի ժամերը և ճանապարհածախսը։\n\n- [Job.am](https://job.am/en/jobs)\n\n## Hartak.am\nՊետական ծառայությունները փնտրեք Ծառայությունների միասնական հարթակում։ Կարդացեք քայլերը, ճշտեք անհրաժեշտ փաստաթղթերի ցանկը և պարզեք՝ հնարավոր է առցանց դիմել, թե պետք է անձամբ ներկայանալ։\n\n- [Գտնել ծառայություն](https://english.hartak.am/)\n\n## Բնակարանը դիտելուց առաջ հարցրեք\n«Ընդհանուր որքա՞ն պետք է վճարեմ տեղափոխվելու օրը»։ Խնդրեք առանձին նշել յուրաքանչյուր վճար, որ կարողանաք համեմատել առաջարկները։",
+     "ru": "Сравните полную стоимость аренды, найдите работу с подходящими часами и узнайте, что взять с собой в государственное учреждение.\n\n## List.am\nЗдесь можно найти жильё в аренду, подержанную мебель или технику. Уточните район и цену. О квартире спросите: залог, коммунальные платежи и комиссия агента. Прежде чем платить, посмотрите жильё и проверьте, кто имеет право его сдавать.\n\n- [List.am](https://www.list.am/)\n\n## staff.am\nИщите по названию должности, затем выберите уровень опыта и график. Если вы возвращаетесь к работе, попробуйте два запроса для одного навыка, например «консультант по продажам» и «поддержка клиентов». Сохраните срок подачи каждой вакансии.\n\n- [Посмотреть вакансии](https://staff.am/jobs)\n\n## Job.am\nДля первой работы ищите объявления с пометкой “No experience” (без опыта). Для более коротких часов попробуйте “Part time” (неполный день). До отклика сравните место работы, время смен и стоимость дороги домой.\n\n- [Job.am](https://job.am/en/jobs)\n\n## Hartak.am\nНа единой платформе госуслуг Армении можно найти нужную услугу. Прочитайте шаги, проверьте список документов и узнайте, можно ли подать заявление онлайн или нужно прийти лично.\n\n- [Найти услугу](https://english.hartak.am/)\n\n## Что спросить до просмотра квартиры\n«Сколько всего мне нужно заплатить в день переезда?» Попросите назвать каждую сумму отдельно, чтобы сравнить два предложения."
+    }
+   },
+   {
+    "slug": "apps-contacts",
+    "kind": "lesson",
+    "minutes": 5,
+    "title": {
+     "en": "Local contacts and everyday life",
+     "hy": "Կապ և առօրյա",
+     "ru": "Местные контакты и повседневная жизнь"
+    },
+    "body": {
+     "en": "Find a phone number, check a local announcement or share a meeting point.\n\n## Spyur.am\nSearch for a clinic, training centre, business or public office by name or service. Check the branch address and call to confirm opening hours and whether you need an appointment.\n\n- [Search the directory](https://www.spyur.am/)\n\n## Telegram and WhatsApp\nAsk which app your group uses. WhatsApp is handy for calls and sending a meeting location. On Telegram, follow a community channel for announcements. Save Armenian numbers with +374 and leave out the first 0, for example +374 60 27 22 22.\n\n- [Telegram](https://telegram.org/apps)\n- [WhatsApp](https://www.whatsapp.com/download)\n\n## Instagram and Facebook\nCheck Instagram for workshop announcements. Search Facebook groups by town or neighbourhood for local events and job posts. Before sending documents, confirm the listing with the organisation through its official website.\n\n- [Instagram](https://www.instagram.com/)\n- [Facebook](https://www.facebook.com/)\n\n## Art Lunch and SAS Food Court\nFor a home-style lunch, check Art Lunch for the nearest cafeteria and its hours. At SAS Food Court, look under “Soup and hot dishes”. Ask whether the price is per portion or per 100 grams.\n\n- [Art Lunch](https://artlunch.am/en?lang=en)\n- [SAS Food Court](https://www.sas.am/food/en/)\n\n## A useful phone phrase\n> «Այսօր մինչև ժամը քանի՞սն եք աշխատում։ Պե՞տք է նախապես գրանցվել»։\n> “What time do you close today? Do I need an appointment?”",
+     "hy": "Գտեք անհրաժեշտ հեռախոսահամարը, ստուգեք հայտարարությունը կամ ուղարկեք հանդիպման վայրի հասցեն։\n\n## Spyur.am / Սփյուռ\nՓնտրեք պոլիկլինիկա, ուսումնական կենտրոն, ընկերություն կամ պետական կառույց՝ ըստ անվան կամ ծառայության։ Ստուգեք մասնաճյուղի հասցեն և զանգահարեք՝ ճշտելու աշխատանքային ժամերն ու նախապես գրանցվելու անհրաժեշտությունը։\n\n- [Որոնել տեղեկատուում](https://www.spyur.am/)\n\n## Telegram և WhatsApp\nՃշտեք, թե որ հավելվածով է շփվում ձեր խումբը։ WhatsApp-ով կարող եք զանգել կամ ուղարկել հանդիպման վայրի հասցեն։ Telegram-ում հետևեք համայնքի հայտարարություններին։ Հայկական համարները պահելիս սկզբի 0-ն փոխարինեք +374-ով, օրինակ՝ +374 60 27 22 22։\n\n- [Telegram](https://telegram.org/apps)\n- [WhatsApp](https://www.whatsapp.com/download)\n\n## Instagram և Facebook\nInstagram-ում փնտրեք դասընթացների հայտարարություններ։ Facebook-ում ձեր քաղաքի կամ թաղամասի անունով գտեք խմբեր՝ միջոցառումների ու աշխատանքի առաջարկների համար։ Նախքան փաստաթուղթ ուղարկելը՝ հաստատեք տեղեկությունը կազմակերպության պաշտոնական կայքի միջոցով։\n\n- [Instagram](https://www.instagram.com/)\n- [Facebook](https://www.facebook.com/)\n\n## Art Lunch և SAS Food Court\nՏնական ոճի ճաշի համար Art Lunch-ի կայքում գտեք մոտակա ճաշարանն ու աշխատանքային ժամերը։ SAS Food Court-ում նայեք ապուրների և տաք ուտեստների բաժինը։ Հարցրեք՝ գինը մեկ բաժնի՞ համար է, թե՞ 100 գրամի։\n\n- [Art Lunch](https://artlunch.am/en?lang=en)\n- [SAS Food Court](https://www.sas.am/food/en/)\n\n## Հեռախոսով կարող եք հարցնել\n> «Այսօր մինչև ժամը քանի՞սն եք աշխատում։ Պե՞տք է նախապես գրանցվել»։",
+     "ru": "Найдите номер телефона, проверьте местное объявление или отправьте место встречи.\n\n## Spyur.am\nИщите поликлинику, учебный центр, компанию или государственное учреждение по названию или услуге. Проверьте адрес отделения и позвоните, чтобы уточнить часы работы и нужна ли запись.\n\n- [Искать в справочнике](https://www.spyur.am/)\n\n## Telegram и WhatsApp\nУзнайте, каким приложением пользуется ваша группа. В WhatsApp удобно звонить и отправлять место встречи. В Telegram подпишитесь на канал общины с объявлениями. Армянские номера сохраняйте с +374 и без первого 0, например +374 60 27 22 22.\n\n- [Telegram](https://telegram.org/apps)\n- [WhatsApp](https://www.whatsapp.com/download)\n\n## Instagram и Facebook\nВ Instagram ищите объявления о мастер-классах. В Facebook ищите группы своего города или района: там бывают местные события и вакансии. Прежде чем отправлять документы, проверьте объявление через официальный сайт организации.\n\n- [Instagram](https://www.instagram.com/)\n- [Facebook](https://www.facebook.com/)\n\n## Art Lunch и SAS Food Court\nДля обеда в домашнем стиле найдите на сайте Art Lunch ближайшую столовую и часы работы. В SAS Food Court смотрите раздел супов и горячих блюд. Спросите, цена указана за порцию или за 100 граммов.\n\n- [Art Lunch](https://artlunch.am/en?lang=en)\n- [SAS Food Court](https://www.sas.am/food/en/)\n\n## Полезная фраза для звонка\n> «Այսօր մինչև ժամը քանի՞սն եք աշխատում։ Պե՞տք է նախապես գրանցվել»։\n> «До какого часа вы сегодня работаете? Нужно ли записаться заранее?»"
+    }
+   }
+  ]
+ }
+]

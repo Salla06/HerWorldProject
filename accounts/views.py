@@ -265,7 +265,7 @@ def download_my_data(request):
             for r in user.survey_responses.select_related("survey")
         ],
         "certificates": [
-            {"code": c.code, "issued": c.issued_on.isoformat()} for c in user.certificates.all()
+            {"certificate": str(c.get_kind_display()), "name": c.name_on_certificate, "code": c.code, "issued": c.issued_on.isoformat()} for c in user.certificates.all()
         ],
     }
     response = HttpResponse(json.dumps(data, ensure_ascii=False, indent=2), content_type="application/json")

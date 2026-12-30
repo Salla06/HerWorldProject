@@ -49,7 +49,7 @@ locked topics, the registration questionnaire, admin permissions, login lockout 
 | The header, menu and footer (one place for all pages) | `templates/base.html` |
 | Login / registration rules | `accounts/forms.py`, `accounts/views.py` |
 | Pilot dashboard numbers | `core/views.py` → `pilot_metrics()` |
-| Starter content (used once on a new database) | `core/management/commands/seed_content.py` |
+| Starter content (used once on a new database) | `core/management/commands/seed_content.py`; the team's courses, organisations and logos in `core/content/` |
 
 **Apps (folders):** `accounts` (email sign-up with a confirmation code, login) · `learning` (tracks, activities, quizzes,
 scenarios, Minecraft sessions, progress) · `guides` (paperwork guides) · `mentoring` (mentor
@@ -59,7 +59,8 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
 ### How content is organised
 **Track** (a topic) → ordered **activities**. An activity is one of:
 - **Lesson**: text (+ optional audio MP3 per language, video link). In the text, an empty line = new
-  paragraph, `- ` = bullet, `## ` = subheading.
+  paragraph, `- ` = bullet, `## ` = subheading, `[text](https://address)` = link, `> ` = framed example,
+  `! Title` followed by `> ` lines = answer hidden until opened.
 - **Quiz**: questions with answer choices; tick *best answer*; write feedback for each choice.
 - **Everyday scenario**: same, plus a *character* and *what the character says (in Armenian)*;
   each choice can have an *Armenian phrase to practise*.
@@ -71,7 +72,7 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
 track, choose its *quiz to pass first*. The rules are in `learning/access.py`.
 
 A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
-they depend on attending). There is no approval step: a learner can
+they depend on attending). A track marked *part of the HERworld Academy certificate* counts for the second certificate. There is no approval step: a learner can
 use the whole site once she has confirmed her email with the 6-digit code and answered the registration questionnaire.
 
 ---

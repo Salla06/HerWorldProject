@@ -34,8 +34,9 @@ start runs `migrate` and gunicorn (2 workers).
 5. Domain: buy it, add it under Settings → Custom domains; HTTPS is automatic.
 6. Google Search Console: add the domain, submit `/sitemap.xml`.
 
-Later deployments: every push to the deployed branch rebuilds the site and runs the migrations. After the
-update of 30 Dec 2026 on an existing database, run `python manage.py seed_content` once.
+Later deployments: every push to the deployed branch rebuilds the site and runs the migrations. After each
+update of 30 Dec 2026 on an existing database, run `python manage.py seed_content` once in the Shell (it adds the new
+courses, organisations and logos).
 
 ## Production security settings (automatic when `DJANGO_DEBUG=false`)
 HTTPS redirect (trusting `X-Forwarded-Proto`), HSTS 30 days, secure cookies, nosniff, referrer

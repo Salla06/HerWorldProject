@@ -7,18 +7,27 @@ Running it again updates the same items (matched by their web address) instead o
 IMPORTANT: Armenian and Russian texts must be reviewed by native speakers before the pilot.
 Facts (emergency number, civic facts, resources) must be re-checked by the team.
 """
+import json
+from collections import Counter
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth.models import Group, Permission
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from accounts.models import InviteCode
+from core.content.help_organisations import OLD_NAMES, ORGANISATIONS, REPLACED
 from core.models import Resource
 from guides.models import Guide, GuideSource, GuideStep
 from learning.models import Activity, Choice, Level, MinecraftSession, Question, Track
 from surveys.models import Survey, SurveyQuestion
+
+CONTENT = settings.BASE_DIR / "core" / "content"
 
 
 def T(en, ru, hy):
@@ -569,28 +578,6 @@ SURVEYS = [
      ]},
 ]
 
-RESOURCES = [
-    {"name": T("UNHCR HELP Armenia", "UNHCR HELP Армения", "UNHCR HELP Հայաստան"), "category": "support",
-     "url": "https://help.unhcr.org/armenia/", "phone": "0 8000 0025",
-     "description": T("Information on rights and services for refugees, asylum-seekers and displaced people in Armenia. Free UNHCR hotline.",
-                      "Информация о правах и услугах для беженцев, ищущих убежища и перемещённых лиц в Армении. Бесплатная горячая линия УВКБ ООН.",
-                      "Տեղեկություններ փախստականների, ապաստան հայցողների և տեղահանված անձանց իրավունքների ու ծառայությունների մասին։ ՄԱԿ ՓԳՀ անվճար թեժ գիծ։")},
-    {"name": T("Unified Social Service", "Единая социальная служба", "Միասնական սոցիալական ծառայություն"),
-     "category": "support", "url": "https://socservice.am/",
-     "description": T("The government's social services and local centres across Armenia.",
-                      "Государственные социальные услуги и местные центры по всей Армении.",
-                      "Պետական սոցիալական ծառայություններ և տարածքային կենտրոններ ամբողջ Հայաստանում։")},
-    {"name": T("Mission Armenia", "Миссия Армения", "Միսիա Արմենիա"), "category": "support",
-     "url": "https://www.missionarmenia.org",
-     "description": T("Social services, counselling and legal awareness sessions for refugees.",
-                      "Социальные услуги, консультации и правовые информационные встречи для беженцев.",
-                      "Սոցիալական ծառայություններ, խորհրդատվություն և իրավական իրազեկման հանդիպումներ փախստականների համար։")},
-    {"name": T("Armenian Red Cross Society", "Армянское общество Красного Креста", "Հայկական Կարմիր Խաչի ընկերություն"),
-     "category": "health", "url": "https://www.redcross.am/en/home.html",
-     "description": T("Humanitarian assistance and first-aid training.", "Гуманитарная помощь и обучение первой помощи.",
-                      "Մարդասիրական օգնություն և առաջին օգնության դասընթացներ։")},
-]
-
 DRAFT_GUIDES = [
     {"slug": "free-legal-and-social-help", "category": "social", "order": 1,
      "title": T("Finding free legal and social help", "Где найти бесплатную юридическую и социальную помощь",
@@ -700,10 +687,8 @@ class Command(BaseCommand):
                     SurveyQuestion.objects.create(survey=survey, order=i, code=code, kind=kind,
                                                   is_required=s["kind"] == "baseline", **tr("text", text))
 
-        for i, r in enumerate(RESOURCES, start=1):
-            Resource.objects.update_or_create(url=r["url"], defaults=fields(
-                name=r["name"], description=r["description"], category=r["category"],
-                phone=r.get("phone", ""), order=i, is_published=True))
+        self._courses()
+        self._organisations()
 
         for g in DRAFT_GUIDES:
             guide, created = Guide.objects.get_or_create(slug=g["slug"], defaults=fields(
@@ -720,6 +705,54 @@ class Command(BaseCommand):
         invite, _ = InviteCode.objects.get_or_create(cohort="Pilot 1", defaults={"uses_left": 30})
         self.stdout.write(self.style.SUCCESS(
             f"HERworld content loaded. Pilot invite code: {invite.code} (cohort 'Pilot 1', {invite.uses_left} uses left)."))
+
+    def _courses(self):
+        """The team's courses (core/content/courses.json). A course is only created, never changed: once it
+        is on the site, the team edits it in the admin and this command leaves it alone."""
+        for t in json.loads((CONTENT / "courses.json").read_text(encoding="utf-8")):
+            if Track.objects.filter(slug=t["slug"]).exists():
+                continue
+            quiz = Activity.objects.filter(slug=t["required_quiz"]).first() if t.get("required_quiz") else None
+            track = Track.objects.create(**fields(
+                slug=t["slug"], title=t["title"], summary=t["summary"], icon=t["icon"], order=t["order"],
+                category=t["category"], level=Level.objects.get(code=t["level"]), required_quiz=quiz,
+                counts_for_academy=t["academy"], required_for_certificate=False))
+            for i, a in enumerate(t["activities"], start=1):
+                activity = Activity.objects.create(**fields(
+                    track=track, order=i, slug=a["slug"], kind=a["kind"], title=a["title"], minutes=a["minutes"],
+                    intro=a.get("intro", T("", "", "")), body=a.get("body", T("", "", "")),
+                    counts_for_certificate=False))
+                for qi, q_data in enumerate(a.get("questions", []), start=1):
+                    question = Question.objects.create(**fields(
+                        activity=activity, order=qi, prompt=q_data["prompt"], explanation=q_data["explanation"]))
+                    for ci, text in enumerate(q_data["choices"]):
+                        Choice.objects.create(**fields(
+                            question=question, order=ci + 1, text=text, is_correct=ci == q_data["correct"]))
+
+    def _organisations(self):
+        """The Help page's organisations (core/content/help_organisations.py). Like courses, an
+        organisation that is already on the site is left as the team has it."""
+        shared = Counter(o["url"] for o in ORGANISATIONS if o["url"])
+        for i, o in enumerate(ORGANISATIONS, start=1):
+            texts = fields(name=o["name"], description=o["description"])
+            old_url = next((url for url, name in REPLACED.items() if name == o["name"]["en"]), None)
+            # The four organisations of the first version take the text and logo of the team's guide.
+            resource = Resource.objects.filter(url=old_url, name_en=OLD_NAMES[old_url], logo="").first() if old_url else None
+            if resource is None:
+                known = Q(name_en=o["name"]["en"])
+                if shared[o["url"]] == 1:
+                    known |= Q(url=o["url"])
+                if Resource.objects.filter(known).exists():
+                    continue
+                resource = Resource(is_published=True)
+            for name, value in {**texts, "category": o["category"], "url": o["url"], "phone": o["phone"], "order": i}.items():
+                setattr(resource, name, value)
+            if o["logo"]:
+                path = f"logos/{o['logo']}.png"  # several entries share a logo: one file is enough
+                if not default_storage.exists(path):
+                    default_storage.save(path, ContentFile((CONTENT / path).read_bytes()))
+                resource.logo = path
+            resource.save()
 
     def _groups(self):
         """Two ready-made permission groups for team members (tick 'staff status' + add them to a group)."""

@@ -66,7 +66,7 @@ secure session and CSRF cookies, nosniff, strict referrer policy · fonts and sc
 | Other survey answers (optional) | measure the pilot | facilitators and superusers, linked to the account (Admin → Survey answers); content editors cannot see them; answer exports are anonymous | same |
 | Mentor request (site form since 21 Dec 2026): chosen specialist, optional message (max 1,000 characters; the form asks her not to write document numbers, address or legal status), date, status; the team replies by email to her account address | arrange mentoring, count requests for the pilot | team in the admin (facilitators and superusers), assigned mentor | while the account is open; deleted with the account. A shorter period for closed requests is not decided yet |
 | Referrals and outcomes (entered by the team) | pilot reporting | team | same |
-| Full name on the certificate | printed on the PDF | learner; team; **first name only** on the public check page | same |
+| Full name on the certificate (Latin and, optionally, Armenian letters) | printed on the PDF | learner; team; **first name only** on the public check page | same |
 | Feedback form (name optional) | improve the site | team | not limited yet |
 
 Never collected: legal status, ID or passport numbers, nationality, home address.
