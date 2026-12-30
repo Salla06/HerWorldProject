@@ -3,7 +3,7 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed** (paid setup ready, 30 Dec 2026). The full learner journey works. 178
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 180
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 

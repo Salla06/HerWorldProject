@@ -120,7 +120,7 @@ use the whole site once she has confirmed her email with the 6-digit code and an
    (orange cloud), otherwise the login lockout cannot see visitors' real addresses.
 4. The lessons are loaded at the first start. Log in at `/admin/` with the username `admin` and the password shown
    in Render → *herworld* → *Environment* → `ADMIN_PASSWORD`, then change it (top right, *Change password*).
-5. **Domain**: buy one (e.g. `herworld.am` or `.org`), add it in Render → *Settings → Custom domains*.
+5. **Domain**: buy one (e.g. `herworld.am` or `.org`) and follow "Connecting a bought web address" in `docs/DEPLOYMENT.md`.
    HTTPS is automatic.
 6. **Google**: add the domain in [Google Search Console](https://search.google.com/search-console)
    and submit `https://YOUR-DOMAIN/sitemap.xml`. Pages already include titles, descriptions,

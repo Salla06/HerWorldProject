@@ -8,6 +8,7 @@ the site runs in DEBUG mode with a SQLite database.
 import os
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import dj_database_url
 from django.urls import reverse_lazy
@@ -26,7 +27,8 @@ if not DEBUG and SECRET_KEY.startswith("dev-only"):
     raise RuntimeError("Set DJANGO_SECRET_KEY in production.")
 
 # Render tells every web service its own free address (herworld-xxxx.onrender.com), so the site works
-# there with nothing to type. The three variables below are only needed for a bought web address.
+# there with nothing to type. With a bought web address, only SITE_URL is needed (https://example.org):
+# it is accepted here, and the free address keeps working.
 RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get(
     "DJANGO_ALLOWED_HOSTS", "" if RENDER_HOST else "localhost,127.0.0.1,testserver").split(",") if h.strip()]
@@ -34,8 +36,15 @@ CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("DJANGO_CSRF_TRUSTED_O
 if RENDER_HOST:
     ALLOWED_HOSTS.append(RENDER_HOST)
     CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_HOST}")
-SITE_URL = (os.environ.get("SITE_URL")
-            or (f"https://{RENDER_HOST}" if RENDER_HOST else "http://localhost:8000")).rstrip("/")
+SITE_URL = (os.environ.get("SITE_URL", "").strip()
+            or (f"https://{RENDER_HOST}" if RENDER_HOST else "http://localhost:8000"))
+# Typed by hand in Render, so "example.org" and "https://example.org/en/" are understood too.
+_parts = urlsplit(SITE_URL if "://" in SITE_URL else f"https://{SITE_URL}")
+SITE_URL, SITE_HOST = f"{_parts.scheme}://{_parts.netloc}", _parts.hostname
+if SITE_HOST and SITE_HOST not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(SITE_HOST)
+if SITE_URL.startswith("https://") and SITE_URL not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append(SITE_URL)
 
 INSTALLED_APPS = [
     # Admin theme must come before django.contrib.admin
