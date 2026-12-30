@@ -1,13 +1,11 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "accounts/_auth_base.html" %}{% load i18n %}
 {% block title %}{% translate "Registration opens soon" %} · HERworld{% endblock %}
-{% block content %}
-<section class="section"><div class="wrap narrow">
-  <h1>{% translate "Registration opens soon" %}</h1>
-  <p class="lead">{% translate "We are finishing the last preparations. You can already read the introductory lessons and try the quizzes without an account." %}</p>
-  <div class="btn-row">
-    <a class="btn primary" href="{% url 'learning:tracks' %}">{% translate "Explore learning pathways" %}</a>
-    <a class="btn" href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">{% translate "HERworld on Instagram" %} ↗</a>
-  </div>
-  <p class="small muted">{% translate "Forgot your password? Write to us on Instagram and the team will help you." %}</p>
-</div></section>
+{% block auth_form %}
+<h1>{% translate "Registration opens soon" %}</h1>
+<p class="lead">{% translate "We are finishing the last preparations. You can already read the introductory lessons and try the quizzes without an account." %}</p>
+<div class="btn-row">
+  <a class="btn primary" href="{% url 'learning:tracks' %}">{% translate "Explore learning pathways" %}</a>
+  <a class="btn" href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener">{% translate "HERworld on Instagram" %} ↗</a>
+</div>
+<p class="small muted">{% translate "Forgot your password? Write to us on Instagram and the team will help you." %}</p>
 {% endblock %}
