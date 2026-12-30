@@ -1,7 +1,7 @@
 # Deployment
 
-**Status: not deployed yet.** The configuration below exists in the repository; every external
-account (Render, domain, email) still has to be created by the project owner.
+**Status: online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (Render, paid plan), with Brevo for the
+emails. Still to do: the project's own web address (being bought, 30 Dec 2026).
 
 ## Architecture
 Render (Frankfurt region): one Docker web service (`Dockerfile`) and a managed PostgreSQL database, described in
@@ -38,9 +38,8 @@ The first merged version of `render.yaml` used the free plan. To move that deplo
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | `admin`, random. Read only when no superuser exists | render.yaml (generated) |
 | `MEDIA_ROOT` | `/var/data/media` | render.yaml |
 | `RENDER_EXTERNAL_HOSTNAME` | the free `….onrender.com` address, always accepted | Render, automatically |
-| `DJANGO_ALLOWED_HOSTS` | `your-domain` | owner, only with a bought address |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://your-domain` | owner, only with a bought address |
-| `SITE_URL` | `https://your-domain` | owner, only with a bought address |
+| `SITE_URL` | `https://your-domain`, with a bought address. The address is then accepted by the site and used in emails and certificates | owner |
+| `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` | extra addresses, not needed in the usual case | owner, optional |
 | `TRUSTED_PROXY_COUNT` | `1` (default); `2` if Cloudflare proxying is on | owner if needed |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | Brevo SMTP. `EMAIL_PORT` is 587 by default. Until `EMAIL_HOST` is set, the join and password-reset pages say "Registration opens soon" and no email is written to the log | owner |
 | `ANALYTICS_SCRIPT_URL`, `ANALYTICS_DOMAIN` | optional, Plausible | owner |
@@ -50,12 +49,31 @@ The first merged version of `render.yaml` used the free plan. To move that deplo
 2. https://dashboard.render.com/blueprints → New Blueprint Instance → this repository, branch `main` → Deploy.
 3. When the service is Live: herworld → Environment → copy `ADMIN_PASSWORD`, log in at `/admin/` as `admin`, change the password.
 4. Email: create the SMTP account, then fill the email variables. Registration opens at the next restart.
-5. Domain: buy it, add it under Settings → Custom domains; HTTPS is automatic.
+5. Domain: see below.
 6. Google Search Console: add the domain, submit `/sitemap.xml`.
 
-Later deployments: every push to the deployed branch rebuilds the site and runs `prepare_site`. After each
+Later deployments: the site is interrupted for about a minute, because of the disk; avoid sessions. Every push to the deployed branch rebuilds the site and runs `prepare_site`. After each
 update of 30 Dec 2026 on an existing database, run `python manage.py seed_content` once in the Shell to add the new
 courses, organisations and logos. A new database gets everything at its first start.
+
+## Connecting a bought web address
+Example: `example.org`, bought on Cloudflare. In this order, so that the site and the emails keep working meanwhile.
+1. **Render** → herworld → Settings → Custom Domains → add `example.org` (`www` is added and redirected by Render).
+2. **Cloudflare** → DNS → Records: two `CNAME` records, `@` and `www`, both to `herworld-3r8y.onrender.com`, proxy status
+   **DNS only** (grey cloud). Delete any `AAAA` record. SSL/TLS mode: Full. https://render.com/docs/configure-cloudflare-dns
+3. **Render** → Custom Domains → Verify. Wait for the certificate, then open `https://example.org`.
+4. **Render** → Environment → `SITE_URL` = `https://example.org`. The free address keeps working.
+5. **Replies**: Cloudflare → Email Routing → forward `hello@example.org` to an inbox the team reads.
+6. **Brevo** → Settings → Senders, Domains, IPs → Domains → add `example.org` and authenticate it (automatic, or copy the
+   Brevo code, DKIM and DMARC records to Cloudflare, DNS only). It can take up to 48 hours.
+   https://help.brevo.com/hc/en-us/articles/12163873383186
+7. Only once Brevo shows the domain as authenticated: add the sender `hello@example.org` in Brevo, then **Render** →
+   `DEFAULT_FROM_EMAIL` = `HERworld <hello@example.org>`. Register with a new address to test.
+
+Keep the grey cloud. With Cloudflare's proxy (orange cloud), set `TRUSTED_PROXY_COUNT=2`, or the login lockout cannot tell visitors apart.
+
+Changing the web address logs everyone out once, and certificates already printed keep the old address in their QR code (it
+still works as long as the Render address is on). Connect it before the pilot starts.
 
 ## Production security settings (automatic when `DJANGO_DEBUG=false`)
 HTTPS redirect (trusting `X-Forwarded-Proto`), HSTS 30 days, secure cookies, nosniff, referrer
@@ -70,10 +88,15 @@ media disk.
 - Home page in `/hy/`, `/ru/`, `/en/`; sign-up (the code email arrives, also check the spam folder); the questionnaire; login; lesson; quiz; logout.
 - Without an account: an introductory lesson opens, an Advanced topic shows the lock.
 - Six wrong passwords lock only that account (another account still logs in from the same network).
-- Password-reset email arrives.
+- Password-reset email arrives, with its header picture and a working button.
 - Admin login; dashboard; CSV export downloads.
 - Certificate PDF downloads (WeasyPrint works in the container).
 - `/robots.txt`, `/sitemap.xml` reachable.
 
+**"Unsubscribe" in Gmail.** Brevo adds this link to every email, and only its Enterprise customers can ask to replace
+it. A woman who uses it can stop receiving codes and password resets. If a code never arrives: admin, *Participants*,
+tick her, *Mark email as confirmed*. If she asks to get the emails again: Brevo, her contact page, *Preferences*,
+*Transactional emails*, *Subscribed* (Brevo forbids doing this without her request).
+
 ## Still requires the owner
-Render account and plan, domain name, Brevo (or other SMTP) account, backup decision.
+Domain name, a copy of the backups outside Render.

@@ -6,6 +6,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 from unittest import mock
 
 from django.conf import settings
@@ -674,3 +676,29 @@ class PrepareSiteTests(TestCase):
             os.environ.pop("ADMIN_PASSWORD", None)
             call_command("prepare_site", stdout=io.StringIO())
         self.assertFalse(User.objects.filter(is_superuser=True).exists())
+
+
+class WebAddressSettingsTests(SimpleTestCase):
+    """With a bought web address, the owner types one setting in Render: SITE_URL."""
+
+    def settings_for(self, site_url):
+        env = {**os.environ, "DJANGO_DEBUG": "false", "DJANGO_SECRET_KEY": "test-only", "SITE_URL": site_url,
+               "RENDER_EXTERNAL_HOSTNAME": "herworld-x.onrender.com"}
+        for name in ("DJANGO_ALLOWED_HOSTS", "DJANGO_CSRF_TRUSTED_ORIGINS"):
+            env.pop(name, None)
+        code = ("import json; from config import settings as s; "
+                "print(json.dumps([s.SITE_URL, s.ALLOWED_HOSTS, s.CSRF_TRUSTED_ORIGINS]))")
+        out = subprocess.run([sys.executable, "-c", code], cwd=settings.BASE_DIR, env=env,
+                             capture_output=True, text=True, check=True)
+        return json.loads(out.stdout)
+
+    def test_one_setting_is_enough_however_it_is_typed(self):
+        for typed in ("https://example.org", "example.org", " https://example.org/en/ "):
+            url, hosts, origins = self.settings_for(typed)
+            self.assertEqual(url, "https://example.org")
+            self.assertEqual(hosts, ["herworld-x.onrender.com", "example.org"])
+            self.assertEqual(origins, ["https://herworld-x.onrender.com", "https://example.org"])
+
+    def test_without_it_the_free_address_is_used(self):
+        url, hosts, _ = self.settings_for("")
+        self.assertEqual((url, hosts), ("https://herworld-x.onrender.com", ["herworld-x.onrender.com"]))

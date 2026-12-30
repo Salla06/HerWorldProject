@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}{% load i18n %}
+{% block content %}
+{% translate "Welcome to HERworld! To confirm your email address, type this code on the website:" as text %}{% include "emails/_text.html" %}
+{# The spaces between digits are letter-spacing, so a copied code has none. #}
+<tr><td align="center" bgcolor="#750A38" style="background-color:#750A38;padding:26px 4px 26px 12px;font-family:'Times New Roman',Times,serif;font-size:52px;line-height:1.1;letter-spacing:8px;font-weight:bold;color:#FFFFFF">{{ code }}</td></tr>
+<tr><td style="padding:24px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.6;font-weight:bold;color:#17121A">{% blocktranslate count hours=hours %}The code works for {{ hours }} hour.{% plural %}The code works for {{ hours }} hours.{% endblocktranslate %}</td></tr>
+{% translate "If you did not create a HERworld account, you can ignore this email." as text %}{% include "emails/_note.html" %}
+{% endblock %}

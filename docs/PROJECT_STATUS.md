@@ -3,7 +3,7 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; runs locally; **not deployed** (paid setup ready, 30 Dec 2026). The full learner journey works. 186
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 193
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -101,6 +101,9 @@ merged).
 - 30 Dec 2026 (team content): CV and job search course in six weeks, women's rights course, useful apps, 41
   organisations with logos on Help, HERworld Academy certificate. On an existing database run
   `python manage.py seed_content` once after the update. 178 automated tests pass.
+
+- 30 Dec 2026: the four emails have the HERworld look, with a plain-text version kept. To check in a real
+  Gmail inbox after the update.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

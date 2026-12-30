@@ -34,6 +34,17 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
   the owner from typing commands, and works for a new deployment and for one started on the free plan.
 - **Approval:** owner, 30 Dec 2026.
 
+## 2026-12-30 · Emails with the HERworld look
+
+- **Context:** the owner asked to customize the registration code email, then chose the same design for all four
+  emails (code, accepted, waiting list, password reset).
+- **Decision:** each email is sent in two versions, designed HTML and plain text with the same wording. The shared
+  look is `templates/emails/base.html`; `accounts/emails.py` sends the first three in the learner's language.
+- **Header picture:** loaded from the site (`static/img/email-header.png`, not the hashed name, so old emails keep
+  it after an update). Embedding it in each email was rejected: some apps then show it as an attachment.
+- **Consequences:** no new dependency, no database change, no new text to translate.
+- **Approval:** owner, 30 Dec 2026 (after a preview).
+
 ## 2026-12-30 · Online on Render's free plan first (replaced the same day)
 
 - **Context:** the paid setup costs about $14 a month. The owner chose to show the site to the team for free and to

@@ -6,18 +6,17 @@ from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.forms import PasswordChangeForm
-from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import F
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
-from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .decorators import email_needed
+from .emails import send_to_user
 from .forms import DeleteAccountForm, LoginForm, ProfileForm, RegisterForm, VerifyCodeForm
 from .models import EmailVerification, InviteCode, User
 from .security import safe_next
@@ -45,13 +44,9 @@ def _localized(url_name, lang, **kwargs):
 def _send_code(user):
     """Email a new 6-digit code to `user`. Returns False if the email could not be sent."""
     code = EmailVerification.issue(user)
-    with translation.override(user.preferred_language):
-        context = {"user": user, "code": code,
-                   "hours": int(EmailVerification.CODE_LIFETIME.total_seconds() // 3600)}
-        subject = render_to_string("accounts/verification_subject.txt", context).strip()
-        body = render_to_string("accounts/verification_email.txt", context)
+    hours = int(EmailVerification.CODE_LIFETIME.total_seconds() // 3600)
     try:
-        send_mail(subject, body, None, [user.email])
+        send_to_user(user, "accounts/verification", {"code": code, "hours": hours})
     except Exception:  # SMTP down or misconfigured: let her retry with "send a new code"
         # Never log the address or the code.
         logger.exception("Could not send the email confirmation code to user %s", user.pk)

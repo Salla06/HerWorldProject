@@ -1,4 +1,4 @@
-{% load i18n %}{% blocktranslate with name=user.display_name %}Hello {{ name }},{% endblocktranslate %}
+{% autoescape off %}{% load i18n %}{% blocktranslate with name=user.display_name %}Hello {{ name }},{% endblocktranslate %}
 
 {% translate "Good news: the HERworld team has accepted you into the pilot group." %}
 
@@ -7,4 +7,4 @@
 {% translate "Log in here:" %}
 {{ login_url }}
 
-HERworld
+HERworld{% endautoescape %}
