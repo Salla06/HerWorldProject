@@ -15,6 +15,12 @@ def _grouped(items, label):
     return groups
 
 
+def _resources_by_section():
+    """Published organisations under their category, in the order of the team's guide."""
+    groups = _grouped(Resource.objects.filter(is_published=True), lambda r: r.category)
+    return {label: groups[value] for value, label in Resource.Category.choices if value in groups}
+
+
 @members_only
 def guide_list(request):
     """The "Help" page: paperwork guides, help near you and jobs, as three sections of one page.
@@ -26,7 +32,7 @@ def guide_list(request):
     today = timezone.localdate()
     return render(request, "guides/list.html", {
         "groups": _grouped(Guide.objects.filter(is_published=True), lambda g: g.get_category_display()),
-        "resource_groups": _grouped(Resource.objects.filter(is_published=True), lambda r: r.get_category_display()),
+        "resource_groups": _resources_by_section(),
         "vacancies": Vacancy.objects.filter(is_published=True).filter(
             Q(closes_on__isnull=True) | Q(closes_on__gte=today)),
     })

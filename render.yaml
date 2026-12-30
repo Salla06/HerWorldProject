@@ -1,34 +1,37 @@
-# One-click setup on Render: New > Blueprint > choose this repository.
+# One-click setup on Render: https://dashboard.render.com/blueprints > New Blueprint Instance > this repository.
+#
+# FREE PLAN, to show the site to the team (owner's decision, 30 Dec 2026). Before participants join, move to
+# the paid plan: docs/DEPLOYMENT.md, "From the free plan to the paid plan", has the lines to change here.
 services:
   - type: web
     name: herworld
     runtime: docker
-    plan: 0.5c-512mb         # a paid plan is needed for the disk below (uploaded audio and photos)
+    plan: free               # no Shell, no disk; sleeps after 15 minutes without visitors
     region: frankfurt        # closest Render region to Armenia
     healthCheckPath: /robots.txt
-    disk:
-      name: herworld-media
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: DJANGO_DEBUG
         value: "false"
       - key: DJANGO_SECRET_KEY
         generateValue: true
-      - key: MEDIA_ROOT
-        value: /var/data/media
+      # First team account, created when the site starts for the first time (core: prepare_site).
+      # Render invents the password; the owner reads it in Render > herworld > Environment.
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
       - key: DATABASE_URL
         fromDatabase:
           name: herworld-db
           property: connectionString
       # Nothing to type to start: the site finds its own herworld-xxxx.onrender.com address.
       # Add later, in Render > herworld > Environment (see docs/DEPLOYMENT.md):
-      #   EMAIL_HOST, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL  (registration opens then)
+      #   EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL  (registration opens then)
       #   DJANGO_ALLOWED_HOSTS, DJANGO_CSRF_TRUSTED_ORIGINS, SITE_URL           (with a bought web address)
 
 databases:
   - name: herworld-db
-    plan: 0.1c-256mb
-    diskSizeGB: 1
+    plan: free               # deleted by Render: expires 30 days after creation, then 14 days to upgrade it
     region: frankfurt
     databaseName: herworld
+    ipAllowList: []          # only the site itself can reach the database

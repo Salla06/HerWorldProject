@@ -13,7 +13,8 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from learning.models import Track
-from learning.progress import certificate_progress, completion_date, is_certificate_ready
+from learning.progress import (academy_completion_date, academy_progress, certificate_progress, completion_date,
+                               is_academy_ready, is_certificate_ready)
 
 from .models import Certificate
 
@@ -25,9 +26,22 @@ class ClaimForm(forms.Form):
     )
 
 
+class AcademyClaimForm(ClaimForm):
+    """The Academy certificate has an English and an Armenian half, so it can carry the name twice."""
+
+    name = forms.CharField(
+        label=gettext_lazy("Your full name in Latin letters"), max_length=120,
+        help_text=gettext_lazy("Your full name is printed on the PDF. The public check page shows only your first name."),
+    )
+    name_in_armenian = forms.CharField(
+        label=gettext_lazy("Your full name in Armenian letters"), max_length=120, required=False,
+        help_text=gettext_lazy("Optional. If you leave it empty, both halves show the name above."),
+    )
+
+
 @login_required
 def my_certificate(request):
-    cert = request.user.certificates.filter(is_revoked=False).first()
+    cert = request.user.certificates.filter(is_revoked=False, kind=Certificate.Kind.PATHWAY).first()
     done, needed = certificate_progress(request.user)
     form = ClaimForm(request.POST or None, initial={"name": request.user.display_name})
     if request.method == "POST" and not cert and is_certificate_ready(request.user) and form.is_valid():
@@ -37,8 +51,42 @@ def my_certificate(request):
         return redirect("certificates:mine")
     return render(request, "certificates/mine.html", {
         "cert": cert, "done": done, "needed": needed,
-        "ready": is_certificate_ready(request.user), "form": form,
+        "ready": is_certificate_ready(request.user), "form": form, "academy": _academy(request.user),
     })
+
+
+def _academy(user, form=None):
+    """What the Academy half of the page shows, or None while no topic counts for that certificate."""
+    done, needed = academy_progress(user)
+    if not needed:
+        return None
+    return {
+        "cert": user.certificates.filter(is_revoked=False, kind=Certificate.Kind.ACADEMY).first(),
+        "done": done, "needed": needed, "ready": is_academy_ready(user),
+        "tracks": Track.objects.filter(is_published=True, counts_for_academy=True),
+        "form": form or AcademyClaimForm(prefix="academy", initial={"name": user.display_name}),
+    }
+
+
+@login_required
+def academy_certificate(request):
+    """Create the Academy certificate. The page itself is `my_certificate`; this only takes its form."""
+    form = AcademyClaimForm(request.POST or None, prefix="academy")
+    academy = _academy(request.user, form)
+    if request.method != "POST" or not academy or academy["cert"] or not academy["ready"]:
+        return redirect("certificates:mine")
+    if not form.is_valid():
+        done, needed = certificate_progress(request.user)
+        return render(request, "certificates/mine.html", {
+            "cert": request.user.certificates.filter(is_revoked=False, kind=Certificate.Kind.PATHWAY).first(),
+            "done": done, "needed": needed, "ready": is_certificate_ready(request.user),
+            "form": ClaimForm(initial={"name": request.user.display_name}), "academy": academy,
+        })
+    Certificate.objects.create(
+        user=request.user, kind=Certificate.Kind.ACADEMY, name_on_certificate=form.cleaned_data["name"],
+        name_in_armenian=form.cleaned_data["name_in_armenian"], issued_on=academy_completion_date(request.user))
+    messages.success(request, _("Congratulations! Your certificate is ready."))
+    return redirect("certificates:mine")
 
 
 def _qr_data_uri(url):
@@ -56,10 +104,13 @@ def certificate_pdf(request, code):
     from weasyprint import HTML  # imported here: heavy library, only needed for PDFs
 
     verify_url = settings.SITE_URL + cert.get_verify_url()
-    html = render_to_string("certificates/pdf.html", {
+    academy = cert.kind == Certificate.Kind.ACADEMY
+    html = render_to_string("certificates/pdf_academy.html" if academy else "certificates/pdf.html", {
         "cert": cert,
         "verify_url": verify_url,
         "qr": _qr_data_uri(verify_url),
+        # A long name gets smaller letters on the Academy certificate, where it has half the width.
+        "name_size": 25 if max(len(cert.name_on_certificate), len(cert.name_in_armenian)) <= 26 else 17,
         "fonts_dir": (settings.BASE_DIR / "static" / "fonts").as_uri(),
         # The team's logo (transparent PNG), read from disk like the fonts.
         "logo": (settings.BASE_DIR / "static" / "img" / "herworld-logo-640.png").as_uri(),
@@ -75,5 +126,8 @@ def verify(request, code=None):
     cert = Certificate.objects.filter(code=code).first() if code else None
     return render(request, "certificates/verify.html", {
         "code": code, "cert": cert,
-        "tracks": Track.objects.filter(is_published=True, required_for_certificate=True),
+        "academy": bool(cert and cert.kind == Certificate.Kind.ACADEMY),
+        "tracks": Track.objects.filter(is_published=True, **(
+            {"counts_for_academy": True} if cert and cert.kind == Certificate.Kind.ACADEMY
+            else {"required_for_certificate": True})),
     })

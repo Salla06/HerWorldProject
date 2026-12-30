@@ -6,7 +6,7 @@ from django.utils import timezone
 from accounts.models import User
 from surveys.testing import complete_registration
 from certificates.models import Certificate
-from learning.models import Attempt
+from learning.models import Activity, Attempt
 from learning.progress import certificate_activities
 
 from .models import MentorRequest
@@ -118,3 +118,56 @@ class ContactPageInstagramTests(TestCase):
         self.assertContains(r, "When does the next HERworld group start")
         self.assertContains(r, "Never send a login key, identity document or bank details")
         self.assertContains(r, 'rel="noopener noreferrer"')
+
+
+class AcademyCertificateTests(TestCase):
+    """The second certificate, next to the first one (owner's decision, 30 Dec 2026)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.user = complete_registration(User.objects.create_user(
+            email="academy@example.org", password="apricot-river-7", display_name="Lusine",
+            application_status=User.Application.ACCEPTED))
+        cls.final = Activity.objects.get(slug="academy-final-quiz")
+        for a in Activity.objects.filter(track__counts_for_academy=True).exclude(pk=cls.final.pk):
+            Attempt.objects.create(user=cls.user, activity=a, total=4, completed_at=timezone.now())
+
+    def claim(self):
+        return self.client.post("/en/certificate/academy/", {
+            "academy-name": "Lusine Hakobyan", "academy-name_in_armenian": "Լուսինե Հակոբյան"}, follow=True)
+
+    def test_only_the_final_quiz_must_be_passed(self):
+        self.client.force_login(self.user)
+        Attempt.objects.create(user=self.user, activity=self.final, score=5, total=8, completed_at=timezone.now())
+        self.claim()
+        self.assertFalse(Certificate.objects.exists())
+        passed = timezone.now()
+        Attempt.objects.filter(activity=self.final).update(score=8, passed_at=passed)
+        self.assertContains(self.claim(), "Lusine Hakobyan")
+        cert = Certificate.objects.get()
+        self.assertEqual((cert.kind, cert.name_in_armenian), ("academy", "Լուսինե Հակոբյան"))
+        self.assertEqual(cert.issued_on, timezone.localdate(passed))
+        self.claim()
+        self.assertEqual(Certificate.objects.count(), 1)
+
+    def test_it_does_not_replace_or_unlock_the_first_certificate(self):
+        self.client.force_login(self.user)
+        Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Lusine Hakobyan")
+        r = self.client.get("/en/certificate/")
+        self.assertIsNone(r.context["cert"])
+        self.assertFalse(r.context["ready"])
+
+    def test_check_page_names_the_course_and_only_the_first_name(self):
+        cert = Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Lusine Hakobyan")
+        r = self.client.get(f"/en/certificate/check/{cert.code}/")
+        self.assertContains(r, "Lusine completed the HERworld Academy course")
+        self.assertContains(r, "Write a CV for an Armenian employer")
+        self.assertNotContains(r, "Hakobyan")
+
+    def test_pdf(self):
+        cert = Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Lusine Hakobyan")
+        self.client.force_login(self.user)
+        r = self.client.get(f"/ru/certificate/pdf/{cert.code}/")
+        self.assertEqual(r["Content-Type"], "application/pdf")
+

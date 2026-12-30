@@ -26,7 +26,7 @@ Updated 30 Dec 2026.
 | Compulsory registration questionnaire (with device questions) | COMPLETE | `surveys/registration.py` (middleware), `surveys/views.py`, `templates/surveys/take.html` | `surveys/test_registration.py`, browser HY/RU/EN | HY and RU text to review |
 | Questionnaire results on the dashboard | COMPLETE | `surveys/stats.py`, `templates/core/team_dashboard.html` | `surveys/test_registration.py` | shown only to people allowed to read survey answers |
 | Instagram icon in the header | COMPLETE | `templates/includes/instagram_link.html` | link and new tab; browser | none |
-| Organisation logos on Help | COMPLETE (no logo uploaded yet) | `core/models.py` `Resource.logo`, `templates/guides/list.html` | shown only when present | links and logos to be provided by the team |
+| Organisation logos on Help | COMPLETE | `core/models.py` `Resource.logo`, `templates/guides/list.html` | shown only when present | 12 organisations have no logo in the team's guide |
 | Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | none |
 | Quizzes (lead's rules: must be right to move on, explanations, no skipping) | COMPLETE | `learning/views.py` `_quiz_flow`, `templates/learning/quiz.html`, `static/js/quiz.js` | `learning/tests.py` (11 tests), browser in Armenian on desktop and phone | RU quiz text drafted by AI, to review |
 | Practice mode for visitors and applicants (introductory lessons, quizzes and scenes, nothing saved) | COMPLETE | `learning/views.py` `activity_detail` | visitor, pending and accepted cases | none |
@@ -40,7 +40,9 @@ Updated 30 Dec 2026.
 | Help page (paperwork, help near you, jobs on one page with jump buttons) | COMPLETE | `guides/views.py` `guide_list`, `templates/guides/list.html` | three sections, members only | content still to add (guides, vacancies) |
 | Minecraft sessions (booking, attendance) | PARTIALLY IMPLEMENTED | `learning/` | certificate exclusion | link between website and Minecraft world undecided (out of scope for now); placeholder session only |
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
-| Community resources | COMPLETE | `core/` | none | 4 seed entries; team to complete |
+| Community resources: 41 organisations in 9 sections, emergency numbers first | COMPLETE | `core/content/help_organisations.py`, `core/models.py`, `templates/guides/list.html` | `core/tests.py` TeamContentTests, browser HY/RU/EN | RU text to review; contacts to re-check regularly |
+| Courses from the team: CV and job search (6 weeks), women's rights, useful apps | COMPLETE | `core/content/courses.json`, `seed_content` | TeamContentTests, browser HY/RU/EN | RU text to review; no quiz supplied for useful apps |
+| HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF checked | signed by hand; pass mark to confirm |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
 | Team section of About | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
 | Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |

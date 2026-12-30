@@ -33,8 +33,12 @@
     <section class="help-part" id="help-near-you" aria-labelledby="help-near-you-title">
       <h2 id="help-near-you-title">{% translate "Organisations that can help" %}</h2>
       <p class="lead" style="max-width:60ch">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %}</p>
+      <div class="notice"><strong>{% translate "In danger now?" %}</strong> {% translate "Police and rescue" %}: <a href="tel:112"><strong>112</strong></a> · {% translate "Ambulance" %}: <a href="tel:103"><strong>103</strong></a> · {% translate "Domestic abuse support" %}: <a href="tel:+37499887808"><strong>099 887 808</strong></a></div>
+      {% if resource_groups %}<nav class="btn-row" style="margin-top:1.25rem" aria-label="{% translate 'Organisations that can help' %}">
+        {% for group in resource_groups %}<a class="btn small ghost" href="#org-{{ forloop.counter }}">{{ group }}</a>{% endfor %}
+      </nav>{% endif %}
       {% for group, items in resource_groups.items %}
-        <h3 style="margin:2rem 0 1rem">{{ group }}</h3>
+        <h3 id="org-{{ forloop.counter }}" style="margin:2rem 0 1rem;scroll-margin-top:1rem">{{ group }}</h3>
         <div class="grid three">
           {% for r in items %}
           <div class="card">
@@ -46,7 +50,7 @@
             <p>{{ r.description }}</p>
             <div class="btn-row">
               {% if r.url %}<a class="btn small" href="{{ r.url }}" rel="noopener" target="_blank">{% translate "Website" %} ↗</a>{% endif %}
-              {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.phone }}">{{ r.phone }}</a>{% endif %}
+              {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.tel }}">{{ r.phone }}</a>{% endif %}
             </div>
           </div>
           {% endfor %}
@@ -54,6 +58,7 @@
       {% empty %}
         <div class="notice">{% translate "Our team is preparing this list. Come back soon." %}</div>
       {% endfor %}
+      {% if resource_groups %}<p class="small muted" style="margin-top:1.5rem">{% translate "Confirm fees, eligibility and availability directly with each service. Logos identify the services and do not mean a partnership with HERworld." %}</p>{% endif %}
     </section>
 
     <section class="help-part" id="jobs" aria-labelledby="jobs-title">

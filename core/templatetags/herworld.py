@@ -1,3 +1,5 @@
+import re
+
 from django import template
 from django.urls import translate_url
 from django.utils.html import conditional_escape, urlize
@@ -15,6 +17,27 @@ def alt_url(context, lang):
     return translate_url(request.get_full_path(), lang)
 
 
+# [text](address), as typed by the team. Only web, phone and email addresses become links.
+_LINK = re.compile(r"\[([^\]\n]+)\]\(((?:https?://|tel:|mailto:)[^\s()<>\"]+)\)")
+
+
+def _inline(text):
+    """Escape one line, then turn [text](address) and bare addresses into links."""
+    html, position = [], 0
+    for m in _LINK.finditer(text):
+        html.append(urlize(conditional_escape(text[position:m.start()]), nofollow=True))
+        new_tab = ' target="_blank" rel="noopener nofollow"' if m[2].startswith("http") else ""
+        html.append(f'<a href="{conditional_escape(m[2])}"{new_tab}>{conditional_escape(m[1])}</a>')
+        position = m.end()
+    html.append(urlize(conditional_escape(text[position:]), nofollow=True))
+    return "".join(html)
+
+
+def _quote(lines):
+    text = "<br>".join(_inline(ln.lstrip()[1:].strip()) for ln in lines)
+    return f"<blockquote><p>{text}</p></blockquote>"
+
+
 @register.filter
 def rich(text):
     """Simple formatting for content written in the admin, without HTML.
@@ -22,7 +45,9 @@ def rich(text):
     - an empty line starts a new paragraph
     - lines starting with "- " become a bulleted list
     - lines starting with "## " become a subheading
-    - links are made clickable
+    - lines starting with "> " become a framed example
+    - "! Title" followed by "> " lines hides the example until she opens it (model answers)
+    - [text](https://address) and plain addresses become links
     """
     if not text:
         return ""
@@ -35,14 +60,14 @@ def rich(text):
             lines = lines[1:]
         if not lines:
             continue
-        if all(ln.lstrip().startswith(("- ", "• ")) for ln in lines):
-            items = "".join(
-                f"<li>{urlize(conditional_escape(ln.lstrip()[2:].strip()), nofollow=True)}</li>" for ln in lines
-            )
-            html.append(f"<ul>{items}</ul>")
+        if lines[0].startswith("! ") and len(lines) > 1 and all(ln.startswith(">") for ln in lines[1:]):
+            html.append(f"<details><summary>{_inline(lines[0][2:].strip())}</summary>{_quote(lines[1:])}</details>")
+        elif all(ln.startswith(">") for ln in lines):
+            html.append(_quote(lines))
+        elif all(ln.lstrip().startswith(("- ", "• ")) for ln in lines):
+            html.append("<ul>" + "".join(f"<li>{_inline(ln.lstrip()[2:].strip())}</li>" for ln in lines) + "</ul>")
         else:
-            body = "<br>".join(urlize(conditional_escape(ln), nofollow=True) for ln in lines)
-            html.append(f"<p>{body}</p>")
+            html.append("<p>" + "<br>".join(_inline(ln) for ln in lines) + "</p>")
     return mark_safe("".join(html))
 
 

@@ -77,6 +77,9 @@ class Track(models.Model):
                     "with the pass mark of the quiz's level."),
     )
     order = models.PositiveIntegerField(_("order"), default=0)
+    counts_for_academy = models.BooleanField(
+        _("part of the HERworld Academy certificate"), default=False,
+        help_text=_("She must finish every activity of these topics before asking for the Academy certificate."))
     required_for_certificate = models.BooleanField(_("required for the certificate"), default=True)
     is_published = models.BooleanField(_("published"), default=True)
 

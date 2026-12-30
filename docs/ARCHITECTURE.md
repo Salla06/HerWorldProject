@@ -32,7 +32,7 @@ the learner path, certificates and the dashboard.
 - Not translated: `/admin/`, `/i18n/` (language switch), `/robots.txt`, `/sitemap.xml`, `/team/…`, `/media/…`.
 - Translated (prefix `/hy/`, `/ru/`, `/en/`): `core.urls` (home, about, privacy, contact), `accounts.urls` (join, login, logout, account, my-data, delete, password-reset),
   `learning.urls` (my-path, learn, learn/<track>, activity/<slug>, …), `guides/` (the Help page: guides, help near you and jobs; guide detail pages), `mentor/`,
-  `survey/<slug>/`, `certificate/` (mine, pdf/<code>, check/<code>).
+  `survey/<slug>/`, `certificate/` (mine, academy, pdf/<code>, check/<code>).
 
 ## Request flow and middleware
 `SecurityMiddleware → WhiteNoise → Session → LocaleMiddleware → TeamAreaLanguageMiddleware (admin and
@@ -72,5 +72,8 @@ psycopg.
 
 ## Management commands
 - `seed_content`: starter tracks, quizzes, scenario, surveys, resources, draft guides, permission
-  groups (Facilitators, Content editors) and a pilot invite code. Safe to re-run.
+  groups (Facilitators, Content editors) and a pilot invite code. Safe to re-run: the
+  team's courses and organisations (`core/content/`) are only created, never changed; the older starter topics are rewritten.
+- `prepare_site`: run at each container start: migrations, starter content and first team account on an empty
+  database, logos put back.
 - `purge_inactive [--dry-run]`: deletes learner accounts with no login for 2 years (privacy promise).

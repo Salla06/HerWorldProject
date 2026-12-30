@@ -204,7 +204,12 @@ You can also change the status directly in the list and click Save.
 
 **Web address.** It fills in by itself from the English title. Do not change it after publishing: links shared with participants would stop working.
 
-**Writing tips.** Short sentences. One idea per paragraph. Leave an empty line between paragraphs.
+**Writing tips.** Short sentences. One idea per paragraph. Leave an empty line between paragraphs. You can also use:
+
+- `## ` at the start of a line for a subheading, `- ` for a list.
+- `[text](https://address)` for a link.
+- `> ` at the start of each line for a framed example.
+- `! Title` on one line, then lines starting with `> `, for an answer that stays hidden until she opens it.
 
 ## 11. Paperwork guides, Help near you and jobs
 
@@ -214,7 +219,7 @@ You can also change the status directly in the list and click Save.
 - **Publish only after someone has checked every step against the official source.** Fill in **last checked on** and **checked by**. The team can preview a guide that is not published yet on the public site; participants cannot see it.
 - Check published guides regularly: rules and fees change.
 
-**Community resources** (All applications, HERworld): organisations shown in "Help near you", with category, city, website, phone and logo (optional, use the official one).
+**Community resources** (All applications, HERworld): organisations shown in "Help near you", under the nine sections of the team's guide, with category, city, website, phone and logo (optional, use the official one).
 
 **Vacancies** (All applications, HERworld): job offers with employer, city, languages needed, closing date and the link to apply. Untick Published when a job is closed.
 
@@ -243,6 +248,8 @@ You can also change the status directly in the list and click Save.
 ## 13. Certificates
 
 - A participant gets her certificate **herself**, on the site, once she is accepted and has completed every activity that counts. She types the full name to print on it.
+- There are **two certificates**. The first is for the activities that count on her path. The **HERworld Academy** one is for the job search course and the women's rights course: she finishes every lesson and quiz and passes the final quiz. The box **part of the HERworld Academy certificate** on a track decides which tracks count.
+- The Academy certificate has two empty lines, Project Lead and Mentor, **to sign by hand** after printing.
 - Every certificate has a **verification code**. Anyone can check it on the site at the address `/certificate/check/`. The public check page shows **only her first name**.
 - To cancel a certificate given by mistake: **All applications**, **Certificates**, open it, tick **revoked**, Save. It then shows as not valid.
 

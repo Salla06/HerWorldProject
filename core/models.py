@@ -27,12 +27,16 @@ class Resource(models.Model):
     """Organisations and services that can help (NGOs, legal aid, childcare, training...)."""
 
     class Category(models.TextChoices):
-        SUPPORT = "support", _("Support organisations")
-        LEGAL = "legal", _("Legal help")
-        TRAINING = "training", _("Training & courses")
-        CHILDCARE = "childcare", _("Childcare")
-        HEALTH = "health", _("Health & wellbeing")
-        JOBS = "jobs", _("Job search")
+        # The sections of the team's support guide (29 Dec 2026), shown on Help in this order.
+        SAFETY = "safety", _("Safety and protection")
+        DIRECTORY = "directory", _("Find a phone number or address")
+        SUPPORT = "support", _("Social support and housing")
+        MIGRATION = "migration", _("Migration and documentation")
+        LEGAL = "legal", _("Legal help and workplace rights")
+        HEALTH = "health", _("Hospitals and medical centres")
+        FAMILY = "family", _("Family, health and education")
+        JOBS = "jobs", _("Jobs and training")
+        WOMEN = "women", _("Women’s initiatives and funding")
 
     name = models.CharField(_("name"), max_length=160)
     category = models.CharField(_("category"), max_length=20, choices=Category.choices)
@@ -52,6 +56,11 @@ class Resource(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def tel(self):
+        """The phone number as a link target: digits (and a leading +) only."""
+        return "".join(c for c in self.phone if c.isdigit() or c == "+")
 
 
 class Vacancy(models.Model):

@@ -39,6 +39,37 @@
         <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
       {% endif %}
     {% endif %}
+    {% if academy %}
+    <section class="stack" id="academy" aria-labelledby="academy-title" style="margin-top:3rem">
+      <h2 id="academy-title">{% translate "HERworld Academy certificate" %}</h2>
+      <p>{% translate "For the job search course and the course on women’s rights." %}</p>
+      {% if academy.cert %}
+        <div class="cert-paper">
+          <img class="cert-logo" src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="220">
+          <p class="cert-head">{% translate "HERworld Academy" %}</p>
+          <div class="name">{{ academy.cert.name_on_certificate }}</div>
+          <p class="meta">{% blocktranslate with date=academy.cert.issued_on|date:"d.m.Y" %}Completed on {{ date }}{% endblocktranslate %} · {% translate "Code" %} <strong>{{ academy.cert.code }}</strong></p>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="{% url 'certificates:pdf' academy.cert.code %}" hx-boost="false" target="_blank" rel="noopener">⬇ {% translate "Print or save as PDF" %}<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a>
+          <a class="btn" href="{{ academy.cert.get_verify_url }}">{% translate "See the public check page" %}</a>
+        </div>
+      {% else %}
+        <div class="progress leaf" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{% widthratio academy.done academy.needed 100 %}" aria-valuemin="0" aria-valuemax="100"><span style="width:{% widthratio academy.done academy.needed 100 %}%"></span></div>
+        <p>{% blocktranslate with count=academy.done total=academy.needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
+        {% if academy.ready %}
+          <form method="post" action="{% url 'certificates:academy' %}" class="form form-card">{% csrf_token %}
+            <h3>{% translate "Congratulations! You can get your certificate." %}</h3>
+            {% for field in academy.form %}{% include "includes/field.html" %}{% endfor %}
+            <button class="btn primary" type="submit">{% translate "Create my certificate" %}</button>
+          </form>
+        {% else %}
+          <div class="notice info">{% translate "With an approved account, finish the lessons and quizzes of these courses and pass the final quiz:" %}
+            <ul>{% for t in academy.tracks %}<li><a href="{{ t.get_absolute_url }}">{{ t.title }}</a></li>{% endfor %}</ul></div>
+        {% endif %}
+      {% endif %}
+    </section>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
