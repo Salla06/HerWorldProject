@@ -1,14 +1,17 @@
 # One-click setup on Render: https://dashboard.render.com/blueprints > New Blueprint Instance > this repository.
 #
-# FREE PLAN, to show the site to the team (owner's decision, 30 Dec 2026). Before participants join, move to
-# the paid plan: docs/DEPLOYMENT.md, "From the free plan to the paid plan", has the lines to change here.
+# PAID PLAN (owner's decision, 30 Dec 2026), about $14 a month. Costs and what they pay for: docs/DEPLOYMENT.md.
 services:
   - type: web
     name: herworld
     runtime: docker
-    plan: free               # no Shell, no disk; sleeps after 15 minutes without visitors
+    plan: 0.5c-512mb         # paid: always awake, allows the disk below and the Shell
     region: frankfurt        # closest Render region to Armenia
     healthCheckPath: /robots.txt
+    disk:                    # uploaded photos and audio
+      name: herworld-media
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: DJANGO_DEBUG
         value: "false"
@@ -20,18 +23,21 @@ services:
         value: admin
       - key: ADMIN_PASSWORD
         generateValue: true
+      - key: MEDIA_ROOT
+        value: /var/data/media
       - key: DATABASE_URL
         fromDatabase:
           name: herworld-db
           property: connectionString
       # Nothing to type to start: the site finds its own herworld-xxxx.onrender.com address.
       # Add later, in Render > herworld > Environment (see docs/DEPLOYMENT.md):
-      #   EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL  (registration opens then)
+      #   EMAIL_HOST, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL  (registration opens then)
       #   DJANGO_ALLOWED_HOSTS, DJANGO_CSRF_TRUSTED_ORIGINS, SITE_URL           (with a bought web address)
 
 databases:
   - name: herworld-db
-    plan: free               # deleted by Render: expires 30 days after creation, then 14 days to upgrade it
+    plan: 0.1c-256mb         # paid: does not expire, can be restored to any moment of the last 3 days
+    diskSizeGB: 1
     region: frankfurt
     databaseName: herworld
     ipAllowList: []          # only the site itself can reach the database

@@ -639,7 +639,7 @@ class RichTextTests(SimpleTestCase):
 
 
 class PrepareSiteTests(TestCase):
-    """What the container does at each start, since the free plan has no Shell (owner, 30 Dec 2026)."""
+    """What the container does at each start, so the owner has no command to type (30 Dec 2026)."""
 
     def start(self, **env):
         out = io.StringIO()
