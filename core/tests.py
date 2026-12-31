@@ -712,6 +712,24 @@ class InstagramAndHelpLogoTests(TestCase):
         self.assertContains(self.client.get("/en/guides/"), 'src="/media/logos/example.png"', count=1)
 
 
+class FooterAndLogoutMessageTests(TestCase):
+    """Owner's requests of 31 Dec 2026: Instagram's logo in the footer, a logout message that leaves."""
+
+    def test_footer_shows_the_logo_and_keeps_the_name_for_screen_readers(self):
+        for lang in ("hy", "ru", "en"):
+            html = self.client.get(f"/{lang}/").content.decode()
+            link = re.search(r'<a class="insta-handle".*?</a>', html, re.S).group(0)
+            self.assertIn("<svg", link)
+            self.assertIn('<span class="visually-hidden">Instagram</span> @herworldproject', link)
+
+    def test_only_the_logout_message_is_brief(self):
+        self.client.force_login(User.objects.create_user(username="ani", password="a-long-Password-1"))
+        r = self.client.post("/en/logout/", follow=True)
+        self.assertContains(r, '<li class="brief info">You are logged out. See you soon!</li>', html=True)
+        r = self.client.post("/en/contact/", {"message": "Hello"}, follow=True)
+        self.assertNotContains(r, "brief")
+
+
 class TeamContentTests(TestCase):
     """Organisations and courses supplied by the team on 30 Dec 2026 (core/content/)."""
 
