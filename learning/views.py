@@ -14,6 +14,7 @@ from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
                        programme_activities, record_completion, record_start, tracks_with_progress)
+from .town import SEEN_KEY, build, hall
 
 
 def track_list(request):
@@ -44,7 +45,7 @@ def track_detail(request, slug):
 
 @login_required
 def path(request):
-    """The learner's Home: what to do next, her 3 counted activities, the topics, mentor and certificate.
+    """The learner's Home: her topics as a town, her counted activities, mentor and sessions.
 
     The "Your 5 steps" explainer was removed on 21 Dec 2026 (owner's decision): it repeated in words
     what the progress list and topic cards already show.
@@ -64,6 +65,18 @@ def path(request):
     pending_surveys = (Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
                        if user.is_participant else Survey.objects.none())
     programme = programme_activities(user)
+    pathways = pathways_with_progress(learn + practise)
+    # The town remembers what she saw last time, so that new lights and newly opened topics show once.
+    seen = request.session.get(SEEN_KEY)
+    topics = build(pathways, seen)
+    rows = [row for p in pathways for row in p["tracks"]]
+    opened = [row for row in rows if row["change"] == "opened"]
+    # Where she stands: at a topic that has just opened, otherwise at the one to continue with.
+    # `None` is the certificate hall, once every topic is finished.
+    here = opened[0] if opened else resume
+    now = {"topics": topics, "at": here["track"].pk if here else None}
+    if now != seen:
+        request.session[SEEN_KEY] = now
     return render(request, "learning/path.html", {
         "programme": programme,
         "programme_done": sum(1 for row in programme if row["state"] == "done"),
@@ -72,7 +85,11 @@ def path(request):
                                 if row["state"] != "done" and not row["lock"]), None),
         "summary": learning_summary(user),
         "resume": resume,
-        "pathways": pathways_with_progress(learn + practise),
+        "pathways": pathways,
+        "opened": opened,
+        "here": here,
+        "came_from": seen["at"] if seen else "start",
+        "hall": hall(cert_done, cert_needed),
         "practise_tracks": practise,
         "mentor_request": mentor_req,
         "cert_done": cert_done,

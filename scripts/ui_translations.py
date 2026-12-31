@@ -915,6 +915,13 @@ UI = {
     "Your full name in Armenian letters": ("Ваше полное имя армянскими буквами", "Ձեր անուն-ազգանունը հայատառ"),
     "Optional. If you leave it empty, both halves show the name above.": ("Необязательно. Если оставить пустым, на обеих половинах будет имя, указанное выше.", "Պարտադիր չէ։ Եթե դատարկ թողնեք, երկու կեսերում էլ կգրվի վերևի անունը։"),
     "%(name)s completed the HERworld Academy course on %(date)s.": ("%(name)s прошла курс HERworld Academy %(date)s.", "%(name)s-ն ավարտել է HERworld ակադեմիայի դասընթացը %(date)s-ին։"),
+    # The town on the learner's Home
+    "Previous topic": ("Предыдущая тема", "Նախորդ թեման"),
+    "Next topic": ("Следующая тема", "Հաջորդ թեման"),
+    "Go to the topic with this quiz": ("Перейти к теме с этим тестом", "Անցնել այս թեստի թեմային"),
+    "A new topic is open for you": ("Для вас открылась новая тема", "Ձեզ համար նոր թեմա է բացվել"),
+    "See all topics as a list": ("Показать все темы списком", "Տեսնել բոլոր թեմաները ցանկով"),
+    "Certificate": ("Сертификат", "Վկայական"),
 }
 
 PLURALS = {

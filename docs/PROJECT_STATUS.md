@@ -1,9 +1,9 @@
 # Project status
 
-Updated 31 Dec 2026 (first courses of the new curriculum). Keep this file current after every significant task.
+Updated 31 Dec 2026 (first courses of the new curriculum; the learner's Home as a town). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 221
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 226
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -18,7 +18,8 @@ merged).
 - 31 Dec 2026: cherry tree kept on Log in and Join only (owner's correction). The learner's Home, welcome page,
   questionnaire, quiz results, certificate page and account are back to their design of 30 Dec. Help asks "What do you
   need?" first; lessons show Armenian sentences large and numbered steps along a line.
-  Next: new ideas for each page, shown to the owner before anything is built. The blog waits (owner, 31 Dec).
+- 31 Dec 2026: the owner chose "The walk". Step 1, the learner's Home as a town, is built and awaits review. Next: the
+  welcome page walk, then single touches on other pages, each shown first. The blog waits (owner, 31 Dec).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
   certificates with QR check, team dashboard and anonymous export, admin with permission groups.

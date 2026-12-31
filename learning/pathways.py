@@ -19,7 +19,7 @@ def _by_category(items, category_of):
     groups = {}
     for item in items:
         groups.setdefault(category_of(item), []).append(item)
-    return [{"name": category.label, "description": DESCRIPTIONS[category], "tracks": groups[category]}
+    return [{"category": category, "name": category.label, "description": DESCRIPTIONS[category], "tracks": groups[category]}
             for category in Track.Category if category in groups]
 
 
