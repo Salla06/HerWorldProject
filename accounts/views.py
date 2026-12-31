@@ -198,7 +198,9 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
 @require_POST
 def logout_view(request):
     logout(request)
-    messages.info(request, _("You are logged out. See you soon!"))
+    # "brief" shows it as a small note at the bottom that leaves after 5 seconds (see style.css).
+    # Only for messages that need no action: slow readers must be able to finish the others.
+    messages.info(request, _("You are logged out. See you soon!"), extra_tags="brief")
     return redirect("core:home")
 
 

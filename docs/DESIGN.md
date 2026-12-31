@@ -105,6 +105,9 @@ file names, so browsers otherwise keep the old file).
 - Buttons: `.btn` (ink outline), `.btn.primary` (wine), `.btn.light` (white, for wine fields),
   `.btn.small`, `.btn.danger`, `.text-link` (underlined in raspberry). No rounded corners.
 - Forms: `.field`, `.form-card`. Feedback: `.notice`, `.messages`, `.badge`.
+- Brief message: `messages.info(..., extra_tags="brief")` shows a small note at the bottom of the screen that
+  leaves after 5 seconds (waits under the pointer; CSS only). Only for messages that need no action, such as
+  "You are logged out": people who read slowly must be able to finish the others.
 
 ## Pixel art
 - 16×16 icons in `static/img/icons/` and the learner character `static/img/pixel-woman.svg` are

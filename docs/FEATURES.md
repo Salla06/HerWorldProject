@@ -27,6 +27,8 @@ Updated 30 Dec 2026.
 | Compulsory registration questionnaire (with device questions) | COMPLETE | `surveys/registration.py` (middleware), `surveys/views.py`, `templates/surveys/take.html` | `surveys/test_registration.py`, browser HY/RU/EN | HY and RU text to review |
 | Questionnaire results on the dashboard | COMPLETE | `surveys/stats.py`, `templates/core/team_dashboard.html` | `surveys/test_registration.py` | shown only to people allowed to read survey answers |
 | Instagram icon in the header | COMPLETE | `templates/includes/instagram_link.html` | link and new tab; browser | none |
+| Instagram logo beside @herworldproject in the footer | COMPLETE | `templates/base.html`, `templates/includes/instagram_glyph.html` | `core/tests.py` FooterAndLogoutMessageTests; browser HY/RU/EN | none |
+| Logout message leaves after 5 seconds | COMPLETE | `accounts/views.py` `logout_view`, `.brief` in `static/css/style.css` | `core/tests.py` FooterAndLogoutMessageTests; browser, computer and phone, reduced motion | other messages stay until the next page |
 | Organisation logos on Help | COMPLETE | `core/models.py` `Resource.logo`, `templates/guides/list.html` | shown only when present | 12 organisations have no logo in the team's guide |
 | Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | none |
 | Quizzes (lead's rules: must be right to move on, explanations, no skipping) | COMPLETE | `learning/views.py` `_quiz_flow`, `templates/learning/quiz.html`, `static/js/quiz.js` | `learning/tests.py` (11 tests), browser in Armenian on desktop and phone | RU quiz text drafted by AI, to review |
