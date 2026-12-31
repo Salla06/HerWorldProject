@@ -16,7 +16,7 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 - **Consultation request:** its rule does not change (three activities, marked in the admin) until the owner decides.
 - **Consequences:** `area_progress` in `learning/progress.py` is the only place for the rule. The dashboard's completion figure
   now counts women who finished the four areas. No column is added or removed; old admin fields have new labels.
-- **Approval:** owner, 31 Dec 2026, for the rule and the single certificate; the certificate's text with the pull request.
+- **Approval:** owner, 31 Dec 2026, for the rule, the single certificate and its text.
 
 ## 2026-12-31 · Five houses, four picture boxes and a page for each area
 
