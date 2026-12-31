@@ -1,69 +1,76 @@
 <!DOCTYPE html>
 <html lang="hy"><head><meta charset="utf-8">
 <style>
-  {% comment %}The HERworld Academy certificate, after the template the team supplied on 30 Dec 2026: always
-     Armenian and English side by side, whatever language she reads the site in, so its texts are not
-     translated. The fonts are the site's own. The signature lines are left empty, to be signed by hand.
-     The code and QR are ours: they let an employer check the certificate online.{% endcomment %}
-  @font-face { font-family: "HW Latin"; font-weight: 400; font-style: normal; src: url("{{ fonts_dir }}/tinos-latin-400-normal.woff2"); }
-  @font-face { font-family: "HW Latin"; font-weight: 700; font-style: normal; src: url("{{ fonts_dir }}/tinos-latin-700-normal.woff2"); }
-  @font-face { font-family: "HW Latin"; font-weight: 400; font-style: italic; src: url("{{ fonts_dir }}/tinos-latin-400-italic.woff2"); }
-  @font-face { font-family: "HW Latin"; font-weight: 700; font-style: italic; src: url("{{ fonts_dir }}/tinos-latin-700-italic.woff2"); }
-  @font-face { font-family: "HW Armenian"; font-weight: 400; font-style: normal; src: url("{{ fonts_dir }}/noto-serif-armenian-armenian-400-normal.woff2"); }
-  @font-face { font-family: "HW Armenian"; font-weight: 700; font-style: normal; src: url("{{ fonts_dir }}/noto-serif-armenian-armenian-700-normal.woff2"); }
-  @font-face { font-family: "HW Cyrillic"; font-weight: 400; font-style: normal; src: url("{{ fonts_dir }}/tinos-cyrillic-400-normal.woff2"); }
-  @font-face { font-family: "HW Cyrillic"; font-weight: 700; font-style: normal; src: url("{{ fonts_dir }}/tinos-cyrillic-700-normal.woff2"); }
-  @font-face { font-family: "HW Cyrillic"; font-weight: 400; font-style: italic; src: url("{{ fonts_dir }}/tinos-cyrillic-400-italic.woff2"); }
-  @font-face { font-family: "HW Cyrillic"; font-weight: 700; font-style: italic; src: url("{{ fonts_dir }}/tinos-cyrillic-700-italic.woff2"); }
+  {% comment %}The HERworld Academy certificate, after the team's design of 31 Dec 2026: always Armenian and
+     English side by side, whatever language she reads the site in, so its texts are not translated.
+     Every position is measured on that design, in mm on an A4 sheet. The signature lines are left empty,
+     to be signed by hand. The code and QR in the corner are ours: they let an employer check the
+     certificate online. Jost stands in for the design's Futura, which has no free licence.
+     One family per script, because WeasyPrint picks one file per family and style. The "slanted" files are Noto Sans Armenian leaned by 11 degrees
+     (the font has no italic), because the design slants the Armenian name too.{% endcomment %}
+  @font-face { font-family: "HW Latin"; font-weight: 300; font-style: normal; src: url("{{ fonts_dir }}/jost-latin-300-normal.woff2"); }
+  @font-face { font-family: "HW Latin"; font-weight: 300; font-style: italic; src: url("{{ fonts_dir }}/jost-latin-300-italic.woff2"); }
+  @font-face { font-family: "HW Latin"; font-weight: 400; font-style: normal; src: url("{{ fonts_dir }}/jost-latin-400-normal.woff2"); }
+  @font-face { font-family: "HW Latin"; font-weight: 400; font-style: italic; src: url("{{ fonts_dir }}/jost-latin-400-italic.woff2"); }
+  @font-face { font-family: "HW Latin"; font-weight: 700; font-style: normal; src: url("{{ fonts_dir }}/jost-latin-700-normal.woff2"); }
+  @font-face { font-family: "HW Latin Ext"; font-weight: 400; font-style: italic; src: url("{{ fonts_dir }}/jost-latin-ext-400-italic.woff2"); }
+  @font-face { font-family: "HW Cyrillic"; font-weight: 400; font-style: italic; src: url("{{ fonts_dir }}/jost-cyrillic-400-italic.woff2"); }
+  @font-face { font-family: "HW Armenian"; font-weight: 300; font-style: normal; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-300-normal.woff2"); }
+  @font-face { font-family: "HW Armenian"; font-weight: 400; font-style: normal; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-400-normal.woff2"); }
+  @font-face { font-family: "HW Armenian"; font-weight: 300; font-style: italic; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-300-slanted.woff2"); }
+  @font-face { font-family: "HW Armenian"; font-weight: 400; font-style: italic; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-400-slanted.woff2"); }
+  @font-face { font-family: "HW Armenian"; font-weight: 700; font-style: normal; src: url("{{ fonts_dir }}/noto-sans-armenian-armenian-700-normal.woff2"); }
   @page { size: A4 landscape; margin: 0; }
-  body { margin: 0; font-family: "HW Latin", "HW Armenian", "HW Cyrillic", serif; color: #3D3036; }
-  .page { width: 297mm; height: 210mm; position: relative; background: #FCF7EF; overflow: hidden; }
+  body { margin: 0; font-family: "HW Latin", "HW Armenian", "HW Latin Ext", "HW Cyrillic", sans-serif; color: #661235; }
+  .page { box-sizing: border-box; width: 297mm; height: 210mm; position: relative; background: #FFECFF; border: 7mm solid #B7869C; overflow: hidden; }
+  /* Offsets below count from the inside of the 7 mm border. */
   .page > * { position: absolute; }
-  .ribbons { left: 0; top: 0; width: 297mm; height: 210mm; }
-  .logo { left: 89mm; top: 13mm; width: 40mm; }
-  .brand { left: 131mm; top: 18mm; width: 70mm; text-align: center; color: #6B1D2E; font-size: 37pt; line-height: 1; font-weight: 700; }
-  .brand i { font-weight: 400; }
-  .brand span { display: block; margin-top: 3mm; font-size: 10.5pt; letter-spacing: 5pt; color: #B4965A; }
-  .half { top: 58mm; width: 121mm; text-align: center; }
-  .hy { left: 23mm; }
-  .en { right: 23mm; }
-  h1 { margin: 0; font-size: 31pt; font-weight: 700; letter-spacing: 3pt; color: #6B1D2E; line-height: 1.2; }
-  .hy h1 { font-size: 27pt; font-weight: 400; }
-  .to { margin: 4mm 0 5mm; font-size: 14pt; color: #7A6A70; }
-  .en .to, .en .name { font-style: italic; }
-  .name { font-size: {{ name_size }}pt; line-height: 1.15; color: #221A1E; padding-bottom: 4mm; margin: 0 8mm 5mm; border-bottom: 0.3mm solid #B4965A; overflow-wrap: anywhere; }
-  .text { font-size: 12.5pt; line-height: 1.5; margin: 0 4mm; }
-  .rule { left: 148.3mm; top: 62mm; width: 0.3mm; height: 90mm; background: #B4965A; }
-  .date { left: 0; width: 297mm; top: 157mm; text-align: center; font-size: 13pt; }
-  .sign { top: 169mm; width: 72mm; border-top: 0.3mm solid #7D2A3E; padding-top: 2mm; text-align: center; font-size: 11pt; }
-  .lead { left: 47mm; }
-  .mentor { right: 47mm; }
-  .check { left: 118.5mm; width: 60mm; top: 170mm; text-align: center; font-size: 8pt; line-height: 1.35; color: #5B4A52; overflow-wrap: anywhere; }
-  .check img { display: block; width: 19mm; height: 19mm; margin: 0 auto 1mm; }
+  .wordmark { left: 102.2mm; top: 15.9mm; width: 78.6mm; }
+  .academy { left: 0; width: 283mm; top: 37.1mm; text-align: center; font-size: 16.5pt; line-height: 1; font-weight: 300; font-style: italic; letter-spacing: 2.4pt; text-indent: 2.4pt; }
+  .divider { left: 141.2mm; top: 55.7mm; width: 0.3mm; height: 84.9mm; background: #661235; }
+  .half { top: 65mm; width: 106mm; height: 76mm; text-align: center; }
+  .half > * { position: absolute; left: 0; width: 100%; margin: 0; }
+  .hy { left: 18.2mm; }
+  .en { left: 156.6mm; }
+  h1 { top: 0; font-size: 28pt; font-weight: 700; line-height: 12mm; letter-spacing: 2pt; text-indent: 2pt; white-space: nowrap; }
+  .hy h1 { font-size: 27pt; letter-spacing: 3pt; text-indent: 3pt; }
+  .to { top: 12.5mm; font-size: 14pt; line-height: 6mm; font-weight: 300; font-style: italic; }
+  /* The name sits on its line and grows upwards, so a long one never pushes the text down. */
+  .name { bottom: {% if name_size == 19 %}46.5{% else %}44{% endif %}mm; font-size: {{ name_size }}pt; line-height: 1.15; font-style: italic; overflow-wrap: anywhere; }
+  .line { top: 33.1mm; border-top: 0.2mm solid #A67F98; }
+  .half .line { left: 10.4mm; width: 85.2mm; }
+  .half .text { top: 37.2mm; left: 4mm; width: 98mm; font-size: 11.6pt; line-height: 5.1mm; font-weight: 300; }
+  .hy .text { font-size: 10pt; line-height: 4.5mm; }
+  .date { left: 0; width: 283mm; top: 149.6mm; text-align: center; font-size: 10pt; line-height: 5mm; }
+  .sign { top: 158.3mm; width: 74.4mm; border-top: 0.3mm solid #661235; padding-top: 2.7mm; text-align: center; font-size: 10pt; line-height: 5mm; }
+  .lead { left: 35.2mm; }
+  .mentor { left: 173.3mm; }
+  .seal { left: 128.3mm; top: 165.7mm; width: 25.6mm; }
+  .check { right: 5mm; bottom: 4.5mm; width: 90mm; height: 16mm; text-align: right; font-size: 7.5pt; line-height: 1.35; overflow-wrap: anywhere; }
+  .check img { position: absolute; right: 0; bottom: 0; width: 16mm; height: 16mm; }
+  .check p { position: absolute; right: 18.5mm; bottom: 0; margin: 0; width: 71mm; }
 </style></head>
 <body><div class="page">
-  <svg class="ribbons" viewBox="0 0 2000 1414" xmlns="http://www.w3.org/2000/svg">
-    <g fill="#E9C0C1"><path d="M1536 0h72L2000 275v70L1526 13z"/><path d="M0 1069v71l392 274h72l10-13z"/></g>
-    <g fill="#6B1D2E"><path d="M1608 0h184l208 145v130z"/><path d="M392 1414H208L0 1269v-129z"/></g>
-    <g stroke="#B4965A" stroke-width="4" fill="none"><path d="M1674 0l326 228M1782 0l218 153M326 1414L0 1186M218 1414L0 1261"/></g>
-  </svg>
-  <img class="logo" src="{{ logo }}" alt="HERworld">
-  <div class="brand">HER<i>world</i><span>ACADEMY</span></div>
+  <img class="wordmark" src="{{ wordmark }}" alt="HERworld">
+  <div class="academy">Academy</div>
+  <div class="divider"></div>
   <div class="half hy">
     <h1>ՀԱՎԱՍՏԱԳԻՐ</h1>
     <p class="to">Տրվում է</p>
     <div class="name">{{ cert.name_in_armenian|default:cert.name_on_certificate }}</div>
+    <div class="line"></div>
     <p class="text">HERworld ակադեմիայի՝ աշխատանքի որոնման, ինքնակենսագրական կազմելու, հարցազրույցի պատրաստվելու և կանանց իրավունքների պաշտպանության դասընթացը հաջողությամբ ավարտելու համար։</p>
   </div>
-  <div class="rule"></div>
   <div class="half en" lang="en">
     <h1>CERTIFICATE</h1>
     <p class="to">Awarded to</p>
     <div class="name">{{ cert.name_on_certificate }}</div>
+    <div class="line"></div>
     <p class="text">for successfully completing the HERworld Academy course in job search, CV writing, interview preparation and the protection of women’s rights.</p>
   </div>
   <div class="date">{{ cert.issued_on|date:"d.m.Y" }}</div>
   <div class="sign lead">Ծրագրի ղեկավար / Project Lead</div>
   <div class="sign mentor">Մենթոր / Mentor</div>
-  <div class="check"><img src="{{ qr }}" alt=""><strong>{{ cert.code }}</strong><br>{{ verify_url }}</div>
+  <img class="seal" src="{{ logo }}" alt="">
+  <div class="check"><img src="{{ qr }}" alt=""><p>{{ cert.code }}<br>{{ verify_url }}</p></div>
 </div></body></html>

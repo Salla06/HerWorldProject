@@ -76,6 +76,9 @@ markup keeps working. Do not use them in new code.
   project owner on 21 Dec 2026: all Tinos (Noto Serif Armenian for Armenian), title in spaced
   capitals, the name large in wine italic over a thin raspberry line, the sentence in italic.
   Armenian has no italic, so Armenian names stay upright (never browser-slanted).
+- HERworld Academy certificate: the team's own design of 31 Dec 2026, colours included (#FFECFF paper, #B7869C border,
+  #661235 text). Jost and Noto Sans Armenian, the Armenian name slanted as in the design. These colours and Jost are for
+  this certificate only; its card on My certificate shows the same colours with the site's text font.
 - Scale: body 18px / 1.6; h1 42 to 70px; h2 32 to 48px; h3 22px.
 - Labels (`.kicker`): 0.8rem capitals in a 1.5px bordered box, in wine (blush on wine fields).
 

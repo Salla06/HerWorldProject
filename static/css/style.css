@@ -1036,6 +1036,10 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .cert-paper .name { display: inline-block; font-family: var(--display), "HW Armenian Upright"; font-style: italic; font-synthesis: none; font-size: 2.4rem; color: var(--wine); margin: .5rem 0 .75rem; padding: 0 1rem .3rem; border-bottom: 1px solid var(--rose); overflow-wrap: anywhere; }
 .cert-paper .cert-text { font-style: italic; font-size: 1.1rem; }
 .cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }
+/* The Academy certificate has the team's own design (31 Dec 2026), so its card shows those colours. */
+#academy .cert-paper { background: #FFECFF; border: 12px solid #B7869C; outline: 0; font-family: var(--font); }
+#academy .cert-paper .cert-head, #academy .cert-paper .meta { color: #661235; }
+#academy .cert-paper .name { font-family: var(--font); font-style: normal; color: #661235; border-bottom-color: #A67F98; }
 .mentor-status { margin-bottom: 1.5rem; }
 .mentor-status p:first-child { margin-top: 0; }
 .mentor-status p:last-child { margin-bottom: 0; }

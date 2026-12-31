@@ -96,6 +96,13 @@ def _qr_data_uri(url):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def _academy_name_size(cert):
+    """Letter size (pt) of the name on the Academy certificate, where it has half the width and room for
+    two lines at most, three in the smallest size. Both halves use the same size."""
+    longest = max(len(cert.name_on_certificate), len(cert.name_in_armenian))
+    return 19 if longest <= 28 else 14 if longest <= 60 else 10
+
+
 @login_required
 def certificate_pdf(request, code):
     cert = get_object_or_404(Certificate, code=code, is_revoked=False)
@@ -109,11 +116,12 @@ def certificate_pdf(request, code):
         "cert": cert,
         "verify_url": verify_url,
         "qr": _qr_data_uri(verify_url),
-        # A long name gets smaller letters on the Academy certificate, where it has half the width.
-        "name_size": 25 if max(len(cert.name_on_certificate), len(cert.name_in_armenian)) <= 26 else 17,
+        "name_size": _academy_name_size(cert),
         "fonts_dir": (settings.BASE_DIR / "static" / "fonts").as_uri(),
         # The team's logo (transparent PNG), read from disk like the fonts.
         "logo": (settings.BASE_DIR / "static" / "img" / "herworld-logo-640.png").as_uri(),
+        # "HERworld" without the globe, for the top of the Academy certificate.
+        "wordmark": (settings.BASE_DIR / "static" / "img" / "herworld-wordmark.png").as_uri(),
     }, request=request)
     pdf = HTML(string=html, base_url=str(settings.BASE_DIR)).write_pdf()
     response = HttpResponse(pdf, content_type="application/pdf")
