@@ -3,8 +3,6 @@
 Only appearance is decided here. Progress comes from progress.py and locks from access.py.
 A bud is something not done yet, an open flower is something done (docs/DESIGN.md, "The living tree").
 """
-import math
-
 from .models import Activity, Track
 
 # Where topics sit on static/img/tree/home-tree.svg (1200 x 700), in the order they are listed. A topic
@@ -73,22 +71,6 @@ def grow(pathways, seen):
     return now
 
 
-def survey_flowers(total, figures):
-    """The crown on About: one flower per woman who answered, and which of them stand for each figure.
-
-    `figures` are counts such as (39, 34, 42). A flower gets the class "in-1" when it is one of the 39, and
-    so on. They are spread over the crown, and say nothing about which woman gave which answers.
-    """
-    flowers = []
-    for i in range(total):
-        angle, radius = i * 2.39996, 11.6 * math.sqrt(i + .4)  # golden angle: even spacing without rows
-        x, y = round(radius * math.cos(angle) * 1.08, 1), round(radius * math.sin(angle) * .86 - 12, 1)
-        chosen = [n for n, count in enumerate(figures, 1) if (i * 20 + n * 7) % total < count]
-        flowers.append({"classes": " ".join(f"in-{n}" for n in chosen),
-                        "transform": f"translate({x} {y}) rotate({i * 31 % 72}) scale({.98 + i % 4 * .07:.2f})"})
-    return flowers
-
-
 def progress_blossom(done, total):
     """One cluster for a longer course: it opens little by little."""
     return _blossom(DONE if total and done >= total else STARTED if done else READY, done, total)
@@ -98,30 +80,6 @@ def petals(score, total):
     """A pressed flower: one petal per question, `right` for those answered on the first try."""
     size = 4 if total <= 6 else 3.2 if total <= 10 else round(32 / total, 2)
     return [{"right": i < score, "transform": f"rotate({360 / total * i:.1f}) scale({size})"} for i in range(total)]
-
-
-def growing_petals(questions, state):
-    """The same flower while she is still in the quiz: a petal opens with every right answer."""
-    return [{**p, "open": q.id in state["solved"], "right": state["first"].get(str(q.id))}
-            for q, p in zip(questions, petals(0, len(questions)))]
-
-
-def _twig_y(x):
-    """Height of the branch at x, both in percent: a slow wave, so it reads as a branch and not a bar."""
-    return 50 + 22 * math.sin(x / 100 * math.tau * 1.4)
-
-
-TWIG_PATH = "M" + "L".join(f"{x} {_twig_y(x):.1f}" for x in range(0, 101, 2))
-
-
-def twig(outline):
-    """The thin branch above a lesson: one bud per step of the topic, open once that step is done."""
-    count = len(outline)
-    xs = [round((i + .5) * 100 / count, 2) for i in range(count)]
-    here = next((x for x, item in zip(xs, outline) if item["current"]), 0)
-    return {"path": TWIG_PATH, "rest": round(100 - here, 2),
-            "nodes": [{"x": x, "y": round(_twig_y(x), 1), "done": item["done"], "current": item["current"]}
-                      for x, item in zip(xs, outline)]}
 
 
 def quiz_flowers(user):

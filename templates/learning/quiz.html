@@ -38,6 +38,7 @@
           <a class="btn primary" href="?q=1&restart=1">{% translate "Start quiz" %} <span class="arrow" aria-hidden="true">→</span></a>
 
         {% elif finished %}
+          {% include "learning/_flower_symbols.html" %}
           <div class="result">
             {% include "learning/_pressed_flower.html" %}
             <div>
@@ -67,10 +68,8 @@
           </div>
 
         {% else %}
-          <div class="quiz-place">
-            {% include "learning/_growing_flower.html" %}
-            <span class="label">{% blocktranslate %}Question {{ n }} of {{ total }}{% endblocktranslate %}</span>
-          </div>
+          <span class="label">{% blocktranslate %}Question {{ n }} of {{ total }}{% endblocktranslate %}</span>
+          <div class="progress apricot" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ progress }}%"></span></div>
 
           <form method="post" action="?q={{ n }}" class="quiz-form">{% csrf_token %}
             <fieldset{% if required %} aria-describedby="choice-error"{% endif %}>

@@ -1,3 +1,0 @@
-{# The quiz flower while it grows: dots for the questions to come, a petal for each right answer. The petal of the #}
-{# answer she has just found opens once. Expects `flower` (learning/tree.py). Decorative: the question number is written beside it. #}
-<svg viewBox="-46 -46 92 92" width="76" height="76" aria-hidden="true" focusable="false">{% for p in flower %}{% if p.open %}<use{% if just_solved and forloop.counter == n %} class="new-petal"{% endif %} href="#hw-petal" transform="{{ p.transform }}" fill="{% if p.right %}#B83B68{% else %}#fff{% endif %}" stroke="#750A38" stroke-width=".35"/>{% else %}<circle cy="-8" r=".7" transform="{{ p.transform }}" fill="#750A38"/>{% endif %}{% endfor %}<circle r="5" fill="#750A38"/></svg>

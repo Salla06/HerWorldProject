@@ -33,32 +33,6 @@ def _inline(text):
     return "".join(html)
 
 
-# «Armenian words», then their translation or a note, as in: «Բարև ձեզ»։ • “Hello.”
-_PHRASE = re.compile(r"^(«[^»]*[\u0531-\u0587][^»]*»[։:.]?)\s*(?:•\s*)?(.*)$")
-# "1. Do this", with or without a "- " in front.
-_STEP = re.compile(r"^\s*(?:[-•]\s+)?(\d{1,2})[.)]\s+(.+)$")
-# Armenian words followed by their translation in brackets.
-_STEP_PHRASE = re.compile(r"^([^()]*[\u0531-\u0587][^()]*?)\s*\(([^()\u0531-\u0587]+)\)\s*$")
-
-
-def _phrase(match):
-    """A sentence she can say or show: large, in Armenian, with its translation below."""
-    note = f"<figcaption>{_inline(match[2])}</figcaption>" if match[2] else ""
-    return f'<figure class="say"><blockquote lang="hy"><p>{_inline(match[1])}</p></blockquote>{note}</figure>'
-
-
-def _steps(matches):
-    """Numbered lines as a sequence drawn along a line, which colours in as she reads (living-tree.js)."""
-    html = []
-    for match in matches:
-        phrase = _STEP_PHRASE.match(match[2])
-        html.append(f'<li><span class="say-line" lang="hy">{_inline(phrase[1])}</span> '
-                    f'<span class="tr">{_inline(phrase[2])}</span></li>' if phrase else f"<li>{_inline(match[2])}</li>")
-    first = int(matches[0][1])
-    start = f' start="{first}" style="--from:{first - 1}"' if first != 1 else ""
-    return f'<ol class="walk" data-branch{start}>{"".join(html)}</ol>'
-
-
 def _quote(lines):
     text = "<br>".join(_inline(ln.lstrip()[1:].strip()) for ln in lines)
     return f"<blockquote><p>{text}</p></blockquote>"
@@ -71,9 +45,7 @@ def rich(text):
     - an empty line starts a new paragraph
     - lines starting with "- " become a bulleted list
     - lines starting with "## " become a subheading
-    - lines starting with "1. ", "2. " and so on become a drawn sequence of steps
     - lines starting with "> " become a framed example
-    - "> «Armenian sentence» • translation" becomes a large sentence with its translation below
     - "! Title" followed by "> " lines hides the example until she opens it (model answers)
     - [text](https://address) and plain addresses become links
     """
@@ -90,10 +62,6 @@ def rich(text):
             continue
         if lines[0].startswith("! ") and len(lines) > 1 and all(ln.startswith(">") for ln in lines[1:]):
             html.append(f"<details><summary>{_inline(lines[0][2:].strip())}</summary>{_quote(lines[1:])}</details>")
-        elif len(lines) == 1 and lines[0].startswith(">") and (phrase := _PHRASE.match(lines[0][1:].strip())):
-            html.append(_phrase(phrase))
-        elif all(steps := [_STEP.match(ln) for ln in lines]):
-            html.append(_steps(steps))
         elif all(ln.startswith(">") for ln in lines):
             html.append(_quote(lines))
         elif all(ln.lstrip().startswith(("- ", "• ")) for ln in lines):

@@ -8,10 +8,7 @@
  * 4. Learner's Home: choosing a topic on the tree shows it in the panel below (from 1200px; on
  *    smaller screens topics are plain links), and a topic that has just opened is celebrated once.
  *    The questionnaire uses the same buds, one per question.
- * 5. Welcome page: the branch beside the five steps is drawn as she scrolls. Numbered steps in a
- *    lesson colour in the same way.
- * 6. Help: choosing an answer to "What do you need?" shows only that part of the list.
- * 7. About: the 49 flowers show the figure being read.
+ * 5. Welcome page: the branch beside the five steps is drawn as she scrolls.
  *
  * Nothing moves when the device asks for reduced motion, when the tab is hidden, or when the tree
  * is off screen. Loaded once from base.html: hx-boost swaps the body without reloading scripts, so
@@ -201,10 +198,11 @@
     }, 1900);
   }
 
-  /* ---- Welcome page and numbered steps in lessons: the branch grows as she scrolls ---- */
+  /* ---- Welcome page: the branch grows as she scrolls ---- */
   // It only ever grows: scrolling back up leaves it as it is.
-  function growBranches() { document.querySelectorAll("[data-branch]").forEach(growBranch); }
-  function growBranch(branch) {
+  function growBranch() {
+    var branch = document.querySelector("[data-branch]");
+    if (!branch) return;
     if (still()) { branch.classList.remove("is-growing"); return; }
     var box = branch.getBoundingClientRect();
     var length = Math.max(branch.herworldGrown || 0, Math.min(box.height + 40, innerHeight * .78 - box.top));
@@ -219,7 +217,7 @@
   function onScroll() {
     if (waiting) return;
     waiting = true;
-    requestAnimationFrame(function () { waiting = false; growBranches(); readFigure(); });
+    requestAnimationFrame(function () { waiting = false; growBranch(); });
   }
 
   /* ---- A certificate she has just created: petals fall from its branch, once ---- */
@@ -234,57 +232,9 @@
     });
   }
 
-  /* ---- About: the flowers show the figure nearest the middle of the screen ---- */
-  function readFigure() {
-    var field = document.querySelector("[data-figure]");
-    if (!field) return;
-    // On a phone the flowers stay at the top, so the reading line is lower.
-    var line = innerHeight * (matchMedia("(min-width: 900px)").matches ? .5 : .72), best = 1, nearest = Infinity;
-    document.querySelectorAll("[data-figure-text]").forEach(function (text) {
-      var box = text.getBoundingClientRect(), distance = Math.abs(box.top + box.height / 2 - line);
-      if (distance < nearest) { nearest = distance; best = text.getAttribute("data-figure-text"); }
-    });
-    if (field.getAttribute("data-figure") !== best) field.setAttribute("data-figure", best);
-  }
-
-  /* ---- Help: one question first ---- */
-  // Every part is in the page. Without JavaScript all of them show and the answers are plain links.
-  function showNeed(id) {
-    var help = document.querySelector("[data-needs]");
-    if (!help) return null;
-    var answer = Array.from(help.querySelectorAll("[data-need]")).find(function (a) { return a.hash === "#" + id; });
-    if (!answer && help.classList.contains("is-asking")) return null;
-    help.classList.add("is-asking");
-    var need = answer ? answer.getAttribute("data-need") : "";
-    help.querySelectorAll("[data-need]").forEach(function (a) {
-      a.setAttribute("role", "button");
-      a.setAttribute("aria-pressed", String(a === answer));
-    });
-    help.querySelectorAll("[data-for]").forEach(function (part) {
-      part.classList.toggle("is-shown", need === "all" || part.getAttribute("data-for").split(" ").indexOf(need) > -1);
-    });
-    return answer;
-  }
-  function choose(event, answer) {
-    event.preventDefault();
-    event.stopPropagation();
-    showNeed(answer.hash.slice(1));
-    history.replaceState(history.state, "", answer.hash); // so that Back from a guide finds the same list
-    var title = Array.from(document.querySelectorAll(".is-shown h2")).find(function (h) { return h.offsetParent; });
-    if (!title) return;
-    // The emergency numbers cover the top of the screen, and their height depends on the language.
-    var bar = document.querySelector(".sos");
-    bar.parentNode.style.setProperty("--sos", bar.offsetHeight + parseFloat(getComputedStyle(bar).top) + 24 + "px");
-    title.tabIndex = -1;
-    title.focus({ preventScroll: true });
-    title.scrollIntoView({ behavior: still() ? "auto" : "smooth" });
-  }
-
   function setUp() {
     showMotion();
-    growBranches();
-    readFigure();
-    showNeed(location.hash.slice(1));
+    growBranch();
     openBuds(document);
     document.querySelectorAll("canvas[data-petals]").forEach(startPetals);
     setPickers();
@@ -302,10 +252,6 @@
     try { localStorage.setItem(KEY, stopped ? "off" : "on"); } catch (e) { /* the choice lasts for this page only */ }
     setUp();
   });
-  document.addEventListener("click", function (event) {
-    var answer = event.target.closest && event.target.closest("[data-need]");
-    if (answer && !event.ctrlKey && !event.metaKey && !event.shiftKey) choose(event, answer);
-  }, true);
   // Capture phase: before htmx turns the click into a page change. Ctrl or Cmd click still opens a tab.
   document.addEventListener("click", function (event) {
     var link = event.target.closest && event.target.closest("[data-pick]");
@@ -315,8 +261,6 @@
     pick(link);
   }, true);
   document.addEventListener("keydown", function (event) {
-    var answer = event.key === " " && event.target.closest("[data-need]");
-    if (answer) { choose(event, answer); return; }
     if (event.key !== " " || !wide.matches || !event.target.closest("[data-pick]")) return;
     event.preventDefault();
     pick(event.target.closest("[data-pick]"));

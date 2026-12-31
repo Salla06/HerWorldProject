@@ -522,20 +522,14 @@ class SimplerSiteTests(TestCase):
         self.assertContains(r, "Get a consultation")
         self.assertContains(r, "Your certificate")
 
-    def test_help_asks_one_question_and_every_answer_leads_to_a_part(self):
+    def test_help_page_has_three_sections_with_jump_buttons(self):
         from core.models import Resource, Vacancy
         Vacancy.objects.create(title="Shop assistant", employer="Kind Shop", url="https://example.org/job")
         self.client.force_login(self.user)
         r = self.client.get("/en/guides/")
-        self.assertContains(r, "What do you need?")
-        html = r.content.decode()
-        answers = re.findall(r'href="#([\w-]+)" data-need="(\w+)"', html)
-        self.assertIn(("need-jobs", "jobs"), answers)
-        self.assertEqual(answers[-1], ("everything", "all"))
-        parts = " ".join(re.findall(r'data-for="([^"]+)"', html)).split()
-        for anchor, need in answers:
-            self.assertEqual(html.count(f'id="{anchor}"'), 1, anchor)
-            self.assertTrue(need == "all" or need in parts, need)
+        for anchor in ("paperwork", "help-near-you", "jobs"):
+            self.assertContains(r, f'href="#{anchor}"')
+            self.assertContains(r, f'id="{anchor}"')
         self.assertContains(r, Resource.objects.filter(is_published=True).first().name)
         self.assertContains(r, "Shop assistant")
         self.assertContains(r, "staff.am")
@@ -717,14 +711,6 @@ class InstagramAndHelpLogoTests(TestCase):
         Resource.objects.filter(pk=first.pk).update(logo="logos/example.png")
         self.assertContains(self.client.get("/en/guides/"), 'src="/media/logos/example.png"', count=1)
 
-    def test_about_draws_each_survey_figure_and_hides_an_empty_team(self):
-        r = self.client.get("/en/about/")
-        for n, count in enumerate((39, 34, 42), 1):
-            self.assertContains(r, f"{count}<small>/49</small>", count=1)
-            self.assertEqual(sum(f"in-{n}" in f["classes"] for f in r.context["flowers"]), count)
-        self.assertEqual(len(r.context["flowers"]), 49)
-        self.assertNotContains(r, "The people behind HERworld")
-
 
 class FooterAndLogoutMessageTests(TestCase):
     """Owner's requests of 31 Dec 2026: Instagram's logo in the footer, a logout message that leaves."""
@@ -795,8 +781,7 @@ class TeamContentTests(TestCase):
         for tel in ("112", "103", "+37499887808"):
             self.assertContains(r, f'href="tel:{tel}"')
         html = r.content.decode()
-        self.assertLess(html.index("Safety and protection</h2>"), html.index("Jobs and training</h2>"))
-        self.assertEqual(html.count('id="need-jobs"'), 1)
+        self.assertLess(html.index("Safety and protection</h3>"), html.index("Jobs and training</h3>"))
 
     def test_the_cv_course_is_open_and_the_final_waits_for_week_five(self):
         self.seed()
@@ -812,20 +797,6 @@ class RichTextTests(SimpleTestCase):
                       rich("Look [here](https://a.example/?x=1&y=2)."))
         self.assertIn("<blockquote><p>One<br>Two</p></blockquote>", rich("> One\n> Two"))
         self.assertIn("<details><summary>Answer</summary>", rich("! Answer\n> Yes"))
-
-    def test_armenian_sentence_is_large_with_its_translation_below(self):
-        self.assertEqual(rich("> «Բարև ձեզ»։ • “Hello.”"),
-                         '<figure class="say"><blockquote lang="hy"><p>«Բարև ձեզ»։</p></blockquote>'
-                         "<figcaption>“Hello.”</figcaption></figure>")
-        self.assertNotIn("<figcaption", rich("> «Բարև ձեզ»։"))
-        self.assertEqual(rich("> «Hello»"), "<blockquote><p>«Hello»</p></blockquote>")
-
-    def test_numbered_lines_become_steps(self):
-        for text in ("1. Write\n2. Send", "- 1. Write\n- 2. Send"):
-            self.assertEqual(rich(text), '<ol class="walk" data-branch><li>Write</li><li>Send</li></ol>')
-        self.assertIn('start="3" style="--from:2"', rich("3. Third\n4. Fourth"))
-        self.assertIn('<span class="say-line" lang="hy">Ե՞րբ</span> <span class="tr">When?</span>', rich("- 1. Ե՞րբ (When?)"))
-        self.assertNotIn("walk", rich("2026 was a good year.\n1. Not a list"))
 
     def test_nothing_typed_becomes_html_or_a_script_link(self):
         out = rich('[x](javascript:alert(1)) <b>\n\n> <script>\n\n[a"b](https://e.example/"onclick=x)')

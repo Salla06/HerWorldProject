@@ -14,7 +14,7 @@ from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
                        programme_activities, record_completion, record_start, tracks_with_progress)
-from .tree import SEEN_KEY, grow, growing_petals, petals, quiz_flowers, twig
+from .tree import SEEN_KEY, grow, petals, quiz_flowers
 
 
 def track_list(request):
@@ -195,12 +195,11 @@ def _render_activity(request, template, context):
     done = completed_ids(request.user)
     acts = list(activity.track.published_activities())
     position = next((i for i, a in enumerate(acts, 1) if a.id == activity.id), 1)
-    outline = [{"activity": a, "done": a.id in done, "current": a.id == activity.id} for a in acts]
     context.update({
-        "outline": outline,
-        "twig": twig(outline),
+        "outline": [{"activity": a, "done": a.id in done, "current": a.id == activity.id} for a in acts],
         "position": position,
         "count": len(acts),
+        "track_percent": round(100 * position / len(acts)) if acts else 0,
         # After a "learn" topic, point to the first practice topic (the practice world card).
         "practise_track": (_first_open_practice(request.user)
                            if activity.track.step == Track.Step.LEARN else None),
@@ -321,7 +320,8 @@ def _quiz_flow(request, activity):
 
     question = questions[n - 1]
     solved = question.id in state["solved"]
-    context.update({"question": question, "n": n, "is_last": n == total, "solved": solved})
+    context.update({"question": question, "n": n, "is_last": n == total, "solved": solved,
+                    "progress": round(100 * (n - 1 + solved) / total)})
     if request.method == "POST":
         choice = Choice.objects.filter(pk=request.POST.get("choice"), question=question).first()
         if choice is None:
@@ -332,6 +332,6 @@ def _quiz_flow(request, activity):
                 state["solved"].append(question.id)
             request.session[key] = state
             solved = question.id in state["solved"]
-            context.update({"chosen": choice, "solved": solved, "just_solved": solved})
-    context["flower"] = growing_petals(questions, state)
+            context.update({"chosen": choice, "solved": solved,
+                            "progress": round(100 * (n - 1 + solved) / total)})
     return _render_activity(request, "learning/quiz.html", context)

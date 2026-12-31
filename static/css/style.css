@@ -576,18 +576,6 @@ strong, b { font-weight: 700; }
 .lesson-head h1 { font-size: clamp(2.2rem, 4.6vw, 3.2rem); margin-bottom: .5rem; }
 .lesson-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--muted); font-size: .98rem; margin-bottom: 1.1rem; }
 .lesson-meta span { display: inline-flex; align-items: center; gap: .4rem; }
-/* How far she is in the topic: one bud per step, open when it is done. The one place where a lesson has flowers. */
-.twig { position: relative; height: 2.4rem; margin: 1.25rem .25rem .25rem; }
-.twig > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.twig path { vector-effect: non-scaling-stroke; }
-.twig > svg:first-child path { fill: none; stroke: var(--rose-100); stroke-width: 2; }
-.twig > svg:first-child .so-far { stroke: var(--wine); stroke-width: 3; }
-.twig > svg:not(:first-child) { position: absolute; width: 26px; height: 26px; translate: -50% -50%; overflow: visible; }
-.twig > svg.node-todo { fill: var(--rose-100); stroke: var(--rose); stroke-width: .4; width: 36px; height: 36px; translate: -50% -72%; }
-.twig .node-done { fill: #EDAFC9; }
-.twig .is-here { scale: 1.35; }
-.twig .node-todo.is-here { fill: var(--rose); }
-@media (max-width: 480px) { .twig > svg:not(:first-child) { width: 20px; height: 20px; } .twig > svg.node-todo { width: 28px; height: 28px; } }
 .lesson-body { padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem); }
 .lesson-foot { padding: 1.25rem clamp(1.25rem, 4vw, 2.75rem); border-top: 1px solid var(--line); background: var(--paper); display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; }
 .outline { list-style: none; margin: 0; padding: 0; counter-reset: o; border-top: 2px solid var(--ink); }
@@ -602,7 +590,6 @@ strong, b { font-weight: 700; }
 .practice-card { background: var(--rose); color: #FFE9F1; padding: 1.6rem; }
 .practice-card h2, .practice-card h3 { color: #fff; }
 .practice-card .kicker { color: #fff; }
-.side .practice-card h2 { font-size: 1.6rem; }
 .practice-card a:not(.btn) { color: #fff; }
 .practice-card :focus-visible { outline-color: #fff; }
 .practice-card .scene-panel { min-height: 170px; margin: 1rem 0 1.25rem; background-color: var(--wine); }
@@ -618,6 +605,8 @@ strong, b { font-weight: 700; }
 .summary-facts { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin: 1.25rem 0; }
 .summary-facts dt { font-size: .92rem; color: var(--muted); }
 .summary-facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.org-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; }
+.org-head h4 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .org-logo { width: 72px; height: 56px; object-fit: contain; flex: none; background: #fff; }
 .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
 .activity-list a { display: flex; align-items: center; gap: 1rem; padding: 1.1rem .5rem; background: var(--white); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); min-height: 72px; }
@@ -653,30 +642,8 @@ strong, b { font-weight: 700; }
 .prose blockquote p { margin: 0; }
 .prose a { overflow-wrap: anywhere; }
 /* Long Armenian words must not make the column wider than a 360px phone. */
-.layout-main-side > *, .layout-main-side .card { min-width: 0; }
-.lesson-card h1, .lesson-card h2, .layout-main-side .card { overflow-wrap: anywhere; }
-/* A sentence to say or show, in Armenian: large, with the translation below. */
-.say { margin: 2rem 0; padding: 1.5rem 0; border-block: 1.5px solid var(--wine); }
-.prose .say blockquote { margin: 0; padding: 0; border: 0; }
-.say blockquote p { font-family: var(--display); font-size: clamp(1.45rem, 2.7vw, 1.95rem); line-height: 1.45; color: var(--wine); max-width: none; overflow-wrap: anywhere; }
-.say figcaption { margin-top: .9rem; max-width: 60ch; }
-/* Numbered steps, drawn along a line that colours in as she reads. Without the script it is all coloured. */
-.prose .walk { list-style: none; position: relative; margin: 1.75rem 0; padding: 0; counter-reset: walk var(--from, 0); }
-.walk::before, .walk::after { content: ""; position: absolute; left: calc(1.3rem - 1px); top: .5rem; bottom: 1rem; width: 2px; background: var(--rose-100); }
-.walk::after { background: var(--wine); }
-.prose .walk li { position: relative; z-index: 1; counter-increment: walk; min-height: 2.6rem; margin: 0; padding: .3rem 0 1.75rem 4rem; overflow-wrap: anywhere; }
-.prose .walk li:last-child { padding-bottom: 0; }
-/* The last part of the line is hidden, so that it ends at the last number. */
-.walk li:last-child { background: linear-gradient(var(--white), var(--white)) 0 1rem / 2.6rem 100% no-repeat; }
-.walk li::before { content: counter(walk); position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-weight: 700; background: var(--wine); color: #fff; border: 1.5px solid var(--wine); }
-.say-line { display: block; font-family: var(--display); font-size: 1.35rem; line-height: 1.4; color: var(--wine); overflow-wrap: anywhere; }
-.walk .tr { color: var(--muted); font-size: 1.05rem; }
-@media (max-width: 480px) { .prose .walk li { padding-left: 3.4rem; } }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .walk.is-growing::after { clip-path: inset(0 0 calc(100% - var(--grown, 0px)) 0); transition: clip-path .5s ease-out; }
-  .walk.is-growing li::before { transition: background-color .4s, color .4s; }
-  .walk.is-growing li:not(.is-open)::before { background: var(--white); color: var(--wine); }
-}
+.layout-main-side > *, .layout-main-side .card, .help-part .card { min-width: 0; }
+.lesson-card h1, .lesson-card h2, .layout-main-side .card, .help-part h4, .help-part .card p { overflow-wrap: anywhere; }
 .prose details { margin: 1.25rem 0; }
 .prose summary { cursor: pointer; font-weight: 700; color: var(--wine); padding: .6rem 0; min-height: 44px; }
 audio { width: 100%; margin: .5rem 0 0; }
@@ -1091,14 +1058,6 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .choice-radio.wrong .letter, .choice-radio.wrong:has(input:checked) .letter { background: var(--alert); border-color: var(--alert); color: var(--white); }
 .choice-radio:has(input:disabled) { cursor: default; }
 .quiz-nav { margin-top: 1.25rem; }
-.quiz-place { display: flex; align-items: center; gap: 1rem; }
-.quiz-place svg { flex: none; overflow: visible; }
-.quiz-place .label { margin: 0; font-size: 1.1rem; }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .new-petal { animation: new-petal .8s .15s cubic-bezier(.2, 1.2, .3, 1) backwards; }
-  .motion-off .new-petal { animation: none; }
-  @keyframes new-petal { from { scale: 0; } }
-}
 .quiz-example { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--rose-50); border-left: 4px solid var(--rose); font-style: italic; }
 .quiz-source { font-size: .98rem; color: var(--muted); }
 .confirm-dialog { border: 2px solid var(--wine); padding: 1.5rem; max-width: 28rem; width: calc(100% - 2rem); color: var(--ink); background: var(--white); }
@@ -1153,112 +1112,15 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .mentor-status p:last-child { margin-bottom: 0; }
 .mentor-message { white-space: normal; border-left: 3px solid var(--rose-100); padding-left: .9rem; color: var(--ink); }
 
-/* Help page (31 Dec 2026): emergency numbers always in view, one question, then only the part she asked for. */
-.sos { position: sticky; top: 0; z-index: 5; background: var(--wine); color: #fff; }
-.sos .wrap { display: grid; gap: .25rem 2.5rem; padding-block: .7rem; }
-.sos p { font-size: 1.25rem; font-weight: 700; color: #fff; margin: 0; }
-.sos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto) 1fr; }
-.sos li + li { border-left: 1.5px solid var(--rose-100); }
-.sos a { display: block; height: 100%; min-height: 48px; padding: .1rem .8rem; color: #fff; text-decoration: none; }
-.sos li:first-child a { padding-left: 0; }
-.sos li:last-child a { padding-right: 0; }
-.sos a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
-.sos a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.sos strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 7.4vw, 2.9rem); line-height: 1.1; white-space: nowrap; font-variant-numeric: lining-nums; }
-.sos span { display: block; font-size: .9rem; line-height: 1.25; }
-@media (min-width: 960px) {
-  .sos .wrap { grid-template-columns: auto 1fr; align-items: center; }
-  .sos p { font-size: 1.6rem; font-weight: 400; }
-  .sos ul { justify-self: end; grid-template-columns: repeat(3, auto); }
-  .sos a { padding-inline: 1.75rem; }
-}
-/* On a phone two bars would take a third of the screen: here the numbers stay and the menu scrolls away. */
-@media (max-width: 1023px) { body:has(.sos) .site-header { position: static; } }
-@media (max-width: 959px) { .sos { top: -2.6rem; } } /* the question scrolls away, the numbers stay */
-@media (max-width: 599px) {
-  .sos ul { grid-template-columns: 1fr 1fr; gap: .4rem 0; }
-  .sos li:nth-child(2) { border-left: 1.5px solid var(--rose-100); }
-  .sos li:nth-child(3) { grid-column: 1 / -1; border: 0; }
-  .sos li:nth-child(3) a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8rem; padding-inline: 0; }
-  .sos li:nth-child(3) span { flex: 1 1 7rem; }
-  .sos strong { font-size: 1.9rem; }
-}
-.help { --sos: 8.5rem; }
-@media (max-width: 599px) { .help { --sos: 11.5rem; } }
-.help [id] { scroll-margin-top: var(--sos); }
-.needs { margin-top: 2.5rem; }
-.needs h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 1rem; }
-.needs ul { list-style: none; margin: 0; padding: 0; display: grid; border: 1.5px solid var(--wine); border-width: 1.5px 0 0 1.5px; }
-@media (min-width: 600px) { .needs ul { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 960px) { .needs ul { grid-template-columns: repeat(3, 1fr); } }
-.needs li { border: 1.5px solid var(--wine); border-width: 0 1.5px 1.5px 0; min-width: 0; }
-.needs li:last-child { grid-column: 1 / -1; }
-.needs a { position: relative; display: flex; align-items: center; height: 100%; min-height: 56px; padding: .8rem 2.75rem .8rem 1.1rem; color: var(--ink); font-weight: 600; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; }
-.needs a::after { content: "→"; position: absolute; right: 1.1rem; color: var(--wine); }
-.needs a:hover { background: var(--tint); color: var(--wine); }
-.needs a:focus-visible { outline: 3px solid var(--wine); outline-offset: -5px; }
-.needs a[aria-pressed=true] { background: var(--wine); color: #fff; }
-.needs a[aria-pressed=true]::after { content: "✓"; color: #fff; }
-.needs a[aria-pressed=true]:focus-visible { outline-color: #fff; }
-.is-asking .help-part:not(.is-shown), .is-asking:not(:has(.is-shown)) [data-need-again] { display: none; }
-/* Before the script has run, so that the long list does not appear and vanish. */
-@media (scripting: enabled) { .help:not(.is-asking) .help-part { display: none; } }
-@media (scripting: none) { [data-need-again] { display: none; } }
-.help-part { margin-top: 3rem; }
-.help-part > h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 1rem; }
-.help-part > h2:focus { outline: none; } /* focus is moved here for screen readers; it is not a control */
-.help-part > h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 2rem 0 .75rem; }
-.help-part .lead { max-width: 60ch; }
-.help-part .notice { margin-top: 1.5rem; }
-/* Organisations: one ruled line each, with the phone number where the eye looks for it. */
-.orgs { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--wine); }
-.orgs li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem 1.75rem; padding: 1.25rem 0; border-bottom: 1.5px solid var(--wine); }
-.org-text p { margin: 0; max-width: 62ch; overflow-wrap: anywhere; }
-.orgs :is(h3, h4) { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; letter-spacing: 0; margin: 0 0 .3rem; overflow-wrap: anywhere; }
-.org-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
-.org-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.org-links .org-phone { font-family: var(--display); font-size: 1.5rem; font-weight: 400; white-space: nowrap; text-decoration: none; }
-.org-links .org-phone:hover { text-decoration: underline; }
-.orgs .org-logo { width: 96px; height: 56px; object-position: left center; }
-@media (min-width: 800px) {
-  .orgs li { grid-template-columns: 96px minmax(0, 1fr) 13rem; }
-  .org-text { grid-column: 2; }
-  .org-links { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
-}
-.help-end { margin-top: 2.5rem; }
-.help-end .small { max-width: 80ch; }
+/* Help page (21 Dec 2026): paperwork, help near you and jobs on one page, with jump buttons at the top. */
+.jump { margin: 1.5rem 0 0; }
+.help-part { scroll-margin-top: 1.5rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 2px solid var(--ink); }
+.help-part > h2 { margin-bottom: .5rem; }
+.help-part h3 { font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
+.help-part h4 { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; color: var(--ink); margin: 0 0 .5em; overflow-wrap: break-word; hyphens: auto; }
 
 /* About page: the team section (the separate team page was merged in, 21 Dec 2026). */
 .team-part { margin-top: 3rem; }
-.team-part .grid { margin-top: 1.5rem; }
-/* The survey, 49 flowers for 49 women. The crown stays in view while the three figures pass beside it. */
-.voices { background: var(--wine); color: #fff; }
-.voices .wrap { padding-bottom: 4rem; }
-.voices-field { position: sticky; top: 0; z-index: 1; background: var(--wine); padding-block: 1rem .75rem; display: grid; place-items: center; }
-.voices-field svg:last-child { width: auto; height: min(44vh, 84vw); overflow: visible; }
-.voices-field .trunk { fill: #2C0817; }
-.voices-field use { fill: #7A1F43; transition: fill .5s calc(var(--i) * 12ms); }
-.voices-field [data-figure="1"] .in-1, .voices-field [data-figure="2"] .in-2, .voices-field [data-figure="3"] .in-3 { fill: #F8D3E1; }
-.motion-off .voices-field use { transition: none; }
-.voices h2 { color: #fff; margin-top: 1rem; }
-.voices-note { color: #F6DCE6; }
-.voices .stat { padding: 2.5rem 0; border-top: 1.5px solid var(--rose-100); }
-.voices .stat .n { color: #fff; }
-.voices .stat .n small { color: var(--rose-100); }
-.voices .stat p { color: #fff; font-size: 1.25rem; }
-@media (max-width: 1023px) { .voices-field { top: 70px; } } /* under the header, which stays in view here */
-@media (min-width: 900px) {
-  .voices .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: start; padding-block: 0; }
-  .voices-field { height: 100vh; padding: 0; }
-  .voices-field svg:last-child { height: min(78vh, 44vw); }
-  .voices-text { padding-block: 18vh 14vh; }
-  .voices .stat { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; }
-}
-@media (scripting: none) { .voices-field { display: none; } }
-.about-how ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0 3rem; }
-.about-how li { padding: 1.25rem 0; border-top: 1.5px solid var(--wine); font-size: 1.2rem; }
-@media (min-width: 760px) { .about-how ul { grid-template-columns: 1fr 1fr; } }
-.about-who { margin-top: 3rem; }
 
 /* Contact us page: the message form and the Instagram messages. */
 .contact-part { margin-top: 3rem; }
