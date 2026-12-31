@@ -10,7 +10,7 @@ from hashlib import sha256
 from django.templatetags.static import static
 
 # Bump it when one of these files changes. It ends each address as ?v=, for development, where names are not hashed.
-ASSETS_VERSION = "2026-12-31-walk"
+ASSETS_VERSION = "2026-12-31-lower"
 # Every style and script file loaded in the <head> of templates/base.html.
 ASSETS = ("css/style.css", "js/htmx.min.js", "js/forms.js", "js/living-tree.js", "js/town.js", "js/walk.js", "js/pages.js")
 
