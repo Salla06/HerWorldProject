@@ -591,6 +591,8 @@ strong, b { font-weight: 700; }
 @media (min-width: 900px) { .pathway { grid-template-columns: .7fr 1.3fr; gap: 3rem; } }
 .pathway .n { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--rose); }
 .pathway h2 { margin: .5rem 0; }
+.pathway-places { margin: 2.25rem 0 3.5rem; }
+@media (max-width: 1023px) { .pathway, .home-facts { scroll-margin-top: 72px; } } /* the sticky header */
 .pathway-topic + .pathway-topic { margin-top: 2.25rem; }
 .pathway-topic h3 { font-size: 1.4rem; margin: 0 0 .25rem; }
 .pathway-topic h3 a { color: inherit; text-decoration-color: var(--rose); }
@@ -847,38 +849,119 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .cert-preview .name { font-family: var(--display); font-size: 2.2rem; font-weight: 400; color: var(--ink); border-bottom: 2px solid var(--line); display: inline-block; padding: 0 1rem .2rem; margin: .5rem 0 1rem; }
 
 /* ---------- Home page (visitors; approved example, 18 Dec 2026) ----------
-   Wine hero, blush facts strip, raspberry survey band and an ink call to action follow the
+   The walk through the town (31 Dec 2026), blush facts strip, raspberry survey band and an ink call to action follow the
    colour-boundary rule below: a light line wherever two dark colours touch. */
-.home-hero { background: var(--wine); color: #F6DCE6; }
-.home-hero-grid { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 5rem); align-items: center; }
-@media (min-width: 900px) { .home-hero-grid { grid-template-columns: 1.1fr .9fr; } }
-.home-hero h1 { color: #fff; font-size: clamp(2.6rem, 6.5vw, 5.2rem); max-width: 14ch; margin: 1.25rem 0 1.25rem; }
-/* Browsers' Armenian hyphenation splits words in odd places ("տա-ղանդի"): only break a word
-   when it cannot fit at all (overflow-wrap on h1-h3 above). */
-:lang(hy) :is(h1, h2, h3) { hyphens: manual; }
-.home-hero h1 em { color: var(--rose-100); }
-/* Three short sentences, one per line. In English each fits on one line from 900px (owner's request),
-   so the text column takes the width it needs. Armenian and Russian are much longer and may wrap. */
-.home-hero .home-title { font-size: clamp(2.2rem, 4.3vw, 3.9rem); line-height: 1.08; max-width: none; }
+/* The walk (templates/core/home.html, static/js/walk.js, scripts/draw_walk.py): one day in the town, from morning to
+   evening. First the still version, for reduced motion and for browsers without JavaScript: text beside a picture. */
+.home-hero { background: #F3C4D8; color: var(--ink); }
 .home-title > * { display: block; }
-.home-hero .home-title:lang(hy) { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.2; }
-.home-hero .home-title:lang(ru) { font-size: clamp(2rem, 3.8vw, 3.4rem); }
-@media (min-width: 900px) {
-  .home-hero-grid:lang(en) { grid-template-columns: auto minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); }
-  .home-title:lang(en) > * { white-space: nowrap; }
+.home-hero .home-title { color: var(--wine); font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1.06; margin: 1rem 0; }
+.home-hero .home-title:lang(hy) { font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.2; }
+.home-hero .home-title:lang(ru) { font-size: clamp(1.85rem, 3.2vw, 3rem); }
+.home-label { display: inline-block; border: 1.5px solid var(--wine); color: var(--wine); padding: .35rem .7rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.home-lead { font-size: clamp(1.08rem, 1.45vw, 1.2rem); line-height: 1.5; max-width: 44ch; margin-bottom: 1.4rem; }
+.home-outline { background: #fff; border-color: var(--wine); color: var(--wine); }
+.home-outline:hover { background: var(--wine); color: #fff; }
+.home-join { margin: 1.1rem 0 0; }
+.home-join a { font-weight: 600; } .home-join a:hover { color: var(--wine-2); }
+.day-stops { list-style: none; margin: 0; padding: 0; background: var(--paper); }
+.day-stops h2 { color: var(--wine); font-size: clamp(2.1rem, 4.4vw, 4rem); line-height: 1.04; margin: 0 0 .3em; text-wrap: balance; }
+.day-stops h2:lang(hy) { font-size: clamp(1.8rem, 3.5vw, 3.1rem); line-height: 1.15; }
+.day-stops p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.5; max-width: 38ch; margin: 0; }
+.day-stops .btn { margin-top: 1.3rem; }
+.day-stops .is-evening { background: var(--wine); color: #FBE3EC; } .day-stops .is-evening h2 { color: #fff; }
+.day-scene { width: 100%; image-rendering: pixelated; clip-path: var(--stepped); }
+.day-start > .wrap, .day-stops .wrap { display: grid; gap: 1.5rem 3.5rem; align-items: center; padding-block: clamp(1.75rem, 4vw, 3.5rem); }
+@media (min-width: 900px) { .day-start > .wrap, .day-stops .wrap { grid-template-columns: 1fr 1fr; } .day-stops li:nth-child(odd) .day-scene { order: -1; } }
+.day-world, .day-nav, .day-length { display: none; }
+
+/* The moving version (not on a phone held sideways: too low for text above a house). The stage stays on the screen while the page scrolls past `.day-length`; walk.js reads the
+   position and moves the town. The text of a stop never moves: it appears once she has arrived.
+   --px is the size of one pixel of the drawings, --at where she stands on the screen. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .day { --head: 72px; --stage: calc(100vh - var(--head)); --step: 110vh; --at: 50%; --gap: 270; --bar: 58px; --lift: 0px;
+    --px: min((var(--stage) - var(--bar)) * .46 / 80, 94vw / 104); --ground: calc(10 * var(--px) + var(--bar)); position: relative; }
+  .day-scene { display: none; }
+  .day-stage { position: sticky; top: var(--head); height: var(--stage); overflow: hidden; background: #F3C4D8; }
+  .day-length { display: block; height: calc(5 * var(--step)); }
+  .day-world { display: block; }
+  .day-world, .day-sky { position: absolute; inset: 0; }
+  .day-world :is(i, span) { display: block; }
+  /* The first text lies over the stage and scrolls away with the page. On phones the stage begins higher or lower, so
+     that her house always stands just under the text, however long it is. */
+  .day-start { position: relative; z-index: 3; min-height: var(--free); margin-bottom: calc(-1 * var(--free)); --free: calc(var(--stage) - var(--ground) - 52 * var(--px)); }
+  .day-start > .wrap { display: block; padding-block: 1.4rem 1rem; }
+  .day-sky { opacity: 0; background: linear-gradient(var(--a) 23%, var(--b) 23% 40%, var(--c) 40% 57%, var(--d) 57% 74%, var(--e) 74%); }
+  .day-sky:nth-child(1) { --a: #F3C4D8; --b: #F6D0DA; --c: #F9DDDD; --d: #FBE8E0; --e: #FDF1E6; opacity: 1; }
+  .day-sky:nth-child(2) { --a: #BFE0E6; --b: #CDE7E8; --c: #DCEEEA; --d: #EAF4EC; --e: #F6F8EC; }
+  .day-sky:nth-child(3) { --a: #FBE6B4; --b: #FCEBC4; --c: #FDF0D3; --d: #FEF5E2; --e: #FFF9EE; }
+  .day-sky:nth-child(4) { --a: #F9CFA0; --b: #FAD8AF; --c: #FBE0C0; --d: #FCE8D0; --e: #FDF0E0; }
+  .day-sky:nth-child(5) { --a: #F2AFA6; --b: #F5BEB0; --c: #F8CDBC; --d: #FADBCA; --e: #FCE8DA; }
+  .day-sky:nth-child(6) { --a: #5C0A2E; --b: #750A38; --c: #8C1D49; --d: #A52F5B; --e: #C2527A; }
+  .day-far, .day-roofs, .day-street, .day-her, .day-cue { position: absolute; bottom: calc(var(--ground) + var(--lift)); background-repeat: no-repeat; background-size: 100% 100%; image-rendering: pixelated; }
+  .day-far { left: calc(42% - 287 * var(--px)); width: calc(598 * var(--px)); height: calc(80.5 * var(--px)); background-image: url("../img/walk/far.png"); opacity: .28; }
+  .day-roofs { left: calc(-60 * var(--px)); width: calc(720 * var(--px)); height: calc(35 * var(--px)); background-image: url("../img/walk/roofs.png"); opacity: .3; }
+  .day-road { position: absolute; inset: auto 0 0; height: calc(var(--ground) + var(--lift)); background: linear-gradient(#fff 0 calc(2 * var(--px)), #EBCBB4 0 calc(9 * var(--px)), #DDB79E 0 calc(10 * var(--px)), #EBCBB4 0); }
+  .day-street { left: var(--at); width: 0; height: 0; will-change: transform; }
+  .day-street::before { content: ""; position: absolute; left: calc(-120 * var(--px)); bottom: calc(-6 * var(--px)); width: calc(1790 * var(--px)); height: calc(86 * var(--px)); background: url("../img/walk/street.png") 0 0 / 100% 100%; image-rendering: pixelated; }
+  .day-house { position: absolute; left: calc((var(--n) * var(--gap) - 52) * var(--px)); bottom: 0; width: calc(104 * var(--px)); height: calc(80 * var(--px)); background: var(--inside) 0 0 / 100% 100%; image-rendering: pixelated; }
+  .day-house.home { --n: 0; --inside: url("../img/walk/cottage.png"); }
+  .day-house i { position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: var(--front) 0 0 / 200% 100%; transform-origin: calc(4 * var(--px)) 0; image-rendering: pixelated; }
+  .day-house i + i { left: 50%; background-position: 100% 0; transform-origin: calc(100% - 4 * var(--px)) 0; }
+  .h1 { --n: 1; --inside: url("../img/walk/inside-1.png"); --front: url("../img/walk/front-1.png"); }
+  .h2 { --n: 2; --inside: url("../img/walk/inside-2.png"); --front: url("../img/walk/front-2.png"); }
+  .h3 { --n: 3; --inside: url("../img/walk/inside-3.png"); --front: url("../img/walk/front-3.png"); }
+  .h4 { --n: 4; --inside: url("../img/walk/inside-4.png"); --front: url("../img/walk/front-4.png"); }
+  .day-her { left: var(--at); margin: 0 0 calc(-6 * var(--px)) calc(-10 * var(--px)); width: calc(20 * var(--px)); height: calc(29 * var(--px)); background-image: url("../img/pixel-woman.svg"); }
+  .day-her.is-walking { background: url("../img/town/woman-walking.svg") 0 0 / 200% 100%; animation: town-step .34s steps(2, jump-none) infinite; }
+  .day-her.is-back { scale: -1 1; }
+  .day-say { position: absolute; left: calc((var(--n) * var(--gap) + var(--x)) * var(--px)); bottom: calc(var(--y) * var(--px)); width: max-content; max-width: min(52vw, 300px); padding: .6rem 1rem; background: #fff; color: var(--ink);
+    font-weight: 600; font-size: clamp(.95rem, 1.35vw, 1.15rem); line-height: 1.25; opacity: 0; translate: -55% 10px; scale: .8; transition: opacity .18s, scale .25s cubic-bezier(.3, 1.6, .6, 1), translate .25s;
+    clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+  .day-say b { font-family: var(--display); color: var(--wine); font-size: 1.2em; }
+  .day-say.is-on { opacity: 1; translate: -55% 0; scale: 1; }
+  .s0 { --n: 0; --x: 21; --y: 20; } .s1 { --n: 1; --x: 30; --y: 56; } .s2 { --n: 2; --x: 26; --y: 45; } .s3 { --n: 3; --x: 26; --y: 41; } .s4 { --n: 4; --x: -29; --y: 37; }
+  .day-cue { left: calc(var(--at) + 20 * var(--px)); margin-bottom: calc(-9 * var(--px)); width: 40px; height: 40px; line-height: 38px; text-align: center; background: var(--wine); color: #fff; font-weight: 700; animation: day-cue 1.2s steps(2, jump-none) infinite; transition: opacity .2s; }
+  .day-cue.is-off { opacity: 0; }
+  @keyframes day-cue { from { translate: 0 -4px; } to { translate: 0 2px; } }
+  .day-stops { position: absolute; inset: 0; background: none; pointer-events: none; }
+  .day-stops li, .day-stops .is-evening { position: absolute; inset: 0; background: none; opacity: 0; transition: opacity .28s; }
+  .day-stops li.is-on { opacity: 1; } .day-stops li.is-on a { pointer-events: auto; }
+  .day-stops .wrap { display: block; padding-block: 8vh 0; }
+  .day-nav { display: block; position: absolute; z-index: 4; inset: auto 0 0; background: #EBCBB4; }
+  .day-nav .wrap { display: flex; align-items: center; justify-content: center; gap: 0 .4rem; height: var(--bar); padding-inline: .6rem; }
+  .day-nav :is(button, a) { display: flex; align-items: center; justify-content: center; gap: .55rem; min-width: 44px; min-height: 48px; padding: 0; border: 0; background: none; font: 600 .98rem/1.2 var(--font); color: #3F2A2E; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .day-nav i { width: 14px; height: 14px; background: #fff; box-shadow: 0 0 0 2px var(--wine); }
+  .day-nav .is-past i { background: var(--rose-100); } .day-nav [aria-current] i { background: var(--wine); }
+  .day-nav [aria-current] { color: var(--wine); }
+  .day-nav :is(button, a):hover span { text-decoration: underline; text-underline-offset: .25em; }
+  .day-nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .day-nav b { font-size: 1.3rem; }
+  @supports (height: 100svh) { .day { --stage: calc(100svh - var(--head)); --step: 110svh; } }
+  @supports (width: round(down, 5px, 1px)) { .day { --px: round(down, min((var(--stage) - var(--bar)) * .46 / 80, 94vw / 104), .5px); } }
+  @media (max-height: 680px) and (max-width: 899px) { .day-stops .wrap { padding-block: 3vh 0; } .day-stops :is(h2, h2:lang(hy)) { font-size: 1.7rem; } .day-stops p { font-size: 1rem; line-height: 1.38; } }
+  @media (max-width: 359px) { .day-nav :is(button, a) { min-width: 36px; } }
+  @media (min-width: 900px) {
+    .day { --at: 73.5%; --px: min((var(--stage) - var(--bar)) * .68 / 80, 47vw / 104); }
+    .day-start { --free: var(--stage); pointer-events: none; } .day-start a { pointer-events: auto; }
+    .day-start > .wrap { padding-top: clamp(1.25rem, 5vh, 4rem); }
+    .day-text { width: min(46vw, 620px); }
+    .day-far { left: calc(50% - 287 * var(--px)); }
+    .day-house.home { --inside: url("../img/walk/home.png"); }
+    .day-say { translate: -50% 10px; } .day-say.is-on { translate: -50% 0; }
+    @supports (width: round(down, 5px, 1px)) { .day { --px: round(down, min((var(--stage) - var(--bar)) * .68 / 80, 47vw / 104), .5px); } }
+  }
+  @media (min-width: 900px) and (max-height: 800px) { /* a low laptop: the first text has to end above the pavement */
+    .home-hero .home-title { font-size: min(3.9vw, 6.6vh); margin: .7rem 0; } .home-hero .home-title:lang(ru) { font-size: min(3.2vw, 5.6vh); } .home-hero .home-title:lang(hy) { font-size: min(2.9vw, 4.6vh); }
+    .home-lead { font-size: 1.05rem; line-height: 1.42; margin-bottom: 1rem; max-width: 54ch; } .day-start .btn { min-height: 46px; padding-block: .5rem; } .home-join { margin-top: .7rem; }
+  }
+  @media (min-width: 1024px) { .day { --head: 0px; } }
+  @media (min-width: 1200px) {
+    .day-nav .wrap { justify-content: flex-start; padding-inline: var(--gutter); } .day-nav button { padding-right: .8rem; } .day-nav a { margin-left: auto; font-weight: 400; text-decoration: underline; text-underline-offset: .25em; }
+    .day-nav span { position: static; width: auto; height: auto; clip-path: none; }
+  }
 }
-/* The picture is narrow here: hide the labels that would be cut off on its left side. */
-@media (min-width: 900px) and (max-width: 1099px) { .home-hero .speech, .home-hero .float-left { display: none; } }
-.home-join { margin: 1.5rem 0 0; }
-.home-join a { color: #fff; font-weight: 600; }
-.home-label { display: inline-block; border: 1.5px solid var(--rose-100); color: var(--rose-100); padding: .35rem .7rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-.home-lead { font-size: 1.2rem; max-width: 40ch; margin-bottom: 2rem; }
-.home-outline { border-color: var(--rose-100); color: #fff; }
-.home-outline:hover { background: var(--rose-100); color: var(--wine); }
-/* raspberry scene on wine: dark next to dark, so a light line */
-.home-hero .scene-panel { min-height: 420px; border: 2px solid var(--rose-100); }
-.home-hero .scene-panel .ground { background: var(--wine-2); }
-.home-facts { background: var(--rose-100); }
+.home-facts { background: var(--rose-100); border-top: 1.5px solid var(--wine); }
 .home-facts ul { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); padding-block: 0; }
 .home-facts li { display: flex; gap: .8rem; align-items: center; padding: 1.1rem 1rem 1.1rem 0; color: var(--wine-2); }
 .home-facts li + li { border-left: 1.5px solid var(--wine); padding-left: 1rem; }
@@ -916,7 +999,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 /* ink CTA next to ink footer: dark next to dark, so a light line */
 body:has(.home-cta) .site-footer { margin-top: 0; }
 .home-cta { border-bottom: 2px solid var(--rose-100); }
-@media (max-width: 899px) { .home-facts li + li { border-left: 0; padding-left: 0; border-top: 1.5px solid var(--wine); } .home-get li { grid-template-columns: 3.2rem 1fr; } .home-get .px { display: none; } .home-hero .scene-panel { min-height: 300px; } }
+@media (max-width: 899px) { .home-facts li + li { border-left: 0; padding-left: 0; border-top: 1.5px solid var(--wine); } .home-get li { grid-template-columns: 3.2rem 1fr; } .home-get .px { display: none; } }
 
 /* ---------- Colour boundaries (owner's rule, 18 Dec 2026) ----------
    Wherever two colours meet:

@@ -4,6 +4,17 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · The walk on the welcome page, picture boxes on the Learn page
+
+- **Decision (owner, after trying an example):** only the pink band at the top of the welcome page is replaced, by the walk
+  through the town. Its label, headline and buttons stay; the introduction has the owner's new sentence. Everything below
+  stays. The four picture boxes of the learner's Home also open the Learn page and lead to the topics below them.
+- **How:** the page scrolls normally and a sticky stage follows it. No library, no scroll capture. Without movement the same
+  content is a plain page.
+- **Alternatives:** the whole example page (not wanted by the owner); a looping animation (it would move beside the text).
+- **Claude's details, shown in the pull request:** the short sentence of each stop is kept from the example.
+- **Approval:** owner, 31 Dec 2026.
+
 ## 2026-12-31 · The consultation request opens after half of one course in each of the four areas
 
 - **Decision (owner):** half of one course in each area, about halfway to the certificate. It replaces the three activities.

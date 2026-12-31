@@ -5,43 +5,62 @@
 </script>
 {% endblock %}
 {% block content %}
-{# ---------- Hero ---------- #}
-{# Welcome page for visitors (approved example, 25 Dec 2026). Learners are redirected to My path. #}
-{# Colour order: wine hero, blush facts, white, white band, raspberry, white, ink call to action. #}
-{# ---------- Hero ---------- #}
-<section class="home-hero">
-  <div class="wrap home-hero-grid">
-    <div>
+{# Welcome page for visitors. Learners are redirected to My path. #}
+{# ---------- The walk: a day in the town (owner's choice, 31 Dec 2026) ---------- #}
+{# Scrolling walks her past six stops, from morning to evening (static/js/walk.js, "The walk" in style.css). Without #}
+{# JavaScript or with reduced motion, the stops are still pictures beside their text. Drawings: scripts/draw_walk.py. #}
+<section class="home-hero day" data-day>
+  <div class="day-start"><div class="wrap">
+    <div class="day-text">
       <span class="home-label">{% translate "Free learning for women in Armenia" %}</span>
       <h1 class="home-title"><span>{% translate "Build your skills." %}</span> <span>{% translate "Discover new opportunities." %}</span> <em>{% translate "Shape your future." %}</em></h1>
-      <p class="home-lead">{% translate "HERworld helps refugee, displaced and migrant women in Armenia gain practical knowledge, digital skills and confidence for work." %}</p>
+      <p class="home-lead">{% translate "HERworld helps refugee, displaced and migrant women in Armenia manage everyday life, connect with others, prepare for work and grow in confidence." %}</p>
       <div class="btn-row">
-        <a class="btn light" href="{% url 'learning:tracks' %}">{% translate "Explore learning pathways" %} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn primary" href="{% url 'learning:tracks' %}">{% translate "Explore learning pathways" %} <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn home-outline" href="{% url 'core:about' %}">{% translate "Discover HERworld" %}</a>
       </div>
       <p class="home-join">{% translate "Ready to start?" %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a> · <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></p>
     </div>
-    {# Decorative pixel scene (animations in style.css, off under reduced motion). #}
-    <div class="scene-panel" aria-hidden="true">
-      <span class="cloud" style="top:10%"></span>
-      <span class="spark" style="left:34%;top:20%"></span>
-      <span class="spark" style="right:30%;top:62%"></span>
-      <span class="block" style="left:12%;top:14%"></span>
-      <span class="block a" style="left:calc(12% + 24px);top:calc(14% - 24px)"></span>
-      <span class="block" style="right:10%;top:44%"></span>
-      <span class="block w" style="right:calc(10% + 24px);top:calc(44% + 24px);width:12px;height:12px"></span>
-      <span class="float float-left" style="left:10%;top:42%"><img class="px" src="{% static 'img/icons/navigate.svg' %}" alt="" width="24" height="24"></span>
-      <span class="float" style="right:12%;top:12%"><img class="px" src="{% static 'img/icons/thrive.svg' %}" alt="" width="24" height="24"></span>
-      <span class="float" style="right:8%;bottom:96px"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt="" width="24" height="24"></span>
-      <span class="speech" style="left:calc(50% - 170px);top:24%" lang="hy">Բարև՛</span>
-      <img class="woman" src="{% static 'img/pixel-woman.svg' %}" alt="" width="200" height="290">
-      <span class="ground"></span>
+    <img class="day-scene" src="{% static 'img/walk/scene-0.png' %}" alt="" width="528" height="384" loading="lazy">
+  </div></div>
+  <div class="day-stage">
+    <div class="day-world" aria-hidden="true">
+      <i class="day-sky"></i><i class="day-sky"></i><i class="day-sky"></i><i class="day-sky"></i><i class="day-sky"></i><i class="day-sky"></i>
+      <i class="day-far"></i><i class="day-roofs"></i><i class="day-road"></i>
+      <div class="day-street">
+        <span class="day-house home"></span>
+        <span class="day-house h1"><i></i><i></i></span><span class="day-house h2"><i></i><i></i></span><span class="day-house h3"><i></i><i></i></span><span class="day-house h4"><i></i><i></i></span>
+        <span class="day-say s0"><b lang="hy">Բարև՛</b></span>
+        <span class="day-say s1">{% translate "<b lang='hy'>Բարև՛</b> means hello" %}</span>
+        <span class="day-say s2">{% translate "Good morning! How can I help?" %}</span>
+        <span class="day-say s3">{% translate "Let’s look at your CV together." %}</span>
+        <span class="day-say s4">{% translate "You did it!" %}</span>
+      </div>
+      <span class="day-her"></span>
+      <span class="day-cue">↓</span>
     </div>
+    <ol class="day-stops">
+      <li><div class="wrap"><div class="day-text"><h2>{% translate "Learn at your own pace" %}</h2><p>{% translate "Short lessons about life in Armenia, staying safe online and finding work. Read them or listen to them, then try a quiz as often as you like." %}</p></div><img class="day-scene" src="{% static 'img/walk/scene-1.png' %}" alt="" width="528" height="384" loading="lazy"></div></li>
+      <li><div class="wrap"><div class="day-text"><h2>{% translate "Practise before the real day" %}</h2><p>{% translate "Rehearse the passport office, a job interview or a first day at work, where a mistake costs nothing." %}</p></div><img class="day-scene" src="{% static 'img/walk/scene-2.png' %}" alt="" width="528" height="384" loading="lazy"></div></li>
+      <li><div class="wrap"><div class="day-text"><h2>{% translate "Talk with a mentor" %}</h2><p>{% translate "One-to-one support from a professional woman, for your paperwork, your job search or your own business." %}</p></div><img class="day-scene" src="{% static 'img/walk/scene-3.png' %}" alt="" width="528" height="384" loading="lazy"></div></li>
+      <li><div class="wrap"><div class="day-text"><h2>{% translate "Leave with a certificate" %}</h2><p>{% translate "Finish one course in each of the four areas and receive a certificate that employers can check online." %}</p></div><img class="day-scene" src="{% static 'img/walk/scene-4.png' %}" alt="" width="528" height="384" loading="lazy"></div></li>
+      <li class="is-evening"><div class="wrap"><div class="day-text"><h2>{% translate "Ready to start?" %}</h2><p>{% translate "You need an email address and about 5 minutes." %}</p><a class="btn light" href="{% url 'accounts:register' %}">{% translate "Join for free" %} <span class="arrow" aria-hidden="true">→</span></a></div><img class="day-scene" src="{% static 'img/walk/scene-5.png' %}" alt="" width="528" height="384" loading="lazy"></div></li>
+    </ol>
+    <nav class="day-nav" aria-label="{% translate "Stops of the walk" %}"><div class="wrap">
+      <button type="button" data-day-stop="0" aria-current="step"><i></i><span>{% translate "Welcome" %}</span></button>
+      <button type="button" data-day-stop="1"><i></i><span>{% translate "Learn" %}</span></button>
+      <button type="button" data-day-stop="2"><i></i><span>{% translate "Practise" %}</span></button>
+      <button type="button" data-day-stop="3"><i></i><span>{% translate "A mentor" %}</span></button>
+      <button type="button" data-day-stop="4"><i></i><span>{% translate "Certificate" %}</span></button>
+      <button type="button" data-day-stop="5"><i></i><span>{% translate "Join for free" %}</span></button>
+      <a href="#after-the-walk"><span>{% translate "Skip the walk" %}</span> <b aria-hidden="true">↓</b></a>
+    </div></nav>
   </div>
+  <div class="day-length"></div>
 </section>
 
 {# ---------- Quick facts ---------- #}
-<section class="home-facts" aria-label="{% translate 'HERworld in short' %}">
+<section class="home-facts" id="after-the-walk" aria-label="{% translate 'HERworld in short' %}">
   <ul class="wrap">
     <li><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"><span>{% translate "<strong>5 to 10 minutes</strong> a lesson" %}</span></li>
     <li><img class="px" src="{% static 'img/icons/connect.svg' %}" alt="" width="24" height="24"><span>{% translate "<strong>A mentor</strong> by your side" %}</span></li>

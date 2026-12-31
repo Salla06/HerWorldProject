@@ -8,6 +8,8 @@ automated tests pass. Critical security issues found in the initial assessment a
 merged).
 
 ## Completed
+- 31 Dec 2026: the walk through the town at the top of the welcome page, and four picture boxes on the Learn page. The
+  Armenian and Russian of the new sentences are drafts to be read by the team.
 - 31 Dec 2026: the consultation request opens after half of one course in each of the four areas. To agree with the owner,
   later: drop the unused column `Activity.counts_for_certificate`.
 - 31 Dec 2026: fixed a page shown without its new styles in a tab opened before an update. Such a tab now loads its next
@@ -25,7 +27,7 @@ merged).
   questionnaire, quiz results, certificate page and account are back to their design of 30 Dec. Help asks "What do you
   need?" first; lessons show Armenian sentences large and numbered steps along a line.
 - 31 Dec 2026: the owner chose "The walk". The learner's Home is a street of five houses with four picture boxes, and each
-  area has its own page; built after an approved demo, awaits review. The welcome page walk comes after the owner has
+  area has its own page; built after an approved demo, awaits review. The welcome page walk came after the owner had
   settled these pages. The blog waits (owner, 31 Dec).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,

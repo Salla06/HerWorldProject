@@ -402,12 +402,32 @@ class HomePageTests(TestCase):
 
     def test_hero_says_who_it_is_for_and_offers_two_ways_in(self):
         html = self.client.get("/en/").content.decode()
-        hero = html[html.index('class="home-hero"'):html.index('class="home-facts"')]
+        hero = html[html.index('class="home-hero '):html.index('class="home-facts"')]
         self.assertIn("Discover new opportunities.", hero)
         self.assertIn("refugee, displaced and migrant women in Armenia", hero)
         self.assertIn('href="/en/learn/">Explore learning pathways', hero)
         self.assertIn('href="/en/about/">Discover HERworld', hero)
         self.assertNotIn("Any phone", html)  # removed at the owner's request
+
+    def test_walk_has_a_text_and_a_picture_for_every_stop(self):
+        """Without JavaScript or with reduced motion the walk is read as a page, so nothing may live in the script only."""
+        for lang in ("en", "hy", "ru"):
+            html = self.client.get(f"/{lang}/").content.decode()
+            walk = html[html.index("data-day>"):html.index('class="home-facts"')]
+            self.assertEqual(walk.count("<h1") + walk.count("<h2"), 6)
+            self.assertEqual(len(re.findall(r"data-day-stop=", walk)), 6)
+            for i in range(6):
+                self.assertIn(f"img/walk/scene-{i}.png", walk)
+            for name in re.findall(r"img/walk/[\w-]+\.png", walk):
+                self.assertTrue((settings.BASE_DIR / "static" / name).exists(), name)
+
+    def test_learn_page_has_a_picture_box_for_each_area_leading_to_its_topics(self):
+        html = self.client.get("/en/learn/").content.decode()
+        boxes = re.findall(r'class="place" href="#(\w+)"', html)
+        self.assertEqual(boxes, ["practical", "social", "economic", "empowerment"])
+        for area in boxes:
+            self.assertIn(f'<section class="pathway" id="{area}"', html)
+            self.assertIn(f"img/places/{area}.png", html)
 
     def test_home_is_translated(self):
         self.assertContains(self.client.get("/hy/"), "<em>Կերտե՛ք ձեր ապագան։</em>", html=False)

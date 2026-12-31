@@ -163,6 +163,31 @@ UI = {
     "HERworld helps refugee, displaced and migrant women in Armenia gain practical knowledge, digital skills and confidence for work.": (
         "HERworld помогает беженкам, перемещённым женщинам и мигранткам в Армении получить практические знания, цифровые навыки и уверенность для работы.",
         "HERworld-ն օգնում է Հայաստանում ապրող փախստական, տեղահանված և միգրանտ կանանց ձեռք բերել գործնական գիտելիքներ, թվային հմտություններ և աշխատանքի համար անհրաժեշտ վստահություն։"),
+    # The walk on the welcome page, 31 Dec 2026 (drafts: Armenian and Russian to be read by the team)
+    "HERworld helps refugee, displaced and migrant women in Armenia manage everyday life, connect with others, prepare for work and grow in confidence.": (
+        "HERworld помогает беженкам, перемещённым женщинам и мигранткам в Армении справляться с повседневными делами, общаться с людьми, готовиться к работе и становиться увереннее.",
+        "HERworld-ն օգնում է Հայաստանում ապրող փախստական, տեղահանված և միգրանտ կանանց կազմակերպել առօրյա կյանքը, շփվել մարդկանց հետ, պատրաստվել աշխատանքի և դառնալ ավելի ինքնավստահ։"),
+    "<b lang='hy'>Բարև՛</b> means hello": ("<b lang='hy'>Բարև՛</b> значит «привет»", "Բարի՜ գալուստ"),
+    "Good morning! How can I help?": ("Доброе утро! Чем могу помочь?", "Բարի՛ լույս։ Ինչո՞վ կարող եմ օգնել"),
+    "Let’s look at your CV together.": ("Давайте вместе посмотрим ваше резюме.", "Եկեք միասին նայենք ձեր CV-ն։"),
+    "You did it!": ("У вас получилось!", "Ստացվե՜ց"),
+    "Learn at your own pace": ("Учитесь в своём темпе", "Սովորեք ձեր տեմպով"),
+    "Short lessons about life in Armenia, staying safe online and finding work. Read them or listen to them, then try a quiz as often as you like.": (
+        "Короткие уроки о жизни в Армении, безопасности в интернете и поиске работы. Читайте или слушайте их, а потом проходите викторину сколько угодно раз.",
+        "Կարճ դասեր Հայաստանում կյանքի, առցանց անվտանգության և աշխատանք գտնելու մասին։ Կարդացեք կամ լսեք դրանք, հետո փորձեք վիկտորինան որքան անգամ ցանկանաք։"),
+    "Practise before the real day": ("Потренируйтесь заранее", "Վարժվեք նախապես"),
+    "Rehearse the passport office, a job interview or a first day at work, where a mistake costs nothing.": (
+        "Отрепетируйте паспортный стол, собеседование или первый рабочий день там, где ошибаться не страшно.",
+        "Փորձեք անձնագրային բաժինը, աշխատանքի հարցազրույցը կամ առաջին աշխատանքային օրն այնտեղ, որտեղ սխալվելը վախենալու չէ։"),
+    "Talk with a mentor": ("Поговорите с наставницей", "Խոսեք մենթորի հետ"),
+    "Leave with a certificate": ("Получите сертификат", "Ստացեք վկայական"),
+    "Finish one course in each of the four areas and receive a certificate that employers can check online.": (
+        "Пройдите по одному курсу в каждом из четырёх направлений и получите сертификат, который работодатели могут проверить онлайн.",
+        "Ավարտեք մեկական դասընթաց չորս ուղղություններից յուրաքանչյուրում և ստացեք վկայական, որը գործատուները կարող են ստուգել առցանց։"),
+    "You need an email address and about 5 minutes.": ("Понадобятся электронная почта и около 5 минут.", "Ձեզ պետք են էլ. հասցե և մոտ 5 րոպե։"),
+    "Certificate": ("Сертификат", "Վկայական"),
+    "Stops of the walk": ("Остановки прогулки", "Զբոսանքի կանգառները"),
+    "Skip the walk": ("Пропустить прогулку", "Բաց թողնել զբոսանքը"),
     "Explore learning pathways": ("Выбрать направление обучения", "Դիտել ուսումնական ուղղությունները"),
     "Discover HERworld": ("Узнать о HERworld", "Ծանոթանալ HERworld-ին"),
     "Ready to start?": ("Готовы начать?", "Պատրա՞ստ եք սկսել։"),
