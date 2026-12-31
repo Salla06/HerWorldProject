@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hy"><head><meta charset="utf-8">
 <style>
-  {% comment %}The HERworld Academy certificate, after the team's design of 31 Dec 2026: always Armenian and
+  {% comment %}The certificate, after the team's design of 31 Dec 2026: always Armenian and
      English side by side, whatever language she reads the site in, so its texts are not translated.
      Every position is measured on that design, in mm on an A4 sheet. The signature lines are left empty,
      to be signed by hand. The code and QR in the corner are ours: they let an employer check the
@@ -59,14 +59,14 @@
     <p class="to">Տրվում է</p>
     <div class="name">{{ cert.name_in_armenian|default:cert.name_on_certificate }}</div>
     <div class="line"></div>
-    <p class="text">HERworld ակադեմիայի՝ աշխատանքի որոնման, ինքնակենսագրական կազմելու, հարցազրույցի պատրաստվելու և կանանց իրավունքների պաշտպանության դասընթացը հաջողությամբ ավարտելու համար։</p>
+    <p class="text">{% if cert.kind == "academy" %}HERworld ակադեմիայի՝ աշխատանքի որոնման, ինքնակենսագրական կազմելու, հարցազրույցի պատրաստվելու և կանանց իրավունքների պաշտպանության դասընթացը հաջողությամբ ավարտելու համար։{% else %}HERworld-ի չորս ուղղությունների՝ գործնական, սոցիալական և տնտեսական ինտեգրման և անձնական զարգացման դասընթացները հաջողությամբ ավարտելու համար։{% endif %}</p>
   </div>
   <div class="half en" lang="en">
     <h1>CERTIFICATE</h1>
     <p class="to">Awarded to</p>
     <div class="name">{{ cert.name_on_certificate }}</div>
     <div class="line"></div>
-    <p class="text">for successfully completing the HERworld Academy course in job search, CV writing, interview preparation and the protection of women’s rights.</p>
+    <p class="text">{% if cert.kind == "academy" %}for successfully completing the HERworld Academy course in job search, CV writing, interview preparation and the protection of women’s rights.{% else %}for successfully completing courses in the four learning areas of HERworld: practical, social and economic integration, and personal empowerment.{% endif %}</p>
   </div>
   <div class="date">{{ cert.issued_on|date:"d.m.Y" }}</div>
   <div class="sign lead">Ծրագրի ղեկավար / Project Lead</div>

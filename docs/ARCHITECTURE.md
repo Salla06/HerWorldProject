@@ -32,7 +32,7 @@ the learner path, certificates and the dashboard.
 - Not translated: `/admin/`, `/i18n/` (language switch), `/robots.txt`, `/sitemap.xml`, `/team/…`, `/media/…`.
 - Translated (prefix `/hy/`, `/ru/`, `/en/`): `core.urls` (home, about, privacy, contact), `accounts.urls` (join, login, logout, account, my-data, delete, password-reset),
   `learning.urls` (my-path, learn, learn/<track>, activity/<slug>, …), `guides/` (the Help page: guides, help near you and jobs; guide detail pages), `mentor/`,
-  `survey/<slug>/`, `certificate/` (mine, academy, pdf/<code>, check/<code>).
+  `survey/<slug>/`, `certificate/` (mine, pdf/<code>, check/<code>).
 
 ## Request flow and middleware
 `SecurityMiddleware → WhiteNoise → Session → LocaleMiddleware → TeamAreaLanguageMiddleware (admin and
@@ -61,7 +61,7 @@ her in → the registration questionnaire → the page she wanted, or `/my-path/
 - `static/css/style.css`: design tokens (colours, spacing) at the top, then components (see `docs/DESIGN.md`).
 - `static/img/`: official logo exports, favicon, pixel-art icons (`icons/`) and learner character.
 - `static/fonts/`: Tinos + Commissioner (Latin, Cyrillic) and Noto Serif / Sans Armenian, self-hosted; Jost is only for
-  the Academy certificate PDF; Noto Sans Latin/Cyrillic is still used by the certificate PDF. `static/js/htmx.min.js` (2.0),
+  the certificate PDF in two languages; Noto Sans Latin/Cyrillic is still used by the first certificates' PDF. `static/js/htmx.min.js` (2.0),
   `static/vendor/jquery-ui.min.js` (served locally for the admin's language tabs, see `core/apps.py`).
 - Lesson text uses a tiny markup rendered safely by the `rich` filter (`core/templatetags/herworld.py`).
 

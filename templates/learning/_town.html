@@ -25,7 +25,7 @@
         <li class="is-{% if cert_ready %}done{% elif cert_done %}started{% else %}ready{% endif %}">
           <a href="{% url 'certificates:mine' %}" data-stop="hall"{% if not here %} aria-current="true"{% endif %}>
             {% include "learning/_building.html" with b=hall %}
-            <span class="plate"><strong>{% translate "Certificate" %}</strong> <span>{% blocktranslate with done=cert_done total=cert_needed %}{{ done }} of {{ total }} activities completed{% endblocktranslate %}</span></span>
+            <span class="plate"><strong>{% translate "Certificate" %}</strong> <span>{% blocktranslate with done=cert_done total=cert_needed %}{{ done }} of {{ total }} areas finished{% endblocktranslate %}</span></span>
           </a>
           {% if not here %}<span class="her" aria-hidden="true"></span>{% endif %}
         </li>

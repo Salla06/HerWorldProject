@@ -3,13 +3,15 @@
 Updated 31 Dec 2026 (first courses of the new curriculum; the learner's Home as a town). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 226
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 233
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
+- 31 Dec 2026: one certificate for the four areas (one finished course in each). The Academy certificate is no longer given;
+  earlier ones stay valid. Waiting for the owner: when the consultation request opens.
 - 31 Dec 2026: four learning areas, import of private course files and team preview of drafts. The six beginner courses
-  are ready as a file outside the repository. To do by the team: import it, check the Armenian and Russian, have the
+  are a file outside the repository. To do by the team: import it, check the Armenian and Russian, have the
   documents and business courses read by a specialist, publish, then unpublish Digital confidence. The other 17
   courses come after the pilot.
 - 31 Dec 2026: "The people behind HERworld" redesigned on About, approved by the owner. The profiles go in the admin.

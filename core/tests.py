@@ -24,7 +24,8 @@ from certificates.models import Certificate
 from core.models import Feedback
 from core.templatetags.herworld import rich
 from learning.models import Activity, Attempt, Track
-from learning.progress import certificate_activities
+from learning.progress import consultation_activities
+from learning.testing import finish_one_course_per_area
 
 
 @override_settings(AXES_ENABLED=True)
@@ -141,8 +142,7 @@ class JourneyTests(TestCase):
         user = User.objects.get(email="d@example.org")
         r = self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
         self.assertFalse(Certificate.objects.exists())  # activities not done yet
-        for activity in certificate_activities():
-            Attempt.objects.create(user=user, activity=activity, completed_at="2026-12-01T10:00Z")
+        finish_one_course_per_area(user)
         self.client.post("/en/certificate/", {"name": "Anahit Petrosyan"})
         cert = Certificate.objects.get(user=user)
         r = self.client.get(f"/en/certificate/pdf/{cert.code}/")
@@ -156,8 +156,8 @@ class JourneyTests(TestCase):
         r = self.client.get("/en/certificate/check/HW-FAKE0-FAKE0/")
         self.assertContains(r, "could not find")
 
-    def test_minecraft_activity_does_not_block_certificate(self):
-        self.assertFalse(certificate_activities().filter(kind="minecraft").exists())
+    def test_minecraft_activity_does_not_block_the_consultation(self):
+        self.assertFalse(consultation_activities().filter(kind="minecraft").exists())
 
     def test_download_and_delete_my_data(self):
         self.join("e@example.org")

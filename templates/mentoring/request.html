@@ -7,8 +7,9 @@
     <span class="kicker">{% translate "Your next step" %}</span>
     <h1>{% translate "Ask for a consultation" %}</h1>
     {% if locked %}
-      <div class="notice info">{% translate "Complete both quizzes and all four scenes with an approved account to unlock your certificate and ask for a consultation." %}</div>
+      <div class="notice info">{% translate "With an approved account, complete these activities to ask for a consultation." %}</div>
       <p>{% blocktranslate with count=done total=needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
+      <ul>{% for row in rows %}<li><a href="{{ row.activity.get_absolute_url }}">{{ row.activity.title }}</a>{% if row.done %} ✓ {% translate "Completed" %}{% endif %}</li>{% endfor %}</ul>
       <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
     {% else %}
       {% if open_request %}

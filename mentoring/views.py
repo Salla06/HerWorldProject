@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 
-from learning.progress import certificate_progress, is_certificate_ready
+from learning.progress import consultation_progress, is_consultation_open
 
 from .forms import ROLES, MentorRequestForm
 from .models import MentorRequest
@@ -13,14 +13,14 @@ from .models import MentorRequest
 def request_mentor(request):
     """Mentor request form on the site (owner's decision, 21 Dec 2026, replacing the Instagram message).
 
-    Unlocked only once she is an accepted participant and has finished the 3 activities (same rule as
-    the certificate). She picks a specialist and may add a short message. The request is stored for the
+    Unlocked only once she is an accepted participant and has finished the 3 activities marked in the admin. She picks a specialist and may add a short message. The request is stored for the
     team, who see it in the admin (Mentor requests) and reply by email to her account address. While the
     request is still New she can change it; once a mentor is assigned it is read-only.
     """
-    if not is_certificate_ready(request.user):
-        done, needed = certificate_progress(request.user)
-        return render(request, "mentoring/request.html", {"locked": True, "done": done, "needed": needed})
+    if not is_consultation_open(request.user):
+        rows = consultation_progress(request.user)
+        return render(request, "mentoring/request.html", {
+            "locked": True, "rows": rows, "done": sum(1 for row in rows if row["done"]), "needed": len(rows)})
 
     open_request = MentorRequest.objects.filter(
         user=request.user, status__in=[MentorRequest.Status.NEW, MentorRequest.Status.MATCHED]

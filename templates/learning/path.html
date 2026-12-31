@@ -40,28 +40,27 @@
   </details>
 </div></section>
 
-{% if programme %}
 <section class="section-tight" style="padding-top:0" aria-labelledby="programme-title"><div class="wrap">
   <div class="panel">
     <span class="kicker">{% translate "Your progress" %}</span>
-    <h2 id="programme-title" style="font-size:1.4rem">{% blocktranslate with count=programme_done total=programme|length %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</h2>
+    <h2 id="programme-title" style="font-size:1.4rem">{% blocktranslate with count=cert_done total=cert_needed %}Areas finished: {{ count }} of {{ total }}{% endblocktranslate %}</h2>
+    <p>{% translate "Finish one course in each area to get your certificate." %} <a href="{% url 'certificates:mine' %}">{% translate "See the courses that count" %}</a></p>
     <ol class="programme">
-      {% for row in programme %}{% with a=row.activity %}
+      {% for row in areas %}
       <li>
-        <span><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><span class="where">{{ a.track.title }}</span></span>
-        {% if row.state == "done" %}<span class="badge done">✓ {% translate "Completed" %}</span>{% elif row.lock %}<span class="badge todo">{% translate "Locked" %}</span>{% elif row.state == "active" %}<span class="badge active">{% translate "In progress" %}</span>{% else %}<span class="badge todo">{% translate "Not started" %}</span>{% endif %}
+        <span><strong>{{ row.name }}</strong>{% if row.course %}<span class="where">{{ row.course.title }}</span>{% endif %}</span>
+        {% if row.done %}<span class="badge done">✓ {% translate "Completed" %}</span>{% else %}<span class="badge todo">{% translate "To do" %}</span>{% endif %}
       </li>
-      {% endwith %}{% endfor %}
+      {% endfor %}
     </ol>
     <dl class="summary-facts">
       <div><dt>{% translate "Topics completed" %}</dt><dd>{{ summary.courses_completed }} / {{ summary.courses }}</dd></div>
       <div><dt>{% translate "Quizzes completed" %}</dt><dd>{{ summary.quizzes_completed }} / {{ summary.quizzes }}</dd></div>
       <div><dt>{% translate "Topics open to you" %}</dt><dd>{{ summary.courses_open }} / {{ summary.courses }}</dd></div>
     </dl>
-    {% if programme_next %}<a class="btn primary" href="{{ programme_next.get_absolute_url }}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+    {% if resume %}<a class="btn primary" href="{{ resume.next.get_absolute_url }}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
   </div>
 </div></section>
-{% endif %}
 
 <section class="section-tight"><div class="wrap around">
       <div class="practice-card">

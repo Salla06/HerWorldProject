@@ -400,7 +400,7 @@ class PilotApplicationTests(TestCase):
         pending = self.make_applicant()
         self.client.force_login(pending)
         r = self.client.get("/en/mentor/")
-        self.assertContains(r, "with an approved account to unlock your certificate and ask for a consultation")
+        self.assertContains(r, "With an approved account, complete these activities to ask for a consultation")
         self.assertNotContains(r, 'name="role"')
         session = MinecraftSession.objects.create(
             activity=Activity.objects.get(kind=Activity.Kind.MINECRAFT),

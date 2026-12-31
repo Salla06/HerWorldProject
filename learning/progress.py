@@ -53,84 +53,97 @@ def completed_ids(user):
     return set(user.attempts.filter(completed_at__isnull=False).values_list("activity_id", flat=True))
 
 
-def certificate_activities():
+# --- The certificate: one finished course in each of the four areas (owner's decision, 31 Dec 2026) ---
+
+def _course_finished_at(track, attempts, passed):
+    """When she finished this course, or None: every lesson and scene done and every quiz passed.
+
+    A topic with lessons only never counts, because nothing in it shows what she learned. Minecraft
+    sessions are left out: they depend on dates and places she does not control.
+    """
+    activities = _course_activities(track)
+    if not _can_count(activities):
+        return None
+    dates = []
+    for activity in activities:
+        attempt = attempts.get(activity.id)
+        if not attempt or not attempt.completed_at:
+            return None
+        if activity.kind == Activity.Kind.QUIZ:
+            if activity.id not in passed:
+                return None
+            dates.append(attempt.passed_at or attempt.completed_at)
+        else:
+            dates.append(attempt.completed_at)
+    return max(dates)
+
+
+def _can_count(activities):
+    return any(a.kind in (Activity.Kind.QUIZ, Activity.Kind.SCENARIO) for a in activities)
+
+
+def area_progress(user):
+    """The four areas in order: {"category", "name", "done", "course", "finished_at", "courses"}.
+
+    `course` is the course that finished the area (the earliest one) and `courses` the published ones
+    she can choose from, each with its lock. A finished course still counts after the team unpublishes
+    it, for example when a better one replaces it. All four areas are always asked for, so the team
+    keeps at least one course with a quiz or scenes published in each.
+    """
+    attempts = {a.activity_id: a for a in user.attempts.all()} if user.is_authenticated else {}
+    passed = passed_quiz_ids(user)
+    rows = {value: {"category": value, "name": label, "done": False, "course": None, "finished_at": None, "courses": []}
+            for value, label in Track.Category.choices}
+    for track in Track.objects.select_related("level", "required_quiz__track").prefetch_related("activities"):
+        row = rows.get(track.category)
+        if row is None:
+            continue
+        if track.is_published and _can_count(_course_activities(track)):
+            row["courses"].append({"track": track, "lock": lock_for(user, track, passed)})
+        finished_at = _course_finished_at(track, attempts, passed)
+        if finished_at and (row["finished_at"] is None or finished_at < row["finished_at"]):
+            row.update(done=True, course=track, finished_at=finished_at)
+    return list(rows.values())
+
+
+def certificate_progress(user, areas=None):
+    """Return (areas finished, areas needed). Pass `areas` (from area_progress) to query it once."""
+    areas = area_progress(user) if areas is None else areas
+    return sum(1 for row in areas if row["done"]), len(areas)
+
+
+def is_certificate_ready(user, areas=None):
+    if not user.is_authenticated or not user.is_participant:
+        return False
+    done, needed = certificate_progress(user, areas)
+    return done == needed
+
+
+def completion_date(areas):
+    """The day she finished the last area: the date printed on her certificate, the same on every reprint."""
+    dates = [row["finished_at"] for row in areas if row["finished_at"]]
+    return timezone.localdate(max(dates)) if dates else timezone.localdate()
+
+
+# --- Asking for a consultation: still after the three activities marked in the admin ---
+
+def consultation_activities():
     return Activity.objects.filter(
         is_published=True, counts_for_certificate=True,
         track__is_published=True, track__required_for_certificate=True,
     )
 
 
-def certificate_progress(user):
-    """Return (done, needed) for the certificate."""
-    needed = list(certificate_activities().values_list("id", flat=True))
-    done = completed_ids(user) & set(needed)
-    return len(done), len(needed)
+def consultation_progress(user):
+    """The activities that open the consultation request, in path order, with whether she did each."""
+    done = completed_ids(user)
+    return [{"activity": a, "done": a.id in done}
+            for a in consultation_activities().select_related("track").order_by("track__order", "track__id", "order", "id")]
 
 
-def programme_activities(user):
-    """The activities that count for the certificate, in path order, with her status for each.
-
-    This is the project lead's "Completed activities: n of 3" list. The 3 is not hard-coded:
-    it is whatever the team marks as counting for the certificate in the admin.
-    """
-    done, started, passed = completed_ids(user), started_ids(user), passed_quiz_ids(user)
-    rows = []
-    for activity in (certificate_activities()
-                     .select_related("track__level", "track__required_quiz__track")
-                     .order_by("track__order", "track__id", "order", "id")):
-        state = "done" if activity.id in done else "active" if activity.id in started else "todo"
-        rows.append({"activity": activity, "state": state, "lock": lock_for(user, activity.track, passed)})
-    return rows
-
-
-def completion_date(user):
-    """The day she finished the last activity that counts: the date printed on her certificate.
-
-    Using the completion date (not the day she opens the certificate page) keeps the date the same
-    on every reprint, as the project lead's spec asks.
-    """
-    last = (user.attempts.filter(activity__in=certificate_activities(), completed_at__isnull=False)
-            .order_by("-completed_at").values_list("completed_at", flat=True).first())
-    return timezone.localdate(last) if last else timezone.localdate()
-
-
-def is_certificate_ready(user):
-    done, needed = certificate_progress(user)
-    return user.is_authenticated and user.is_participant and needed > 0 and done >= needed
-
-
-def academy_progress(user):
-    """Return (done, needed) activities for the HERworld Academy certificate.
-
-    The team's course says the weekly quizzes and the safety quiz are for practice only, so finishing
-    them is enough. The final quiz must be passed: any quiz of a level that is not open to visitors.
-    """
-    needed = list(_academy_activities())
-    done, passed = completed_ids(user), passed_quiz_ids(user)
-    return sum(1 for a in needed if a.id in (passed if _must_pass(a) else done)), len(needed)
-
-
-def _must_pass(activity):
-    return activity.kind == Activity.Kind.QUIZ and not (activity.level or activity.track.level).open_to_visitors
-
-
-def _academy_activities():
-    return Activity.objects.filter(
-        is_published=True, track__is_published=True, track__counts_for_academy=True,
-    ).exclude(kind=Activity.Kind.MINECRAFT).select_related("level", "track__level")
-
-
-def academy_completion_date(user):
-    """The day of the last activity that counted: the date printed on the certificate."""
-    attempts = (user.attempts.filter(activity__in=_academy_activities(), completed_at__isnull=False)
-                .select_related("activity__level", "activity__track__level"))
-    dates = [(a.passed_at if _must_pass(a.activity) else None) or a.completed_at for a in attempts]
-    return timezone.localdate(max(dates)) if dates else timezone.localdate()
-
-
-def is_academy_ready(user):
-    done, needed = academy_progress(user)
-    return user.is_authenticated and user.is_participant and needed > 0 and done >= needed
+def is_consultation_open(user):
+    rows = consultation_progress(user)
+    return user.is_authenticated and user.is_participant and bool(rows) and all(row["done"] for row in rows)
 
 
 def tracks_with_progress(user, step=None):

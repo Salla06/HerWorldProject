@@ -10,8 +10,9 @@ from django.utils import timezone
 from accounts.models import User
 from surveys.testing import complete_registration
 from certificates.models import Certificate
-from learning.models import Activity, Attempt
-from learning.progress import certificate_activities
+from learning.models import Attempt, Track
+from learning.progress import area_progress, certificate_progress, consultation_activities
+from learning.testing import finish_course, finish_one_course_per_area
 
 from .models import MentorRequest
 
@@ -25,17 +26,18 @@ class FinishedLearnerMixin:
         cls.halfway = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
                                                display_name="Ani", application_status=User.Application.ACCEPTED))
         when = timezone.make_aware(timezone.datetime(2026, 12, 10, 12, 0))
-        for i, activity in enumerate(certificate_activities()):
+        for i, activity in enumerate(consultation_activities()):
             Attempt.objects.create(user=cls.done, activity=activity, completed_at=when + timezone.timedelta(days=i))
-        Attempt.objects.create(user=cls.halfway, activity=certificate_activities().first(), completed_at=when)
+        Attempt.objects.create(user=cls.halfway, activity=consultation_activities().first(), completed_at=when)
 
 
 class MentorRequestTests(FinishedLearnerMixin, TestCase):
     def test_locked_until_the_three_activities_are_done(self):
         self.client.force_login(self.halfway)
         r = self.client.get("/en/mentor/")
-        self.assertContains(r, "to unlock your certificate and ask for a consultation")
+        self.assertContains(r, "complete these activities to ask for a consultation")
         self.assertContains(r, "Completed activities: 1 of 3")
+        self.assertContains(r, "Practise a job interview")
         self.client.post("/en/mentor/", {"role": "hr"})
         self.assertFalse(MentorRequest.objects.exists())
 
@@ -94,22 +96,95 @@ class MentorRequestTests(FinishedLearnerMixin, TestCase):
         self.assertContains(r, "Evenings")
 
 
-class CertificateTests(FinishedLearnerMixin, TestCase):
-    def test_certificate_carries_the_completion_date(self):
-        self.client.force_login(self.done)
-        self.client.post("/en/certificate/", {"name": "Lusine Hakobyan"})
-        cert = Certificate.objects.get(user=self.done)
-        self.assertEqual(cert.issued_on, timezone.datetime(2026, 12, 12).date())
-        r = self.client.get("/en/certificate/")
-        self.assertContains(r, "Completed on 12.12.2026")
-        self.assertContains(r, "Ask for a consultation")
+class CertificateTests(TestCase):
+    """One certificate, for one finished course in each of the four areas (owner's decision, 31 Dec 2026)."""
 
-    def test_locked_certificate_page_explains_the_rule(self):
-        self.client.force_login(self.halfway)
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.user = complete_registration(User.objects.create_user(
+            email="lusine@example.org", password="apricot-river-7", display_name="Lusine",
+            application_status=User.Application.ACCEPTED))
+        cls.first_day = timezone.make_aware(timezone.datetime(2026, 12, 10, 12, 0))
+
+    def setUp(self):
+        self.client.force_login(self.user)
+
+    def claim(self):
+        return self.client.post("/en/certificate/", {
+            "name": "Lusine Hakobyan", "name_in_armenian": "Լուսինե Հակոբյան"}, follow=True)
+
+    def done(self):
+        return [row["category"] for row in area_progress(self.user) if row["done"]]
+
+    def test_one_course_in_each_area_gives_one_certificate(self):
+        finish_one_course_per_area(self.user, self.first_day)
+        self.assertContains(self.claim(), "Completed on 13.12.2026")
+        self.claim()
+        cert = Certificate.objects.get()
+        self.assertEqual((cert.kind, cert.name_in_armenian), ("areas", "Լուսինե Հակոբյան"))
+        self.assertEqual(cert.issued_on, timezone.datetime(2026, 12, 13).date())
+        r = self.client.get(f"/en/certificate/check/{cert.code}/")
+        self.assertContains(r, "Lusine completed the HERworld programme")
+        self.assertContains(r, "Personal Empowerment")
+        self.assertNotContains(r, "Hakobyan")
+
+    def test_three_areas_are_not_enough(self):
+        finish_one_course_per_area(self.user)
+        Attempt.objects.filter(activity__track__slug="womens-rights").delete()
         r = self.client.get("/en/certificate/")
-        self.assertContains(r, "to unlock your certificate and ask for a consultation")
-        self.client.post("/en/certificate/", {"name": "Ani"})
+        self.assertContains(r, "Areas finished: 3 of 4")
+        self.assertContains(r, "/en/learn/womens-rights/")
+        self.claim()
         self.assertFalse(Certificate.objects.exists())
+
+    def test_two_courses_in_one_area_count_once(self):
+        finish_course(self.user, "life-in-armenia", self.first_day)
+        finish_course(self.user, "digital-confidence")
+        self.assertEqual(certificate_progress(self.user), (1, 4))
+        self.assertEqual(area_progress(self.user)[0]["course"].slug, "life-in-armenia")  # the first one
+
+    def test_the_quiz_must_be_passed_and_the_lessons_read(self):
+        finish_course(self.user, "life-in-armenia", right=5)  # the pass mark is 60%
+        self.assertEqual(self.done(), [])
+        finish_course(self.user, "life-in-armenia", right=6)
+        self.assertEqual(self.done(), ["practical"])
+        Attempt.objects.filter(activity__track__slug="life-in-armenia", activity__kind="lesson").delete()
+        self.assertEqual(self.done(), [])
+
+    def test_a_topic_with_lessons_only_does_not_count(self):
+        finish_course(self.user, "useful-apps")
+        row = area_progress(self.user)[0]
+        self.assertFalse(row["done"])
+        self.assertNotIn("useful-apps", [c["track"].slug for c in row["courses"]])
+
+    def test_a_finished_course_still_counts_once_it_is_replaced(self):
+        finish_course(self.user, "digital-confidence")
+        Track.objects.filter(slug="digital-confidence").update(is_published=False)
+        row = area_progress(self.user)[0]
+        self.assertTrue(row["done"])
+        self.assertNotIn("digital-confidence", [c["track"].slug for c in row["courses"]])
+
+    def test_an_area_without_a_course_is_still_needed(self):
+        finish_one_course_per_area(self.user)
+        Attempt.objects.filter(activity__track__category="social").delete()
+        Track.objects.filter(category="social").update(is_published=False)
+        self.assertEqual(certificate_progress(self.user), (3, 4))
+        self.assertContains(self.client.get("/en/certificate/"), "The first course is coming soon.")
+
+    def test_only_accepted_participants_get_it(self):
+        finish_one_course_per_area(self.user)
+        User.objects.filter(pk=self.user.pk).update(application_status=User.Application.PENDING)
+        self.claim()
+        self.assertFalse(Certificate.objects.exists())
+
+    def test_the_consultation_keeps_its_own_rule(self):
+        for activity in consultation_activities():
+            Attempt.objects.create(user=self.user, activity=activity, completed_at=timezone.now())
+        self.assertContains(self.client.get("/en/mentor/"), 'name="role"', count=3)
+        r = self.client.get("/en/certificate/")
+        self.assertContains(r, "Ask for a consultation")
+        self.assertFalse(r.context["ready"])
 
 
 class ContactPageInstagramTests(TestCase):
@@ -124,8 +199,8 @@ class ContactPageInstagramTests(TestCase):
         self.assertContains(r, 'rel="noopener noreferrer"')
 
 
-class AcademyCertificateTests(TestCase):
-    """The second certificate, next to the first one (owner's decision, 30 Dec 2026)."""
+class CertificateFilesTests(TestCase):
+    """The PDFs, and the certificates given before 31 Dec 2026: they stay valid with their own text."""
 
     @classmethod
     def setUpTestData(cls):
@@ -133,34 +208,35 @@ class AcademyCertificateTests(TestCase):
         cls.user = complete_registration(User.objects.create_user(
             email="academy@example.org", password="apricot-river-7", display_name="Lusine",
             application_status=User.Application.ACCEPTED))
-        cls.final = Activity.objects.get(slug="academy-final-quiz")
-        for a in Activity.objects.filter(track__counts_for_academy=True).exclude(pk=cls.final.pk):
-            Attempt.objects.create(user=cls.user, activity=a, total=4, completed_at=timezone.now())
 
-    def claim(self):
-        return self.client.post("/en/certificate/academy/", {
-            "academy-name": "Lusine Hakobyan", "academy-name_in_armenian": "Լուսինե Հակոբյան"}, follow=True)
-
-    def test_only_the_final_quiz_must_be_passed(self):
+    def words(self, kind):
+        """The text printed on a certificate of this kind."""
+        cert = Certificate.objects.create(user=self.user, kind=kind, name_on_certificate="Lusine Hakobyan")
         self.client.force_login(self.user)
-        Attempt.objects.create(user=self.user, activity=self.final, score=5, total=8, completed_at=timezone.now())
-        self.claim()
-        self.assertFalse(Certificate.objects.exists())
-        passed = timezone.now()
-        Attempt.objects.filter(activity=self.final).update(score=8, passed_at=passed)
-        self.assertContains(self.claim(), "Lusine Hakobyan")
-        cert = Certificate.objects.get()
-        self.assertEqual((cert.kind, cert.name_in_armenian), ("academy", "Լուսինե Հակոբյան"))
-        self.assertEqual(cert.issued_on, timezone.localdate(passed))
-        self.claim()
-        self.assertEqual(Certificate.objects.count(), 1)
+        with mock.patch("weasyprint.HTML", autospec=True) as html:
+            html.return_value.write_pdf.return_value = b"%PDF"
+            self.assertEqual(self.client.get(f"/en/certificate/pdf/{cert.code}/").status_code, 200)
+        return html.call_args.kwargs["string"]
 
-    def test_it_does_not_replace_or_unlock_the_first_certificate(self):
+    def test_each_certificate_keeps_the_text_it_was_given_with(self):
+        new, old, academy = self.words("areas"), self.words("pathway"), self.words("academy")
+        self.assertIn("four learning areas", new)
+        self.assertIn("չորս ուղղությունների", new)
+        self.assertNotIn("CV writing", new)
+        self.assertIn("citizenship practice", old)
+        self.assertIn("CV writing", academy)
+        self.assertNotIn("four learning areas", old + academy)
+
+    def test_earlier_certificates_are_listed_and_do_not_give_the_new_one(self):
+        for kind in ("pathway", "academy"):
+            Certificate.objects.create(user=self.user, kind=kind, name_on_certificate="Lusine Hakobyan")
         self.client.force_login(self.user)
-        Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Lusine Hakobyan")
         r = self.client.get("/en/certificate/")
+        self.assertContains(r, "Your earlier certificates")
         self.assertIsNone(r.context["cert"])
         self.assertFalse(r.context["ready"])
+        for cert in r.context["older"]:
+            self.assertContains(self.client.get(cert.get_verify_url()), "Valid certificate")
 
     def test_check_page_names_the_course_and_only_the_first_name(self):
         cert = Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Lusine Hakobyan")
@@ -170,13 +246,13 @@ class AcademyCertificateTests(TestCase):
         self.assertNotContains(r, "Hakobyan")
 
     def test_pdf(self):
-        cert = Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Lusine Hakobyan")
+        cert = Certificate.objects.create(user=self.user, name_on_certificate="Lusine Hakobyan")
         self.client.force_login(self.user)
         r = self.client.get(f"/ru/certificate/pdf/{cert.code}/")
         self.assertEqual(r["Content-Type"], "application/pdf")
 
     def test_the_longest_names_stay_on_one_page(self):
-        cert = Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Anna Maria " * 10,
+        cert = Certificate.objects.create(user=self.user, name_on_certificate="Anna Maria " * 10,
                                           name_in_armenian="Աննա Մարիա " * 10)
         self.client.force_login(self.user)
         with mock.patch("weasyprint.HTML.write_pdf", autospec=True, return_value=b"%PDF") as write:
@@ -186,7 +262,7 @@ class AcademyCertificateTests(TestCase):
 
     def test_every_file_the_pdf_uses_exists(self):
         """WeasyPrint skips a missing font or picture without an error."""
-        html = (settings.BASE_DIR / "templates/certificates/pdf_academy.html").read_text(encoding="utf-8")
+        html = (settings.BASE_DIR / "templates/certificates/pdf_bilingual.html").read_text(encoding="utf-8")
         fonts = re.findall(r"fonts_dir }}/([\w-]+\.woff2)", html)
         self.assertTrue(fonts)
         for name in fonts:

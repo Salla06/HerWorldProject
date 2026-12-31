@@ -114,7 +114,7 @@ def check(data):
 
 
 def create_course(course, published):
-    """Create one course. It never counts for the certificate of the three activities."""
+    """Create one course. It does not change what opens the consultation request."""
     required = course.get("required_quiz")
     track = Track.objects.create(**_fields(
         slug=course["slug"], title=course["title"], summary=course["summary"], icon=course.get("icon", ""),
@@ -145,7 +145,7 @@ def import_courses(data, replace_drafts=False):
     check(data)
     created, skipped = [], []
     for course in data["courses"]:
-        # A file from outside cannot lock topics or change what the Academy certificate asks for.
+        # A file from outside cannot lock topics or appear on old Academy certificates.
         course = {**course, "academy": False, "required_quiz": None}
         old = Track.objects.filter(slug=course["slug"]).first()
         if old:

@@ -76,9 +76,10 @@ class Track(models.Model):
     )
     order = models.PositiveIntegerField(_("order"), default=0)
     counts_for_academy = models.BooleanField(
-        _("part of the HERworld Academy certificate"), default=False,
-        help_text=_("She must finish every activity of these topics before asking for the Academy certificate."))
-    required_for_certificate = models.BooleanField(_("required for the certificate"), default=True)
+        _("listed on old Academy certificates"), default=False,
+        help_text=_("Only for the public check page of Academy certificates given before 2027. No new ones are made."))
+    required_for_certificate = models.BooleanField(_("opens the consultation"), default=True,
+        help_text=_("Its marked activities must be done before she can ask for a consultation."))
     is_published = models.BooleanField(_("published"), default=True)
 
     class Meta:
@@ -155,7 +156,8 @@ class Activity(models.Model):
         limit_choices_to={"kind": "scenario"}, verbose_name=_("scene script"),
         help_text=_("Minecraft sessions only: the website scenario whose dialogue is played in Minecraft."),
     )
-    counts_for_certificate = models.BooleanField(_("counts for the certificate"), default=True)
+    counts_for_certificate = models.BooleanField(_("opens the consultation"), default=True,
+        help_text=_("Must be done before she can ask for a consultation, if its topic is marked too."))
     is_published = models.BooleanField(_("published"), default=True)
 
     class Meta:

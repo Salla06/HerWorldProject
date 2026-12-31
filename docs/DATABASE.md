@@ -43,10 +43,11 @@ Deleted once the email is confirmed.
 - **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning area:
   practical / social / economic / empowerment), `level` → Level (required, protected),
   `required_quiz` → Activity (optional; the quiz that opens the topic; protected from deletion; loops refused), `order`,
-  `required_for_certificate`, `counts_for_academy`, `is_published`.
+  `required_for_certificate` (now: opens the consultation request), `counts_for_academy` (now: listed on old Academy
+  certificates only), `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
-  in a Minecraft session), `level` → Level (optional, a quiz harder or easier than its topic), `counts_for_certificate`, `notice`† (short message shown before a quiz), `source_label`†,
+  in a Minecraft session), `level` → Level (optional, a quiz harder or easier than its topic), `counts_for_certificate` (now: opens the consultation request), `notice`† (short message shown before a quiz), `source_label`†,
   `source_url` (where the quiz facts come from), `is_published`.
 - **Question** → Activity: `character`†, `character_line` (Armenian), `scene_title`†, `image` (scene picture, `media/scenes/`), `image_alt`†
   (picture description, shown in words while there is no picture), `prompt`†, `explanation`† (shown
@@ -83,7 +84,7 @@ Deleted once the email is confirmed.
 - **SurveyResponse**: Survey × User (unique together). **SurveyAnswer** → Response, Question: `value`.
 
 ### certificates
-**Certificate** → User: `kind` (`pathway` / `academy`), `name_on_certificate` (full name),
+**Certificate** → User: `kind` (`areas`; `pathway` and `academy` for those given before 31 Dec 2026), `name_on_certificate` (full name),
 `name_in_armenian` (optional, Academy only), `code` (unique, `HW-XXXXX-XXXXX`),
 `issued_on`, `is_revoked`. `public_name` (property) = first name, shown on the public check page.
 
@@ -107,6 +108,7 @@ as one attempt), `surveys 0002` and `0003` (device kind, required questions), `c
 columns and tables. Same day: `learning 0009` and `certificates 0002` add columns; `core 0003` moves the old Help categories
 (training to jobs, childcare to family). 31 Dec 2026: `learning 0010` changes the values of `Track.category` to the four learning areas and adds one level; no
 result, lock or certificate changes. Going back restores the five old groups only approximately.
+`learning 0011` and `certificates 0003` change labels and choices only.
 Migrations run automatically at container start (`Dockerfile`).
 Check with `python manage.py makemigrations --check` before committing model changes.
 
