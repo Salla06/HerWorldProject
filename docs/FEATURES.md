@@ -66,6 +66,7 @@ Updated 30 Dec 2026.
 | Home page (visitors) | COMPLETE | `templates/core/home.html`, `core/views.py` `home` | HomePageTests (content, HY/RU text, learner redirect), overflow scan HY/RU/EN 360–1536px | new HY/RU strings need native review |
 | "Continue where you left off" and topic outline on lessons | COMPLETE | `learning/views.py` (`path`, `_render_activity`), `templates/learning/` | `core/tests.py` RedesignedPagesTests | none |
 | Error pages under HTMX | COMPLETE | `base.html` | config present, browser | none |
+| Tabs opened before an update load the new version | COMPLETE | `core/assets.py`, `core/middleware.py`, `base.html`, `static/js/pages.js` | `OpenTabAfterUpdateTests`, browser with two versions | a form sent back with errors keeps the old styles until the next page |
 | Inactive account purge | COMPLETE (manual) | `purge_inactive` | none | must be run monthly by hand |
 | Deployment (Render) | BLOCKED | `Dockerfile`, `render.yaml` | `check --deploy` | needs owner's accounts (see DEPLOYMENT.md) |
 | Error alerting, backups, CI | NOT IMPLEMENTED | none | none | see PROJECT_STATUS.md |

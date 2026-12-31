@@ -1,7 +1,8 @@
-/* Two small helpers for reading pages. The page is complete without them.
+/* Three small helpers. The page is complete without them.
  *
  * 1. Lessons: the line beside numbered steps colours in as she reads (`rich` in core/templatetags/herworld.py).
  * 2. Help: choosing an answer to "What do you need?" shows only that part of the list.
+ * 3. After an update of the site: forget the pages htmx kept for the Back button, made for the old styles.
  *
  * Loaded once from base.html: hx-boost swaps the body without reloading scripts, so listeners sit on
  * the document and pages are set up again on htmx:load.
@@ -10,6 +11,15 @@
   if (window.herworldPages) return;
   window.herworldPages = true;
   var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---- After an update (core/assets.py) ---- */
+  try {
+    var version = document.body.getAttribute("hx-headers");
+    if (sessionStorage.getItem("herworld-version") !== version) {
+      sessionStorage.removeItem("htmx-history-cache");
+      sessionStorage.setItem("herworld-version", version);
+    }
+  } catch (e) { /* storage switched off: htmx keeps no pages either */ }
 
   /* ---- Numbered steps ---- */
   // The line only ever grows: scrolling back up leaves it as it is.

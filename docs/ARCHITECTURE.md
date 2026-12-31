@@ -35,7 +35,7 @@ the learner path, certificates and the dashboard.
   `survey/<slug>/`, `certificate/` (mine, pdf/<code>, check/<code>).
 
 ## Request flow and middleware
-`SecurityMiddleware → WhiteNoise → Session → LocaleMiddleware → TeamAreaLanguageMiddleware (admin and
+`SecurityMiddleware → WhiteNoise → AssetVersionMiddleware (a tab opened before an update loads its next page whole) → Session → LocaleMiddleware → TeamAreaLanguageMiddleware (admin and
 team pages always English) → Common → CSRF → Auth → Messages → RegistrationQuestionnaireMiddleware (learners who have not answered it) → Clickjacking → AxesMiddleware (login lockout)`.
 
 Authentication backends: `AxesStandaloneBackend` (blocks locked accounts) then
