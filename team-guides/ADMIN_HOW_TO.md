@@ -207,6 +207,8 @@ You can also change the status directly in the list and click Save.
 **Writing tips.** Short sentences. One idea per paragraph. Leave an empty line between paragraphs. You can also use:
 
 - `## ` at the start of a line for a subheading, `- ` for a list.
+- `1. `, `2. `, `3. ` at the start of the lines for steps: they are drawn as a sequence.
+- `> «Բարև ձեզ»։ • “Hello.”` for a sentence to say in Armenian: it is shown large, with the translation below.
 - `[text](https://address)` for a link.
 - `> ` at the start of each line for a framed example.
 - `! Title` on one line, then lines starting with `> `, for an answer that stays hidden until she opens it.

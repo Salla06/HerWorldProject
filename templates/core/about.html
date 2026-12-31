@@ -26,9 +26,14 @@
       <li>{% translate "Practice is safe: you can make mistakes and try again." %}</li>
       <li>{% translate "Real people (mentors and facilitators) are part of every path." %}</li>
     </ul>
+    {% if not members %}
+    <h2>{% translate "Who we are" %}</h2>
+    <p>{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
+    {% endif %}
   </div>
 </section>
 
+{% if members %}
 {# One row per person: portrait, name and role, then what she does. The texts come from the admin (Team members). #}
 <section class="section dark team-part" id="team">
   <div class="wrap">
@@ -36,7 +41,6 @@
       <h2>{% translate "The people behind HERworld" %}</h2>
       <p>{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
     </div>
-    {% if members %}
     <ul class="crew">
       {% for m in members %}
       <li>
@@ -54,7 +58,7 @@
       </li>
       {% endfor %}
     </ul>
-    {% endif %}
   </div>
 </section>
+{% endif %}
 {% endblock %}

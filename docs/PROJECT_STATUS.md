@@ -1,23 +1,20 @@
 # Project status
 
-Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
+Updated 31 Dec 2026 (cherry tree on Log in and Join only). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 220
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 211
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
-- 31 Dec 2026: "The people behind HERworld" redesigned on About (pull request, waiting for the owner's review). Still to do:
-  original photos, each person's agreement, then the five profiles in the admin.
-- 30 Dec 2026: "living tree" direction approved by the owner, to be built in steps. Step 1 done: Log in and Join under a
-  cherry tree (same questions and rules as before), survey figures removed from the welcome page (kept on About).
-  Step 2 done: the learner's Home as a tree of her topics, with the moment a topic opens and a flower per finished quiz.
-  Step 3 done: the welcome page, with a branch that grows beside the five steps and pathway panels that open.
-  Step 4 done: questionnaire, quiz results, certificate page and account in the same style. No rule, question or text on the
-  certificates changed.
-  Next steps, each reviewed by the owner first: lessons, About and
-  Help, stories (needs a decision: the site has no blog).
+- 31 Dec 2026: "The people behind HERworld" redesigned on About, approved by the owner. The profiles go in the admin.
+- 30 Dec 2026: Log in and Join under a cherry tree (same questions and rules as before); survey figures removed from the
+  welcome page (kept on About).
+- 31 Dec 2026: cherry tree kept on Log in and Join only (owner's correction). The learner's Home, welcome page,
+  questionnaire, quiz results, certificate page and account are back to their design of 30 Dec. Help asks "What do you
+  need?" first; lessons show Armenian sentences large and numbered steps along a line.
+  Next: new ideas for each page, shown to the owner before anything is built. The blog waits (owner, 31 Dec).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
   certificates with QR check, team dashboard and anonymous export, admin with permission groups.
