@@ -39,14 +39,14 @@ Updated 30 Dec 2026.
 | Simulation "A day in HERworld" (lead's 4 scenes, only A goes on at the ticket machine) | COMPLETE | `learning/views.py` `_scene_flow`, `templates/learning/scenes.html` | `learning/tests.py` (9 tests), browser in Armenian and Russian, desktop and phone | scene pictures not yet provided by the designer (description shown instead); RU text to review |
 | Members-only access (guides, help, jobs, Minecraft, advanced topics; introductory lessons open since 30 Dec) | COMPLETE | `accounts/decorators.py` | redirects, return after sign-up, off-site next refused | none |
 | Visitor menu (Welcome, Learn, Help, About) and learner menu (Home, Help, About + account menu), simplified 21 Dec 2026 | COMPLETE | `templates/base.html`, `core/templatetags/herworld.py` | menus per role, current item, crawl finds no link to a missing page | none |
-| Help page (paperwork, help near you, jobs on one page with jump buttons) | COMPLETE | `guides/views.py` `guide_list`, `templates/guides/list.html` | three sections, members only | content still to add (guides, vacancies) |
+| Help page: emergency numbers, then "What do you need?" shows only the chosen part (31 Dec 2026) | COMPLETE | `guides/views.py` `guide_list`, `templates/guides/list.html`, `showNeed` in `static/js/living-tree.js` | every answer leads to a part, members only; browser HY/RU/EN, keyboard, without JavaScript | content still to add (guides, vacancies) |
 | Minecraft sessions (booking, attendance) | PARTIALLY IMPLEMENTED | `learning/` | certificate exclusion | link between website and Minecraft world undecided (out of scope for now); placeholder session only |
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
 | Community resources: 41 organisations in 9 sections, emergency numbers first | COMPLETE | `core/content/help_organisations.py`, `core/models.py`, `templates/guides/list.html` | `core/tests.py` TeamContentTests, browser HY/RU/EN | RU text to review; contacts to re-check regularly |
 | Courses from the team: CV and job search (6 weeks), women's rights, useful apps | COMPLETE | `core/content/courses.json`, `seed_content` | TeamContentTests, browser HY/RU/EN | RU text to review; no quiz supplied for useful apps |
 | HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF checked | signed by hand; pass mark to confirm |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
-| Team section of About | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
+| Team section of About (hidden until a profile exists) | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
 | Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |

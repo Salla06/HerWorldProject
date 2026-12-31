@@ -119,9 +119,9 @@ and on the footer). Animations stop under `prefers-reduced-motion`. Check every 
 
 ## The living tree (direction approved by the owner, 30 Dec 2026)
 A cherry tree that grows with the learner. It is built one step at a time: step 1 Log in and Join, step 2 the learner's Home,
-step 3 the welcome page, step 4 the questionnaire, quiz results, certificate and account.
+step 3 the welcome page, step 4 the questionnaire, quiz results, certificate and account, step 5 lessons, Help and About.
 - **Meaning:** a bud = not started, a flower = done. Petals fall only on arrival (Log in, Join) or on a
-  success. No blossom on lessons, quizzes, Help, Contact or Privacy. Pixel art stays for the practice world only.
+  success. No blossom on Help, Contact or Privacy; on lessons and quizzes only the thin branch and the growing flower below. Pixel art stays for the practice world only.
 - **Movement rules:** text being read never moves; no petal crosses a form; movement can always be stopped
   (button in the corner of the tree, remembered on the device); with `prefers-reduced-motion` everything is
   finished and still, and the button is not shown.
@@ -152,6 +152,17 @@ step 3 the welcome page, step 4 the questionnaire, quiz results, certificate and
 - **Certificate page:** before it is earned, one flower per activity that counts. Once earned, the paper lies on wine
   under a branch in bloom (`certificates/_award.html`), and petals fall behind it once, when she creates it. The PDFs have
   no blossom: that needs the owner's agreement.
+- **Lessons and quizzes:** white and quiet. A thin branch under the title (`twig` in `learning/tree.py`) has one bud per
+  step of the topic, open once the step is done, coloured up to the step she is on. In a quiz, each right answer opens one
+  petal of the flower she will keep (`learning/_growing_flower.html`); a wrong answer moves nothing.
+- **Lesson text** (`rich` in `core/templatetags/herworld.py`): an Armenian sentence to say or show is large, with its
+  translation below (`.say`); numbered lines are steps along a line that colours in as she reads (`.walk`). Both come from
+  the text the team types, see team-guides/ADMIN_HOW_TO.md. The pixel woman is no longer beside every lesson.
+- **Help** (`templates/guides/list.html`): no blossom. The emergency numbers stay in view (on phones the site header
+  scrolls away instead). One question, "What do you need?", and only the chosen part shows. Organisations are ruled lines
+  with the phone number large, not boxes. Without JavaScript the whole list shows and the answers are links into it.
+- **About:** a tree of 49 flowers, one per woman who answered the survey; 39, 34 or 42 are in colour depending on the
+  figure being read. Which flowers are coloured means nothing. The team part appears once a profile exists.
 - **Stop button:** `templates/_motion_button.html`, one component for every picture that keeps moving.
 - **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, three layers of one tree, about 60 KB
   compressed together), `static/js/living-tree.js` (petals, stop button, buds; no library), styles under

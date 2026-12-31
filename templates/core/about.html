@@ -7,18 +7,31 @@
     <h1>{% translate "Why HERworld exists" %}</h1>
     <p>{% translate "Many women who have moved to Armenia (after displacement from Nagorno-Karabakh, as refugees, or as migrants) bring skills, degrees and work experience. What holds them back is not a lack of talent: it is interrupted networks, unfamiliar paperwork, language, and very little free time between caring for their families." %}</p>
     <p>{% translate "HERworld creates a clear path from a first lesson to getting your documents done and finding decent work: short self-paced lessons, practice in safe simulations and Minecraft Education, one-to-one mentors, and introductions to employers and services." %}</p>
-
-    <h2>{% translate "What women told us" %}</h2>
-    <p class="muted small">{% translate "HERworld discovery survey, 2026: 49 women answered (exploratory, not representative)." %}</p>
   </div>
-  <div class="wrap narrow">
-    <div class="stats" style="margin-top:0">
-      <div class="stat"><div class="n">39<small>/49</small></div><p>{% translate "care for family members" %}</p></div>
-      <div class="stat"><div class="n">34<small>/49</small></div><p>{% translate "have very little free time" %}</p></div>
-      <div class="stat"><div class="n">42<small>/49</small></div><p>{% translate "would like to learn through games" %}</p></div>
+</section>
+
+{# 49 flowers, one per woman who answered. data-figure says which figure is being read (living-tree.js). #}
+<section class="voices">
+  <div class="wrap">
+    <div class="voices-field" aria-hidden="true">
+      {% include "learning/_flower_symbols.html" %}
+      <svg viewBox="-100 -92 200 212" data-figure="1" focusable="false">
+        <path class="trunk" d="M-3.4 120C-2 98-3.6 84-6 66C-14 48-34 38-52 26C-34 32-16 40-6 50C-6 30-10 6-16-22C-6 0-2 18 0 40C6 22 18 2 34-12C20 8 8 30 5 54C18 42 38 32 58 24C38 38 14 50 7 68C4 84 4 98 6.4 120Z"/>
+        {% for f in flowers %}<use href="#hw-flower" class="{{ f.classes }}" style="--i:{{ forloop.counter0 }}" transform="{{ f.transform }}"/>{% endfor %}
+      </svg>
+    </div>
+    <div class="voices-text">
+      <h2>{% translate "What women told us" %}</h2>
+      <p class="voices-note">{% translate "HERworld discovery survey, 2026: 49 women answered (exploratory, not representative)." %} {% translate "One flower for each woman." %}</p>
+      <div class="stat" data-figure-text="1"><div class="n">39<small>/49</small></div><p>{% translate "care for family members" %}</p></div>
+      <div class="stat" data-figure-text="2"><div class="n">34<small>/49</small></div><p>{% translate "have very little free time" %}</p></div>
+      <div class="stat" data-figure-text="3"><div class="n">42<small>/49</small></div><p>{% translate "would like to learn through games" %}</p></div>
     </div>
   </div>
-  <div class="wrap narrow prose" style="margin-top:2rem">
+</section>
+
+<section class="section">
+  <div class="wrap about-how">
     <h2>{% translate "How we designed HERworld" %}</h2>
     <ul>
       <li>{% translate "Lessons take 5–10 minutes, so they fit around care duties." %}</li>
@@ -26,24 +39,26 @@
       <li>{% translate "Practice is safe: you can make mistakes and try again." %}</li>
       <li>{% translate "Real people (mentors and facilitators) are part of every path." %}</li>
     </ul>
-    <h2>{% translate "Who we are" %}</h2>
-    <p>{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
   </div>
-  <div class="wrap team-part" id="team">
-    <h2>{% translate "The people behind HERworld" %}</h2>
-    <div class="grid three" style="margin-top:1.5rem">
+  <div class="wrap about-who" id="team">
+    <h2>{% translate "Who we are" %}</h2>
+    <p class="lead">{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
+  </div>
+  {% if members %}
+  <div class="wrap team-part">
+    <h3>{% translate "The people behind HERworld" %}</h3>
+    <div class="grid three">
       {% for m in members %}
       <div class="card">
         <div class="avatar-lg">{% if m.photo %}<img src="{{ m.photo.url }}" alt="">{% else %}{{ m.initials }}{% endif %}</div>
-        <h3>{{ m.name }}</h3>
+        <h4>{{ m.name }}</h4>
         <p class="label">{{ m.role }}</p>
         {% if m.location %}<p class="muted small">{{ m.location }}</p>{% endif %}
         <p>{{ m.bio }}</p>
       </div>
-      {% empty %}
-      <p class="muted">{% translate "Team profiles are coming soon." %}</p>
       {% endfor %}
     </div>
   </div>
+  {% endif %}
 </section>
 {% endblock %}

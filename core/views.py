@@ -16,7 +16,7 @@ from certificates.models import Certificate
 from learning.access import reaches
 from learning.models import Activity, Attempt, MinecraftSession
 from learning.pathways import learning_pathways
-from learning.tree import growing_blossoms
+from learning.tree import growing_blossoms, survey_flowers
 from learning.progress import completed_ids, is_certificate_ready, learning_summary, published_courses
 from mentoring.models import MentorRequest, Referral
 from surveys.models import Survey, SurveyAnswer, SurveyQuestion
@@ -42,7 +42,10 @@ def home(request):
 
 def about(request):
     """About HERworld, with the team as its last section (the separate team page was merged in, 21 Dec 2026)."""
-    return render(request, "core/about.html", {"members": TeamMember.objects.all()})
+    return render(request, "core/about.html", {
+        "members": TeamMember.objects.all(),
+        "flowers": survey_flowers(49, (39, 34, 42)),  # the three figures written on the page
+    })
 
 
 def privacy(request):

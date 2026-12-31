@@ -105,11 +105,26 @@ class FlowerPagesTests(TestCase):
             right = next(c for c in question.choices.all() if c.is_correct)
             if n == 1:  # one wrong try on the first question
                 wrong = next(c for c in question.choices.all() if not c.is_correct)
-                self.client.post(f"{url}?q={n}", {"choice": wrong.pk})
-            self.client.post(f"{url}?q={n}", {"choice": right.pk})
+                r = self.client.post(f"{url}?q={n}", {"choice": wrong.pk})
+                self.assertFalse(any(p["open"] for p in r.context["flower"]))  # nothing moves on a wrong answer
+                self.assertNotContains(r, "new-petal")
+            r = self.client.post(f"{url}?q={n}", {"choice": right.pk})
+            self.assertEqual([p["open"] for p in r.context["flower"]], [i <= n for i in range(1, len(questions) + 1)])
+            self.assertEqual(r.context["flower"][0]["right"], False)
+            self.assertContains(r, "new-petal", count=1)
+            self.assertNotContains(self.client.get(f"{url}?q={n}"), "new-petal")  # it opens once
         r = self.client.get(f"{url}?done=1")
         self.assertEqual([p["right"] for p in r.context["petals"]], [True] * (len(questions) - 1) + [False])
         self.assertContains(r, "See your flowers")  # the result was saved
+
+    def test_branch_above_a_lesson_has_a_step_for_each_activity(self):
+        complete_registration(self.user)
+        activity = Activity.objects.get(slug="civic-basics-quiz")
+        first = activity.track.published_activities().first()
+        record_completion(self.user, first)
+        nodes = self.client.get(activity.get_absolute_url()).context["twig"]["nodes"]
+        self.assertEqual(len(nodes), activity.track.published_activities().count())
+        self.assertEqual([(n["done"], n["current"]) for n in nodes[:2]], [(True, False), (False, True)])
 
     def test_certificate_page_shows_each_activity_then_petals_once(self):
         complete_registration(self.user)

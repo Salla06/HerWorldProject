@@ -1,4 +1,4 @@
-{% load i18n %}{# Header of an activity card: breadcrumbs live outside; this is the title block. #}
+{% load i18n l10n %}{# Header of an activity card: breadcrumbs live outside; this is the title block. #}
 <div class="lesson-head">
   <span class="kicker">{{ activity.get_kind_display }} · {% blocktranslate with n=position total=count %}Step {{ n }} of {{ total }}{% endblocktranslate %}</span>
   <h1>{{ activity.title }}</h1>
@@ -7,5 +7,10 @@
     {% if activity.minutes %}<span>{{ activity.minutes }} {% translate "min" %}</span>{% endif %}
     {% if total %}<span>{% if activity.kind == "scenario" %}{% blocktranslate %}{{ total }} scenes{% endblocktranslate %}{% else %}{{ total }} {% translate "questions" %}{% endif %}</span>{% endif %}
   </div>
-  <div class="progress" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ track_percent }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:0"><span style="width:{{ track_percent }}%"></span></div>
+  {# How far she is in the topic. Decorative: the step is written above and the list beside the lesson says what is done. #}
+  {% include "learning/_flower_symbols.html" %}
+  <div class="twig" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="{{ twig.path }}"/><path class="so-far" d="{{ twig.path }}" style="clip-path:inset(-20% {{ twig.rest|unlocalize }}% -20% 0)"/></svg>
+    {% for node in twig.nodes %}<svg class="node-{% if node.done %}done{% else %}todo{% endif %}{% if node.current %} is-here{% endif %}" viewBox="-12 -12 24 24" focusable="false" style="left:{{ node.x|unlocalize }}%;top:{{ node.y|unlocalize }}%"><use href="#hw-{% if node.done %}flower{% else %}bud{% endif %}"/></svg>{% endfor %}
+  </div>
 </div>

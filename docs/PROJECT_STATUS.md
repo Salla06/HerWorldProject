@@ -1,9 +1,9 @@
 # Project status
 
-Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
+Updated 31 Dec 2026 (living tree, step 5). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 214
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 218
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -14,8 +14,9 @@ merged).
   Step 3 done: the welcome page, with a branch that grows beside the five steps and pathway panels that open.
   Step 4 done: questionnaire, quiz results, certificate page and account in the same style. No rule, question or text on the
   certificates changed.
-  Next steps, each reviewed by the owner first: lessons, About and
-  Help, stories (needs a decision: the site has no blog).
+  Step 5 done: lessons (branch, large Armenian sentences, drawn steps, a petal per right answer), Help (one question
+  first, emergency numbers always in view) and About (49 flowers for the survey). No quiz rule or lesson text changed.
+  Next step, reviewed by the owner first: stories (needs a decision: the site has no blog).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
   certificates with QR check, team dashboard and anonymous export, admin with permission groups.

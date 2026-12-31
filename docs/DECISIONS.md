@@ -4,6 +4,17 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · Help sends the whole list and the browser shows one part
+
+- **Context:** step 5 of the living tree. Help had about 40 organisations in equal boxes, some 20 phone screens.
+- **Decision:** the page still contains every part; a small script shows the one she chose. The choice is in the address
+  (`#need-legal`), so a mentor can send a link to one part.
+- **Alternatives:** one page per need from the server (slower on a weak connection, a request for each choice); native
+  `<details>` (the page jumps when one closes above the other).
+- **Consequences:** without JavaScript the full list shows. A paperwork answer appears once a guide is published; until then
+  its notice is under "Migration and documentation". Old anchors `#help-near-you`, `#jobs` and `#paperwork` are gone.
+- **Approval:** direction approved by the owner on 30 Dec 2026; this step is reviewed in its pull request.
+
 ## 2026-12-30 · Automatic reply to the contact form
 
 - **Context:** the owner asked that a visitor who writes gets an immediate reply, from contact.herworldarm@gmail.com, and
