@@ -47,16 +47,14 @@ class Track(models.Model):
         PRACTISE = "practise", _("Step 3 · Practise")
 
     class Category(models.TextChoices):
-        """Learning pathways, in the order they are shown to visitors.
+        """The four learning areas of the curriculum, in the order they are shown (31 Dec 2026).
 
-        A category with no published topic is not shown (owner's decision, 25 Dec 2026), so the last
-        two can stay in this list until their first topic is ready.
+        An area with no published topic is not shown (owner's decision, 25 Dec 2026).
         """
-        EVERYDAY = "everyday", _("Everyday life")
-        DIGITAL = "digital", _("Digital skills")
-        CAREER = "career", _("Career development")
-        ENTREPRENEURSHIP = "entrepreneurship", _("Entrepreneurship")
-        PERSONAL = "personal", _("Personal development")
+        PRACTICAL = "practical", _("Practical Integration")
+        SOCIAL = "social", _("Social Integration")
+        ECONOMIC = "economic", _("Economic Integration")
+        EMPOWERMENT = "empowerment", _("Personal Empowerment")
 
     title = models.CharField(_("title"), max_length=120)
     slug = models.SlugField(_("web address"), unique=True)
@@ -64,8 +62,8 @@ class Track(models.Model):
     icon = models.CharField(_("icon"), max_length=8, blank=True, help_text=_("One emoji, e.g. 🗣️"))
     step = models.CharField(_("path step"), max_length=20, choices=Step.choices, default=Step.LEARN)
     category = models.CharField(
-        _("learning pathway"), max_length=20, choices=Category.choices,
-        help_text=_("Groups the topics on the home page, the Learn page and a learner's Home. A pathway shows up "
+        _("learning area"), max_length=20, choices=Category.choices,
+        help_text=_("Groups the topics on the home page, the Learn page and a learner's Home. An area shows up "
                     "once it has a published topic."),
     )
     level = models.ForeignKey(Level, on_delete=models.PROTECT, related_name="tracks", verbose_name=_("level"))
@@ -106,6 +104,10 @@ class Track(models.Model):
 
     def published_activities(self):
         return self.activities.filter(is_published=True)
+
+    def activities_for(self, user):
+        """What `user` may open: the team also previews activities that are not published yet."""
+        return self.activities.all() if user.is_authenticated and user.is_team else self.published_activities()
 
 
 class Activity(models.Model):
@@ -179,8 +181,12 @@ class Activity(models.Model):
     def pass_percent(self):
         return (self.level or self.track.level).pass_percent
 
-    def next_activity(self):
-        return (self.track.published_activities()
+    @property
+    def is_live(self):
+        return self.is_published and self.track.is_published
+
+    def next_activity(self, user):
+        return (self.track.activities_for(user)
                 .filter(models.Q(order__gt=self.order) | models.Q(order=self.order, id__gt=self.id))
                 .first())
 

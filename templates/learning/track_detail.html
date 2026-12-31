@@ -2,6 +2,7 @@
 {% block title %}{{ track.title }} · HERworld{% endblock %}
 {% block description %}{{ track.summary|default:track.title }}{% endblock %}
 {% block content %}
+{% if not track.is_published %}{% include "learning/_draft_notice.html" %}{% endif %}
 <section class="section">
   <div class="wrap narrow">
     <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li>{% if user.is_authenticated %}<a href="{% url 'learning:path' %}">{% translate "Home" %}</a>{% else %}<a href="{% url 'learning:tracks' %}">{% translate "All topics" %}</a>{% endif %}</li><li><span aria-current="page">{{ track.title }}</span></li></ol></nav>

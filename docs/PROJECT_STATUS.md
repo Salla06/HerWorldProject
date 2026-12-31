@@ -1,13 +1,17 @@
 # Project status
 
-Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
+Updated 31 Dec 2026 (first courses of the new curriculum). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 214
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 228
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
+- 31 Dec 2026: four learning areas, import of private course files and team preview of drafts. The six beginner courses
+  are ready as a file outside the repository. To do by the team: import it, check the Armenian and Russian, have the
+  documents and business courses read by a specialist, publish, then unpublish Digital confidence. The other 17
+  courses come after the pilot.
 - 30 Dec 2026: "living tree" direction approved by the owner, to be built in steps. Step 1 done: Log in and Join under a
   cherry tree (same questions and rules as before), survey figures removed from the welcome page (kept on About).
   Step 2 done: the learner's Home as a tree of her topics, with the moment a topic opens and a flower per finished quiz.

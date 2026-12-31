@@ -8,9 +8,10 @@ from .models import Activity, Track
 # Where topics sit on static/img/tree/home-tree.svg (1200 x 700), in the order they are listed. A topic
 # without a place left is shown under the tree, so the team can add topics without a new drawing.
 PLACES = {
-    Track.Category.EVERYDAY: [(322, 385), (312, 170), (180, 520), (112, 268)],
-    Track.Category.DIGITAL: [(578, 165)],
-    Track.Category.CAREER: [(872, 576), (738, 335), (822, 142), (920, 378), (1010, 160), (1106, 318), (1118, 520)],
+    Track.Category.PRACTICAL: [(322, 385), (312, 170), (180, 520)],
+    Track.Category.SOCIAL: [(578, 165)],
+    Track.Category.EMPOWERMENT: [(112, 268)],
+    Track.Category.ECONOMIC: [(872, 576), (738, 335), (822, 142), (920, 378), (1010, 160), (1106, 318), (1118, 520)],
 }
 
 LOCKED, READY, STARTED, DONE = "locked", "ready", "started", "done"

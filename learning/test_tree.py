@@ -67,11 +67,11 @@ class TreeTests(TestCase):
         self.assertFalse([slug for slug, row in self.rows().items() if row["change"]])
 
     def test_a_topic_the_drawing_has_no_place_for_is_still_shown(self):
-        for category in ("digital", "entrepreneurship"):
-            Track.objects.create(title_en=f"Extra {category}", slug=f"extra-{category}", category=category, order=99,
+        for category in ("social", "empowerment"):
+            Track.objects.create(title_en=f"Extra {category}", slug=f"extra-{category}", category=category, step="practise", order=99,
                                  level=self.final.required_quiz.track.level)
         rows = self.rows()
-        for slug in ("extra-digital", "extra-entrepreneurship"):
+        for slug in ("extra-social", "extra-empowerment"):
             self.assertIsNone(rows[slug]["place"])
             self.assertContains(self.page, f"/en/learn/{slug}/")
 

@@ -24,7 +24,7 @@ Browser ──HTTPS──> Render proxy ──> gunicorn ──> Django
 | `core` | public pages (home, about with team, contact us with its automatic reply, team notice and 12-month deletion in `core/contact.py`, privacy), resources, vacancies, feedback, sitemap/robots, team dashboard, CSV export, management commands | `TeamMember`, `Resource`, `Vacancy`, `Feedback` |
 
 Shared logic: `learning/access.py` (who may open a topic), `surveys/registration.py` (the compulsory
-questionnaire), `surveys/stats.py` (its totals), `surveys/testing.py` (helpers for tests only), `learning/pathways.py` (published topics grouped by category, for the home page, the
+questionnaire), `surveys/stats.py` (its totals), `surveys/testing.py` (helpers for tests only), `learning/pathways.py` (published topics grouped by learning area, for the home page, the
 Learn page and a learner's Home; empty categories left out) and `learning/progress.py` (completion, certificate readiness, track progress), used by
 the learner path, certificates and the dashboard.
 
@@ -69,6 +69,14 @@ her in → the registration questionnaire → the page she wanted, or `/my-path/
 Django, django-modeltranslation, django-unfold, django-axes, dj-database-url, whitenoise, gunicorn,
 pillow, qrcode, weasyprint (needs Pango system libraries, installed in the `Dockerfile`), polib,
 psycopg.
+
+## Course files
+`learning/course_files.py` creates courses from data, for `seed_content` (the public `core/content/courses.json`) and for
+the admin page **Tracks → Import courses** (files kept private by the team). The admin accepts a JSON file:
+`{"courses": [{slug, category, level, order, icon, title, summary, activities: [{slug, kind, title, minutes, body}]}]}`.
+`kind` is `lesson` or `quiz`; a quiz has `questions: [{prompt, explanation, choices, correct}]` (`correct` counts from 0)
+and may have its own `level`. Every text is `{"en", "ru", "hy"}`. The whole file is checked before anything is saved.
+**A file with private answers must never be committed: this repository is public.**
 
 ## Management commands
 - `seed_content`: starter tracks, quizzes, scenario, surveys, resources, draft guides, permission
