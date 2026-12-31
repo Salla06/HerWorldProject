@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load i18n static %}
-{# Shared layout of Log in, Join and the questionnaire: the cherry tree on one side, the form on the other. #}
+{# Shared layout of Log in and Join: the cherry tree on one side, the form on the other.            #}
 {# The tree is decoration (aria-hidden). Movement: static/js/living-tree.js; rules: docs/DESIGN.md.  #}
 {# auth_mode is "login" or "join": the tree moves a little further along on Join.                     #}
 {% block content %}
@@ -12,10 +12,10 @@
           <img class="l1" src="{% static 'img/tree/tree-main.svg' %}" alt="">
           <img class="l2" src="{% static 'img/tree/tree-front.svg' %}" alt="">
         </div>
-        {% block auth_petals %}<canvas data-petals></canvas>{% endblock %}
+        <canvas data-petals></canvas>
       </div>
       {# "Welcome" in Armenian, in every language of the site. #}
-      {% block auth_hello %}<p class="auth-hello" lang="hy" aria-hidden="true">Բարի գալուստ</p>{% endblock %}
+      <p class="auth-hello" lang="hy" aria-hidden="true">Բարի գալուստ</p>
       {% include "_motion_button.html" %}
     </div>
   </div>

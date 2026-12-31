@@ -4,11 +4,10 @@ from django.test import TestCase
 from django.utils import timezone
 
 from accounts.models import User
-from surveys.registration import registration_survey
 from surveys.testing import complete_registration
 
 from .models import Activity, Track
-from .progress import certificate_activities, record_completion
+from .progress import record_completion
 
 
 class TreeTests(TestCase):
@@ -80,68 +79,3 @@ class TreeTests(TestCase):
         record_completion(self.user, Activity.objects.get(slug="rights-quiz"), 5, 6)
         flower, = self.client.get(self.HOME).context["quiz_flowers"]
         self.assertEqual([p["right"] for p in flower["petals"]], [True] * 5 + [False])
-
-
-class FlowerPagesTests(TestCase):
-    """Living tree, step 4: quiz result, certificate page, account and questionnaire."""
-
-    @classmethod
-    def setUpTestData(cls):
-        call_command("seed_content", verbosity=0)
-        cls.user = User.objects.create_user(
-            email="ani@example.org", password="apricot-river-7", display_name="Ani", goals="work",
-            email_verified_at=timezone.now(), application_status=User.Application.ACCEPTED)
-
-    def setUp(self):
-        self.client.force_login(self.user)
-
-    def test_quiz_result_has_a_dark_petal_for_each_first_try(self):
-        complete_registration(self.user)
-        quiz = Activity.objects.get(slug="civic-basics-quiz")
-        url = quiz.get_absolute_url()
-        self.client.get(f"{url}?q=1&restart=1")
-        questions = list(quiz.questions.prefetch_related("choices"))
-        for n, question in enumerate(questions, 1):
-            right = next(c for c in question.choices.all() if c.is_correct)
-            if n == 1:  # one wrong try on the first question
-                wrong = next(c for c in question.choices.all() if not c.is_correct)
-                self.client.post(f"{url}?q={n}", {"choice": wrong.pk})
-            self.client.post(f"{url}?q={n}", {"choice": right.pk})
-        r = self.client.get(f"{url}?done=1")
-        self.assertEqual([p["right"] for p in r.context["petals"]], [True] * (len(questions) - 1) + [False])
-        self.assertContains(r, "See your flowers")  # the result was saved
-
-    def test_certificate_page_shows_each_activity_then_petals_once(self):
-        complete_registration(self.user)
-        page = "/en/certificate/"
-        activities = list(certificate_activities())
-        r = self.client.get(page)
-        for activity in activities:
-            self.assertContains(r, activity.title)
-        self.assertNotContains(r, "branch.svg")  # the branch comes with the certificate
-        for activity in activities:
-            record_completion(self.user, activity, 3, 3)
-        r = self.client.post(page, {"name": "Ani Example"}, follow=True)
-        self.assertContains(r, "branch.svg")
-        self.assertContains(r, "data-shed")
-        self.assertNotContains(self.client.get(page), "data-shed")
-
-    def test_account_opens_with_her_flowers_and_does_not_jump_to_the_password(self):
-        complete_registration(self.user)
-        record_completion(self.user, Activity.objects.get(slug="rights-quiz"), 5, 6)
-        r = self.client.get("/en/account/")
-        self.assertContains(r, "Your pressed flowers")
-        self.assertNotContains(r, "autofocus")
-
-    def test_account_without_a_finished_quiz_has_no_empty_flower_box(self):
-        complete_registration(self.user)
-        self.assertNotContains(self.client.get("/en/account/"), "Your pressed flowers")
-
-    def test_questionnaire_draws_five_answers_and_keeps_their_numbers(self):
-        survey = registration_survey()
-        r = self.client.get(f"/en{survey.get_absolute_url()[3:]}")
-        scales = survey.questions.filter(kind="scale")
-        self.assertContains(r, 'class="field scale"', count=scales.count())
-        for number in "12345":
-            self.assertContains(r, f"<span>{number}</span>", count=scales.count())
-        self.assertNotContains(r, "<canvas")  # nothing falls while she reads

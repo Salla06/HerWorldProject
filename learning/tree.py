@@ -71,20 +71,14 @@ def grow(pathways, seen):
     return now
 
 
-def progress_blossom(done, total):
-    """One cluster for a longer course: it opens little by little."""
-    return _blossom(DONE if total and done >= total else STARTED if done else READY, done, total)
-
-
-def petals(score, total):
-    """A pressed flower: one petal per question, `right` for those answered on the first try."""
-    size = 4 if total <= 6 else 3.2 if total <= 10 else round(32 / total, 2)
-    return [{"right": i < score, "transform": f"rotate({360 / total * i:.1f}) scale({size})"} for i in range(total)]
-
-
 def quiz_flowers(user):
     """One pressed flower per finished quiz: a petal for each question, coloured if right on the first try."""
     attempts = (user.attempts.filter(activity__kind=Activity.Kind.QUIZ, activity__is_published=True,
                                      activity__track__is_published=True, completed_at__isnull=False, total__gt=0)
                 .select_related("activity").order_by("completed_at", "id"))
-    return [{"attempt": a, "petals": petals(a.score, a.total)} for a in attempts]
+    flowers = []
+    for a in attempts:
+        size = 4 if a.total <= 6 else 3.2 if a.total <= 10 else round(32 / a.total, 2)
+        flowers.append({"attempt": a, "petals": [
+            {"right": i < a.score, "transform": f"rotate({360 / a.total * i:.1f}) scale({size})"} for i in range(a.total)]})
+    return flowers
