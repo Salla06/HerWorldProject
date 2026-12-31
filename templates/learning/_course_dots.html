@@ -1,0 +1,2 @@
+{% load i18n %}{# How far she is in an area: one square per course, and the same in words. Expects `area`. #}
+<span class="course-dots"><span aria-hidden="true">{% for c in area.courses %}<i{% if c.finished %} class="full"{% elif c.done %} class="half"{% endif %}></i>{% endfor %}</span>{% blocktranslate with done=area.finished total=area.total %}Courses finished: {{ done }} of {{ total }}{% endblocktranslate %}</span>

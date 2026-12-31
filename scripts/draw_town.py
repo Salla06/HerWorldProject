@@ -2,9 +2,10 @@
 
     python scripts/draw_town.py
 
-The buildings are not here: they depend on the topics and are drawn by learning/town.py.
+The houses are not here: their windows depend on the courses, so learning/town.py draws them.
 Change the letters below to change the drawing; each letter is one pixel of that colour.
 """
+import math
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "static" / "img" / "town"
@@ -80,28 +81,22 @@ def save(name, width, height, body):
                             f'height="{height * 4}" shape-rendering="crispEdges">{body}</svg>\n', encoding="utf-8")
 
 
-def columns(heights, colour, base):
-    return "".join(f'<rect x="{x}" y="{base - h}" width="1" height="{h}" fill="{colour}"/>' for x, h in enumerate(heights) if h > 0)
-
-
 def mountain():
-    """Two peaks on the horizon, as seen from Yerevan on a clear evening."""
-    width, base = 260, 62
-    high = [round(max(0, 58 - abs(x - 100) * .62, 38 - abs(x - 188) * .56)) for x in range(width)]
-    snow = [max(0, h - 38 + (x // 3 * 7 % 6)) if x < 150 else max(0, h - 28 + (x // 3 * 5 % 5)) for x, h in enumerate(high)]
-    body = columns(high, "#C77596", base)
-    body += "".join(f'<rect x="{x}" y="{base - high[x]}" width="1" height="{min(s, high[x])}" fill="#F8DCE6"/>' for x, s in enumerate(snow) if s > 0)
+    """Ararat: two peaks on the horizon behind the houses, lit from the left."""
+    width, base, body = 250, 60, ""
+    for x in range(width):
+        big, small = 56 * (1 - (abs(x - 92) / 112) ** .82) if abs(x - 92) < 112 else 0, 33 - abs(x - 182) / 1.7
+        height = round(max(big, small) + 1.3 * math.sin(x * .5) + math.sin(x * .23))
+        if height <= 0:
+            continue
+        snow = round(height - (30 if big > small else 20) - 3 * math.sin(x * .42) - 2 * math.sin(x * .17))
+        lit = x < (92 if big > small else 182)
+        body += f'<rect x="{x}" y="{base - height}" width="1" height="{height}" fill="{"#A97C98" if lit else "#94677F"}"/>'
+        if snow > 0:
+            body += f'<rect x="{x}" y="{base - height}" width="1" height="{snow}" fill="{"#FFFFFF" if lit else "#F3DDE3"}"/>'
     save("mountain.svg", width, base, body)
-
-
-def skyline():
-    """Far roofs, repeated along the street."""
-    blocks = [(9, 16), (7, 11), (12, 20), (5, 9), (10, 14), (8, 23), (11, 12), (6, 17), (9, 10), (13, 18), (7, 13), (13, 9)]
-    heights = [h for w, h in blocks for _ in range(w)]
-    save("skyline.svg", len(heights), 24, columns(heights, "#A84C73", 24))
 
 
 OUT.mkdir(parents=True, exist_ok=True)
 save("woman-walking.svg", 40, 29, rects(STRIDE) + rects(PASS, 20))
 mountain()
-skyline()

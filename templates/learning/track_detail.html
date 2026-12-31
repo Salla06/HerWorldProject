@@ -5,7 +5,7 @@
 {% if not track.is_published %}{% include "learning/_draft_notice.html" %}{% endif %}
 <section class="section">
   <div class="wrap narrow">
-    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li>{% if user.is_authenticated %}<a href="{% url 'learning:path' %}">{% translate "Home" %}</a>{% else %}<a href="{% url 'learning:tracks' %}">{% translate "All topics" %}</a>{% endif %}</li><li><span aria-current="page">{{ track.title }}</span></li></ol></nav>
+    <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs"><li>{% if user.is_authenticated %}<a href="{% url 'learning:path' %}">{% translate "Home" %}</a></li><li><a href="{% url 'learning:area' track.category %}">{{ track.get_category_display }}</a>{% else %}<a href="{% url 'learning:tracks' %}">{% translate "All topics" %}</a>{% endif %}</li><li><span aria-current="page">{{ track.title }}</span></li></ol></nav>
     <span class="kicker">{{ track.get_step_display }} · {{ track.level.name }}</span>
     <h1>{{ track.title }}</h1>
     <p class="lead" style="margin-bottom:2rem">{{ track.summary }}</p>

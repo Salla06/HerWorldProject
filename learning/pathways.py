@@ -33,12 +33,21 @@ def learning_pathways(user):
     return _by_category(tracks, lambda track: track.category)
 
 
-def pathways_with_progress(rows):
-    """For a learner's Home: the same categories, holding rows from progress.tracks_with_progress.
+def areas_with_courses(areas, rows):
+    """For a learner's Home: all four areas in order, each with its courses and what is left to do.
 
-    Topics are numbered through the whole page, not from 01 again in each category.
+    `areas` come from progress.area_progress, `rows` from progress.tracks_with_progress. Unlike the public pages,
+    an area without a published course stays, because the certificate asks for all four.
     """
-    pathways = _by_category(rows, lambda row: row["track"].category)
-    for number, row in enumerate((row for p in pathways for row in p["tracks"]), 1):
-        row["number"] = number
-    return pathways
+    result = []
+    for area in areas:
+        courses = [row for row in rows if row["track"].category == area["category"]]
+        result.append({
+            "category": str(area["category"]), "name": area["name"], "description": DESCRIPTIONS[area["category"]],
+            "courses": courses,
+            "finished": sum(row["finished"] for row in courses),
+            "total": len(courses),
+            "minutes_left": sum(row["minutes_left"] for row in courses),
+            "counts": area["done"],  # towards the certificate
+        })
+    return result

@@ -1,12 +1,13 @@
-{% extends "base.html" %}{% load static i18n %}
+{% extends "base.html" %}{% load static i18n herworld %}
 {% block title %}{% translate "My path" %} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-{# ---------- Her topics as a street she walks along ---------- #}
+{# ---------- Her areas as a street she walks along ---------- #}
 <section class="home-town">
   <div class="wrap town-top">
     <div class="town-hello">
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
+      <p>{% blocktranslate with done=courses_finished total=courses_total %}Courses finished: {{ done }} of {{ total }}{% endblocktranslate %}</p>
       {% if user.application_status == "pending" and not user.is_team %}
       <div class="notice info application-status" role="status">
         <strong>{% translate "Your application is with the team" %}</strong><br>
@@ -21,23 +22,41 @@
       <p><span class="badge done">✓ {% translate "Participation confirmed" %}</span></p>
       {% endif %}
     </div>
-    {% include "learning/_doorstep.html" %}
+    <div class="town-next">
+      {% if lead %}
+      <div>
+        <p class="why">{% if opened %}{% translate "A new course is open for you" %}{% elif lead.to_pass %}{% translate "Pass the quiz to finish" %}{% elif lead.done %}{% translate "Continue where you left off" %}{% else %}{% translate "Next" %}{% endif %}</p>
+        <h2>{{ lead.track.title }}</h2>
+        {% if lead.next %}<p>{{ lead.next.title }} · {{ lead.next.minutes|duration }}</p>{% endif %}
+      </div>
+      <a class="btn light" href="{% if lead.next %}{{ lead.next.get_absolute_url }}{% elif lead.to_pass %}{{ lead.to_pass.get_absolute_url }}{% else %}{{ lead.track.get_absolute_url }}{% endif %}">{% if lead.to_pass %}{% translate "Go to the quiz" %}{% elif lead.done %}{% translate "Continue" %}{% else %}{% translate "Start" %}{% endif %} <span class="arrow" aria-hidden="true">→</span></a>
+      {% else %}
+      <div>
+        <h2>{% translate "Your certificate" %}</h2>
+        <p>{% blocktranslate with done=cert_done total=cert_needed %}{{ done }} of {{ total }} areas finished{% endblocktranslate %}</p>
+      </div>
+      <a class="btn light" href="{% url 'certificates:mine' %}">{% if cert_ready %}{% translate "Get my certificate" %}{% else %}{% translate "See what is left" %}{% endif %} <span class="arrow" aria-hidden="true">→</span></a>
+      {% endif %}
+    </div>
   </div>
   {% include "learning/_town.html" %}
 </section>
 
-<section class="section-tight"><div class="wrap">
-  {% if user.goals %}<p>{% translate "Your goals" %}: <strong>{{ user.get_goals_display }}</strong></p>{% endif %}
-  <details class="all-topics">
-    <summary>{% translate "See all topics as a list" %}</summary>
-    {% for p in pathways %}
-    <section class="home-pathway">
-      <h2>{{ p.name }}</h2>
-      <p class="muted">{{ p.description }}</p>
-      {% include "learning/_track_cards.html" with tracks=p.tracks %}
-    </section>
+<section class="section places-section"><div class="wrap">
+  <h2>{% translate "Where would you like to go?" %}</h2>
+  <ul class="places">
+    {% for a in areas %}
+    <li><a class="place" href="{% url 'learning:area' a.category %}" data-enter>
+      <span class="place-picture"><img src="{% static 'img/places/' %}{{ a.category }}.png" alt="" width="720" height="340" loading="lazy"></span>
+      <span class="place-text">
+        <strong>{{ a.name }}</strong>
+        <span>{{ a.description }}</span>
+        <span class="place-foot">{% include "learning/_course_dots.html" with area=a %}<span class="open">{% translate "Open" %} <span class="arrow" aria-hidden="true">→</span></span></span>
+      </span>
+    </a></li>
     {% endfor %}
-  </details>
+  </ul>
+  {% if user.goals %}<p class="your-goals">{% translate "Your goals" %}: <strong>{{ user.get_goals_display }}</strong></p>{% endif %}
 </div></section>
 
 <section class="section-tight" style="padding-top:0" aria-labelledby="programme-title"><div class="wrap">
@@ -46,7 +65,7 @@
     <h2 id="programme-title" style="font-size:1.4rem">{% blocktranslate with count=cert_done total=cert_needed %}Areas finished: {{ count }} of {{ total }}{% endblocktranslate %}</h2>
     <p>{% translate "Finish one course in each area to get your certificate." %} <a href="{% url 'certificates:mine' %}">{% translate "See the courses that count" %}</a></p>
     <ol class="programme">
-      {% for row in areas %}
+      {% for row in counted %}
       <li>
         <span><strong>{{ row.name }}</strong>{% if row.course %}<span class="where">{{ row.course.title }}</span>{% endif %}</span>
         {% if row.done %}<span class="badge done">✓ {% translate "Completed" %}</span>{% else %}<span class="badge todo">{% translate "To do" %}</span>{% endif %}
@@ -54,11 +73,10 @@
       {% endfor %}
     </ol>
     <dl class="summary-facts">
-      <div><dt>{% translate "Topics completed" %}</dt><dd>{{ summary.courses_completed }} / {{ summary.courses }}</dd></div>
+      <div><dt>{% translate "Topics completed" %}</dt><dd>{{ courses_finished }} / {{ courses_total }}</dd></div>
       <div><dt>{% translate "Quizzes completed" %}</dt><dd>{{ summary.quizzes_completed }} / {{ summary.quizzes }}</dd></div>
       <div><dt>{% translate "Topics open to you" %}</dt><dd>{{ summary.courses_open }} / {{ summary.courses }}</dd></div>
     </dl>
-    {% if resume %}<a class="btn primary" href="{{ resume.next.get_absolute_url }}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
   </div>
 </div></section>
 

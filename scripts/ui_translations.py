@@ -934,13 +934,25 @@ UI = {
     "Your full name in Armenian letters": ("Ваше полное имя армянскими буквами", "Ձեր անուն-ազգանունը հայատառ"),
     "Optional. If you leave it empty, both halves show the name above.": ("Необязательно. Если оставить пустым, на обеих половинах будет имя, указанное выше.", "Պարտադիր չէ։ Եթե դատարկ թողնեք, երկու կեսերում էլ կգրվի վերևի անունը։"),
     "%(name)s completed the HERworld Academy course on %(date)s.": ("%(name)s прошла курс HERworld Academy %(date)s.", "%(name)s-ն ավարտել է HERworld ակադեմիայի դասընթացը %(date)s-ին։"),
-    # The town on the learner's Home
-    "Previous topic": ("Предыдущая тема", "Նախորդ թեման"),
-    "Next topic": ("Следующая тема", "Հաջորդ թեման"),
-    "Go to the topic with this quiz": ("Перейти к теме с этим тестом", "Անցնել այս թեստի թեմային"),
-    "A new topic is open for you": ("Для вас открылась новая тема", "Ձեզ համար նոր թեմա է բացվել"),
-    "See all topics as a list": ("Показать все темы списком", "Տեսնել բոլոր թեմաները ցանկով"),
-    "Certificate": ("Сертификат", "Վկայական"),
+    # The street on the learner's Home and the page of each area
+    "A new course is open for you": ("Для вас открылся новый курс", "Ձեզ համար նոր դասընթաց է բացվել"),
+    "Courses finished: %(done)s of %(total)s": ("Пройдено курсов: %(done)s из %(total)s", "Ավարտված դասընթացներ՝ %(done)s / %(total)s"),
+    "Where would you like to go?": ("Куда вы хотите пойти?", "Ո՞ւր կցանկանայիք գնալ"),
+    "Back to the town": ("Назад в город", "Վերադառնալ քաղաք"),
+    "Drawing: %(place)s": ("Рисунок: %(place)s", "Նկար՝ %(place)s"),
+    "Yerevan, with Mount Ararat behind the rooftops": ("Ереван и гора Арарат за крышами", "Երևանը և Արարատ լեռը տանիքների հետևում"),
+    "Forest hills and a village near Dilijan": ("Лесистые холмы и деревня недалеко от Дилижана", "Անտառապատ բլուրներ և գյուղ Դիլիջանի մոտ"),
+    "Lake Sevan and its monastery": ("Озеро Севан и его монастырь", "Սևանա լիճը և նրա վանքը"),
+    "Vineyards in the Ararat valley": ("Виноградники в Араратской долине", "Խաղողի այգիներ Արարատյան դաշտում"),
+    "Time left: %(time)s": ("Осталось: %(time)s", "Մնացել է՝ %(time)s"),
+    "Counts for your certificate": ("Засчитано для вашего сертификата", "Հաշվվում է ձեր վկայականի համար"),
+    "Finish one course here for your certificate": ("Закончите здесь один курс, чтобы получить сертификат", "Վկայականի համար ավարտեք այստեղ մեկ դասընթաց"),
+    "Go to the course with this quiz": ("Перейти к курсу с этим тестом", "Անցնել այս թեստի դասընթացին"),
+    "Look again": ("Посмотреть ещё раз", "Կրկին դիտել"),
+    "Pass the quiz to finish": ("Сдайте тест, чтобы закончить", "Ավարտելու համար հանձնեք թեստը"),
+    "%(minutes)s min": ("%(minutes)s мин", "%(minutes)s րոպե"),
+    "%(hours)s h": ("%(hours)s ч", "%(hours)s ժամ"),
+    "%(hours)s h %(minutes)s min": ("%(hours)s ч %(minutes)s мин", "%(hours)s ժամ %(minutes)s րոպե"),
 }
 
 PLURALS = {

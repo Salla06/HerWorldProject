@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load static i18n herworld %}
+{# One learning area for a learner: a landscape of Armenia, what is left, and its courses (approved demo, 31 Dec 2026). #}
+{% block title %}{{ area.name }} · HERworld{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="area-hero">
+  <div class="area-title">
+    <a class="back" href="{% url 'learning:path' %}"><span aria-hidden="true">←</span> {% translate "Back to the town" %}</a>
+    <h1>{{ area.name }}</h1>
+    <p>{{ area.description }}</p>
+  </div>
+  <div class="area-picture"><img src="{% static 'img/places/' %}{{ area.category }}.png" alt="{% blocktranslate %}Drawing: {{ place }}{% endblocktranslate %}" width="720" height="340"></div>
+</section>
+<section class="area-facts"><ul class="wrap">
+  <li>{% include "learning/_course_dots.html" %}</li>
+  {% if area.minutes_left %}<li>{% blocktranslate with time=area.minutes_left|duration %}Time left: {{ time }}{% endblocktranslate %}</li>{% endif %}
+  <li>{% if area.counts %}✓ {% translate "Counts for your certificate" %}{% else %}{% translate "Finish one course here for your certificate" %}{% endif %}</li>
+</ul></section>
+<section class="section area-courses"><div class="wrap">
+  <ol class="courses">
+    {% for c in area.courses %}
+    <li class="course{% if c.lock %} is-locked{% endif %}{% if c.started and forloop.first %} is-first{% endif %}">
+      <img src="{% static c.picture %}" alt="" width="640" height="340"{% if not forloop.first %} loading="lazy"{% endif %}>
+      <div>
+        <h2><a href="{{ c.track.get_absolute_url }}">{{ c.track.title }}</a></h2>
+        <p>{% if c.lock %}{% include "learning/_lock_reason.html" with lock=c.lock track=c.track %}{% else %}{{ c.track.summary }}{% endif %}</p>
+        <div class="course-foot">
+          {% if c.lock %}
+          <span class="state">{% translate "Locked" %}</span>
+          {% if c.track.required_quiz %}<a class="btn small" href="{{ c.track.required_quiz.track.get_absolute_url }}">{% translate "Go to the course with this quiz" %}</a>{% endif %}
+          {% elif c.finished %}
+          <span class="state">✓ {% translate "Completed" %}</span>
+          <a class="btn small" href="{{ c.track.get_absolute_url }}">{% translate "Look again" %}<span class="visually-hidden">: {{ c.track.title }}</span></a>
+          {% elif c.to_pass %}
+          <span class="state">{% translate "Pass the quiz to finish" %}</span>
+          <a class="btn small primary" href="{{ c.to_pass.get_absolute_url }}">{% translate "Go to the quiz" %}<span class="visually-hidden">: {{ c.track.title }}</span></a>
+          {% else %}
+          {% if c.done %}<span class="progress" aria-hidden="true"><span style="width:{{ c.percent }}%"></span></span>{% endif %}
+          <span class="state">{% if c.done %}{% blocktranslate with done=c.done total=c.total %}{{ done }} of {{ total }} done{% endblocktranslate %} · {% endif %}{{ c.minutes_left|duration }}</span>
+          <a class="btn small{% if c.done %} primary{% endif %}" href="{{ c.next.get_absolute_url }}">{% if c.done %}{% translate "Continue" %}{% else %}{% translate "Start" %}{% endif %}<span class="visually-hidden">: {{ c.track.title }}</span></a>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+    {% empty %}
+    <li>{% translate "The first course is coming soon." %}</li>
+    {% endfor %}
+  </ol>
+  <p class="small muted">{% blocktranslate %}Drawing: {{ place }}{% endblocktranslate %}</p>
+</div></section>
+{% endblock %}

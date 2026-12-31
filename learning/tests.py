@@ -1,4 +1,5 @@
 """Quiz rules and the "My path" activity list (project lead's spec, 19 Dec 2026; built 20 Dec 2026)."""
+from django.contrib.staticfiles import finders
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -10,7 +11,8 @@ from surveys.testing import complete_registration
 from .models import Activity, Attempt, Level, Question, Track
 from .pathways import DESCRIPTIONS
 from .progress import record_completion
-from .town import STYLES, building, hall
+from .pictures import DRAWN, course_picture
+from .town import CERTIFICATE, DARK, DONE, SIGNS, house
 
 
 class QuizRulesTests(TestCase):
@@ -329,23 +331,23 @@ class LearningPathwayTests(TestCase):
         self.assertContains(self.client.get("/hy/learn/"), "Ուսումնական ուղղություններ")
         self.assertContains(self.client.get("/ru/learn/"), "Направления обучения")
 
-    def test_learners_home_uses_the_same_pathways(self):
+    def test_learners_home_has_the_same_areas_and_every_course_once(self):
         self.client.force_login(complete_registration(User.objects.create_user(
             email="lia@example.com", password="apricot-river-7", display_name="Lia", goals="work",
             application_status=User.Application.ACCEPTED)))
         r = self.client.get("/en/my-path/")
-        self.assertEqual([p["name"] for p in r.context["pathways"]], self.names_for_visitors)
-        numbers = [t["number"] for p in r.context["pathways"] for t in p["tracks"]]
-        self.assertEqual(numbers, list(range(1, Track.objects.filter(is_published=True).count() + 1)))  # not from 01 again in each pathway
+        self.assertEqual([a["name"] for a in r.context["areas"]], self.names_for_visitors)
+        courses = [c["track"].pk for a in r.context["areas"] for c in a["courses"]]
+        self.assertCountEqual(courses, Track.objects.filter(is_published=True).values_list("pk", flat=True))
 
 
 class TownTests(TestCase):
-    """The learner's Home as a street: buildings follow her progress and the locks, never the other way round."""
+    """The learner's Home as a street of five houses, and the page of each area: they show her progress and the locks."""
 
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
-        cls.topic = Track.objects.get(slug="life-in-armenia")
+        cls.course = Track.objects.get(slug="life-in-armenia")
         cls.locked = Track.objects.filter(is_published=True, required_quiz__isnull=False).first()
 
     def setUp(self):
@@ -356,67 +358,108 @@ class TownTests(TestCase):
 
     def home(self):
         r = self.client.get("/en/my-path/")
-        return r, {row["track"].pk: row for p in r.context["pathways"] for row in p["tracks"]}
+        return r, {a["category"]: a for a in r.context["areas"]}
+
+    def row(self, track):
+        r = self.client.get(f"/en/my-path/{track.category}/")
+        return r, next(c for c in r.context["area"]["courses"] if c["track"] == track)
+
+    def finish(self, track, right=1):
+        for activity in track.published_activities():
+            record_completion(self.user, activity, score=right, total=1)
 
     @staticmethod
-    def lit(row):
-        return sum(rect["kind"].startswith("window lit") for rect in row["building"]["rects"])
+    def windows(drawing, kind):
+        return sum(rect["kind"].startswith(kind) for rect in drawing["rects"]) // 2  # two rectangles each
 
-    def test_every_topic_is_a_link_with_its_state_in_words(self):
-        r, rows = self.home()
-        for row in rows.values():
-            self.assertContains(r, f'href="{row["track"].get_absolute_url()}" data-stop="{row["track"].pk}"')
-        self.assertEqual(rows[self.locked.pk]["state"], "locked")
-        self.assertContains(r, "Opens when you pass the quiz")
+    def test_five_houses_and_four_boxes_lead_to_the_areas_and_the_certificate(self):
+        r, areas = self.home()
+        self.assertEqual(list(areas), [str(c) for c in Track.Category])
+        for category in areas:
+            self.assertContains(r, f'href="/en/my-path/{category}/"', count=2)  # her house and her box
+            self.assertEqual(self.client.get(f"/en/my-path/{category}/").status_code, 200)
+        self.assertContains(r, 'data-stop="', count=5)
         self.assertContains(r, 'class="her"', count=1)
+        self.assertEqual(self.client.get("/en/my-path/nowhere/").status_code, 404)
+        self.client.logout()
+        self.assertEqual(self.client.get("/en/my-path/social/").status_code, 302)
 
-    def test_a_floor_lights_up_for_each_finished_activity(self):
-        _, rows = self.home()
-        self.assertEqual((rows[self.topic.pk]["state"], self.lit(rows[self.topic.pk])), ("ready", 0))
-        activities = list(self.topic.published_activities())
-        record_completion(self.user, activities[0])
-        _, rows = self.home()
-        row = rows[self.topic.pk]
-        self.assertEqual((row["state"], row["change"]), ("started", "grew"))
-        self.assertTrue(any(rect["kind"] == "window lit new" for rect in row["building"]["rects"]))
-        half = self.lit(row)
-        _, rows = self.home()
-        self.assertEqual(rows[self.topic.pk]["change"], "")  # the change is played once
-        for activity in activities[1:]:
-            record_completion(self.user, activity)
-        _, rows = self.home()
-        self.assertEqual(rows[self.topic.pk]["state"], "done")
-        self.assertGreater(self.lit(rows[self.topic.pk]), half)
+    def test_a_window_is_dim_then_bright_and_the_certificate_follows_its_own_rule(self):
+        house = self.home()[1]["practical"]["house"]
+        self.assertEqual((self.windows(house, "window lit"), self.windows(house, "window half")), (0, 0))
+        record_completion(self.user, self.course.published_activities().first())
+        house = self.home()[1]["practical"]["house"]
+        self.assertEqual(self.windows(house, "window half new"), 1)
+        self.assertEqual(self.windows(self.home()[1]["practical"]["house"], "window half new"), 0)  # plays once
+        self.finish(self.course)
+        r, areas = self.home()
+        self.assertEqual(self.windows(areas["practical"]["house"], "window lit new"), 1)
+        self.assertEqual((areas["practical"]["finished"], areas["practical"]["counts"], r.context["cert_done"]), (1, True, 1))
+        self.assertEqual(self.windows(r.context["certificate_house"], "window lit"), 1)
+        self.assertContains(self.row(self.course)[0], "Counts for your certificate")
 
-    def test_she_goes_to_a_topic_that_has_just_opened_then_back_to_her_place(self):
-        r, _ = self.home()
-        first = r.context["here"]["track"]
+    def test_a_course_is_not_finished_until_its_quiz_is_passed(self):
+        self.finish(self.course, right=0)
+        r, row = self.row(self.course)
+        self.assertFalse(row["finished"])
+        self.assertContains(r, "Pass the quiz to finish")
+        self.assertContains(r, f'href="{row["to_pass"].get_absolute_url()}"')
+        self.assertContains(r, "Finish one course here for your certificate")
+        Activity.objects.exclude(track=self.course).update(is_published=False)
+        r, _ = self.home()  # nothing else left: her Home leads to the quiz too
+        self.assertContains(r, f'href="{row["to_pass"].get_absolute_url()}"')
+
+    def test_the_area_page_starts_with_the_course_she_is_in(self):
+        last = [t for t in Track.objects.filter(category="economic", is_published=True) if not t.required_quiz_id][-1]
+        record_completion(self.user, last.published_activities().first())
+        r, row = self.row(last)
+        self.assertEqual(r.context["area"]["courses"][0]["track"], last)
+        self.assertContains(r, f'href="{row["next"].get_absolute_url()}"')
+        self.assertContains(r, "Opens when you pass the quiz")  # the locked one says what opens it
+        self.assertContains(r, f'href="{self.locked.required_quiz.track.get_absolute_url()}"')
+
+    def test_a_course_that_has_just_opened_is_announced_once_at_its_house(self):
+        self.home()
         record_completion(self.user, self.locked.required_quiz, score=1, total=1)
-        r, rows = self.home()
-        self.assertEqual((rows[self.locked.pk]["change"], r.context["here"]["track"]), ("opened", self.locked))
-        self.assertContains(r, "A new topic is open for you", count=1)
-        self.assertEqual(r.context["came_from"], first.pk)
         r, _ = self.home()
-        self.assertNotContains(r, "A new topic is open for you")
-        self.assertEqual(r.context["here"], r.context["resume"])
+        self.assertEqual((r.context["lead"]["track"], r.context["here"]), (self.locked, self.locked.category))
+        self.assertContains(r, "A new course is open for you", count=1)
+        r, _ = self.home()
+        self.assertNotContains(r, "A new course is open for you")
+        self.assertEqual(r.context["lead"], r.context["resume"])
+
+    def test_she_walks_back_from_the_area_she_visited(self):
+        self.home()
+        self.client.get("/en/my-path/empowerment/")
+        self.assertContains(self.home()[0], 'data-from="empowerment"')
 
     def test_she_stands_at_the_certificate_when_everything_is_finished(self):
         for activity in Activity.objects.filter(is_published=True):
             record_completion(self.user, activity, score=1, total=1)
         r, _ = self.home()
-        self.assertIsNone(r.context["here"])
-        self.assertContains(r, 'data-stop="hall" aria-current="true"')
-        self.assertContains(self.client.get("/en/my-path/"), 'data-from="hall"')
+        self.assertEqual((r.context["here"], r.context["cert_done"]), ("certificate", 4))
+        self.assertContains(r, "Get my certificate")
 
-    def test_any_number_of_activities_makes_a_building(self):
-        for category in [*Track.Category, "an area added later"]:
-            for total in (0, 1, 6, 25):
-                for done in (0, total // 2, total):
-                    drawing = building(category, total, "started", done, total)
-                    self.assertTrue(drawing["rects"])
-                    self.assertTrue(all(r["w"] > 0 and r["h"] > 0 and r["y"] >= 0 for r in drawing["rects"]))
-        self.assertEqual(set(STYLES), set(Track.Category))  # every area has its own look
-        long = [self.lit({"building": building("economic", 1, "started", done, 25)}) for done in (0, 1, 24, 25)]
-        self.assertEqual(long, sorted(long))
-        self.assertEqual(len(set(long)), 4)  # dark, first light, one floor missing, all lit
-        self.assertTrue(hall(0, 0)["rects"])
+    def test_an_area_without_courses_keeps_its_house(self):
+        Track.objects.filter(category="social").update(is_published=False)
+        r, areas = self.home()
+        self.assertEqual(areas["social"]["total"], 0)
+        self.assertContains(self.client.get("/en/my-path/social/"), "The first course is coming soon.")
+
+    def test_any_number_of_courses_makes_a_house_with_its_windows_on_the_wall(self):
+        for kind in SIGNS:
+            for count in (*range(0, 14), 40):
+                drawing = house(kind, [DONE] * count)
+                self.assertEqual(self.windows(drawing, "window"), min(count, 12))
+                panes = [r for r in drawing["rects"] if r["kind"].startswith("window")]
+                self.assertTrue(all(r["x"] >= 2 and r["x"] + r["w"] <= 42 and r["y"] + r["h"] <= 55 for r in panes), count)
+        self.assertEqual(set(SIGNS), {*Track.Category, CERTIFICATE})
+        almost = house("economic", [DONE] * 39 + [DARK])
+        self.assertEqual(self.windows(almost, "window lit"), 11)  # the last window waits for the last course
+
+    def test_every_drawn_course_has_its_picture(self):
+        for slug in (*DRAWN, "a-course-added-later"):
+            self.assertIsNotNone(finders.find(course_picture(slug)), slug)
+        for area in Track.Category:
+            self.assertIsNotNone(finders.find(f"img/places/{area}.png"), area)
+
