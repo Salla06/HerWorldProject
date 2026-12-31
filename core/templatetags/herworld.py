@@ -4,6 +4,7 @@ from django import template
 from django.urls import translate_url
 from django.utils.html import conditional_escape, urlize
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 
 register = template.Library()
 
@@ -104,6 +105,17 @@ def rich(text):
 
 
 @register.filter
+def duration(minutes):
+    """35 -> "35 min", 118 -> "1 h 58 min", in the page's language."""
+    hours, rest = divmod(int(minutes or 0), 60)
+    if not hours:
+        return _("%(minutes)s min") % {"minutes": rest}
+    if not rest:
+        return _("%(hours)s h") % {"hours": hours}
+    return _("%(hours)s h %(minutes)s min") % {"hours": hours, "minutes": rest}
+
+
+@register.filter
 def get_item(d, key):
     return d.get(key) if hasattr(d, "get") else None
 
@@ -111,7 +123,7 @@ def get_item(d, key):
 # Which main-menu item a page belongs to, by URL name. Used to mark the current item in the header.
 _NAV_SECTIONS = {
     "core:home": "welcome",
-    "learning:path": "home",
+    "learning:path": "home", "learning:area": "home",
     "learning:tracks": "learn", "learning:track": "learn", "learning:activity": "learn",
     "guides:list": "help", "guides:detail": "help",
     "core:about": "about",

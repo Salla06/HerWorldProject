@@ -31,7 +31,7 @@ the learner path, certificates and the dashboard.
 ## URLs (`config/urls.py`)
 - Not translated: `/admin/`, `/i18n/` (language switch), `/robots.txt`, `/sitemap.xml`, `/team/…`, `/media/…`.
 - Translated (prefix `/hy/`, `/ru/`, `/en/`): `core.urls` (home, about, privacy, contact), `accounts.urls` (join, login, logout, account, my-data, delete, password-reset),
-  `learning.urls` (my-path, learn, learn/<track>, activity/<slug>, …), `guides/` (the Help page: guides, help near you and jobs; guide detail pages), `mentor/`,
+  `learning.urls` (my-path, my-path/<area>, learn, learn/<track>, activity/<slug>, …), `guides/` (the Help page: guides, help near you and jobs; guide detail pages), `mentor/`,
   `survey/<slug>/`, `certificate/` (mine, pdf/<code>, check/<code>).
 
 ## Request flow and middleware

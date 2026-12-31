@@ -159,6 +159,8 @@ def tracks_with_progress(user, step=None):
         lock = lock_for(user, track, passed)
         # A locked topic has no "next" activity, so "Continue" never points to a closed page.
         next_act = None if lock else next((a for a in acts if a.id not in done), None)
+        course = _course_activities(track)
+        to_pass = next((a for a in course if a.kind == Activity.Kind.QUIZ and a.id not in passed), None)
         result.append({
             "track": track,
             "lock": lock,
@@ -166,6 +168,11 @@ def tracks_with_progress(user, step=None):
             "done": n_done,
             "percent": round(100 * n_done / len(acts)) if acts else 0,
             "next": next_act,
+            # Finished = the same rule as for the certificate: everything done and every quiz passed.
+            "finished": bool(course) and to_pass is None and all(a.id in done for a in course),
+            # Everything is done but a quiz is not passed yet: the one to take again.
+            "to_pass": to_pass if not lock and next_act is None else None,
+            "minutes_left": sum(a.minutes for a in course if a.id not in done),
         })
     return result
 

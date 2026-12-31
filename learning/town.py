@@ -1,135 +1,101 @@
-"""The learner's Home drawn as a town: every topic is a building, and the pixel woman walks between them.
+"""The learner's Home drawn as a street of five houses: the four learning areas and the certificate.
 
-Only appearance is decided here. Progress comes from progress.py and locks from access.py. The team can
-add topics, so nothing is placed by hand: a building is made from the topic itself (docs/DESIGN.md, "The town").
+Only appearance is decided here. Progress comes from progress.py and locks from access.py. The team can add
+courses, so the windows are not placed by hand (docs/DESIGN.md, "The town").
 
-    one floor        one activity
-    lit floor        a finished activity
-    open, lit door   she can go in
-    dark building    locked
+    one window        one course of the area (on the last house: one area)
+    dim window        a course she has started
+    bright window     a finished course
 """
 from .models import Track
 
-LOCKED, READY, STARTED, DONE = "locked", "ready", "started", "done"
-SEEN_KEY = "home_town"  # session: what her town looked like, and where she stood, the last time she saw it
+SEEN_KEY = "home_street"  # session: what the houses looked like, and where she stood, the last time she saw them
+CERTIFICATE = "certificate"
 
-# Everything below is in pixels of the drawing; style.css decides how large one of them is (--px).
-MOST_FLOORS = 6
-FLOOR, GROUND = 9, 16
-WIDTHS = [36, 44, 40, 46, 38]
+# Everything below is in pixels of the drawing; style.css decides how large one of them is (--px) and the colours.
+WIDTH, HEIGHT, TOP = 48, 72, 17
+MOST_WINDOWS = 12
+DARK, STARTED, DONE = "window", "window half", "window lit"
 
-# How each learning area looks: its kind of building, and the sign above the doors.
-STYLES = {
-    Track.Category.PRACTICAL: "house",
-    Track.Category.SOCIAL: "terrace",
-    Track.Category.ECONOMIC: "office",
-    Track.Category.EMPOWERMENT: "dome",
+SIGNS = {  # a house, a speech bubble, a briefcase, a heart, a medal
+    Track.Category.PRACTICAL: ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx", ".xx.xx.", ".xx.xx."],
+    Track.Category.SOCIAL: [".xxxxx.", "xxxxxxx", "x.x.x.x", "xxxxxxx", ".xxxxx.", ".xx...."],
+    Track.Category.ECONOMIC: ["..xxx..", "..x.x..", "xxxxxxx", "xxx.xxx", "xxxxxxx", "xxxxxxx"],
+    Track.Category.EMPOWERMENT: [".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
+    CERTIFICATE: [".xxxxx.", ".xxxxx.", ".xxxxx.", "..xxx..", "..x.x..", ".x...x."],
 }
-SIGNS = {  # a house, a speech bubble, a briefcase, a heart
-    "house": ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx", ".xx.xx.", ".xx.xx."],
-    "terrace": [".xxxxx.", "xxxxxxx", "x.x.x.x", "xxxxxxx", ".xxxxx.", ".xx...."],
-    "office": ["..xxx..", "..x.x..", "xxxxxxx", "xxx.xxx", "xxxxxxx", "xxxxxxx"],
-    "dome": [".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
-}
-PLAIN_SIGN = ["xxxxxxx", "x.....x", "x.xxx.x", "x.....x", "x.xxx.x", "xxxxxxx"]  # a page, for an area added later
 
 
-def _roof(style, width, number):
+def _roof(kind):
     """Parts of the roof as (x, height above the walls, width, height, class)."""
-    middle = width // 2
-    if style == "house":
-        return [(i * 3 - 2, (i + 1) * 2, width + 4 - i * 6, 2, "roof") for i in range(5)]
-    if style == "office":  # with a cornice
-        tops = [
-            [(middle - 7, 8, 14, 4, "roof")],
-            [(middle - 10, 6, 20, 2, "roof"), (middle - 6, 9, 12, 3, "trim"), (middle - 7, 11, 14, 2, "roof")],
-            [(4, 10, 5, 6, "roof"), (12, 7, 5, 3, "roof"), (width - 11, 7, 7, 3, "trim")],
-            [(width - 12, 15, 1, 11, "roof"), (width - 15, 14, 7, 1, "roof"), (width - 14, 11, 5, 1, "roof")],
-        ]
-        return [(-2, 2, width + 4, 2, "roof"), (0, 4, width, 2, "trim")] + tops[number % len(tops)]
-    if style == "terrace":  # flat, with a railing
-        return [(-1, 2, width + 2, 2, "roof"), (0, 7, width, 1, "roof")] + [(x, 6, 1, 4, "roof") for x in range(1, width, 5)]
-    return [(-1, 2, width + 2, 2, "roof"), (6, 5, width - 12, 3, "roof"), (11, 8, width - 22, 3, "roof"), (middle, 12, 1, 4, "roof")]
+    if kind == Track.Category.PRACTICAL:  # tiles
+        return [(i * 4, 2 + i * 2, 48 - i * 8, 2, "roof") for i in range(5)]
+    if kind == Track.Category.SOCIAL:  # a terrace with plants
+        return [(0, 2, 48, 2, "roof"), (2, 8, 44, 1, "roof"), (8, 13, 3, 5, "plant"), (30, 12, 4, 4, "plant")] + [
+            (x, 7, 1, 5, "roof") for x in range(3, 47, 5)]
+    if kind == Track.Category.ECONOMIC:  # an office with an aerial
+        return [(0, 2, 48, 2, "roof"), (6, 7, 14, 5, "shade"), (5, 8, 16, 1, "roof"), (36, 13, 1, 11, "roof"), (32, 12, 9, 1, "roof")]
+    if kind == Track.Category.EMPOWERMENT:  # a dome
+        return [(0, 2, 48, 2, "roof"), (10, 6, 28, 4, "roof"), (14, 9, 20, 3, "roof"), (18, 11, 12, 2, "roof"), (23, 16, 2, 5, "roof")]
+    return [(i * 4, 2 + i * 2, 48 - i * 8, 2, "roof") for i in range(6)]
 
 
-def _lit_floors(done, total, floors):
-    if floors == total:
-        return done
-    # A long topic: one floor lights with the first activity, and one stays dark until the last.
-    return floors if done >= total else min(floors - 1, max(1, round(floors * done / total))) if done else 0
+def _fit(states):
+    """With more courses than windows, the windows show the same shares, and the last one waits for the last course."""
+    if len(states) <= MOST_WINDOWS:
+        return states
+    done, started = states.count(DONE), states.count(STARTED)
+    lit = MOST_WINDOWS if done == len(states) else min(MOST_WINDOWS - 1, max(done and 1, done * MOST_WINDOWS // len(states)))
+    half = min(MOST_WINDOWS - lit, 1 if started else 0)
+    return [DONE] * lit + [STARTED] * half + [DARK] * (MOST_WINDOWS - lit - half)
 
 
-def building(category, number, state, done, total, before=None):
-    """The rectangles of one building. `before`: how many activities were done when she last saw it."""
-    style = STYLES.get(category)
-    width = WIDTHS[number % len(WIDTHS)]
-    floors = max(1, min(MOST_FLOORS, total))
-    lit = _lit_floors(done, total, floors)
-    was_lit = lit if before is None else min(lit, _lit_floors(min(before, total), total, floors))
-    top = 15  # room for the highest roof
-    height = top + floors * FLOOR + GROUND
-    parts = [(x, top - up, w, h, kind) for x, up, w, h, kind in _roof(style, width, number)]
-    parts += [(0, top, width, height - top, "wall"), (width - 3, top, 3, height - top, "shade")]
-    count = (width - 5) // 9
-    margin = (width - 3 - count * 9 + 3) // 2
-    for floor in range(floors):  # from the street up
-        y = height - GROUND - (floor + 1) * FLOOR
-        parts.append((0, y + FLOOR - 1, width, 1, "trim"))
-        kind = "window" if floor >= lit else "window lit" if floor < was_lit else "window lit new"
-        parts += [(margin + i * 9, y + 1, 6, 6, kind) for i in range(count)]
-        parts += [(margin + i * 9 + 3, y + 1, 1, 6, "frame") for i in range(count)]
-    street = height - GROUND
-    door = width - 16
-    parts += [(door - 1, street + 3, 10, 13, "trim"), (door, street + 4, 8, 12, "door")]
-    if state == LOCKED:
-        parts += [(door, street + 9, 8, 2, "trim"), (door + 3, street + 8, 3, 4, "sign")]
-    parts.append((3, street + 3, 11, 10, "sign"))
-    parts += [(5 + x, street + 5 + y, 1, 1, "glyph") for y, row in enumerate(SIGNS.get(style, PLAIN_SIGN))
-              for x, dot in enumerate(row) if dot == "x"]
-    if state == DONE:  # a flag on the roof
-        parts += [(4, 0, 1, top, "roof"), (5, 1, 8, 5, "flag")]
-    return _drawing(width, height, parts)
+def house(kind, states, before=None):
+    """The rectangles of one house. `states` are its windows; those that differ from `before` light up once."""
+    parts = [(x, TOP - up, w, h, name) for x, up, w, h, name in _roof(kind)]
+    parts += [(2, TOP, 44, HEIGHT - TOP, "wall"), (42, TOP, 4, HEIGHT - TOP, "shade")]
+    windows = _fit(states)
+    was = _fit(before) if before is not None else windows
+    count = len(windows)
+    columns = 2 if count in (2, 4) else min(3, count) if count <= 6 else (count + 1) // 2
+    rows = -(-count // columns) if count else 0
+    width = {1: 12, 2: 10, 3: 8, 4: 7, 5: 5, 6: 5}.get(columns, 0)
+    tall = 14 if rows == 1 else 10
+    space = (40 - columns * width) // (columns + 1) if columns else 0
+    margin = 2 + (40 - columns * width - (columns - 1) * space) // 2 if columns else 0
+    for i, state in enumerate(windows):
+        x, y = margin + i % columns * (width + space), TOP + 5 + i // columns * 14
+        name = state + (" new" if state != DARK and (i >= len(was) or was[i] != state) else "")
+        parts += [(x + 1, y, width - 2, 1, name), (x, y + 1, width, tall - 1, name)]
+        parts.append((x + width // 2, y, 1, tall, "frame"))
+    parts += [(28, 55, 13, 17, "roof"), (30, 57, 9, 15, "door"), (6, 57, 13, 12, "sign")]
+    parts += [(9 + x, 60 + y, 1, 1, "glyph") for y, row in enumerate(SIGNS.get(kind, [])) for x, dot in enumerate(row) if dot == "x"]
+    return {"width": WIDTH, "height": HEIGHT, "rects": [
+        {"x": x, "y": y, "w": w, "h": h, "kind": name} for x, y, w, h, name in parts]}
 
 
-def hall(done, total):
-    """The last building of the street: the certificate. One tall window for each area to finish."""
-    count = max(1, min(6, total))
-    lit = _lit_floors(min(done, total), max(1, total), count) if total else 0
-    width, top, height = max(48, count * 11 + 8), 16, 66
-    parts = [(i * 4, top - 2 - i * 2, width - i * 8, 2, "roof") for i in range(6)]
-    parts += [(0, top, width, height - top, "wall"), (0, top, width, 3, "trim"), (0, height - 3, width, 3, "trim")]
-    left = (width - count * 11 + 4) // 2
-    for i in range(count):
-        x = left + i * 11
-        kind = "window lit" if i < lit else "window"
-        parts += [(x + 1, top + 7, 5, 1, kind), (x, top + 8, 7, 14, kind), (x + 3, top + 8, 1, 14, "frame")]
-    parts += [(width // 2 - 7, height - 19, 14, 16, "trim"), (width // 2 - 5, height - 17, 10, 14, "door")]
-    return _drawing(width, height, parts)
+def _window(row):
+    return DONE if row["finished"] else STARTED if row["done"] else DARK
 
 
-def _drawing(width, height, parts):
-    return {"width": width + 4, "height": height, "rects": [
-        {"x": x + 2, "y": y, "w": w, "h": h, "kind": kind} for x, y, w, h, kind in parts]}
+def build(areas, seen):
+    """Add its house to every area. Returns (the certificate's house, courses that have just opened, what to remember).
 
-
-def build(pathways, seen):
-    """Add to every row its state, its building and what changed since `seen` (None the first time).
-
-    Returns what to remember for next time. `change` is "opened" when a lock has gone and "grew" when she
-    finished something: the page plays that change once.
+    `areas` come from pathways.areas_with_courses. `seen` is what was remembered last time, None on a first visit:
+    a window that has changed since then lights up once, and a course whose lock has gone is announced once.
     """
-    before = (seen or {}).get("topics", {})
-    now = {}
-    for pathway in pathways:
-        pathway["style"] = STYLES.get(pathway["category"], "plain")
-        for row in pathway["tracks"]:
-            done, total, locked = row["done"], row["total"], bool(row["lock"])
-            row["state"] = LOCKED if locked else DONE if total and done >= total else STARTED if done else READY
-            key = str(row["track"].pk)
-            now[key] = [done, locked]
-            was = before.get(key)
-            row["change"] = ("" if was is None else "opened" if was[1] and not locked
-                             else "grew" if done > was[0] else "")
-            row["building"] = building(pathway["category"], row["number"], row["state"], done, total,
-                                       was[0] if was else None)
-    return now
+    before = (seen or {}).get("houses", {})
+    was_locked = set((seen or {}).get("locked", []))
+    now, opened, locked = {}, [], []
+    for area in areas:
+        kind = area["category"]
+        now[kind] = [_window(row) for row in area["courses"]]
+        area["house"] = house(kind, now[kind], before.get(kind))
+        for row in area["courses"]:
+            pk = row["track"].pk
+            if row["lock"]:
+                locked.append(pk)
+            elif pk in was_locked:
+                opened.append(row)
+    now[CERTIFICATE] = [DONE if a["counts"] else STARTED if any(r["done"] for r in a["courses"]) else DARK for a in areas]
+    return house(CERTIFICATE, now[CERTIFICATE], before.get(CERTIFICATE)), opened, {"houses": now, "locked": locked}

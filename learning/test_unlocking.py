@@ -166,7 +166,8 @@ class UnlockingTests(TestCase):
             record_completion(self.member, a, 0, 10 if a == self.quiz else 0)
         r = self.client.get("/en/my-path/")
         self.assertIsNone(r.context["resume"])
-        self.assertContains(r, "Opens when you pass the quiz “Harder quiz”")
+        self.assertNotEqual(r.context["lead"]["track"], self.topic)
+        self.assertContains(self.client.get(f"/en/my-path/{self.topic.category}/"), "Opens when you pass the quiz “Harder quiz”")
         summary = learning_summary(self.member)
         n = Track.objects.count()  # this topic and the job course's final are the two closed ones
         self.assertEqual((summary["courses"], summary["courses_completed"], summary["courses_open"]), (n, n - 1, n - 2))

@@ -1,2 +1,0 @@
-{% load i18n %}{# State of a topic in words. Expects `row` after learning.town.build. #}
-{% if row.state == "done" %}✓ {% translate "Done" %}{% elif row.state == "locked" %}{% translate "Locked" %}{% elif row.state == "started" %}{% blocktranslate with done=row.done total=row.total %}{{ done }} of {{ total }} done{% endblocktranslate %}{% else %}{% translate "Not started" %}{% endif %}

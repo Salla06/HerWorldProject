@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -11,10 +12,11 @@ from surveys.models import Survey
 
 from .access import lock_for, passed_quiz_ids, visible_activities, visible_tracks
 from .models import Activity, Choice, MinecraftSession, Track
-from .pathways import learning_pathways, pathways_with_progress
+from .pathways import areas_with_courses, learning_pathways
+from .pictures import PLACES, course_picture
 from .progress import (area_progress, certificate_progress, completed_ids, is_certificate_ready, learning_summary,
                        record_completion, record_start, tracks_with_progress)
-from .town import SEEN_KEY, build, hall
+from .town import CERTIFICATE, SEEN_KEY, build
 
 
 def track_list(request):
@@ -43,57 +45,81 @@ def track_detail(request, slug):
     return render(request, "learning/track_detail.html", {"track": track, "activities": activities, "lock": lock})
 
 
+def _areas(user):
+    """Her four areas with their courses, and the areas as the certificate counts them."""
+    counted = area_progress(user)
+    rows = tracks_with_progress(user, Track.Step.LEARN) + tracks_with_progress(user, Track.Step.PRACTISE)
+    return areas_with_courses(counted, rows), counted, rows
+
+
 @login_required
 def path(request):
-    """The learner's Home: her topics as a town, her four areas, mentor and sessions.
+    """The learner's Home: a street with a house for each area and one for the certificate, then the four areas,
+    what is left for the certificate, mentor and sessions.
 
     The "Your 5 steps" explainer was removed on 21 Dec 2026 (owner's decision): it repeated in words
     what the progress list and topic cards already show.
     """
     user = request.user
-    learn = tracks_with_progress(user, Track.Step.LEARN)
-    practise = tracks_with_progress(user, Track.Step.PRACTISE)
-
+    areas, counted, rows = _areas(user)
     mentor_req = MentorRequest.objects.filter(user=user).order_by("-created_at").first()
-    areas = area_progress(user)
-    cert_done, cert_needed = certificate_progress(user, areas)
+    cert_done, cert_needed = certificate_progress(user, counted)
     # "Continue where you left off": the first unfinished track the learner has started,
     # otherwise the first unfinished track in path order (learn tracks before practice).
-    unfinished = [t for t in learn + practise if t["next"]]
+    unfinished = [t for t in rows if t["next"]]
     resume = next((t for t in unfinished if t["done"]), unfinished[0] if unfinished else None)
     upcoming = (MinecraftSession.objects.filter(registered=user, starts_at__gte=timezone.now())
                 .select_related("activity")[:3])
     pending_surveys = (Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
                        if user.is_participant else Survey.objects.none())
-    pathways = pathways_with_progress(learn + practise)
-    # The town remembers what she saw last time, so that new lights and newly opened topics show once.
+    # The street remembers what she saw last time, so that new lights and newly opened courses show once.
     seen = request.session.get(SEEN_KEY)
-    topics = build(pathways, seen)
-    rows = [row for p in pathways for row in p["tracks"]]
-    opened = [row for row in rows if row["change"] == "opened"]
-    # Where she stands: at a topic that has just opened, otherwise at the one to continue with.
-    # `None` is the certificate hall, once every topic is finished.
-    here = opened[0] if opened else resume
-    now = {"topics": topics, "at": here["track"].pk if here else None}
+    certificate_house, opened, now = build(areas, seen)
+    # She stands at the house of a course that has just opened, otherwise of the one to continue with,
+    # then of one whose quiz is still to pass, and at the
+    # certificate once everything is finished.
+    lead = opened[0] if opened else resume or next((row for row in rows if row["to_pass"]), None)
+    now["at"] = lead["track"].category if lead else CERTIFICATE
     if now != seen:
         request.session[SEEN_KEY] = now
     return render(request, "learning/path.html", {
         "areas": areas,
+        "counted": counted,
         "summary": learning_summary(user),
+        "courses_finished": sum(row["finished"] for row in rows),
+        "courses_total": len(rows),
         "resume": resume,
-        "pathways": pathways,
         "opened": opened,
-        "here": here,
-        "came_from": seen["at"] if seen else "start",
-        "hall": hall(cert_done, cert_needed),
-        "practise_tracks": practise,
+        "lead": lead,
+        "here": now["at"],
+        "came_from": seen["at"] if seen else "",
+        "certificate_house": certificate_house,
+        "practise_tracks": [row for row in rows if row["track"].step == Track.Step.PRACTISE],
         "mentor_request": mentor_req,
         "cert_done": cert_done,
         "cert_needed": cert_needed,
-        "cert_ready": is_certificate_ready(user, areas),
+        "cert_ready": is_certificate_ready(user, counted),
         "upcoming_sessions": upcoming,
         "pending_surveys": pending_surveys,
     })
+
+
+@login_required
+def area(request, category):
+    """One learning area for a learner: its landscape, what is left, and its courses. The one she is in the
+    middle of comes first."""
+    here = next((a for a in _areas(request.user)[0] if a["category"] == category), None)
+    if here is None:
+        raise Http404
+    for row in here["courses"]:
+        row["picture"] = course_picture(row["track"].slug)
+        row["started"] = bool(row["done"]) and not row["finished"] and not row["lock"]
+    here["courses"].sort(key=lambda row: not row["started"])  # stable: the others keep the team's order
+    # Next time, the woman on her Home sets off from this house.
+    seen = request.session.get(SEEN_KEY)
+    if seen and seen["at"] != category:
+        request.session[SEEN_KEY] = {**seen, "at": category}
+    return render(request, "learning/area.html", {"area": here, "place": PLACES[category]})
 
 
 def _open_activity(request, slug, **filters):

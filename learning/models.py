@@ -49,7 +49,8 @@ class Track(models.Model):
     class Category(models.TextChoices):
         """The four learning areas of the curriculum, in the order they are shown (31 Dec 2026).
 
-        An area with no published topic is not shown (owner's decision, 25 Dec 2026).
+        An area with no published topic is not shown to visitors (owner's decision, 25 Dec 2026). A learner
+        always sees all four, because the certificate asks for them.
         """
         PRACTICAL = "practical", _("Practical Integration")
         SOCIAL = "social", _("Social Integration")

@@ -18,6 +18,20 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
   now counts women who finished the four areas. No column is added or removed; old admin fields have new labels.
 - **Approval:** owner, 31 Dec 2026, for the rule, the single certificate and its text.
 
+## 2026-12-31 · Five houses, four picture boxes and a page for each area
+
+- **Context:** after trying the street with a building per topic, the owner asked for only five houses (the four areas and
+  the certificate), four large boxes instead of the list, and area pages that are neither all pink nor rigid, with images
+  of Armenia. A version without pink looked like another website, so the brand colours came back as the base.
+- **Decision:** `learning/town.py` draws one house per area with a window per course. New page `/my-path/<area>/` for
+  logged-in learners, with the courses of that area. A course is shown as finished by the certificate's rule (everything
+  done and every quiz passed). Landscapes and course pictures are our own drawings. No database change, no library.
+- **Alternatives:** photographs (free photo libraries refuse automated downloads; the owner can still send some); a side
+  menu with a card per course (first demo, not kept).
+- **Consequences:** replaces the building per topic, the panel beside the street and the topic list of the entry below. A course is one step
+  further from Home, except the one to continue with, which has its button at the top.
+- **Approval:** the owner approved the demo on 31 Dec 2026; the pages are reviewed in their pull request.
+
 ## 2026-12-31 · The learner's Home is a street, generated from the topics
 
 - **Context:** the owner found the learner's Home pale and static, rejected the cherry tree there, and chose "The walk"

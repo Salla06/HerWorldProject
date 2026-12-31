@@ -415,110 +415,126 @@ strong, b { font-weight: 700; }
 .around { display: grid; gap: 1.25rem; align-items: start; }
 @media (min-width: 900px) { .around { grid-template-columns: 1fr 1fr; align-items: stretch; } }
 .around h2 { font-size: 1.6rem; }
-.all-topics > summary { cursor: pointer; font-weight: 700; padding-block: .8rem; }
-.all-topics .home-pathway { margin-top: 1.5rem; }
+/* Corners cut in two steps of the pixel drawings: softer than a plain box, with the same square language. */
+:root { --stepped: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px,
+  100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px)); }
 
-/* The town (learning/town.py, templates/learning/_town.html, static/js/town.js): evening falls on a street
-   where every topic is a building. --px is the size of one pixel of the drawings. */
-.home-town { background: #45081F; color: #fff; }
-.home-town h1 { color: #fff; font-size: clamp(2.1rem, 4vw, 3.2rem); margin: 0; }
-.home-town > .wrap { padding-block: 1.6rem 1rem; }
-.home-town p { margin: .3rem 0 0; }
+/* The town (learning/town.py, templates/learning/_town.html, static/js/town.js): evening falls on a street with
+   a house for each learning area and one for the certificate. --px is the size of one pixel of the drawings. */
+.home-town { background: var(--wine); color: #fff; }
+.home-town h1 { color: #fff; font-size: clamp(2.3rem, 4.4vw, 3.5rem); margin: 0; }
+.home-town h2 { color: #fff; font-size: 1.45rem; font-weight: 700; line-height: 1.2; margin: 0; }
+.home-town p { margin: .3rem 0 0; color: #F6DCE6; }
 .home-town .notice { color: var(--ink); margin: 1rem 0 0; max-width: 60ch; }
+.town-top { display: grid; gap: 1.25rem 2.5rem; align-items: center; padding-block: 1.75rem 1.25rem; }
+.town-next { display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: center; justify-content: space-between; }
+.town-next > div { flex: 1 1 14rem; min-width: 0; }
+.town-next .why { margin: 0 0 .2rem; }
+@media (min-width: 900px) { .town-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
 
-.town { --px: 3px; --street: 28px; --plates: 7.4rem; position: relative; overflow-x: auto; overflow-y: hidden;
-  scrollbar-color: var(--rose-100) var(--wine-2); overscroll-behavior-x: contain; }
-.town-strip { position: relative; display: flex; width: max-content; min-width: 100%; }
-/* The sky stays on the screen while the street moves past it. */
-.town-sky { position: sticky; left: 0; flex: none; width: 100vw; margin-right: -100vw; overflow: hidden;
-  margin-bottom: calc(var(--plates) + var(--street));
-  background: linear-gradient(#45081F 9%, #641234 9% 20%, #86204C 20% 34%, #AA426D 34% 50%, #CB6B90 50% 68%, #E79DB7 68% 86%, #F6CFDC 86%); }
-.town-sky i { position: absolute; bottom: 0; image-rendering: pixelated; }
-.town-sky .far { left: 8%; width: calc(260 * var(--px)); height: calc(62 * var(--px)); background: url("../img/town/mountain.svg") 0 0 / 100% 100%; transform: translateX(calc(var(--gone, 0px) * -.06)); }
-.town-sky .near { left: 0; width: 400%; height: calc(24 * var(--px)); background: url("../img/town/skyline.svg") 0 0 / auto 100% repeat-x; transform: translateX(calc(var(--gone, 0px) * -.3)); }
-.district { position: relative; display: flex; flex-direction: column; flex: none; }
-.district.hall { flex: 1 0 auto; }
-.district h2 { position: sticky; left: var(--gutter); width: max-content; white-space: nowrap; margin: 0 var(--gutter) .75rem; padding: .3rem .8rem;
-  font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.4; background: #fff; color: var(--wine); z-index: 2; }
-.district ul { list-style: none; display: flex; flex: 1; margin: 0; padding: 0; }
-.district li { position: relative; display: flex; flex: 1 0 calc(66 * var(--px)); width: calc(66 * var(--px)); }
-.district a { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; color: #fff; text-decoration: none; }
-.building { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); margin-left: calc(2 * var(--px)); }
-/* Pavement, then the road with the name of each building. */
-.plate { position: relative; height: var(--plates); margin-top: var(--street); padding: .55rem .6rem; background: var(--wine-2); line-height: 1.25; font-size: .95rem; overflow-wrap: anywhere; hyphens: auto; }
-.plate::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--street); background: linear-gradient(#FBE6EE 0 6px, #D9A3B8 6px); }
+.town { --px: 3px; --street: calc(11 * var(--px)); --sky: calc(90 * var(--px)); position: relative; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-color: var(--wine) var(--rose-100);
+  background: linear-gradient(#fff calc(2 * var(--px)), #EBCBB4 0) 0 var(--sky) / 100% var(--street) no-repeat,
+    linear-gradient(var(--wine) 5%, #8C1D49 5% 15%, #A52F5B 15% 27%, #C2527A 27% 40%, #DC8199 40% 53%, #EDAFB4 53% 68%, #F8D9C6 68%) 0 0 / 100% var(--sky) no-repeat, var(--rose-100); }
+.town-strip { position: relative; width: max-content; min-width: 100%; }
+.town-mountain { position: absolute; left: 50%; top: calc(var(--sky) - 60 * var(--px)); width: calc(250 * var(--px)); height: calc(60 * var(--px)); margin-left: calc(-105 * var(--px)); background: url("../img/town/mountain.svg") 0 0 / 100% 100%; }
+.houses { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+.houses li { position: relative; flex: none; width: calc(66 * var(--px)); }
+.houses a { display: flex; flex-direction: column; height: 100%; padding-top: calc(var(--sky) - 72 * var(--px)); color: var(--ink); text-decoration: none; }
+.houses .building { display: block; width: calc(48 * var(--px)); height: calc(72 * var(--px)); margin-left: calc(4 * var(--px)); flex: none; overflow: visible; }
+.plate { margin-top: var(--street); padding: .75rem .6rem 1.1rem calc(4 * var(--px)); line-height: 1.25; font-size: 1rem; overflow-wrap: anywhere; hyphens: auto; }
 .plate strong { display: block; }
-.plate > span { display: block; margin-top: .2rem; font-size: .88rem; color: var(--rose-100); }
-.district a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-.district a[aria-current] .plate { background: #fff; color: var(--ink); }
-.district a[aria-current] .plate > span { color: var(--wine); }
-.district a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-.district a[aria-current]:focus-visible .plate { box-shadow: inset 0 0 0 3px var(--wine); }
+.plate > span { display: block; margin-top: .2rem; font-size: .92rem; color: #3F343C; }
+.houses a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.houses a:hover .door { fill: #FFF3C9; }
+.houses a:focus-visible { outline: 4px solid #fff; outline-offset: -4px; }
+.houses a:focus-visible .plate { background: #fff; box-shadow: inset 0 0 0 3px var(--wine); }
+@media (min-width: 1380px) and (min-height: 700px) { .town { --px: 4px; } }
 
-.building { --wall: #DB86A5; --shade: #C46A8C; --roof: #3A0A1F; --trim: #F3C4D8; --window: #6A1C3E; }
-.is-terrace .building { --wall: #B83B68; --shade: #9C2A56; --roof: #45081F; --trim: #E59AB4; --window: #520A27; }
-.is-office .building { --wall: #8A2350; --shade: #701840; --roof: #3A0A1F; --trim: #D98AAB; --window: #45081F; }
-.is-dome .building { --wall: #EBA9C0; --shade: #D487A4; --roof: #750A38; --trim: #FFF1F1; --window: #7E1B46; }
-.is-dome li:nth-child(even) .building,
-.is-house li:nth-child(even) .building { --wall: #C9678D; --shade: #B04B74; }
-.is-terrace li:nth-child(even) .building { --wall: #A23A65; --shade: #8A2350; }
-.is-office li:nth-child(3n + 2) .building { --wall: #A5346A; --shade: #8A2350; }
-.is-office li:nth-child(3n) .building { --wall: #C04F7C; --shade: #A23A65; }
-.hall .building { --wall: #FFF1F1; --shade: #F3C4D8; --roof: #750A38; --trim: #D98AAB; --window: #9C5A75; }
-.district .is-locked .building { --wall: #6B5661; --shade: #594650; --roof: #33262D; --trim: #85707B; --window: #2C2026; }
-.building .wall { fill: var(--wall); } .building .shade { fill: var(--shade); } .building .roof { fill: var(--roof); }
-.building .trim, .building .frame { fill: var(--trim); } .building .window { fill: var(--window); } .building .lit { fill: #FFE1A3; }
-.building .frame { opacity: .55; }
-.building .door { fill: #FFD27D; } .is-locked .building .door { fill: #33262D; }
-.building .sign { fill: #fff; } .building .glyph { fill: var(--wine); } .building .flag { fill: #fff; }
-.is-locked .building .sign { fill: #CDBFC6; } .is-locked .building .glyph { fill: #4A3A43; }
+.building { --wall: #E08E62; --shade: #C6744A; --roof: #6E2A1E; }
+.is-social .building { --wall: #B83B68; --shade: #9C2C56; --roof: #520A27; }
+.is-economic .building { --wall: #6B4A78; --shade: #573A63; --roof: #2E1A38; }
+.is-empowerment .building { --wall: #F3C4D8; --shade: #DFA5BE; --roof: #750A38; }
+.is-certificate .building { --wall: #FFF6EE; --shade: #EBD5C6; --roof: #750A38; }
+.building .wall { fill: var(--wall); } .building .shade { fill: var(--shade); }
+.building .roof, .building .frame, .building .glyph { fill: var(--roof); }
+.building .window { fill: #4B3A38; } .building .half { fill: #E8A65A; } .building .lit { fill: #FFE9AE; }
+.building .door { fill: #FFD27D; } .building .sign { fill: #fff; } .building .plant { fill: #5E8F5A; }
 
-.her { position: absolute; z-index: 3; left: calc(45 * var(--px)); bottom: calc(var(--plates) + 8px); width: calc(20 * var(--px)); height: calc(29 * var(--px));
+.her { position: absolute; z-index: 3; left: calc(46 * var(--px)); top: calc(var(--sky) - 21 * var(--px)); width: calc(20 * var(--px)); height: calc(29 * var(--px));
   background: url("../img/pixel-woman.svg") 0 0 / 100% 100%; pointer-events: none; }
 .her.is-walking { background: url("../img/town/woman-walking.svg") 0 0 / 200% 100%; animation: town-step .34s steps(2, jump-none) infinite; }
 .her.is-back { scale: -1 1; }
 @keyframes town-step { to { background-position: 100% 0; } }
-@media (min-width: 700px) and (min-height: 760px) { .town { --px: 4px; --street: 32px; --plates: 5.4rem; } }
-:lang(hy) .town { --plates: 9rem; }
-
-/* What changed since her last visit, once: a new floor lights up, a closed building wakes. */
+/* A window that has changed since her last visit lights up once. */
 .building .new { animation: town-light 1s steps(1, end) .9s backwards; }
-.has-opened .building { animation: town-wake 1.6s steps(5, end) .9s backwards; }
-@keyframes town-light { 0% { fill: var(--window); } 30% { fill: #FFE1A3; } 45% { fill: var(--window); } 60%, 100% { fill: #FFE1A3; } }
-@keyframes town-wake { from { filter: grayscale(.8) brightness(.45); } }
+@keyframes town-light { 0%, 45% { fill: #4B3A38; } 30%, 60% { fill: #FFE9AE; } }
+.town-veil { position: fixed; inset: 0; z-index: 100; background: var(--wine); pointer-events: none; animation: town-open .45s ease-in both; }
+.town-veil.is-lifting { animation: town-lift .4s ease-out both; }
+@keyframes town-open { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
+@keyframes town-lift { from { opacity: 1; } to { opacity: 0; } }
 
-/* The panel for the chosen building: beside the greeting on a computer; on a phone it stays at the
-   bottom of the screen, under her thumb, while the street is in view. */
-.doorstep { background: #fff; color: var(--ink); display: grid; align-items: center; }
-.step-to { width: 52px; height: 48px; border: var(--edge-w) solid var(--edge); background: #fff; color: var(--wine); font: inherit; font-weight: 700; font-size: 1.3rem; line-height: 1; cursor: pointer; }
-.step-to:hover { background: var(--tint); }
-.step-to[aria-disabled="true"] { opacity: .35; cursor: default; }
-.step-to[hidden], .door[hidden] { display: none; }
-.door { display: grid; gap: .6rem 1.5rem; align-items: center; }
-.door h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
-.door p { font-size: .98rem; line-height: 1.4; }
-.door .why { margin: 0; color: var(--wine); font-weight: 700; font-size: .92rem; }
-.door .btn { justify-content: center; text-align: center; min-height: 48px; }
+/* The four areas as large picture boxes (templates/learning/path.html) */
+.places-section { padding-block: clamp(2.5rem, 5vw, 4.5rem) 2rem; }
+.places { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1.25rem, 2.6vw, 2.1rem); }
+@media (min-width: 760px) { .places { grid-template-columns: 1fr 1fr; } }
+.places li { display: grid; min-width: 0; }
+.place { display: flex; flex-direction: column; background: var(--tint); color: var(--ink); text-decoration: none; clip-path: var(--stepped); transition: background-color .25s; }
+.place:hover { background: var(--rose-100); color: var(--ink); }
+.place:focus-visible { outline: 5px solid var(--wine); outline-offset: -10px; }
+.place-picture { overflow: hidden; aspect-ratio: 36 / 16; }
+.place-picture img, .area-picture img, .course > img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.place-picture img { transition: scale .7s cubic-bezier(.2, .7, .2, 1); }
+.place:hover .place-picture img { scale: 1.05; }
+.place-text { flex: 1; display: grid; gap: .45rem; align-content: start; grid-template-rows: auto auto 1fr; padding: 1.35rem clamp(1.2rem, 2.2vw, 1.75rem) 1.6rem; }
+.place-text strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 2.5vw, 2.05rem); line-height: 1.12; color: var(--wine); overflow-wrap: anywhere; }
+.place-foot { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: space-between; align-self: end; margin-top: .5rem; font-weight: 600; font-size: 1rem; }
+.place-foot .open { color: var(--wine); white-space: nowrap; }
+.your-goals { margin: 1.75rem 0 0; }
+.course-dots { display: inline-flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+.course-dots > span { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.course-dots i { width: 13px; height: 13px; background: #fff; box-shadow: inset 0 0 0 2px var(--rose); }
+.course-dots .full { background: var(--rose); } .course-dots .half { background: linear-gradient(90deg, var(--rose) 50%, #fff 50%); }
+
+/* Inside an area (templates/learning/area.html): the landscape beside its name, then the courses */
+.area-hero { background: var(--wine); color: #F6DCE6; display: grid; }
+.area-title { padding: 1.4rem var(--gutter) 1.9rem; min-width: 0; }
+.area-title h1 { color: #fff; font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.04; margin: .5rem 0 .8rem; }
+.area-title p { margin: 0; max-width: 42ch; }
+.area-title .back { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; color: #fff; font-weight: 600; }
+.area-title .back:hover { color: var(--rose-100); }
+.area-hero :focus-visible { outline-color: #fff; }
+.area-picture { height: 210px; order: -1; }
+.area-picture img { object-position: 50% 100%; }
 @media (min-width: 900px) {
-  .town-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 2.5rem; align-items: center; }
-  .doorstep { grid-template-columns: 1fr 52px 52px; gap: .5rem; padding: 1rem 1.1rem; }
-  .doors { grid-area: 1 / 1; } .step-to[data-step="-1"] { grid-column: 2; }
-  .door { grid-template-columns: minmax(0, 1fr) auto; }
-  .door .btn { max-width: 15rem; }
+  .area-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); min-height: clamp(330px, 33vw, 480px); }
+  .area-title { align-self: center; padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); }
+  .area-picture { order: 0; height: auto; position: relative; }
+  .area-picture img { position: absolute; inset: 0; clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 75%, 8px 75%, 8px 50%, 16px 50%, 16px 25%, 24px 25%); }
 }
-@media (max-width: 899px) {
-  .home-town { display: flex; flex-direction: column; }
-  .home-town > .town-top { display: contents; }
-  .town-hello { padding: 1.4rem var(--gutter) 1rem; }
-  .town { order: 1; }
-  .doorstep { order: 2; grid-template-columns: 52px 1fr 52px; gap: .6rem; padding: .9rem var(--gutter); border-bottom: 2px solid var(--edge); }
-  .doors { grid-column: 1 / -1; grid-row: 1; }
-  .step-to { grid-row: 1; align-self: end; z-index: 1; }
-  .step-to[data-step="-1"] { grid-column: 1; } .step-to[data-step="1"] { grid-column: 3; }
-  .door h3 { font-size: 1.2rem; }
-  .door .btn { margin-inline: 62px; }
+.area-facts { background: var(--rose-100); }
+.area-facts ul { list-style: none; margin: 0 auto; padding-block: .95rem; display: flex; flex-wrap: wrap; gap: .4rem 2.6rem; align-items: center; font-weight: 600; font-size: 1.02rem; }
+.area-courses { padding-block: clamp(2.25rem, 5vw, 4.5rem) 3rem; }
+.courses { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 2.75rem clamp(2rem, 6vw, 5.5rem); }
+.course { display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.course > img { height: auto; aspect-ratio: 64 / 34; clip-path: var(--stepped); }
+.course h2 { font-size: clamp(1.6rem, 2.3vw, 1.85rem); line-height: 1.15; margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.course h2 a { color: var(--ink); text-decoration-color: var(--rose-100); }
+.course h2 a:hover { color: var(--wine); }
+.course p { margin: 0; color: var(--muted); }
+.course-foot { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: .9rem; }
+.course-foot .state { flex: 1 1 8rem; font-weight: 600; font-size: 1rem; }
+.course-foot .progress { flex: none; width: 92px; margin: 0; }
+.course-foot .btn { border-color: var(--wine); color: var(--wine); } .course-foot .btn.primary, .course-foot .btn:hover { color: #fff; }
+.course-foot .btn:hover { background: var(--wine); }
+.course.is-locked > img { filter: grayscale(.75) opacity(.6); }
+@media (min-width: 760px) {
+  .courses { grid-template-columns: 1fr 1fr; padding-bottom: 2.75rem; }
+  .course.is-first { grid-column: 1 / -1; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); }
+  .course.is-first h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+  /* One column sits lower than the other, so that the page is not a grid of boxes. */
+  .courses:not(:has(.is-first)) > .course:nth-child(even), .is-first ~ .course:nth-child(odd) { translate: 0 2.75rem; }
 }
-@media (max-width: 899px) and (min-height: 600px) { .doorstep { position: sticky; bottom: 0; z-index: 4; } .district a { scroll-margin-bottom: 11rem; } }
 .layout-main-side { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 960px) { .layout-main-side { grid-template-columns: minmax(0, 1fr) 360px; } }
 .side { display: grid; gap: 1.25rem; }
@@ -569,11 +585,6 @@ strong, b { font-weight: 700; }
 .activity-list .meta { margin-left: auto; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
 .activity-list .title { font-weight: 700; color: var(--ink); display: block; }
 .activity-list a > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; } /* long Armenian titles wrapped past the screen at 360px */
-/* A learner's Home: topic cards under each learning pathway */
-.home-pathway + .home-pathway { margin-top: 2.5rem; }
-.home-pathway h2 { margin-bottom: .25rem; }
-.home-pathway > p { margin: 0 0 1rem; }
-.home-pathway .topics > li:only-child { grid-column: 1 / -1; }
 /* Learn page for visitors: one block per learning pathway */
 .pathway { border-top: 2px solid var(--wine); padding: 2.5rem 0; display: grid; gap: 1.5rem; }
 .notice + .pathway { margin-top: 2.5rem; }

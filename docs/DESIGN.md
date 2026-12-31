@@ -28,7 +28,7 @@ palettes, font pairings, style presets and Tailwind/React advice do not apply to
   raspberry bands and the blush strip stay as colour fields.
 - **Clarity first.** The audience has mixed digital literacy and reads in Armenian, Russian or English:
   18px base text, short lines, one main action per screen, 48px+ tap targets, no text in images.
-- **Pixel art only for the practice world and the town on the learner's Home.** The pixel learner and block grids stand for the Minecraft
+- **Pixel art only for the practice world and a learner's own pages (the town, areas and courses).** The pixel learner and block grids stand for the Minecraft
   practice. They appear where practice is meant, not as general decoration.
 - **No em dashes** in interface text, content or documentation (owner's rule). Use commas, colons,
   parentheses or separate sentences.
@@ -148,21 +148,29 @@ that comes from its own content, shown to the owner first. Test: `test_cherry_tr
   instead). One question, "What do you need?", and only the chosen part shows. Organisations are ruled lines with the
   phone number large. Without JavaScript the whole list shows and the answers are links into it.
 
-## The town (learner's Home, 31 Dec 2026)
-Direction "The walk", chosen by the owner. Every topic is a building on an evening street, and the pixel woman walks to
-the one she chooses. Only on the learner's Home; any other page is shown to the owner first.
+## The town (learner's Home and area pages, 31 Dec 2026)
+Direction "The walk", chosen by the owner; five houses and four picture boxes after the owner's comments on the first
+version, approved as a clickable demo. Only on a learner's pages; any other page is shown to the owner first.
 
-- What the drawing says: one floor is one activity, a lit floor is a finished one, an open lit door can be entered, a grey
-  building with a closed door is locked, a flag means finished. The state is always written under the building too.
-- The four learning areas are districts, each with its own roof, colour and sign over the doors: houses (practical),
-  roof terraces and a speech bubble (social), offices and a briefcase (economic), domes and a heart (empowerment).
-- Colours: dusk in flat bands from dark wine to blush, so lit windows are the brightest thing on the page. Locked is grey.
-- Movement: she walks when a building is chosen, and once on arrival from where she stood last time (2.6 seconds at most);
-  the street follows her unless it is being scrolled by hand. A new floor or an opened topic lights up once. Nothing loops.
-  With reduced motion she is simply there. Without JavaScript the buildings are links to their topics.
-- One pixel of the drawings is `--px`: 4px on a computer, 3px on a phone or a low window.
-- Files: `learning/town.py`, `templates/learning/_town.html`, `_doorstep.html`, `_building.html`, `static/js/town.js`,
-  "The town" in `style.css`; the walking figure and the horizon come from `scripts/draw_town.py`.
+- **Same site first.** Header, fonts, buttons, the wine band and the blush strip are those of the welcome page. Variety
+  comes from the drawings of Armenia, not from another palette (owner: "It looks like the website and the user's page
+  are 2 different things").
+- **Five houses:** one for each learning area (tiled roof, terrace, office with an aerial, dome) and one for the certificate.
+  One window is one course: dark, dim when started, bright when finished. On the certificate house one window is one area.
+  The same is always written under the house. More than 12 courses: the windows show the share.
+- **Four boxes** under the street lead to the same area pages. A course appears only inside its area.
+- **Area page** (`/my-path/<area>/`): a landscape of Armenia beside the name, a strip with what is left, then the courses,
+  the one she is in the middle of first and large. The two columns are offset, and corners are cut in two pixel steps
+  (`--stepped`), so the page is softer than a grid of boxes.
+- **Drawings, not photographs:** Yerevan with Ararat, hills near Dilijan, Lake Sevan, the Ararat valley
+  (`scripts/draw_places.py`), always named under the courses. Each course has its own picture in `static/img/courses/`,
+  named after its web address and listed in `learning/pictures.py`; a course without one shows an open book.
+- **Movement:** she walks to the house that is chosen (1.7 seconds at most; a second click skips it), wine opens from the
+  door and the page follows. On arrival she walks once from the house she visited last. A window that changed lights up
+  once. Nothing loops. With reduced motion or without JavaScript every house is a plain link.
+- One pixel of the drawings is `--px`: 4px on a wide screen, 3px elsewhere. On a phone the street scrolls sideways.
+- Files: `learning/town.py`, `learning/pictures.py`, `templates/learning/_town.html`, `_building.html`, `area.html`,
+  `static/js/town.js`, "The town" in `style.css`; the walking figure and the mountain come from `scripts/draw_town.py`.
 
 ## Practice world motion
 The pixel scene (`.scene-panel`, home hero, practice cards) has small loops: the woman bobs

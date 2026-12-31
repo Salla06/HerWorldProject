@@ -1,2 +1,2 @@
-{# One building, from learning/town.py. Decorative: its name and state are written beside it. #}
-<svg class="building" viewBox="0 0 {{ b.width }} {{ b.height }}" style="--w:{{ b.width }};--h:{{ b.height }}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{% for r in b.rects %}<rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" class="{{ r.kind }}"/>{% endfor %}</svg>
+{# One house, from learning/town.py. Decorative: its name and state are written under it. #}
+<svg class="building" viewBox="0 0 {{ b.width }} {{ b.height }}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{% for r in b.rects %}<rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}" class="{{ r.kind }}"/>{% endfor %}</svg>
