@@ -414,7 +414,7 @@ class TownTests(TestCase):
         self.assertContains(self.client.get("/en/my-path/"), 'data-from="hall"')
 
     def test_any_number_of_activities_makes_a_building(self):
-        for category in Track.Category:
+        for category in [*Track.Category, "a pathway added later"]:
             for total in (0, 1, 6, 25):
                 for done in (0, total // 2, total):
                     drawing = building(category, total, "started", done, total)

@@ -26,6 +26,7 @@ SIGNS = {
     Track.Category.ENTREPRENEURSHIP: ["xxxxxxx", "x.x.x.x", "xxxxxxx", ".x...x.", ".x...x.", ".xxxxx."],
     Track.Category.PERSONAL: [".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
 }
+PLAIN_SIGN = ["xxxxxxx", "x.....x", "x.xxx.x", "x.....x", "x.xxx.x", "xxxxxxx"]  # a page, for a pathway added later
 
 
 def _roof(category, width, number):
@@ -79,7 +80,7 @@ def building(category, number, state, done, total, before=None):
     if state == LOCKED:
         parts += [(door, street + 9, 8, 2, "trim"), (door + 3, street + 8, 3, 4, "sign")]
     parts.append((3, street + 3, 11, 10, "sign"))
-    parts += [(5 + x, street + 5 + y, 1, 1, "glyph") for y, row in enumerate(SIGNS[category])
+    parts += [(5 + x, street + 5 + y, 1, 1, "glyph") for y, row in enumerate(SIGNS.get(category, PLAIN_SIGN))
               for x, dot in enumerate(row) if dot == "x"]
     if state == DONE:  # a flag on the roof
         parts += [(4, 0, 1, top, "roof"), (5, 1, 8, 5, "flag")]
