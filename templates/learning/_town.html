@@ -4,7 +4,7 @@
   <div class="town-strip">
     <div class="town-sky" aria-hidden="true"><i class="far"></i><i class="near"></i></div>
     {% for p in pathways %}
-    <section class="district {{ p.category }}">
+    <section class="district is-{{ p.style }}">
       <h2>{{ p.name }}</h2>
       <ul>
         {% for row in p.tracks %}

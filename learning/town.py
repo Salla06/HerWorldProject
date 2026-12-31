@@ -8,8 +8,6 @@ add topics, so nothing is placed by hand: a building is made from the topic itse
     open, lit door   she can go in
     dark building    locked
 """
-from .models import Track
-
 LOCKED, READY, STARTED, DONE = "locked", "ready", "started", "done"
 SEEN_KEY = "home_town"  # session: what her town looked like, and where she stood, the last time she saw it
 
@@ -18,34 +16,47 @@ MOST_FLOORS = 6
 FLOOR, GROUND = 9, 16
 WIDTHS = [36, 44, 40, 46, 38]
 
-# Sign above the door, one per pathway: a house, a phone, a briefcase, a shop, a heart.
+# How a pathway looks, by its code in Track.Category. The four learning areas agreed on 31 Dec 2026 are ready
+# beside today's codes, so the street keeps its shapes whichever list the site uses.
+STYLES = {
+    "everyday": "house", "practical": "house",
+    "digital": "aerial",
+    "career": "office", "economic": "office",
+    "entrepreneurship": "shop",
+    "social": "terrace",
+    "personal": "dome", "empowerment": "dome",
+}
+# Sign above the door: a house, a phone, a briefcase, a shop, a speech bubble, a heart.
 SIGNS = {
-    Track.Category.EVERYDAY: ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx", ".xx.xx.", ".xx.xx."],
-    Track.Category.DIGITAL: [".xxxxx.", ".x...x.", ".x...x.", ".x...x.", ".xxxxx.", ".xx.xx."],
-    Track.Category.CAREER: ["..xxx..", "..x.x..", "xxxxxxx", "xxx.xxx", "xxxxxxx", "xxxxxxx"],
-    Track.Category.ENTREPRENEURSHIP: ["xxxxxxx", "x.x.x.x", "xxxxxxx", ".x...x.", ".x...x.", ".xxxxx."],
-    Track.Category.PERSONAL: [".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
+    "house": ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx", ".xx.xx.", ".xx.xx."],
+    "aerial": [".xxxxx.", ".x...x.", ".x...x.", ".x...x.", ".xxxxx.", ".xx.xx."],
+    "office": ["..xxx..", "..x.x..", "xxxxxxx", "xxx.xxx", "xxxxxxx", "xxxxxxx"],
+    "shop": ["xxxxxxx", "x.x.x.x", "xxxxxxx", ".x...x.", ".x...x.", ".xxxxx."],
+    "terrace": [".xxxxx.", "xxxxxxx", "x.x.x.x", "xxxxxxx", ".xxxxx.", ".xx...."],
+    "dome": [".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
 }
 PLAIN_SIGN = ["xxxxxxx", "x.....x", "x.xxx.x", "x.....x", "x.xxx.x", "xxxxxxx"]  # a page, for a pathway added later
 
 
-def _roof(category, width, number):
+def _roof(style, width, number):
     """Parts of the roof as (x, height above the walls, width, height, class)."""
     middle = width // 2
-    if category == Track.Category.EVERYDAY:  # a house
+    if style == "house":
         return [(i * 3 - 2, (i + 1) * 2, width + 4 - i * 6, 2, "roof") for i in range(5)]
-    if category == Track.Category.DIGITAL:  # an aerial
+    if style == "aerial":
         x = width - 12
         return [(-1, 3, width + 2, 3, "roof"), (x, 14, 1, 11, "roof"), (x - 3, 13, 7, 1, "roof"), (x - 2, 10, 5, 1, "roof")]
-    if category == Track.Category.CAREER:  # an office with a cornice
+    if style == "office":  # with a cornice
         tops = [
             [(middle - 7, 8, 14, 4, "roof")],
             [(middle - 10, 6, 20, 2, "roof"), (middle - 6, 9, 12, 3, "trim"), (middle - 7, 11, 14, 2, "roof")],
             [(4, 10, 5, 6, "roof"), (12, 7, 5, 3, "roof"), (width - 11, 7, 7, 3, "trim")],
         ]
         return [(-2, 2, width + 4, 2, "roof"), (0, 4, width, 2, "trim")] + tops[number % 3]
-    if category == Track.Category.ENTREPRENEURSHIP:  # a shop with a parapet
+    if style == "shop":  # with a parapet
         return [(-1, 2, width + 2, 2, "roof")] + [(x, 5, 4, 3, "roof") for x in range(0, width - 3, 8)]
+    if style == "terrace":  # flat, with a railing
+        return [(-1, 2, width + 2, 2, "roof"), (0, 7, width, 1, "roof")] + [(x, 6, 1, 4, "roof") for x in range(1, width, 5)]
     return [(-1, 2, width + 2, 2, "roof"), (6, 5, width - 12, 3, "roof"), (11, 8, width - 22, 3, "roof"), (middle, 12, 1, 4, "roof")]
 
 
@@ -58,13 +69,14 @@ def _lit_floors(done, total, floors):
 
 def building(category, number, state, done, total, before=None):
     """The rectangles of one building. `before`: how many activities were done when she last saw it."""
+    style = STYLES.get(category)
     width = WIDTHS[number % len(WIDTHS)]
     floors = max(1, min(MOST_FLOORS, total))
     lit = _lit_floors(done, total, floors)
     was_lit = lit if before is None else min(lit, _lit_floors(min(before, total), total, floors))
     top = 15  # room for the highest roof
     height = top + floors * FLOOR + GROUND
-    parts = [(x, top - up, w, h, kind) for x, up, w, h, kind in _roof(category, width, number)]
+    parts = [(x, top - up, w, h, kind) for x, up, w, h, kind in _roof(style, width, number)]
     parts += [(0, top, width, height - top, "wall"), (width - 3, top, 3, height - top, "shade")]
     count = (width - 5) // 9
     margin = (width - 3 - count * 9 + 3) // 2
@@ -80,7 +92,7 @@ def building(category, number, state, done, total, before=None):
     if state == LOCKED:
         parts += [(door, street + 9, 8, 2, "trim"), (door + 3, street + 8, 3, 4, "sign")]
     parts.append((3, street + 3, 11, 10, "sign"))
-    parts += [(5 + x, street + 5 + y, 1, 1, "glyph") for y, row in enumerate(SIGNS.get(category, PLAIN_SIGN))
+    parts += [(5 + x, street + 5 + y, 1, 1, "glyph") for y, row in enumerate(SIGNS.get(style, PLAIN_SIGN))
               for x, dot in enumerate(row) if dot == "x"]
     if state == DONE:  # a flag on the roof
         parts += [(4, 0, 1, top, "roof"), (5, 1, 8, 5, "flag")]
@@ -117,6 +129,7 @@ def build(pathways, seen):
     before = (seen or {}).get("topics", {})
     now = {}
     for pathway in pathways:
+        pathway["style"] = STYLES.get(pathway["category"], "plain")
         for row in pathway["tracks"]:
             done, total, locked = row["done"], row["total"], bool(row["lock"])
             row["state"] = LOCKED if locked else DONE if total and done >= total else STARTED if done else READY

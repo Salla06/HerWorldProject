@@ -154,8 +154,8 @@ the one she chooses. Only on the learner's Home; any other page is shown to the 
 
 - What the drawing says: one floor is one activity, a lit floor is a finished one, an open lit door can be entered, a grey
   building with a closed door is locked, a flag means finished. The state is always written under the building too.
-- Pathways are districts: houses for everyday life, an aerial for digital skills, offices for career. Signs over the doors
-  repeat it. The shapes for the two pathways without topics are ready.
+- Pathways are districts, each with its own roof and sign over the doors: houses, aerials, offices. `STYLES` in
+  `learning/town.py` matches them to the codes in `Track.Category`, and already knows the four new learning areas.
 - Colours: dusk in flat bands from dark wine to blush, so lit windows are the brightest thing on the page. Locked is grey.
 - Movement: she walks when a building is chosen, and once on arrival from where she stood last time (2.6 seconds at most);
   the street follows her unless it is being scrolled by hand. A new floor or an opened topic lights up once. Nothing loops.

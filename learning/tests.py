@@ -10,7 +10,7 @@ from surveys.testing import complete_registration
 from .models import Activity, Attempt, Level, Question, Track
 from .pathways import DESCRIPTIONS
 from .progress import record_completion
-from .town import building, hall
+from .town import STYLES, building, hall
 
 
 class QuizRulesTests(TestCase):
@@ -414,7 +414,7 @@ class TownTests(TestCase):
         self.assertContains(self.client.get("/en/my-path/"), 'data-from="hall"')
 
     def test_any_number_of_activities_makes_a_building(self):
-        for category in [*Track.Category, "a pathway added later"]:
+        for category in [*Track.Category, *STYLES, "a pathway added later"]:
             for total in (0, 1, 6, 25):
                 for done in (0, total // 2, total):
                     drawing = building(category, total, "started", done, total)
