@@ -1,0 +1,3 @@
+{# One finished quiz: a petal per question, dark when right on the first try. Expects `petals` (learning/tree.py). #}
+{# The page must include _flower_symbols.html. Decorative: the result is always written beside it. #}
+<svg viewBox="-52 -52 104 104" width="140" height="140" aria-hidden="true" focusable="false">{% for p in petals %}<use class="fl" style="--i:{{ forloop.counter0 }}" href="#hw-petal" transform="{{ p.transform }}" fill="{% if p.right %}#B83B68{% else %}#fff{% endif %}" stroke="#750A38" stroke-width=".35"/>{% endfor %}<circle r="5" fill="#750A38"/></svg>

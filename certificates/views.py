@@ -14,7 +14,8 @@ from django.utils.translation import gettext_lazy
 
 from learning.models import Track
 from learning.progress import (academy_completion_date, academy_progress, certificate_progress, completion_date,
-                               is_academy_ready, is_certificate_ready)
+                               is_academy_ready, is_certificate_ready, programme_activities)
+from learning.tree import progress_blossom
 
 from .models import Certificate
 
@@ -39,20 +40,33 @@ class AcademyClaimForm(ClaimForm):
     )
 
 
+NEW_KEY = "new_certificate"  # session: the kind just created, so the page celebrates it once
+
+
+def _render_mine(request, form=None, academy_form=None):
+    user = request.user
+    done, needed = certificate_progress(user)
+    return render(request, "certificates/mine.html", {
+        "cert": user.certificates.filter(is_revoked=False, kind=Certificate.Kind.PATHWAY).first(),
+        "done": done, "needed": needed, "ready": is_certificate_ready(user),
+        "programme": programme_activities(user),
+        "form": form or ClaimForm(initial={"name": user.display_name}),
+        "academy": _academy(user, academy_form),
+        "new": request.session.pop(NEW_KEY, ""),
+    })
+
+
 @login_required
 def my_certificate(request):
-    cert = request.user.certificates.filter(is_revoked=False, kind=Certificate.Kind.PATHWAY).first()
-    done, needed = certificate_progress(request.user)
+    has_one = request.user.certificates.filter(is_revoked=False, kind=Certificate.Kind.PATHWAY).exists()
     form = ClaimForm(request.POST or None, initial={"name": request.user.display_name})
-    if request.method == "POST" and not cert and is_certificate_ready(request.user) and form.is_valid():
-        cert = Certificate.objects.create(user=request.user, name_on_certificate=form.cleaned_data["name"],
-                                          issued_on=completion_date(request.user))
+    if request.method == "POST" and not has_one and is_certificate_ready(request.user) and form.is_valid():
+        Certificate.objects.create(user=request.user, name_on_certificate=form.cleaned_data["name"],
+                                   issued_on=completion_date(request.user))
+        request.session[NEW_KEY] = Certificate.Kind.PATHWAY.value
         messages.success(request, _("Congratulations! Your certificate is ready."))
         return redirect("certificates:mine")
-    return render(request, "certificates/mine.html", {
-        "cert": cert, "done": done, "needed": needed,
-        "ready": is_certificate_ready(request.user), "form": form, "academy": _academy(request.user),
-    })
+    return _render_mine(request, form=form)
 
 
 def _academy(user, form=None):
@@ -63,6 +77,7 @@ def _academy(user, form=None):
     return {
         "cert": user.certificates.filter(is_revoked=False, kind=Certificate.Kind.ACADEMY).first(),
         "done": done, "needed": needed, "ready": is_academy_ready(user),
+        "blossom": progress_blossom(done, needed),
         "tracks": Track.objects.filter(is_published=True, counts_for_academy=True),
         "form": form or AcademyClaimForm(prefix="academy", initial={"name": user.display_name}),
     }
@@ -76,15 +91,11 @@ def academy_certificate(request):
     if request.method != "POST" or not academy or academy["cert"] or not academy["ready"]:
         return redirect("certificates:mine")
     if not form.is_valid():
-        done, needed = certificate_progress(request.user)
-        return render(request, "certificates/mine.html", {
-            "cert": request.user.certificates.filter(is_revoked=False, kind=Certificate.Kind.PATHWAY).first(),
-            "done": done, "needed": needed, "ready": is_certificate_ready(request.user),
-            "form": ClaimForm(initial={"name": request.user.display_name}), "academy": academy,
-        })
+        return _render_mine(request, academy_form=form)
     Certificate.objects.create(
         user=request.user, kind=Certificate.Kind.ACADEMY, name_on_certificate=form.cleaned_data["name"],
         name_in_armenian=form.cleaned_data["name_in_armenian"], issued_on=academy_completion_date(request.user))
+    request.session[NEW_KEY] = Certificate.Kind.ACADEMY.value
     messages.success(request, _("Congratulations! Your certificate is ready."))
     return redirect("certificates:mine")
 

@@ -3,7 +3,7 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 209
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 214
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -12,7 +12,9 @@ merged).
   cherry tree (same questions and rules as before), survey figures removed from the welcome page (kept on About).
   Step 2 done: the learner's Home as a tree of her topics, with the moment a topic opens and a flower per finished quiz.
   Step 3 done: the welcome page, with a branch that grows beside the five steps and pathway panels that open.
-  Next steps, each reviewed by the owner first: questionnaire and results, lessons and
+  Step 4 done: questionnaire, quiz results, certificate page and account in the same style. No rule, question or text on the
+  certificates changed.
+  Next steps, each reviewed by the owner first: lessons, About and
   Help, stories (needs a decision: the site has no blog).
 - Foundation: seven apps, three languages, accounts (email sign-up confirmed by a code since 18 Dec; invite codes set the cohort), learning path,
   quizzes and scenarios, Minecraft session pages, guides (drafts), mentoring and referrals, surveys,
@@ -111,6 +113,8 @@ merged).
 
 - 31 Dec 2026: the HERworld Academy certificate has the team's new design (PDF, and its colours on My certificate).
   The other certificate is unchanged.
+- 31 Dec 2026: Instagram's logo replaces the word in the footer link; the "You are logged out" message is a small
+  note at the bottom that leaves after 5 seconds.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,
