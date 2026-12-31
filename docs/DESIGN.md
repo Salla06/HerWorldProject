@@ -28,7 +28,7 @@ palettes, font pairings, style presets and Tailwind/React advice do not apply to
   raspberry bands and the blush strip stay as colour fields.
 - **Clarity first.** The audience has mixed digital literacy and reads in Armenian, Russian or English:
   18px base text, short lines, one main action per screen, 48px+ tap targets, no text in images.
-- **Pixel art only for the practice world.** The pixel learner and block grids stand for the Minecraft
+- **Pixel art only for the practice world and the town on the learner's Home.** The pixel learner and block grids stand for the Minecraft
   practice. They appear where practice is meant, not as general decoration.
 - **No em dashes** in interface text, content or documentation (owner's rule). Use commas, colons,
   parentheses or separate sentences.
@@ -147,6 +147,22 @@ that comes from its own content, shown to the owner first. Test: `test_cherry_tr
 - **Help** (`templates/guides/list.html`): the emergency numbers stay in view (on phones the site header scrolls away
   instead). One question, "What do you need?", and only the chosen part shows. Organisations are ruled lines with the
   phone number large. Without JavaScript the whole list shows and the answers are links into it.
+
+## The town (learner's Home, 31 Dec 2026)
+Direction "The walk", chosen by the owner. Every topic is a building on an evening street, and the pixel woman walks to
+the one she chooses. Only on the learner's Home; any other page is shown to the owner first.
+
+- What the drawing says: one floor is one activity, a lit floor is a finished one, an open lit door can be entered, a grey
+  building with a closed door is locked, a flag means finished. The state is always written under the building too.
+- Pathways are districts: houses for everyday life, an aerial for digital skills, offices for career. Signs over the doors
+  repeat it. The shapes for the two pathways without topics are ready.
+- Colours: dusk in flat bands from dark wine to blush, so lit windows are the brightest thing on the page. Locked is grey.
+- Movement: she walks when a building is chosen, and once on arrival from where she stood last time (2.6 seconds at most);
+  the street follows her unless it is being scrolled by hand. A new floor or an opened topic lights up once. Nothing loops.
+  With reduced motion she is simply there. Without JavaScript the buildings are links to their topics.
+- One pixel of the drawings is `--px`: 4px on a computer, 3px on a phone or a low window.
+- Files: `learning/town.py`, `templates/learning/_town.html`, `_doorstep.html`, `_building.html`, `static/js/town.js`,
+  "The town" in `style.css`; the walking figure and the horizon come from `scripts/draw_town.py`.
 
 ## Practice world motion
 The pixel scene (`.scene-panel`, home hero, practice cards) has small loops: the woman bobs

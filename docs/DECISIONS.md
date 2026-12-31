@@ -4,6 +4,21 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · The learner's Home is a street, generated from the topics
+
+- **Context:** the owner found the learner's Home pale and static, rejected the cherry tree there, and chose "The walk"
+  among three directions shown on 31 Dec: the pixel woman walks through a town and topics are buildings.
+- **Decision:** `learning/town.py` draws each building from the topic: one floor per activity, a floor lights up when the
+  activity is finished, a grey building with a closed door is locked. The last building is the certificate. Progress and
+  locks still come from `progress.py` and `access.py`; the town only shows them. What she saw last time (finished counts,
+  locks, where she stood) is kept in her session, so a new light or a newly opened topic plays once. No new personal data,
+  no database change, no library.
+- **Alternatives:** one fixed picture (cannot follow topics the team adds); a canvas game (no keyboard, screen reader or
+  slow-phone support).
+- **Consequences:** choosing a building shows what is inside before opening it, one step more than the old cards. The
+  cards stay one click away under "See all topics as a list". Pixel art now covers the town as well as the practice world.
+- **Approval:** direction chosen by the owner on 31 Dec 2026; this step is reviewed in its pull request.
+
 ## 2026-12-31 · The people behind HERworld: one row per person, photos prepared by the site
 
 - **Context:** the owner asked to work on this section and sent the team's slide (portrait, role, what each person does).

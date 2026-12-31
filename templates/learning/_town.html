@@ -1,0 +1,35 @@
+{% load i18n %}{# Her topics as a street. Expects `pathways` after learning.town.build, `here`, `hall`, `resume` and the certificate counts. #}
+{# Without JavaScript every building is a link to its topic, and the panel shows the one she stands at. static/js/town.js makes her walk. #}
+<div class="town" data-town data-from="{% if came_from is None %}hall{% else %}{{ came_from }}{% endif %}">
+  <div class="town-strip">
+    <div class="town-sky" aria-hidden="true"><i class="far"></i><i class="near"></i></div>
+    {% for p in pathways %}
+    <section class="district {{ p.category }}">
+      <h2>{{ p.name }}</h2>
+      <ul>
+        {% for row in p.tracks %}
+        <li class="is-{{ row.state }}{% if row.change %} has-{{ row.change }}{% endif %}">
+          <a href="{{ row.track.get_absolute_url }}" data-stop="{{ row.track.pk }}"{% if row == here %} aria-current="true"{% endif %}>
+            {% include "learning/_building.html" with b=row.building %}
+            <span class="plate"><strong>{{ row.track.title }}</strong> <span>{% include "learning/_topic_state.html" %}</span></span>
+          </a>
+          {% if row == here %}<span class="her" aria-hidden="true"></span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    <section class="district hall">
+      <h2>{% translate "Your certificate" %}</h2>
+      <ul>
+        <li class="is-{% if cert_ready %}done{% elif cert_done %}started{% else %}ready{% endif %}">
+          <a href="{% url 'certificates:mine' %}" data-stop="hall"{% if not here %} aria-current="true"{% endif %}>
+            {% include "learning/_building.html" with b=hall %}
+            <span class="plate"><strong>{% translate "Certificate" %}</strong> <span>{% blocktranslate with done=cert_done total=cert_needed %}{{ done }} of {{ total }} activities completed{% endblocktranslate %}</span></span>
+          </a>
+          {% if not here %}<span class="her" aria-hidden="true"></span>{% endif %}
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>

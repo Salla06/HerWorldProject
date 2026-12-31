@@ -2,12 +2,12 @@
 {% block title %}{% translate "My path" %} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-<section class="section-tight" style="padding-top:2.5rem">
-  <div class="wrap learner-hero">
-    <div class="panel">
-      <span class="kicker">{% translate "My path" %}</span>
+{# ---------- Her topics as a street she walks along ---------- #}
+<section class="home-town">
+  <div class="wrap town-top">
+    <div class="town-hello">
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
-      {% if user.goals %}<p class="muted" style="margin:0">{% translate "Your goals" %}: <strong style="color:var(--ink)">{{ user.get_goals_display }}</strong></p>{% endif %}
+      {% if user.goals %}<p class="goals">{% translate "Your goals" %}: <strong>{{ user.get_goals_display }}</strong></p>{% endif %}
       {% if user.application_status == "pending" and not user.is_team %}
       <div class="notice info application-status" role="status">
         <strong>{% translate "Your application is with the team" %}</strong><br>
@@ -19,22 +19,26 @@
         {% translate "The pilot group is full right now. HERworld will open to every woman after the pilot, and we will email you. You can keep practising the lessons and scenes; your answers are not saved yet." %}
       </div>
       {% elif user.application_status == "accepted" and not user.is_team %}
-      <p style="margin:.5rem 0 0"><span class="badge done">✓ {% translate "Participation confirmed" %}</span></p>
-      {% endif %}
-      {% if resume %}
-      <div class="continue">
-        <div>
-          <span class="kicker" style="margin-bottom:.25rem">{% translate "Continue where you left off" %}</span>
-          <div class="what">{{ resume.next.title }}</div>
-          <div class="where">{{ resume.track.title }} · {{ resume.next.minutes }} {% translate "min" %}</div>
-        </div>
-        <a class="btn primary" href="{{ resume.next.get_absolute_url }}">{% if resume.done %}{% translate "Continue" %}{% else %}{% translate "Start" %}{% endif %} <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
+      <p><span class="badge done">✓ {% translate "Participation confirmed" %}</span></p>
       {% endif %}
     </div>
-    {% include "learning/_scene.html" %}
+    {% include "learning/_doorstep.html" %}
   </div>
+  {% include "learning/_town.html" %}
 </section>
+
+<section class="section-tight"><div class="wrap">
+  <details class="all-topics">
+    <summary>{% translate "See all topics as a list" %}</summary>
+    {% for p in pathways %}
+    <section class="home-pathway">
+      <h2>{{ p.name }}</h2>
+      <p class="muted">{{ p.description }}</p>
+      {% include "learning/_track_cards.html" with tracks=p.tracks %}
+    </section>
+    {% endfor %}
+  </details>
+</div></section>
 
 {% if programme %}
 <section class="section-tight" style="padding-top:0" aria-labelledby="programme-title"><div class="wrap">
@@ -59,19 +63,7 @@
 </div></section>
 {% endif %}
 
-<section class="section-tight">
-  <div class="wrap layout-main-side">
-    <div>
-      {% for p in pathways %}
-      <section class="home-pathway">
-        <h2>{{ p.name }}</h2>
-        <p class="muted">{{ p.description }}</p>
-        {% include "learning/_track_cards.html" with tracks=p.tracks %}
-      </section>
-      {% endfor %}
-    </div>
-
-    <aside class="side" aria-label="{% translate 'My path' %}">
+<section class="section-tight"><div class="wrap around">
       <div class="practice-card">
         <span class="kicker">Minecraft Education</span>
         <h2 style="font-size:1.3rem">{% translate "Your Minecraft sessions" %}</h2>
@@ -98,21 +90,11 @@
         <a class="btn small" href="{% url 'mentoring:request' %}">{% if mentor_request %}{% translate "See my request" %}{% else %}{% translate "Ask for a consultation" %}{% endif %}</a>
       </div>
 
-      <div class="card">
-        <span class="icon-box apricot" style="margin-bottom:1rem"><img class="px" src="{% static 'img/icons/certificate.svg' %}" alt="" width="24" height="24"></span>
-        <h2>{% translate "Your certificate" %}</h2>
-        <div class="progress leaf" role="progressbar" aria-valuenow="{% widthratio cert_done cert_needed 100 %}" aria-valuemin="0" aria-valuemax="100"><span style="width:{% widthratio cert_done cert_needed 100 %}%"></span></div>
-        <p class="muted">{% blocktranslate with done=cert_done total=cert_needed %}{{ done }} of {{ total }} activities completed{% endblocktranslate %}</p>
-        <a class="btn small {% if cert_ready %}primary{% endif %}" href="{% url 'certificates:mine' %}">{% if cert_ready %}{% translate "Get my certificate" %}{% else %}{% translate "See what is left" %}{% endif %}</a>
-      </div>
-
       {% for s in pending_surveys %}
       <div class="card soft">
         <h3>{{ s.title }}</h3><p class="muted">{{ s.intro }}</p>
         <a class="btn small" href="{{ s.get_absolute_url }}">{% translate "Answer" %}</a>
       </div>
       {% endfor %}
-    </aside>
-  </div>
-</section>
+</div></section>
 {% endblock %}

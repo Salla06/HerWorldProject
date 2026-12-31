@@ -9,6 +9,8 @@ from surveys.testing import complete_registration
 
 from .models import Activity, Attempt, Level, Question, Track
 from .pathways import DESCRIPTIONS
+from .progress import record_completion
+from .town import building, hall
 
 
 class QuizRulesTests(TestCase):
@@ -340,3 +342,85 @@ class LearningPathwayTests(TestCase):
         self.assertNotContains(r, "Entrepreneurship")
         numbers = [t["number"] for p in r.context["pathways"] for t in p["tracks"]]
         self.assertEqual(numbers, list(range(1, Track.objects.filter(is_published=True).count() + 1)))  # not from 01 again in each pathway
+
+
+class TownTests(TestCase):
+    """The learner's Home as a street: buildings follow her progress and the locks, never the other way round."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_content", verbosity=0)
+        cls.topic = Track.objects.get(slug="life-in-armenia")
+        cls.locked = Track.objects.filter(is_published=True, required_quiz__isnull=False).first()
+
+    def setUp(self):
+        self.user = complete_registration(User.objects.create_user(
+            email="town@example.com", password="apricot-river-7", display_name="Ani",
+            application_status=User.Application.ACCEPTED))
+        self.client.force_login(self.user)
+
+    def home(self):
+        r = self.client.get("/en/my-path/")
+        return r, {row["track"].pk: row for p in r.context["pathways"] for row in p["tracks"]}
+
+    @staticmethod
+    def lit(row):
+        return sum(rect["kind"].startswith("window lit") for rect in row["building"]["rects"])
+
+    def test_every_topic_is_a_link_with_its_state_in_words(self):
+        r, rows = self.home()
+        for row in rows.values():
+            self.assertContains(r, f'href="{row["track"].get_absolute_url()}" data-stop="{row["track"].pk}"')
+        self.assertEqual(rows[self.locked.pk]["state"], "locked")
+        self.assertContains(r, "Opens when you pass the quiz")
+        self.assertContains(r, 'class="her"', count=1)
+
+    def test_a_floor_lights_up_for_each_finished_activity(self):
+        _, rows = self.home()
+        self.assertEqual((rows[self.topic.pk]["state"], self.lit(rows[self.topic.pk])), ("ready", 0))
+        activities = list(self.topic.published_activities())
+        record_completion(self.user, activities[0])
+        _, rows = self.home()
+        row = rows[self.topic.pk]
+        self.assertEqual((row["state"], row["change"]), ("started", "grew"))
+        self.assertTrue(any(rect["kind"] == "window lit new" for rect in row["building"]["rects"]))
+        half = self.lit(row)
+        _, rows = self.home()
+        self.assertEqual(rows[self.topic.pk]["change"], "")  # the change is played once
+        for activity in activities[1:]:
+            record_completion(self.user, activity)
+        _, rows = self.home()
+        self.assertEqual(rows[self.topic.pk]["state"], "done")
+        self.assertGreater(self.lit(rows[self.topic.pk]), half)
+
+    def test_she_goes_to_a_topic_that_has_just_opened_then_back_to_her_place(self):
+        r, _ = self.home()
+        first = r.context["here"]["track"]
+        record_completion(self.user, self.locked.required_quiz, score=1, total=1)
+        r, rows = self.home()
+        self.assertEqual((rows[self.locked.pk]["change"], r.context["here"]["track"]), ("opened", self.locked))
+        self.assertContains(r, "A new topic is open for you", count=1)
+        self.assertEqual(r.context["came_from"], first.pk)
+        r, _ = self.home()
+        self.assertNotContains(r, "A new topic is open for you")
+        self.assertEqual(r.context["here"], r.context["resume"])
+
+    def test_she_stands_at_the_certificate_when_everything_is_finished(self):
+        for activity in Activity.objects.filter(is_published=True):
+            record_completion(self.user, activity, score=1, total=1)
+        r, _ = self.home()
+        self.assertIsNone(r.context["here"])
+        self.assertContains(r, 'data-stop="hall" aria-current="true"')
+        self.assertContains(self.client.get("/en/my-path/"), 'data-from="hall"')
+
+    def test_any_number_of_activities_makes_a_building(self):
+        for category in Track.Category:
+            for total in (0, 1, 6, 25):
+                for done in (0, total // 2, total):
+                    drawing = building(category, total, "started", done, total)
+                    self.assertTrue(drawing["rects"])
+                    self.assertTrue(all(r["w"] > 0 and r["h"] > 0 and r["y"] >= 0 for r in drawing["rects"]))
+        long = [self.lit({"building": building("career", 1, "started", done, 25)}) for done in (0, 1, 24, 25)]
+        self.assertEqual(long, sorted(long))
+        self.assertEqual(len(set(long)), 4)  # dark, first light, one floor missing, all lit
+        self.assertTrue(hall(0, 0)["rects"])

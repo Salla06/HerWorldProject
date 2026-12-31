@@ -412,16 +412,112 @@ strong, b { font-weight: 700; }
 .progress.apricot > span { background: var(--wine); }
 
 /* ---------- Learner area: My path ---------- */
-.learner-hero { display: grid; gap: 0; align-items: stretch; }
-@media (min-width: 900px) { .learner-hero { grid-template-columns: 1.35fr .65fr; } }
-.learner-hero .panel { display: flex; flex-direction: column; justify-content: center; }
-.learner-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-bottom: .4rem; }
-.learner-hero .scene-panel { min-height: 280px; }
-.learner-hero .scene-panel .woman { width: 140px; }
-.continue { display: grid; gap: .3rem; margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--paper); border-left: 4px solid var(--rose); }
-@media (min-width: 640px) { .continue { grid-template-columns: 1fr auto; align-items: center; gap: 1rem; } }
-.continue .what { font-weight: 700; }
-.continue .where { color: var(--muted); font-size: .95rem; }
+.around { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 900px) { .around { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+.around h2 { font-size: 1.6rem; }
+.all-topics > summary { cursor: pointer; font-weight: 700; padding-block: .8rem; }
+.all-topics .home-pathway { margin-top: 1.5rem; }
+
+/* The town (learning/town.py, templates/learning/_town.html, static/js/town.js): evening falls on a street
+   where every topic is a building. --px is the size of one pixel of the drawings. */
+.home-town { background: #45081F; color: #fff; }
+.home-town h1 { color: #fff; font-size: clamp(2.1rem, 4vw, 3.2rem); margin: 0; }
+.home-town > .wrap { padding-block: 1.6rem 1rem; }
+.home-town p { margin: .3rem 0 0; }
+.home-town .notice { color: var(--ink); margin: 1rem 0 0; max-width: 60ch; }
+
+.town { --px: 3px; --street: 28px; --plates: 7.4rem; position: relative; overflow-x: auto; overflow-y: hidden;
+  scrollbar-color: var(--rose-100) var(--wine-2); overscroll-behavior-x: contain; }
+.town-strip { position: relative; display: flex; width: max-content; min-width: 100%; }
+/* The sky stays on the screen while the street moves past it. */
+.town-sky { position: sticky; left: 0; flex: none; width: 100vw; margin-right: -100vw; overflow: hidden;
+  margin-bottom: calc(var(--plates) + var(--street));
+  background: linear-gradient(#45081F 9%, #641234 9% 20%, #86204C 20% 34%, #AA426D 34% 50%, #CB6B90 50% 68%, #E79DB7 68% 86%, #F6CFDC 86%); }
+.town-sky i { position: absolute; bottom: 0; image-rendering: pixelated; }
+.town-sky .far { left: 8%; width: calc(260 * var(--px)); height: calc(62 * var(--px)); background: url("../img/town/mountain.svg") 0 0 / 100% 100%; transform: translateX(calc(var(--gone, 0px) * -.06)); }
+.town-sky .near { left: 0; width: 400%; height: calc(24 * var(--px)); background: url("../img/town/skyline.svg") 0 0 / auto 100% repeat-x; transform: translateX(calc(var(--gone, 0px) * -.3)); }
+.district { position: relative; display: flex; flex-direction: column; flex: none; }
+.district.hall { flex: 1 0 auto; }
+.district h2 { position: sticky; left: var(--gutter); width: max-content; white-space: nowrap; margin: 0 var(--gutter) .75rem; padding: .3rem .8rem;
+  font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.4; background: #fff; color: var(--wine); z-index: 2; }
+.district ul { list-style: none; display: flex; flex: 1; margin: 0; padding: 0; }
+.district li { position: relative; display: flex; flex: 1 0 calc(66 * var(--px)); width: calc(66 * var(--px)); }
+.district a { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; color: #fff; text-decoration: none; }
+.building { display: block; width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); margin-left: calc(2 * var(--px)); }
+/* Pavement, then the road with the name of each building. */
+.plate { position: relative; height: var(--plates); margin-top: var(--street); padding: .55rem .6rem; background: var(--wine-2); line-height: 1.25; font-size: .95rem; overflow-wrap: anywhere; hyphens: auto; }
+.plate::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--street); background: linear-gradient(#FBE6EE 0 6px, #D9A3B8 6px); }
+.plate strong { display: block; }
+.plate > span { display: block; margin-top: .2rem; font-size: .88rem; color: var(--rose-100); }
+.district a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.district a[aria-current] .plate { background: #fff; color: var(--ink); }
+.district a[aria-current] .plate > span { color: var(--wine); }
+.district a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.district a[aria-current]:focus-visible .plate { box-shadow: inset 0 0 0 3px var(--wine); }
+
+.building { --wall: #DB86A5; --shade: #C46A8C; --roof: #3A0A1F; --trim: #F3C4D8; --window: #6A1C3E; }
+.digital .building { --wall: #B83B68; --shade: #9C2A56; --roof: #45081F; --trim: #E59AB4; --window: #520A27; }
+.career .building { --wall: #8A2350; --shade: #701840; --roof: #3A0A1F; --trim: #D98AAB; --window: #45081F; }
+.everyday li:nth-child(even) .building { --wall: #C9678D; --shade: #B04B74; }
+.digital li:nth-child(even) .building { --wall: #A23A65; --shade: #8A2350; }
+.career li:nth-child(3n + 2) .building { --wall: #A5346A; --shade: #8A2350; }
+.career li:nth-child(3n) .building { --wall: #C04F7C; --shade: #A23A65; }
+.hall .building { --wall: #FFF1F1; --shade: #F3C4D8; --roof: #750A38; --trim: #D98AAB; --window: #9C5A75; }
+.district .is-locked .building { --wall: #6B5661; --shade: #594650; --roof: #33262D; --trim: #85707B; --window: #2C2026; }
+.building .wall { fill: var(--wall); } .building .shade { fill: var(--shade); } .building .roof { fill: var(--roof); }
+.building .trim, .building .frame { fill: var(--trim); } .building .window { fill: var(--window); } .building .lit { fill: #FFE1A3; }
+.building .frame { opacity: .55; }
+.building .door { fill: #FFD27D; } .is-locked .building .door { fill: #33262D; }
+.building .sign { fill: #fff; } .building .glyph { fill: var(--wine); } .building .flag { fill: #fff; }
+.is-locked .building .sign { fill: #CDBFC6; } .is-locked .building .glyph { fill: #4A3A43; }
+
+.her { position: absolute; z-index: 3; left: calc(45 * var(--px)); bottom: calc(var(--plates) + 8px); width: calc(20 * var(--px)); height: calc(29 * var(--px));
+  background: url("../img/pixel-woman.svg") 0 0 / 100% 100%; pointer-events: none; }
+.her.is-walking { background: url("../img/town/woman-walking.svg") 0 0 / 200% 100%; animation: town-step .34s steps(2, jump-none) infinite; }
+.her.is-back { scale: -1 1; }
+@keyframes town-step { to { background-position: 100% 0; } }
+@media (min-width: 700px) and (min-height: 760px) { .town { --px: 4px; --street: 32px; --plates: 5.4rem; } }
+:lang(hy) .town { --plates: 9rem; }
+
+/* What changed since her last visit, once: a new floor lights up, a closed building wakes. */
+.building .new { animation: town-light 1s steps(1, end) .9s backwards; }
+.has-opened .building { animation: town-wake 1.6s steps(5, end) .9s backwards; }
+@keyframes town-light { 0% { fill: var(--window); } 30% { fill: #FFE1A3; } 45% { fill: var(--window); } 60%, 100% { fill: #FFE1A3; } }
+@keyframes town-wake { from { filter: grayscale(.8) brightness(.45); } }
+
+/* The panel for the chosen building: beside the greeting on a computer; on a phone it stays at the
+   bottom of the screen, under her thumb, while the street is in view. */
+.doorstep { background: #fff; color: var(--ink); display: grid; align-items: center; }
+.step-to { width: 52px; height: 48px; border: var(--edge-w) solid var(--edge); background: #fff; color: var(--wine); font: inherit; font-weight: 700; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.step-to:hover { background: var(--tint); }
+.step-to[aria-disabled="true"] { opacity: .35; cursor: default; }
+.step-to[hidden], .door[hidden] { display: none; }
+.door { display: grid; gap: .6rem 1.5rem; align-items: center; }
+.door h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+.door p { font-size: .98rem; line-height: 1.4; }
+.door .why { margin: 0; color: var(--wine); font-weight: 700; font-size: .92rem; }
+.door .btn { justify-content: center; text-align: center; min-height: 48px; }
+@media (min-width: 900px) {
+  .town-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: 2.5rem; align-items: center; }
+  .doorstep { grid-template-columns: 1fr 52px 52px; gap: .5rem; padding: 1rem 1.1rem; }
+  .doors { grid-area: 1 / 1; } .step-to[data-step="-1"] { grid-column: 2; }
+  .door { grid-template-columns: minmax(0, 1fr) auto; }
+  .door .btn { max-width: 15rem; }
+}
+@media (max-width: 899px) {
+  .home-town { display: flex; flex-direction: column; }
+  .home-town > .town-top { display: contents; }
+  .town-hello { padding: 1.4rem var(--gutter) 1rem; }
+  .home-town .goals { display: none; } /* the street comes first on a small screen; her goals are in her account */
+  .town { order: 1; }
+  .doorstep { order: 2; grid-template-columns: 52px 1fr 52px; gap: .6rem; padding: .9rem var(--gutter); border-bottom: 2px solid var(--edge); }
+  .doors { grid-column: 1 / -1; grid-row: 1; }
+  .step-to { grid-row: 1; align-self: end; z-index: 1; }
+  .step-to[data-step="-1"] { grid-column: 1; } .step-to[data-step="1"] { grid-column: 3; }
+  .door h3 { font-size: 1.2rem; }
+  .door .btn { margin-inline: 62px; }
+}
+@media (max-width: 899px) and (min-height: 600px) { .doorstep { position: sticky; bottom: 0; z-index: 4; } .district a { scroll-margin-bottom: 11rem; } }
 .layout-main-side { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 960px) { .layout-main-side { grid-template-columns: minmax(0, 1fr) 360px; } }
 .side { display: grid; gap: 1.25rem; }
@@ -829,11 +925,11 @@ body:has(.home-cta) .site-footer { margin-top: 0; }
 .topics { border-top: var(--edge-w) solid var(--edge); border-left: var(--edge-w) solid var(--edge); }
 .topics > li, .topics > li:nth-child(odd) { border-right: var(--edge-w) solid var(--edge); border-bottom: var(--edge-w) solid var(--edge); }
 .panel, .card, .card.soft, .lesson-card, .form-card, .cert-preview, .notice, .notice.info,
-.messages li.info, .prose blockquote, .listen, .continue, .kpi {
+.messages li.info, .prose blockquote, .listen, .kpi {
   border-right: var(--edge-w) solid var(--edge); border-bottom: var(--edge-w) solid var(--edge);
 }
 .panel, .card, .card.soft, .lesson-card, .form-card, .cert-preview, .kpi { border-left: var(--edge-w) solid var(--edge); }
-.panel:not(.apricot):not(.wine), .notice, .notice.info, .messages li.info, .prose blockquote, .listen, .continue { border-top: var(--edge-w) solid var(--edge); }
+.panel:not(.apricot):not(.wine), .notice, .notice.info, .messages li.info, .prose blockquote, .listen { border-top: var(--edge-w) solid var(--edge); }
 .listen { border-left: var(--edge-w) solid var(--edge); }
 .kpi { border-top-color: var(--edge); }
 .kpi.ok { border-top-color: var(--leaf); }
