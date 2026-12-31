@@ -89,8 +89,8 @@ My certificate, Log out). The current item comes from the `nav_section` template
 Phones and tablets (< 1024px): logo + one "Menu" button. Desktop: logo row with account / log in /
 language, then the main sections below it, with the current one in an ink block. Armenian labels are
 about twice as long as English ones: check every header change in Armenian at 1024 to 1536px.
-When `style.css` changes, bump `?v=` on its link in `templates/base.html` (development has no hashed
-file names, so browsers otherwise keep the old file).
+When `style.css` or a script changes, bump `ASSETS_VERSION` in `core/assets.py` (development has no hashed
+file names, so browsers otherwise keep the old file). A new file in the head also goes in `ASSETS` there.
 
 ## Components (class names)
 - Layout: `.wrap`, `.section`, `.section-tight`, `.band` (white strip), `.dark` (wine band),

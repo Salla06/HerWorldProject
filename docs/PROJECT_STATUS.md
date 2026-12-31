@@ -8,6 +8,8 @@ automated tests pass. Critical security issues found in the initial assessment a
 merged).
 
 ## Completed
+- 31 Dec 2026: fixed a page shown without its new styles in a tab opened before an update. Such a tab now loads its next
+  page whole (`core/assets.py`, `AssetVersionMiddleware`).
 - 31 Dec 2026: one certificate for the four areas (one finished course in each). The Academy certificate is no longer given;
   earlier ones stay valid. Waiting for the owner: when the consultation request opens.
 - 31 Dec 2026: four learning areas, import of private course files and team preview of drafts. The six beginner courses

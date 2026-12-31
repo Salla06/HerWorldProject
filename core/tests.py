@@ -21,6 +21,7 @@ from accounts.models import InviteCode, User
 from surveys.registration import registration_survey
 from surveys.testing import complete_registration, questionnaire_data
 from certificates.models import Certificate
+from core.assets import ASSETS, page_version
 from core.models import Feedback
 from core.templatetags.herworld import rich
 from learning.models import Activity, Attempt, Track
@@ -907,3 +908,39 @@ class WebAddressSettingsTests(SimpleTestCase):
     def test_without_it_the_free_address_is_used(self):
         url, hosts, _ = self.settings_for("")
         self.assertEqual((url, hosts), ("https://herworld-x.onrender.com", ["herworld-x.onrender.com"]))
+
+
+class OpenTabAfterUpdateTests(TestCase):
+    """htmx keeps the <head>: a tab opened before an update must load its next page whole."""
+
+    BOOSTED = {"HX-Request": "true", "HX-Boosted": "true"}
+
+    def test_outdated_tab_loads_the_page_whole(self):
+        for version in ({}, {"X-Page-Version": "old"}):
+            r = self.client.get("/en/about/?a=1", headers={**self.BOOSTED, **version})
+            self.assertEqual((r.status_code, r["HX-Redirect"]), (204, "/en/about/?a=1"))
+
+    def test_current_tab_and_other_requests_are_left_alone(self):
+        current = {**self.BOOSTED, "X-Page-Version": page_version()}
+        for headers in (current, {}, {"HX-Request": "true"}):
+            r = self.client.get("/en/about/", headers=headers)
+            self.assertEqual(r.status_code, 200)
+            self.assertNotIn("HX-Redirect", r)
+        self.assertContains(r, page_version())
+
+    def test_a_form_is_handled_once_then_the_page_loads_whole(self):
+        User.objects.create_user(email="ani@example.com", password="apricot-river-7", display_name="Ani",
+                                 email_verified_at=timezone.now())
+        r = self.client.post("/en/login/", {"identifier": "ani@example.com", "password": "apricot-river-7"},
+                             headers=self.BOOSTED)
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("_auth_user_id", self.client.session)
+        self.assertEqual(self.client.get(r["Location"], headers=self.BOOSTED)["HX-Redirect"], r["Location"])
+
+    def test_never_leaves_the_site(self):
+        r = self.client.get("//evil.example/", headers=self.BOOSTED)
+        self.assertFalse(r["HX-Redirect"].startswith("//"))
+
+    def test_every_file_of_the_head_is_counted(self):
+        head = (settings.BASE_DIR / "templates/base.html").read_text().split("</head>")[0]
+        self.assertEqual(set(re.findall(r"static '((?:css|js)/[^']+)'", head)), set(ASSETS))

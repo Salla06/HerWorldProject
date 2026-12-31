@@ -4,6 +4,19 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · A tab opened before an update reloads by itself
+
+- **Context:** the owner saw the new Home without its styles. `hx-boost` swaps the body and keeps the head, so a tab opened
+  before the update showed the new page with the old style file. Reproduced with two versions behind one address.
+- **Decision:** each page sends its version (`core/assets.py`) with every page change. When it differs from the server's,
+  `AssetVersionMiddleware` answers `HX-Redirect` and the browser loads the page whole. Forms are handled first and only once.
+  Tabs from before this change send no version and count as outdated. Back no longer mixes versions either.
+- **Alternatives:** switching `hx-boost` off (every page change would blink); a check in JavaScript (tabs already open would
+  not have it); htmx's head extension (one more library).
+- **Limits:** a form sent back with errors from an outdated tab is still shown with the old styles until the next page.
+  A link to a part of a page (`#...`) opens at the top that one time.
+- **Approval:** bug fix, not needed. Login, quiz and learning rules do not change.
+
 ## 2026-12-31 · One certificate, for one finished course in each of the four areas
 
 - **Decision (owner):** the certificate asks for the four learning areas instead of three activities. An area is finished with
