@@ -46,7 +46,7 @@ Updated 30 Dec 2026.
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
 | Community resources: 41 organisations in 9 sections, emergency numbers first | COMPLETE | `core/content/help_organisations.py`, `core/models.py`, `templates/guides/list.html` | `core/tests.py` TeamContentTests, browser HY/RU/EN | RU text to review; contacts to re-check regularly |
 | Courses from the team: CV and job search (6 weeks), women's rights, useful apps | COMPLETE | `core/content/courses.json`, `seed_content` | TeamContentTests, browser HY/RU/EN | RU text to review; no quiz supplied for useful apps |
-| HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF checked | signed by hand; pass mark to confirm |
+| HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF compared with the team's design of 31 Dec 2026 | signed by hand; pass mark to confirm |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
 | Team section of About | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
 | Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |

@@ -4,6 +4,22 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · New design for the HERworld Academy certificate
+
+- **Context:** the owner sent the team's newest certificate design (a picture, 31 Dec 2026) and asked to use it.
+- **Decision:** the Academy PDF follows it: mauve border, pale pink paper, the HERworld wordmark above, the logo below,
+  Armenian left and English right. The certificate for the three activities keeps its "Engraved" style, because the
+  new design names the Academy and its course.
+- **Added to the design:** the code, its address and the QR, small in the bottom right corner. Without them an
+  employer could not check the certificate.
+- **Fonts:** the picture looks set in Futura, a paid font. Jost (free, similar shapes) replaces it, with Noto Sans
+  Armenian. The slanted Armenian is that font leaned by 11 degrees, in this design only.
+- **Wordmark:** `static/img/herworld-wordmark.png` was cut out of the team's full logo, because the picture was too
+  small to print.
+- **Consequences:** certificates already issued take the new design when downloaded again; name, date and code do not change.
+- **Approval:** design supplied by the owner, 31 Dec 2026. That it applies to the Academy certificate only was told to
+  the owner the same day, not confirmed yet.
+
 ## 2026-12-30 · Automatic reply to the contact form
 
 - **Context:** the owner asked that a visitor who writes gets an immediate reply, from contact.herworldarm@gmail.com, and

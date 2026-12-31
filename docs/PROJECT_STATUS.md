@@ -111,6 +111,8 @@ merged).
 - 30 Dec 2026: contact form asks for an optional email address and sends one automatic reply in the page's language
   (owner's text). The team's inbox gets a notice without the message; messages are deleted after 12 months.
 
+- 31 Dec 2026: the HERworld Academy certificate has the team's new design (PDF, and its colours on My certificate).
+  The other certificate is unchanged.
 - 31 Dec 2026: Instagram's logo replaces the word in the footer link; the "You are logged out" message is a small
   note at the bottom that leaves after 5 seconds.
 
