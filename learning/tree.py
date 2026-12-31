@@ -17,7 +17,6 @@ LOCKED, READY, STARTED, DONE = "locked", "ready", "started", "done"
 SEEN_KEY = "home_tree"  # session: what her tree looked like the last time she saw it
 
 TONES = ["#FBE3EC", "#F8D3E1", "#F3C4D8", "#FFF4F8", "#EDAFC9"]
-STRONG_TONES = ["#F3C4D8", "#EDAFC9", "#F8D3E1", "#E596B6", "#F3C4D8"]  # for blossoms on a white page
 SPOTS = [(0, 0), (-20, -9), (17, -15), (-9, -27), (22, 10), (-24, 14), (4, 23), (-36, -18), (36, -4), (10, -36), (-10, 34)]
 
 
@@ -35,18 +34,6 @@ def _blossom(state, done, total):
     opened = count if state == DONE else min(count - 1, max(1, round(count * done / total))) if done else 0
     return [_flower(x, y, 15 - i % 3 if i < opened else 19, "flower" if i < opened else "bud", TONES[i % 5], i)
             for i, (x, y) in enumerate(SPOTS[:count])]
-
-
-def growing_blossoms(steps):
-    """The branch on the welcome page: one cluster per step, from a first flower to full bloom."""
-    most = len(SPOTS)
-    clusters = []
-    for step in range(1, steps + 1):
-        count = 4 + round((most - 4) * (step - 1) / max(1, steps - 1))
-        opened = max(1, round(count * step / steps))
-        clusters.append([_flower(x, y, 16 - i % 3 if i < opened else 19, "flower" if i < opened else "bud", STRONG_TONES[i % 5], i)
-                         for i, (x, y) in enumerate(SPOTS[:count])])
-    return clusters
 
 
 def grow(pathways, seen):
