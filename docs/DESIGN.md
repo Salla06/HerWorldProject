@@ -123,45 +123,28 @@ Every text/background pair above meets WCAG AA. Focus ring: 3px raspberry outlin
 and on the footer). Animations stop under `prefers-reduced-motion`. Check every page at 390px
 (iPhone 13), 1024px and 1366px, in Armenian as well as English.
 
-## The living tree (direction approved by the owner, 30 Dec 2026)
-A cherry tree that grows with the learner. It is built one step at a time: step 1 Log in and Join, step 2 the learner's Home,
-step 3 the welcome page, step 4 the questionnaire, quiz results, certificate and account.
-- **Meaning:** a bud = not started, a flower = done. Petals fall only on arrival (Log in, Join) or on a
-  success. No blossom on lessons, quizzes, Help, Contact or Privacy. Pixel art stays for the practice world only.
-- **Movement rules:** text being read never moves; no petal crosses a form; movement can always be stopped
-  (button in the corner of the tree, remembered on the device); with `prefers-reduced-motion` everything is
-  finished and still, and the button is not shown.
-- **Log in and Join** (`templates/accounts/_auth_base.html`, also used by "Registration opens soon"): wine field with the
-  tree on the left, form on white on the right; from 1200px one branch reaches over the white side and always stops
-  before the form. Below 900px the tree is a band above the form. Between the two pages only the form
-  changes places (`hx-swap="... transition:true"` and the `view-transition-name` rules).
+## The cherry tree: Log in and Join only (owner's correction, 31 Dec 2026)
+The cherry tree, blossoms, buds and petals belong to **Log in, Join and "Registration opens soon"** and to no other page.
+From 30 to 31 Dec 2026 the motif was also on the learner's Home, the welcome page, the questionnaire, quiz results, the
+certificate page and the account; the owner rejected that. Do not extend one motif to every page: each page gets an idea
+that comes from its own content, shown to the owner first. Test: `test_cherry_tree_is_only_on_log_in_and_join`.
+- **Layout** (`templates/accounts/_auth_base.html`): wine field with the tree on the left, form on white on the right; from
+  1200px one branch reaches over the white side and always stops before the form. Below 900px the tree is a band above the
+  form. Between the two pages only the form changes places (`hx-swap="... transition:true"`, `view-transition-name`).
 - **Join** is one page in three parts (`.part`): account, goals, privacy. The bud beside each title
   (`accounts/_flower.html`) opens when the part is filled in. It never blocks the form.
-- **Learner's Home** (`templates/learning/path.html`, `_tree.html`): every topic is a blossom. Dark buds = locked, light
-  buds = not started, some open flowers = started, full bloom = finished; the state is always written too. From 1200px
-  the topics sit on a drawing (`home-tree.svg`) and choosing one shows it in the panel below; on smaller screens they
-  follow a stem and are plain links, as they are without JavaScript. Places on the drawing: `PLACES` in
-  `learning/tree.py`. A topic without a place is shown under the tree. Check Armenian labels when changing a place.
-- **What changed since her last visit** plays once: new flowers open; for a topic that has just opened, a light runs from
-  the quiz's topic and petals fly. What she saw last is kept in her session, not in the database.
-- **Pressed flowers:** one per finished quiz, one petal per question, dark when right on the first try.
-- **Welcome page** (`templates/core/home.html`): a branch beside the five steps is drawn as she scrolls, and each step's
-  cluster is fuller than the one before (`growing_blossoms` in `learning/tree.py`). It never shrinks back, the text does
-  not move, and without JavaScript or with reduced motion it is complete from the start. `stem.svg` stretches to the height
-  of the list, so longer languages need no new drawing; `stem-side.svg` is the version under 960px, coming in from the
-  left edge. No petals fall on this page. The stop button on the pixel scene stops everything on the page.
-- **Questionnaire** (`templates/surveys/take.html`): under the same tree as Join, without falling petals. Answers 1 to 5 are
-  drawn from a closed bud to full bloom (`surveys/_scale_flower.html`), always with the number; the chosen one is white on
-  wine. The bud beside each question opens when it is answered.
-- **Quiz result:** the flower she keeps (`learning/_pressed_flower.html`), its petals opening one after the other. No
-  falling petals. The same flowers are on her Home and at the top of her account.
-- **Certificate page:** before it is earned, one flower per activity that counts. Once earned, the paper lies on wine
-  under a branch in bloom (`certificates/_award.html`), and petals fall behind it once, when she creates it. The PDFs have
-  no blossom: that needs the owner's agreement.
-- **Stop button:** `templates/_motion_button.html`, one component for every picture that keeps moving.
-- **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, three layers of one tree, about 60 KB
-  compressed together), `static/js/living-tree.js` (petals, stop button, buds; no library), styles under
-  "Log in and Join" in `style.css`.
+- **Movement rules, for every page:** text being read never moves; nothing crosses a form; movement can be stopped (button
+  in the corner of the tree, remembered on the device); with `prefers-reduced-motion` everything is finished and still.
+- **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, about 60 KB compressed together),
+  `static/js/living-tree.js` (petals, stop button, buds; no library), "Log in and Join" in `style.css`.
+
+## Lessons and Help (31 Dec 2026)
+- **Lesson text** (`rich` in `core/templatetags/herworld.py`): an Armenian sentence to say or show is large, with its
+  translation below (`.say`); numbered lines are steps along a line that colours in as she reads (`.walk`, `pages.js`).
+  Both come from the text the team types, see team-guides/ADMIN_HOW_TO.md.
+- **Help** (`templates/guides/list.html`): the emergency numbers stay in view (on phones the site header scrolls away
+  instead). One question, "What do you need?", and only the chosen part shows. Organisations are ruled lines with the
+  phone number large. Without JavaScript the whole list shows and the answers are links into it.
 
 ## Practice world motion
 The pixel scene (`.scene-panel`, home hero, practice cards) has small loops: the woman bobs
@@ -187,10 +170,9 @@ have no line; white panels keep their wine lines. The rules are in the "Colour b
 ## Home page (approved 18 Dec 2026, new message and pathways 25 Dec 2026)
 For visitors only (learners are redirected to My path). Order: wine hero with
 the practice world; blush strip of three facts; "Everything you get, for free" (sticky
-call to join beside the growing branch); learning pathways as wide panels on raspberry, one open at a time on wine
-(native `<details name>`), with a bud per topic, dark and marked "Locked" when it is locked;
+call to join beside a numbered list); learning pathways as a numbered list on raspberry;
 certificate and privacy side by side; ink "Ready for a new start?" band above the footer.
 Styles: the "Home page" block in `style.css` (classes `home-*`). Headings that emphasise a word
 carry `<em>` inside the translated string, so each language places it correctly. The title is three
-sentences, one per line, which rise into place once per visit; in English each fits on one line from 900px, Armenian and Russian may wrap.
+sentences, one per line; in English each fits on one line from 900px, Armenian and Russian may wrap.
 The survey figures ("What women told us") left this page on 30 Dec 2026 at the owner's request; they are on About.

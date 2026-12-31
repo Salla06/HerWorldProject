@@ -4,6 +4,27 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · The cherry tree stays on Log in and Join only
+
+- **Context:** the owner approved the "living tree" on 30 Dec for one step at a time, then found on 31 Dec that the motif
+  was on every page, which was never the wish: the tree was meant for Log in and Join.
+- **Decision:** the changes of PR 32, 33 and 35 are taken back with git revert, so history is kept. No data is touched:
+  those steps had no migration. This replaces the two decisions of 30 Dec about the tree and the learner's Home.
+- **Alternatives:** wait for the new designs (leaves the rejected look online during the pilot).
+- **Consequences:** those pages look as on 30 Dec until new ideas are agreed.
+- **Approval:** requested by the owner, 31 Dec 2026.
+
+## 2026-12-31 · Help sends the whole list and the browser shows one part
+
+- **Context:** part of the redesign. Help had about 40 organisations in equal boxes, some 20 phone screens.
+- **Decision:** the page still contains every part; a small script shows the one she chose. The choice is in the address
+  (`#need-legal`), so a mentor can send a link to one part.
+- **Alternatives:** one page per need from the server (slower on a weak connection, a request for each choice); native
+  `<details>` (the page jumps when one closes above the other).
+- **Consequences:** without JavaScript the full list shows. A paperwork answer appears once a guide is published; until then
+  its notice is under "Migration and documentation". Old anchors `#help-near-you`, `#jobs` and `#paperwork` are gone.
+- **Approval:** direction approved by the owner on 30 Dec 2026; this step is reviewed in its pull request.
+
 ## 2026-12-31 · New design for the HERworld Academy certificate
 
 - **Context:** the owner sent the team's newest certificate design (a picture, 31 Dec 2026) and asked to use it.

@@ -153,7 +153,6 @@ def tracks_with_progress(user, step=None):
             "done": n_done,
             "percent": round(100 * n_done / len(acts)) if acts else 0,
             "next": next_act,
-            "activities": [{"activity": a, "done": a.id in done} for a in acts],
         })
     return result
 
