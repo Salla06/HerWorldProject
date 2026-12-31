@@ -48,7 +48,7 @@ Updated 30 Dec 2026.
 | Courses from the team: CV and job search (6 weeks), women's rights, useful apps | COMPLETE | `core/content/courses.json`, `seed_content` | TeamContentTests, browser HY/RU/EN | RU text to review; no quiz supplied for useful apps |
 | HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF compared with the team's design of 31 Dec 2026 | signed by hand; pass mark to confirm |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
-| Team section of About (hidden until a profile exists) | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
+| Team section of About: one row per person, portrait, role, list of what she does (hidden until a profile exists) | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html`, `core/photos.py` | member shown, bio as a list, photo resized and cleaned | the five profiles are typed in the admin |
 | Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |
 | Referrals and outcomes | COMPLETE | `mentoring/` | via dashboard | no follow-up reminders |
 | Surveys | COMPLETE | `surveys/` | baseline answer; team reads answers, anonymous answer export, editors blocked | follow-up surveys (3 and 6 months) not scheduled automatically |

@@ -4,6 +4,17 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · The people behind HERworld: one row per person, photos prepared by the site
+
+- **Context:** the owner asked to work on this section and sent the team's slide (portrait, role, what each person does).
+- **Decision:** a wine field with one row per person instead of cards. The existing "short bio" is shown as a list when it
+  has several lines, so no database change. Photos uploaded in the admin become square JPEGs of at most 800 px, without
+  hidden data such as the place where they were taken (`core/photos.py`, Pillow was already installed).
+- **Alternatives:** five narrow columns like the slide (Armenian and Russian do not fit), or details shown on a tap (hides text).
+- **Consequences:** the original photo is not kept on the site. Names, photos and texts are typed in the admin, not
+  stored in this public repository.
+- **Approval:** owner, 31 Dec 2026, who also confirmed that the five teammates agree to appear with photo and full name.
+
 ## 2026-12-31 · The cherry tree stays on Log in and Join only
 
 - **Context:** the owner approved the "living tree" on 30 Dec for one step at a time, then found on 31 Dec that the motif

@@ -541,6 +541,34 @@ class SimplerSiteTests(TestCase):
         self.assertContains(r, "The people behind HERworld")
         self.assertContains(r, "Madlen")
 
+    def test_team_bio_with_several_lines_is_a_list(self):
+        from core.models import TeamMember
+        TeamMember.objects.create(name="Ani", role="Mentor", bio="Finds partners\r\n\r\nChecks the lessons\n")
+        TeamMember.objects.create(name="Nare", role="Designer", bio="Draws everything")
+        r = self.client.get("/en/about/")
+        self.assertContains(r, "<li>Finds partners</li><li>Checks the lessons</li>", html=True)
+        self.assertContains(r, '<p class="does">Draws everything</p>', html=True)
+
+    def test_team_photo_is_made_small_square_and_without_hidden_data(self):
+        from io import BytesIO
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        from core.models import TeamMember
+        exif = Image.Exif()
+        exif[0x010F] = "PhoneMaker"
+        raw = BytesIO()
+        Image.new("RGB", (1200, 1600), "pink").save(raw, "JPEG", exif=exif)
+        member = TeamMember.objects.create(name="Ani", role="Mentor", photo=SimpleUploadedFile("ani.jpeg", raw.getvalue()))
+        with member.photo.open() as f:
+            image = Image.open(f)
+            self.assertEqual((image.size, image.format, len(image.getexif())), ((800, 800), "JPEG", 0))
+        stored = member.photo.name
+        member.role = "Lead mentor"
+        member.save()  # saving the text again must not store the photo a second time
+        self.assertEqual(member.photo.name, stored)
+
     def test_contact_form_saves_a_message(self):
         r = self.client.post("/en/contact/", {"message": "The quiz is great", "rating": "5", "website": ""})
         self.assertRedirects(r, "/en/contact/")

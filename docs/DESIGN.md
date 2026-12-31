@@ -105,6 +105,8 @@ file names, so browsers otherwise keep the old file).
   (raspberry).
 - Figures: `.stats` / `.stat` (large survey numbers). Wine numbers and ink labels on light
   backgrounds (About page); white numbers and blush labels inside a `.dark` wine band.
+- The people behind HERworld (About): `.crew` rows on wine, `.portrait` (a raspberry or blush square slides out from behind
+  the photo on scroll, still with reduced motion), `.who`, `.does`.
 - Buttons: `.btn` (ink outline), `.btn.primary` (wine), `.btn.light` (white, for wine fields),
   `.btn.small`, `.btn.danger`, `.text-link` (underlined in raspberry). No rounded corners.
 - Forms: `.field`, `.form-card`. Feedback: `.notice`, `.messages`, `.badge`.
