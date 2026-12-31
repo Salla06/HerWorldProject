@@ -9,7 +9,7 @@ from accounts.decorators import members_only
 from mentoring.models import MentorRequest
 from surveys.models import Survey
 
-from .access import lock_for, passed_quiz_ids
+from .access import lock_for, passed_quiz_ids, visible_activities, visible_tracks
 from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
@@ -31,14 +31,13 @@ def track_list(request):
 def track_detail(request, slug):
     """A topic and its activities. When the topic is locked for her, the same page says what opens it
     instead of listing the activities; every address inside the topic leads back here."""
-    track = get_object_or_404(Track.objects.select_related("level", "required_quiz__track"),
-                              slug=slug, is_published=True)
+    track = get_object_or_404(visible_tracks(request.user).select_related("level", "required_quiz__track"), slug=slug)
     lock = lock_for(request.user, track)
     attempts = {}
     if request.user.is_authenticated:
         attempts = {a.activity_id: a for a in request.user.attempts.filter(activity__track=track)}
     activities = []
-    for a in [] if lock else track.published_activities():
+    for a in [] if lock else track.activities_for(request.user):
         attempt = attempts.get(a.id)
         activities.append({"activity": a, "attempt": attempt, "done": bool(attempt and attempt.completed_at)})
     return render(request, "learning/track_detail.html", {"track": track, "activities": activities, "lock": lock})
@@ -102,10 +101,10 @@ def path(request):
 
 
 def _open_activity(request, slug, **filters):
-    """The published activity, or None if its topic is locked for this person (404 if it does not exist)."""
+    """The activity, or None if its topic is locked for this person (404 if she cannot see it)."""
     activity = get_object_or_404(
-        Activity.objects.select_related("level", "track__level", "track__required_quiz__track"),
-        slug=slug, is_published=True, track__is_published=True, **filters)
+        visible_activities(request.user).select_related("level", "track__level", "track__required_quiz__track"),
+        slug=slug, **filters)
     return None if lock_for(request.user, activity.track) else activity
 
 
@@ -124,7 +123,7 @@ def activity_detail(request, slug):
 
 def _activity_page(request, activity):
     context = {"activity": activity, "done": activity.id in completed_ids(request.user),
-               "next_activity": activity.next_activity()}
+               "next_activity": activity.next_activity(request.user)}
     if activity.kind == Activity.Kind.MINECRAFT:
         sessions = activity.sessions.filter(starts_at__gte=timezone.now())
         context["sessions"] = sessions
@@ -140,7 +139,7 @@ def mark_done(request, slug):
     activity = _open_activity(request, slug, kind=Activity.Kind.LESSON)
     if activity is None:
         return redirect("learning:activity", slug=slug)  # which leads to the page explaining the lock
-    nxt = activity.next_activity()
+    nxt = activity.next_activity(request.user)
     if record_completion(request.user, activity):
         messages.success(request, _("Well done! Lesson completed."))
     else:
@@ -188,7 +187,7 @@ def _finish_run(request, activity, questions, state, key):
         if saved:
             state["counted"] = True
             request.session[key] = state
-    return {"finished": True, "saved": saved, "score": score, "next_activity": activity.next_activity()}
+    return {"finished": True, "saved": saved, "score": score, "next_activity": activity.next_activity(request.user)}
 
 
 def _unlock_context(user, activity):
@@ -204,7 +203,7 @@ def _render_activity(request, template, context):
     """
     activity = context["activity"]
     done = completed_ids(request.user)
-    acts = list(activity.track.published_activities())
+    acts = list(activity.track.activities_for(request.user))
     position = next((i for i, a in enumerate(acts, 1) if a.id == activity.id), 1)
     context.update({
         "outline": [{"activity": a, "done": a.id in done, "current": a.id == activity.id} for a in acts],
@@ -234,7 +233,7 @@ def _scene_flow(request, activity):
     state = request.session.get(key) or {"done": [], "first": {}}
     context = {"activity": activity, "total": total, "is_participant":
                request.user.is_authenticated and request.user.is_participant,
-               "minecraft": activity.track.published_activities().filter(kind=Activity.Kind.MINECRAFT).first()}
+               "minecraft": activity.track.activities_for(request.user).filter(kind=Activity.Kind.MINECRAFT).first()}
 
     def first_open():
         return next((i for i, q in enumerate(scenes, 1) if q.id not in state["done"]), None)

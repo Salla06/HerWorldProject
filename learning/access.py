@@ -2,16 +2,27 @@
 
 - A visitor opens topics whose level is "open without an account" and that need no quiz.
 - A member also opens topics of any level, once she has passed the quiz they require, if any.
-- Team accounts open everything.
+- Team accounts open everything, drafts included, so they can check a course before publishing it.
 
 Views call `lock_for` before showing or saving anything, so typing an address does not get round a
 lock; templates only use the result to explain it. Quizzes are saved for accepted pilot participants
 only (decision of 20 Dec 2026), so an applicant cannot pass a required quiz yet.
 """
-from .models import Activity
+from .models import Activity, Track
 
 JOIN = "join"  # she needs an account first
 QUIZ = "quiz"  # she needs to pass track.required_quiz
+
+
+def visible_tracks(user):
+    """Topics whose address works for `user`: the published ones, and drafts for the team (preview)."""
+    return Track.objects.all() if user.is_authenticated and user.is_team else Track.objects.filter(is_published=True)
+
+
+def visible_activities(user):
+    if user.is_authenticated and user.is_team:
+        return Activity.objects.all()
+    return Activity.objects.filter(is_published=True, track__is_published=True)
 
 
 def passed_quiz_ids(user):

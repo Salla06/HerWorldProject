@@ -38,9 +38,10 @@ Deleted once the email is confirmed.
 
 ### learning
 - **Level**: `code` (unique), `name`†, `order`, `pass_percent` (0 to 100), `open_to_visitors`. Two rows are
-  created by migration `0007`: Introductory (60, open) and Advanced (90, members).
-- **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning pathway:
-  everyday / digital / career / entrepreneurship / personal), `level` → Level (required, protected),
+  created by migration `0007`: Introductory (60, open) and Advanced (90, members). Migration `0010` adds Beginner course
+  quiz (75, open), set on the quizzes of the curriculum's beginner courses.
+- **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning area:
+  practical / social / economic / empowerment), `level` → Level (required, protected),
   `required_quiz` → Activity (optional; the quiz that opens the topic; protected from deletion; loops refused), `order`,
   `required_for_certificate`, `counts_for_academy`, `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
@@ -104,7 +105,9 @@ responses and answers, and certificates. Minecraft registrations/attendance rows
 30 Dec 2026: `learning 0006` to `0008` (levels; existing topics become Introductory, existing results count
 as one attempt), `surveys 0002` and `0003` (device kind, required questions), `core 0002` (logo). They only add
 columns and tables. Same day: `learning 0009` and `certificates 0002` add columns; `core 0003` moves the old Help categories
-(training to jobs, childcare to family). Migrations run automatically at container start (`Dockerfile`).
+(training to jobs, childcare to family). 31 Dec 2026: `learning 0010` changes the values of `Track.category` to the four learning areas and adds one level; no
+result, lock or certificate changes. Going back restores the five old groups only approximately.
+Migrations run automatically at container start (`Dockerfile`).
 Check with `python manage.py makemigrations --check` before committing model changes.
 
 ## Personal data

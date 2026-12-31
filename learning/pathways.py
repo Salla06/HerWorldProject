@@ -6,11 +6,10 @@ from .access import lock_for
 from .models import Activity, Track
 
 DESCRIPTIONS = {
-    Track.Category.EVERYDAY: _("Know the country and handle daily situations."),
-    Track.Category.DIGITAL: _("Use your phone and the internet safely."),
-    Track.Category.CAREER: _("Find work and talk about your experience."),
-    Track.Category.ENTREPRENEURSHIP: _("Turn an idea into a small business."),
-    Track.Category.PERSONAL: _("Grow your confidence and look after yourself."),
+    Track.Category.PRACTICAL: _("Handle everyday life, documents and digital services in Armenia."),
+    Track.Category.SOCIAL: _("Speak with people and find support around you."),
+    Track.Category.ECONOMIC: _("Find work or turn an idea into a small business."),
+    Track.Category.EMPOWERMENT: _("Know your rights, stay safe and trust your strengths."),
 }
 
 

@@ -33,7 +33,7 @@ Status as of 30 Dec 2026. Only protections that exist in the code are described 
 | Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, own data; certificate and mentor request once the 3 activities are done |
 | Mentor | role set in admin | appears in mentor matching (no admin access by itself) |
 | Facilitator (staff + "Facilitators" group) | superuser | dashboard; view/add/change participants, invite codes, mentoring, referrals, Minecraft sessions, feedback; view progress, survey responses, certificates |
-| Content editor (staff + "Content editors" group) | superuser | dashboard; add/change/delete tracks, activities, questions, guides, resources, vacancies, team members, surveys |
+| Content editor (staff + "Content editors" group) | superuser | dashboard; add/change/delete tracks, activities, questions, import courses, guides, resources, vacancies, team members, surveys |
 | Superuser | `createsuperuser`, or `prepare_site` at the first start online | everything |
 
 Locked topics are decided in `learning/access.py` on the server for every address and form of a topic
@@ -52,6 +52,11 @@ CSRF on every form · escaped output (lesson text uses a safe mini-markup) · sa
 login · secret key required when `DEBUG` is off · in production: HTTPS redirect, HSTS (30 days),
 secure session and CSRF cookies, nosniff, strict referrer policy · fonts and scripts self-hosted
 (no third-party requests) · no advertising trackers.
+
+**Drafts and course files:** an unpublished topic or activity answers 404 to everyone except team accounts
+(`learning/access.py`, `visible_tracks` and `visible_activities`), and previews save nothing. Importing courses needs the
+rights to add and delete tracks; the file is limited to 5 MB, checked in full before saving, never stored, and cannot
+publish a course, lock a topic or change what a certificate needs.
 
 **Contact form:** the automatic reply goes to whatever address was typed, so it never repeats the name or the message,
 and it stops after 3 replies to one address or 100 in all within 24 hours. The message is stored all the same. The team's

@@ -247,7 +247,7 @@ class RedesignedPagesTests(TestCase):
     def test_home_uses_official_logo_and_pathway_counts(self):
         r = self.client.get("/en/")
         self.assertContains(r, "herworld-logo-320.webp")
-        n = Track.objects.filter(category="career", is_published=True).count()
+        n = Track.objects.filter(category="economic", is_published=True).count()
         self.assertContains(r, f"{n} topics")
 
     def test_path_offers_to_continue_where_left_off(self):

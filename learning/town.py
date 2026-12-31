@@ -8,6 +8,8 @@ add topics, so nothing is placed by hand: a building is made from the topic itse
     open, lit door   she can go in
     dark building    locked
 """
+from .models import Track
+
 LOCKED, READY, STARTED, DONE = "locked", "ready", "started", "done"
 SEEN_KEY = "home_town"  # session: what her town looked like, and where she stood, the last time she saw it
 
@@ -16,26 +18,20 @@ MOST_FLOORS = 6
 FLOOR, GROUND = 9, 16
 WIDTHS = [36, 44, 40, 46, 38]
 
-# How a pathway looks, by its code in Track.Category. The four learning areas agreed on 31 Dec 2026 are ready
-# beside today's codes, so the street keeps its shapes whichever list the site uses.
+# How each learning area looks: its kind of building, and the sign above the doors.
 STYLES = {
-    "everyday": "house", "practical": "house",
-    "digital": "aerial",
-    "career": "office", "economic": "office",
-    "entrepreneurship": "shop",
-    "social": "terrace",
-    "personal": "dome", "empowerment": "dome",
+    Track.Category.PRACTICAL: "house",
+    Track.Category.SOCIAL: "terrace",
+    Track.Category.ECONOMIC: "office",
+    Track.Category.EMPOWERMENT: "dome",
 }
-# Sign above the door: a house, a phone, a briefcase, a shop, a speech bubble, a heart.
-SIGNS = {
+SIGNS = {  # a house, a speech bubble, a briefcase, a heart
     "house": ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx", ".xx.xx.", ".xx.xx."],
-    "aerial": [".xxxxx.", ".x...x.", ".x...x.", ".x...x.", ".xxxxx.", ".xx.xx."],
-    "office": ["..xxx..", "..x.x..", "xxxxxxx", "xxx.xxx", "xxxxxxx", "xxxxxxx"],
-    "shop": ["xxxxxxx", "x.x.x.x", "xxxxxxx", ".x...x.", ".x...x.", ".xxxxx."],
     "terrace": [".xxxxx.", "xxxxxxx", "x.x.x.x", "xxxxxxx", ".xxxxx.", ".xx...."],
+    "office": ["..xxx..", "..x.x..", "xxxxxxx", "xxx.xxx", "xxxxxxx", "xxxxxxx"],
     "dome": [".xx.xx.", "xxxxxxx", "xxxxxxx", ".xxxxx.", "..xxx..", "...x..."],
 }
-PLAIN_SIGN = ["xxxxxxx", "x.....x", "x.xxx.x", "x.....x", "x.xxx.x", "xxxxxxx"]  # a page, for a pathway added later
+PLAIN_SIGN = ["xxxxxxx", "x.....x", "x.xxx.x", "x.....x", "x.xxx.x", "xxxxxxx"]  # a page, for an area added later
 
 
 def _roof(style, width, number):
@@ -43,18 +39,14 @@ def _roof(style, width, number):
     middle = width // 2
     if style == "house":
         return [(i * 3 - 2, (i + 1) * 2, width + 4 - i * 6, 2, "roof") for i in range(5)]
-    if style == "aerial":
-        x = width - 12
-        return [(-1, 3, width + 2, 3, "roof"), (x, 14, 1, 11, "roof"), (x - 3, 13, 7, 1, "roof"), (x - 2, 10, 5, 1, "roof")]
     if style == "office":  # with a cornice
         tops = [
             [(middle - 7, 8, 14, 4, "roof")],
             [(middle - 10, 6, 20, 2, "roof"), (middle - 6, 9, 12, 3, "trim"), (middle - 7, 11, 14, 2, "roof")],
             [(4, 10, 5, 6, "roof"), (12, 7, 5, 3, "roof"), (width - 11, 7, 7, 3, "trim")],
+            [(width - 12, 15, 1, 11, "roof"), (width - 15, 14, 7, 1, "roof"), (width - 14, 11, 5, 1, "roof")],
         ]
-        return [(-2, 2, width + 4, 2, "roof"), (0, 4, width, 2, "trim")] + tops[number % 3]
-    if style == "shop":  # with a parapet
-        return [(-1, 2, width + 2, 2, "roof")] + [(x, 5, 4, 3, "roof") for x in range(0, width - 3, 8)]
+        return [(-2, 2, width + 4, 2, "roof"), (0, 4, width, 2, "trim")] + tops[number % len(tops)]
     if style == "terrace":  # flat, with a railing
         return [(-1, 2, width + 2, 2, "roof"), (0, 7, width, 1, "roof")] + [(x, 6, 1, 4, "roof") for x in range(1, width, 5)]
     return [(-1, 2, width + 2, 2, "roof"), (6, 5, width - 12, 3, "roof"), (11, 8, width - 22, 3, "roof"), (middle, 12, 1, 4, "roof")]

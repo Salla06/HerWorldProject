@@ -456,10 +456,12 @@ strong, b { font-weight: 700; }
 .district a[aria-current]:focus-visible .plate { box-shadow: inset 0 0 0 3px var(--wine); }
 
 .building { --wall: #DB86A5; --shade: #C46A8C; --roof: #3A0A1F; --trim: #F3C4D8; --window: #6A1C3E; }
-.is-aerial .building, .is-terrace .building { --wall: #B83B68; --shade: #9C2A56; --roof: #45081F; --trim: #E59AB4; --window: #520A27; }
+.is-terrace .building { --wall: #B83B68; --shade: #9C2A56; --roof: #45081F; --trim: #E59AB4; --window: #520A27; }
 .is-office .building { --wall: #8A2350; --shade: #701840; --roof: #3A0A1F; --trim: #D98AAB; --window: #45081F; }
+.is-dome .building { --wall: #EBA9C0; --shade: #D487A4; --roof: #750A38; --trim: #FFF1F1; --window: #7E1B46; }
+.is-dome li:nth-child(even) .building,
 .is-house li:nth-child(even) .building { --wall: #C9678D; --shade: #B04B74; }
-.is-aerial li:nth-child(even) .building, .is-terrace li:nth-child(even) .building { --wall: #A23A65; --shade: #8A2350; }
+.is-terrace li:nth-child(even) .building { --wall: #A23A65; --shade: #8A2350; }
 .is-office li:nth-child(3n + 2) .building { --wall: #A5346A; --shade: #8A2350; }
 .is-office li:nth-child(3n) .building { --wall: #C04F7C; --shade: #A23A65; }
 .hall .building { --wall: #FFF1F1; --shade: #F3C4D8; --roof: #750A38; --trim: #D98AAB; --window: #9C5A75; }
