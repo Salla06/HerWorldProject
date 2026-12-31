@@ -1,4 +1,8 @@
 """Mentor request, certificate and Connect page (project lead's spec, built 21 Dec 2026)."""
+import re
+from unittest import mock
+
+from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
@@ -170,4 +174,22 @@ class AcademyCertificateTests(TestCase):
         self.client.force_login(self.user)
         r = self.client.get(f"/ru/certificate/pdf/{cert.code}/")
         self.assertEqual(r["Content-Type"], "application/pdf")
+
+    def test_the_longest_names_stay_on_one_page(self):
+        cert = Certificate.objects.create(user=self.user, kind="academy", name_on_certificate="Anna Maria " * 10,
+                                          name_in_armenian="Աննա Մարիա " * 10)
+        self.client.force_login(self.user)
+        with mock.patch("weasyprint.HTML.write_pdf", autospec=True, return_value=b"%PDF") as write:
+            self.client.get(f"/en/certificate/pdf/{cert.code}/")
+        document = write.call_args.args[0].render()
+        self.assertEqual(len(document.pages), 1)
+
+    def test_every_file_the_pdf_uses_exists(self):
+        """WeasyPrint skips a missing font or picture without an error."""
+        html = (settings.BASE_DIR / "templates/certificates/pdf_academy.html").read_text(encoding="utf-8")
+        fonts = re.findall(r"fonts_dir }}/([\w-]+\.woff2)", html)
+        self.assertTrue(fonts)
+        for name in fonts:
+            self.assertTrue((settings.BASE_DIR / "static/fonts" / name).exists(), name)
+        self.assertTrue((settings.BASE_DIR / "static/img/herworld-wordmark.png").exists())
 

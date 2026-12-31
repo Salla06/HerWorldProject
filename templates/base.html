@@ -131,7 +131,7 @@
           <h2>{% translate "Contact" %}</h2>
           <ul>
             <li><a href="{% url 'core:contact' %}">{% translate "Contact us" %}</a></li>
-            <li><a href="{{ INSTAGRAM_URL }}" rel="noopener">Instagram @herworldproject</a></li>
+            <li><a class="insta-handle" href="{{ INSTAGRAM_URL }}" rel="noopener">{% include "includes/instagram_glyph.html" with size=20 %}<span class="visually-hidden">Instagram</span> @herworldproject</a></li>
             <li><a href="{% url 'core:privacy' %}">{% translate "Privacy: how we use your information" %}</a></li>
           </ul>
         </div>

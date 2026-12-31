@@ -3,7 +3,7 @@
 Updated 31 Dec 2026 (living tree, step 5). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 218
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 222
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
@@ -111,6 +111,11 @@ merged).
 
 - 30 Dec 2026: contact form asks for an optional email address and sends one automatic reply in the page's language
   (owner's text). The team's inbox gets a notice without the message; messages are deleted after 12 months.
+
+- 31 Dec 2026: the HERworld Academy certificate has the team's new design (PDF, and its colours on My certificate).
+  The other certificate is unchanged.
+- 31 Dec 2026: Instagram's logo replaces the word in the footer link; the "You are logged out" message is a small
+  note at the bottom that leaves after 5 seconds.
 
 ## In progress
 - v3 redesign, one reviewed step at a time: 1 foundations and header (this step), 2 home page,

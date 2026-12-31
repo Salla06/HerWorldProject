@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 14:20+0400\n"
+"POT-Creation-Date: 2026-12-31 14:23+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -444,19 +444,19 @@ msgstr "Мы отправили вам новый код. Проверьте в�
 msgid "We could not send the email just now. Please try again in a minute."
 msgstr "Сейчас не удалось отправить письмо. Попробуйте ещё раз через минуту."
 
-#: accounts/views.py:203
+#: accounts/views.py:205
 msgid "You are logged out. See you soon!"
 msgstr "Вы вышли. До скорой встречи!"
 
-#: accounts/views.py:219
+#: accounts/views.py:221
 msgid "Your details are saved."
 msgstr "Ваши данные сохранены."
 
-#: accounts/views.py:227
+#: accounts/views.py:229
 msgid "Your password is changed."
 msgstr "Пароль изменён."
 
-#: accounts/views.py:283
+#: accounts/views.py:285
 msgid "Your account and all your information have been deleted."
 msgstr "Ваш аккаунт и все ваши данные удалены."
 
@@ -908,7 +908,6 @@ msgid "official sources"
 msgstr ""
 
 #: guides/views.py:29
-#| msgid "Get your paperwork done, step by step"
 msgid "Paperwork, step by step"
 msgstr "Документы шаг за шагом"
 
@@ -3362,7 +3361,6 @@ msgid "Help with paperwork, support and work"
 msgstr "Помощь с документами, поддержкой и работой"
 
 #: templates/guides/list.html:28
-#| msgid "What would you say?"
 msgid "What do you need?"
 msgstr "Что вам нужно?"
 
@@ -3451,7 +3449,6 @@ msgstr ""
 "главной странице."
 
 #: templates/guides/list.html:100
-#| msgid "Something else"
 msgid "Choose something else"
 msgstr "Выбрать другое"
 
@@ -4064,9 +4061,6 @@ msgstr "Завершить регистрацию"
 #: templates/surveys/take.html:31
 msgid "Send my answers"
 msgstr "Отправить ответы"
-
-#~ msgid "Team profiles are coming soon."
-#~ msgstr ""
 
 #~ msgid "On this page"
 #~ msgstr "На этой странице"

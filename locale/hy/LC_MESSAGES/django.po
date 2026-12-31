@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 14:20+0400\n"
+"POT-Creation-Date: 2026-12-31 14:23+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -446,19 +446,19 @@ msgstr ""
 msgid "We could not send the email just now. Please try again in a minute."
 msgstr "Այս պահին չհաջողվեց ուղարկել նամակը։ Փորձեք կրկին մեկ րոպեից։"
 
-#: accounts/views.py:203
+#: accounts/views.py:205
 msgid "You are logged out. See you soon!"
 msgstr "Դուք դուրս եկաք։ Մինչ նոր հանդիպում։"
 
-#: accounts/views.py:219
+#: accounts/views.py:221
 msgid "Your details are saved."
 msgstr "Ձեր տվյալները պահպանված են։"
 
-#: accounts/views.py:227
+#: accounts/views.py:229
 msgid "Your password is changed."
 msgstr "Գաղտնաբառը փոխված է։"
 
-#: accounts/views.py:283
+#: accounts/views.py:285
 msgid "Your account and all your information have been deleted."
 msgstr "Ձեր հաշիվը և ձեր բոլոր տվյալները ջնջված են։"
 
@@ -908,7 +908,6 @@ msgid "official sources"
 msgstr ""
 
 #: guides/views.py:29
-#| msgid "Get your paperwork done, step by step"
 msgid "Paperwork, step by step"
 msgstr "Փաստաթղթեր՝ քայլ առ քայլ"
 
@@ -3362,7 +3361,6 @@ msgid "Help with paperwork, support and work"
 msgstr "Օգնություն փաստաթղթերի, աջակցության և աշխատանքի հարցերում"
 
 #: templates/guides/list.html:28
-#| msgid "What would you say?"
 msgid "What do you need?"
 msgstr "Ի՞նչ օգնության կարիք ունեք։"
 
@@ -3452,7 +3450,6 @@ msgstr ""
 "Խորհրդատվություն խնդրեք ձեր գլխավոր էջից։"
 
 #: templates/guides/list.html:100
-#| msgid "Something else"
 msgid "Choose something else"
 msgstr "Ընտրել այլ բաժին"
 
@@ -4069,9 +4066,6 @@ msgstr "Ավարտել գրանցումը"
 #: templates/surveys/take.html:31
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
-
-#~ msgid "Team profiles are coming soon."
-#~ msgstr ""
 
 #~ msgid "On this page"
 #~ msgstr "Այս էջում"

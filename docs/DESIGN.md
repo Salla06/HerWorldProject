@@ -76,6 +76,9 @@ markup keeps working. Do not use them in new code.
   project owner on 21 Dec 2026: all Tinos (Noto Serif Armenian for Armenian), title in spaced
   capitals, the name large in wine italic over a thin raspberry line, the sentence in italic.
   Armenian has no italic, so Armenian names stay upright (never browser-slanted).
+- HERworld Academy certificate: the team's own design of 31 Dec 2026, colours included (#FFECFF paper, #B7869C border,
+  #661235 text). Jost and Noto Sans Armenian, the Armenian name slanted as in the design. These colours and Jost are for
+  this certificate only; its card on My certificate shows the same colours with the site's text font.
 - Scale: body 18px / 1.6; h1 42 to 70px; h2 32 to 48px; h3 22px.
 - Labels (`.kicker`): 0.8rem capitals in a 1.5px bordered box, in wine (blush on wine fields).
 
@@ -105,6 +108,9 @@ file names, so browsers otherwise keep the old file).
 - Buttons: `.btn` (ink outline), `.btn.primary` (wine), `.btn.light` (white, for wine fields),
   `.btn.small`, `.btn.danger`, `.text-link` (underlined in raspberry). No rounded corners.
 - Forms: `.field`, `.form-card`. Feedback: `.notice`, `.messages`, `.badge`.
+- Brief message: `messages.info(..., extra_tags="brief")` shows a small note at the bottom of the screen that
+  leaves after 5 seconds (waits under the pointer; CSS only). Only for messages that need no action, such as
+  "You are logged out": people who read slowly must be able to finish the others.
 
 ## Pixel art
 - 16×16 icons in `static/img/icons/` and the learner character `static/img/pixel-woman.svg` are

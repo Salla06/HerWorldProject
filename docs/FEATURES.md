@@ -27,6 +27,8 @@ Updated 30 Dec 2026.
 | Compulsory registration questionnaire (with device questions), under the cherry tree (living tree, step 4) | COMPLETE | `surveys/registration.py` (middleware), `surveys/views.py`, `templates/surveys/take.html` | `surveys/test_registration.py`, browser HY/RU/EN | HY and RU text to review |
 | Questionnaire results on the dashboard | COMPLETE | `surveys/stats.py`, `templates/core/team_dashboard.html` | `surveys/test_registration.py` | shown only to people allowed to read survey answers |
 | Instagram icon in the header | COMPLETE | `templates/includes/instagram_link.html` | link and new tab; browser | none |
+| Instagram logo beside @herworldproject in the footer | COMPLETE | `templates/base.html`, `templates/includes/instagram_glyph.html` | `core/tests.py` FooterAndLogoutMessageTests; browser HY/RU/EN | none |
+| Logout message leaves after 5 seconds | COMPLETE | `accounts/views.py` `logout_view`, `.brief` in `static/css/style.css` | `core/tests.py` FooterAndLogoutMessageTests; browser, computer and phone, reduced motion | other messages stay until the next page |
 | Organisation logos on Help | COMPLETE | `core/models.py` `Resource.logo`, `templates/guides/list.html` | shown only when present | 12 organisations have no logo in the team's guide |
 | Lessons (text, audio, video link) | COMPLETE | `learning/` | browser | none |
 | Quizzes (lead's rules: must be right to move on, explanations, no skipping) | COMPLETE | `learning/views.py` `_quiz_flow`, `templates/learning/quiz.html`, `static/js/quiz.js` | `learning/tests.py` (11 tests), browser in Armenian on desktop and phone | RU quiz text drafted by AI, to review |
@@ -44,7 +46,7 @@ Updated 30 Dec 2026.
 | Paperwork guides | PARTIALLY IMPLEMENTED | `guides/` | drafts hidden | no published guide yet: content to write and fact-check |
 | Community resources: 41 organisations in 9 sections, emergency numbers first | COMPLETE | `core/content/help_organisations.py`, `core/models.py`, `templates/guides/list.html` | `core/tests.py` TeamContentTests, browser HY/RU/EN | RU text to review; contacts to re-check regularly |
 | Courses from the team: CV and job search (6 weeks), women's rights, useful apps | COMPLETE | `core/content/courses.json`, `seed_content` | TeamContentTests, browser HY/RU/EN | RU text to review; no quiz supplied for useful apps |
-| HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF checked | signed by hand; pass mark to confirm |
+| HERworld Academy certificate (second certificate) | COMPLETE | `certificates/`, `learning/progress.py` `academy_progress`, `templates/certificates/pdf_academy.html` | `mentoring/tests.py` AcademyCertificateTests, PDF compared with the team's design of 31 Dec 2026 | signed by hand; pass mark to confirm |
 | Vacancies | COMPLETE (empty) | `core/` | none | no content |
 | Team section of About (hidden until a profile exists) | COMPLETE (empty) | `core/views.py` `about`, `templates/core/about.html` | member shown | no team profiles yet |
 | Mentor requests (admin) | COMPLETE | `mentoring/admin.py` | `mentoring/tests.py` (admin reply link) | no notification to the team |

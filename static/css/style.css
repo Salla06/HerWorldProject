@@ -830,6 +830,16 @@ body:has(.auth) .site-footer { margin-top: 0; }
 .messages li { padding: .9rem 1.1rem; background: var(--leaf-bg); color: #134331; font-weight: 600; border-left: 5px solid var(--leaf); }
 .messages li.info { background: var(--white); color: var(--ink); border-color: var(--wine); }
 .messages li.error, .messages li.warning { background: var(--alert-bg); color: var(--alert); border-color: var(--alert); }
+/* Brief message (tag "brief", e.g. after logging out): a small note at the bottom of the screen that
+   leaves by itself after 5 seconds, and waits while the pointer is on it. CSS only, so it also works
+   without JavaScript. The !important keeps the timer running under the reduced-motion rule at the end
+   of this file, which would otherwise leave the note there for good; it then disappears without a fade. */
+.messages:has(> .brief:only-child) { margin: 0; }
+.messages li.brief { position: fixed; z-index: 70; bottom: max(1.25rem, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); animation: brief-leave 5s linear forwards; }
+.messages li.brief:hover { animation-play-state: paused; }
+@keyframes brief-leave { 0%, 94% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes brief-leave-still { 0%, 99.9% { visibility: visible; } 100% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .messages li.brief { animation: brief-leave-still 5s linear forwards !important; } }
 .notice { padding: 1rem 1.15rem; background: var(--rose-50); border-left: 5px solid var(--rose); margin: 1rem 0; }
 .notice.info { background: var(--white); border-color: var(--wine); }
 /* Join page: pilot-phase notice. Title centred, text in the display family's true italic (Tinos);
@@ -867,6 +877,8 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 /* Footer */
 .site-footer { background: var(--ink); color: #DCCFD5; margin-top: clamp(3rem, 7vw, 5rem); padding: 4rem 0 2rem; font-size: 1rem; }
 .site-footer a { color: #fff; text-decoration: none; }
+.site-footer .insta-handle { display: inline-flex; align-items: center; gap: .5rem; }
+.site-footer .insta-handle svg { flex: none; }
 .site-footer a:hover { text-decoration: underline; color: #fff; }
 .site-footer :focus-visible { outline-color: var(--rose-100); }
 .footer-grid { display: grid; gap: 2rem; }
@@ -1132,6 +1144,10 @@ table.data th, table.data td { border-bottom-color: var(--edge); }
 .cert-paper .name { display: inline-block; font-family: var(--display), "HW Armenian Upright"; font-style: italic; font-synthesis: none; font-size: 2.4rem; color: var(--wine); margin: .5rem 0 .75rem; padding: 0 1rem .3rem; border-bottom: 1px solid var(--rose); overflow-wrap: anywhere; }
 .cert-paper .cert-text { font-style: italic; font-size: 1.1rem; }
 .cert-paper .meta { color: var(--muted); font-size: .98rem; margin: .25rem 0; }
+/* The Academy certificate has the team's own design (31 Dec 2026), so its card shows those colours. */
+#academy .cert-paper { background: #FFECFF; border: 12px solid #B7869C; outline: 0; font-family: var(--font); }
+#academy .cert-paper .cert-head, #academy .cert-paper .meta { color: #661235; }
+#academy .cert-paper .name { font-family: var(--font); font-style: normal; color: #661235; border-bottom-color: #A67F98; }
 .mentor-status { margin-bottom: 1.5rem; }
 .mentor-status p:first-child { margin-top: 0; }
 .mentor-status p:last-child { margin-bottom: 0; }
