@@ -2,6 +2,7 @@
 {% block title %}{{ activity.title }} · HERworld{% endblock %}
 {% block description %}{{ activity.intro|default:activity.title }}{% endblock %}
 {% block content %}
+{% if not activity.is_live %}{% include "learning/_draft_notice.html" %}{% endif %}
 <section class="section-tight" style="padding-top:2rem">
   <div class="wrap">
     <nav aria-label="{% translate 'Breadcrumb' %}"><ol class="breadcrumbs">

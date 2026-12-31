@@ -183,7 +183,11 @@ You can also change the status directly in the list and click Save.
 
 **Levels and locked topics.** Each track has a **Level**. Introductory tracks open for everybody, even without an account. Advanced tracks need an account. To open a track only after a quiz, choose this quiz in **Quiz to pass first**. The participant must reach the pass mark of the quiz's level (Advanced: 90%), counting the questions she gets right on the first try. She can try again as often as she wants, and a topic that is open stays open. Change the pass mark in **Levels**.
 
-**Learning pathway.** Each track belongs to one pathway: Everyday life, Digital skills, Career development, Entrepreneurship or Personal development. Choose it when you add a track (the menu starts on Everyday life). A pathway appears on the home page, the Learn page and each learner's Home by itself once it has a published track, and disappears if it has none.
+**Learning area.** Each track belongs to one of the four areas: Practical Integration, Social Integration, Economic Integration or Personal Empowerment. Choose it when you add a track. An area appears on the home page, the Learn page and each learner's Home by itself once it has a published track, and disappears if it has none.
+
+**Import courses.** Courses prepared for HERworld come as one file ending in .json. In **Tracks**, click **Import courses**, choose the file and confirm. The courses are added as drafts and never count for a certificate by themselves. The file contains the quiz answers: keep it within the team.
+
+**Preview a draft.** Click **Preview** next to a track or an activity. Only team accounts can open it, and your answers are not saved. When the text is right, tick **published** in the list of tracks and Save. To correct a text, edit it in the admin. If you import a new version of the file instead, tick **Replace the drafts**: the changes made in the admin to these drafts are then lost. A published course is never replaced.
 
 **Tracks** are the topics. **Activities** are inside a track, shown in the **Order** you give (1, 2, 3...). An activity can be:
 

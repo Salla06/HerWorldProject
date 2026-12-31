@@ -1,7 +1,7 @@
 [
  {
   "slug": "choose-a-role",
-  "category": "career",
+  "category": "economic",
   "level": "introductory",
   "order": 5,
   "icon": "💼",
@@ -203,7 +203,7 @@
  },
  {
   "slug": "find-vacancies",
-  "category": "career",
+  "category": "economic",
   "level": "introductory",
   "order": 6,
   "icon": "💼",
@@ -395,7 +395,7 @@
  },
  {
   "slug": "write-your-cv",
-  "category": "career",
+  "category": "economic",
   "level": "introductory",
   "order": 7,
   "icon": "📄",
@@ -587,7 +587,7 @@
  },
  {
   "slug": "apply-and-call",
-  "category": "career",
+  "category": "economic",
   "level": "introductory",
   "order": 8,
   "icon": "💼",
@@ -779,7 +779,7 @@
  },
  {
   "slug": "interview-practice-course",
-  "category": "career",
+  "category": "economic",
   "level": "introductory",
   "order": 9,
   "icon": "💼",
@@ -966,7 +966,7 @@
  },
  {
   "slug": "academy-final",
-  "category": "career",
+  "category": "economic",
   "level": "advanced",
   "order": 10,
   "icon": "🏁",
@@ -1309,7 +1309,7 @@
  },
  {
   "slug": "womens-rights",
-  "category": "everyday",
+  "category": "empowerment",
   "level": "introductory",
   "order": 11,
   "icon": "🛡️",
@@ -1611,7 +1611,7 @@
  },
  {
   "slug": "useful-apps",
-  "category": "everyday",
+  "category": "practical",
   "level": "introductory",
   "order": 12,
   "icon": "📱",

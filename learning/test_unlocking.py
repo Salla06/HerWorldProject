@@ -28,7 +28,7 @@ class UnlockingTests(TestCase):
             q = Question.objects.create(activity=cls.quiz, order=i, prompt_en=f"Question {i}")
             Choice.objects.create(question=q, order=1, text_en="wrong", is_correct=False)
             Choice.objects.create(question=q, order=2, text_en="right", is_correct=True)
-        cls.topic = Track.objects.create(title_en="Advanced interviews", slug="advanced-interviews", category="career",
+        cls.topic = Track.objects.create(title_en="Advanced interviews", slug="advanced-interviews", category="economic",
                                          level=cls.advanced, required_quiz=cls.quiz, order=9,
                                          required_for_certificate=False)
         cls.lesson = Activity.objects.create(track=cls.topic, kind="lesson", title_en="Salary talks",

@@ -14,8 +14,8 @@ def record_completion(user, activity, score=0, total=0, finished_run=False):
     Only accepted pilot participants (and team accounts) have progress saved; for anyone else
     this returns None and the page tells her the result was practice only.
     """
-    if not user.is_authenticated or not user.is_participant:
-        return None
+    if not user.is_authenticated or not user.is_participant or not activity.is_live:
+        return None  # not live = the team previewing a draft
     now = timezone.now()
     with transaction.atomic():
         Attempt.objects.get_or_create(user=user, activity=activity)
@@ -35,7 +35,7 @@ def record_completion(user, activity, score=0, total=0, finished_run=False):
 
 def record_start(user, activity):
     """Note that an accepted participant opened an activity, so her page can say "In progress"."""
-    if not user.is_authenticated or not user.is_participant:
+    if not user.is_authenticated or not user.is_participant or not activity.is_live:
         return None
     attempt, _ = Attempt.objects.get_or_create(user=user, activity=activity)
     return attempt

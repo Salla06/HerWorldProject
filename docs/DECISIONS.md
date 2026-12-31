@@ -4,6 +4,23 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · Four learning areas and six beginner courses
+
+- **Context:** the team wrote a curriculum of 23 courses in four areas. The pilot starts about 6 Jan 2027.
+- **Decision (owner):** six beginner courses first, unpublished until the team has checked them. Current topics and
+  certificates stay, except Digital confidence, which the new course on digital safety replaces: the team unpublishes it
+  when the new one goes online.
+- **Areas:** the five pathways of 25 Dec become Practical, Social and Economic Integration and Personal Empowerment.
+  "A day in HERworld" moves to Social, "Women's rights" to Personal Empowerment, all job topics to Economic.
+- **Private file instead of the repository:** the repository is public, so the answers cannot be in it. The team uploads
+  the courses in the admin. Alternative rejected: typing 18 lessons and 48 questions by hand in three languages.
+- **Pass mark:** 75% (6 of 8), as the curriculum asks, as a level of the quizzes only. The courses are Introductory: open
+  to everybody, no lock, not counted for a certificate.
+- **Preview:** team accounts open drafts at their normal address, instead of a separate preview page to maintain.
+- **Consequences:** a topic added later must be given one of the four areas; an area without a published topic is hidden.
+- **Approval:** courses, order and Digital confidence: owner, 31 Dec 2026. The four areas come from the owner's curriculum;
+  the way they are applied to the current topics is to be confirmed with the pull request.
+
 ## 2026-12-31 · The people behind HERworld: one row per person, photos prepared by the site
 
 - **Context:** the owner asked to work on this section and sent the team's slide (portrait, role, what each person does).

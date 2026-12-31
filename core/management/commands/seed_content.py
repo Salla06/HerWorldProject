@@ -22,6 +22,7 @@ from accounts.models import InviteCode
 from core.content.help_organisations import OLD_NAMES, ORGANISATIONS, REPLACED, store_logo
 from core.models import Resource
 from guides.models import Guide, GuideSource, GuideStep
+from learning.course_files import create_course
 from learning.models import Activity, Choice, Level, MinecraftSession, Question, Track
 from surveys.models import Survey, SurveyQuestion
 
@@ -204,7 +205,7 @@ LEVELS = [
 
 TRACKS = [
     {
-        "slug": "life-in-armenia", "icon": "🏛️", "category": "everyday", "step": "learn", "order": 1, "required": True,
+        "slug": "life-in-armenia", "icon": "🏛️", "category": "practical", "step": "learn", "order": 1, "required": True,
         "title": T("Life in Armenia: the basics", "Жизнь в Армении: основы", "Կյանքը Հայաստանում. հիմունքներ"),
         "summary": T("Key facts about the country, its language and public services.",
                      "Главное о стране, языке и государственных услугах.",
@@ -262,7 +263,7 @@ TRACKS = [
         ],
     },
     {
-        "slug": "digital-confidence", "icon": "📱", "category": "digital", "step": "learn", "order": 2, "required": False,
+        "slug": "digital-confidence", "icon": "📱", "category": "practical", "step": "learn", "order": 2, "required": False,
         "title": T("Digital confidence", "Цифровая уверенность", "Թվային վստահություն"),
         "summary": T("Use your phone safely: passwords, scams and official websites.",
                      "Безопасно пользуйтесь телефоном: пароли, мошенничество и официальные сайты.",
@@ -335,7 +336,7 @@ TRACKS = [
         ],
     },
     {
-        "slug": "job-interview", "icon": "💼", "category": "career", "step": "learn", "order": 3, "required": True,
+        "slug": "job-interview", "icon": "💼", "category": "economic", "step": "learn", "order": 3, "required": True,
         "title": T("Preparing for a job interview", "Подготовка к собеседованию", "Պատրաստվել աշխատանքային հարցազրույցի"),
         "summary": T("Talk about your experience with confidence, even after a career break.",
                      "Уверенно рассказывайте о своём опыте, даже после перерыва в работе.",
@@ -398,7 +399,7 @@ TRACKS = [
         ],
     },
     {
-        "slug": "a-day-in-herworld", "icon": "💬", "category": "everyday", "step": "practise", "order": 4, "required": True,
+        "slug": "a-day-in-herworld", "icon": "💬", "category": "social", "step": "practise", "order": 4, "required": True,
         "title": T("A day in HERworld", "День в HERworld", "Մի օր HERworld-ում"),
         "summary": T("Practise everyday Armenian at the passport office, at work and in a shop, then join a group session in Minecraft.",
                      "Практикуйте повседневный армянский в паспортном столе, на работе и в магазине, а затем приходите на групповое занятие в Minecraft.",
@@ -708,24 +709,8 @@ class Command(BaseCommand):
         """The team's courses (core/content/courses.json). A course is only created, never changed: once it
         is on the site, the team edits it in the admin and this command leaves it alone."""
         for t in json.loads((CONTENT / "courses.json").read_text(encoding="utf-8")):
-            if Track.objects.filter(slug=t["slug"]).exists():
-                continue
-            quiz = Activity.objects.filter(slug=t["required_quiz"]).first() if t.get("required_quiz") else None
-            track = Track.objects.create(**fields(
-                slug=t["slug"], title=t["title"], summary=t["summary"], icon=t["icon"], order=t["order"],
-                category=t["category"], level=Level.objects.get(code=t["level"]), required_quiz=quiz,
-                counts_for_academy=t["academy"], required_for_certificate=False))
-            for i, a in enumerate(t["activities"], start=1):
-                activity = Activity.objects.create(**fields(
-                    track=track, order=i, slug=a["slug"], kind=a["kind"], title=a["title"], minutes=a["minutes"],
-                    intro=a.get("intro", T("", "", "")), body=a.get("body", T("", "", "")),
-                    counts_for_certificate=False))
-                for qi, q_data in enumerate(a.get("questions", []), start=1):
-                    question = Question.objects.create(**fields(
-                        activity=activity, order=qi, prompt=q_data["prompt"], explanation=q_data["explanation"]))
-                    for ci, text in enumerate(q_data["choices"]):
-                        Choice.objects.create(**fields(
-                            question=question, order=ci + 1, text=text, is_correct=ci == q_data["correct"]))
+            if not Track.objects.filter(slug=t["slug"]).exists():
+                create_course(t, published=True)
 
     def _organisations(self):
         """The Help page's organisations (core/content/help_organisations.py). Like courses, an

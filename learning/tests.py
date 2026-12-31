@@ -285,13 +285,13 @@ class MinecraftDescriptionTests(TestCase):
 
 
 class LearningPathwayTests(TestCase):
-    """Topics grouped by category on the home page and the Learn page (owner's decision, 25 Dec 2026)."""
+    """Topics grouped by learning area on the home page and the Learn page (four areas since 31 Dec 2026)."""
 
     @classmethod
     def setUpTestData(cls):
         call_command("seed_content", verbosity=0)
 
-    names_for_visitors = ["Everyday life", "Digital skills", "Career development"]
+    names_for_visitors = ["Practical Integration", "Social Integration", "Economic Integration", "Personal Empowerment"]
 
     def names(self, url="/en/learn/"):
         return [p["name"] for p in self.client.get(url).context["pathways"]]
@@ -299,15 +299,18 @@ class LearningPathwayTests(TestCase):
     def test_empty_pathways_are_hidden(self):
         for url in ("/en/", "/en/learn/"):
             self.assertEqual(self.names(url), self.names_for_visitors)
-            self.assertNotContains(self.client.get(url), "Entrepreneurship")
+        Track.objects.filter(category=Track.Category.SOCIAL).update(is_published=False)
+        for url in ("/en/", "/en/learn/"):
+            self.assertNotContains(self.client.get(url), "Social Integration")
 
     def test_pathway_appears_with_its_first_published_topic(self):
-        topic = Track.objects.create(title_en="My small business", level=Level.objects.get(code="introductory"), slug="my-small-business",
-                                     category=Track.Category.ENTREPRENEURSHIP, is_published=False)
-        self.assertNotIn("Entrepreneurship", self.names())
+        Track.objects.filter(category=Track.Category.EMPOWERMENT).update(is_published=False)
+        topic = Track.objects.create(title_en="My strengths", level=Level.objects.get(code="introductory"), slug="my-strengths",
+                                     category=Track.Category.EMPOWERMENT, is_published=False)
+        self.assertNotIn("Personal Empowerment", self.names())
         topic.is_published = True
         topic.save()
-        self.assertEqual(self.names()[-1], "Entrepreneurship")
+        self.assertEqual(self.names()[-1], "Personal Empowerment")
 
     def test_every_category_has_a_description(self):
         self.assertEqual(set(DESCRIPTIONS), set(Track.Category))
@@ -337,6 +340,5 @@ class LearningPathwayTests(TestCase):
             application_status=User.Application.ACCEPTED)))
         r = self.client.get("/en/my-path/")
         self.assertEqual([p["name"] for p in r.context["pathways"]], self.names_for_visitors)
-        self.assertNotContains(r, "Entrepreneurship")
         numbers = [t["number"] for p in r.context["pathways"] for t in p["tracks"]]
         self.assertEqual(numbers, list(range(1, Track.objects.filter(is_published=True).count() + 1)))  # not from 01 again in each pathway
