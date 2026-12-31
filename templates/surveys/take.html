@@ -1,33 +1,23 @@
-{% extends "accounts/_auth_base.html" %}{% load i18n %}
-{# The questionnaire comes right after Join, so it stays under the same tree, but no petals fall while she reads. #}
-{# Each question has a bud that opens once it is answered (static/js/living-tree.js). Decoration only: the server #}
-{# checks every answer. #}
+{% extends "base.html" %}{% load i18n %}
 {% block title %}{{ survey.title }} · HERworld{% endblock %}
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
-{% block auth_mode %}join{% endblock %}
-{% block auth_petals %}{% endblock %}
-{% block auth_hello %}{% endblock %}
-{% block auth_form %}
-{% include "learning/_flower_symbols.html" %}
-<span class="kicker">{% if registering %}{% translate "Last step of your registration" %}{% else %}{% translate "Questionnaire" %}{% endif %}</span>
-<h1>{{ survey.title }}</h1>
-{% if survey.intro %}<p>{{ survey.intro }}</p>{% endif %}
-<div class="notice info small">
-  {% if registering %}{% translate "Please answer every question to finish creating your account. It takes about 3 minutes." %}
-  {% elif has_optional %}{% translate "You can leave a question empty if you prefer not to answer." %}{% endif %}
-  {% translate "Only the HERworld team can read your answers. Our reports use numbers, never names." %}
-</div>
-{% if form.errors %}<div class="notice" role="alert">{% translate "Some questions still need an answer. They are marked below." %}</div>{% endif %}
-<form method="post" class="form" novalidate>{% csrf_token %}
-  <input type="hidden" name="next" value="{{ next }}">
-  <ol class="questions">
-    {% for field in form %}
-    <li data-part>
-      <p class="which">{% include "accounts/_flower.html" %} {% blocktranslate with n=forloop.counter total=form.fields|length %}Question {{ n }} of {{ total }}{% endblocktranslate %}</p>
-      {% include "includes/field.html" %}
-    </li>
-    {% endfor %}
-  </ol>
-  <button class="btn primary" type="submit">{% if registering %}{% translate "Finish my registration" %}{% else %}{% translate "Send my answers" %}{% endif %}</button>
-</form>
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <span class="kicker">{% if registering %}{% translate "Last step of your registration" %}{% else %}{% translate "Questionnaire" %}{% endif %}</span>
+    <h1>{{ survey.title }}</h1>
+    {% if survey.intro %}<p>{{ survey.intro }}</p>{% endif %}
+    <div class="notice info small">
+      {% if registering %}{% translate "Please answer every question to finish creating your account. It takes about 3 minutes." %}
+      {% elif has_optional %}{% translate "You can leave a question empty if you prefer not to answer." %}{% endif %}
+      {% translate "Only the HERworld team can read your answers. Our reports use numbers, never names." %}
+    </div>
+    {% if form.errors %}<div class="notice" role="alert">{% translate "Some questions still need an answer. They are marked below." %}</div>{% endif %}
+    <form method="post" class="form form-card" novalidate>{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <button class="btn primary" type="submit">{% if registering %}{% translate "Finish my registration" %}{% else %}{% translate "Send my answers" %}{% endif %}</button>
+    </form>
+  </div>
+</section>
 {% endblock %}

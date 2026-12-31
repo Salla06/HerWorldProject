@@ -5,7 +5,7 @@
 </script>
 {% endblock %}
 {% block content %}
-{% include "learning/_flower_symbols.html" %}
+{# ---------- Hero ---------- #}
 {# Welcome page for visitors (approved example, 25 Dec 2026). Learners are redirected to My path. #}
 {# Colour order: wine hero, blush facts, white, white band, raspberry, white, ink call to action. #}
 {# ---------- Hero ---------- #}
@@ -22,7 +22,7 @@
       <p class="home-join">{% translate "Ready to start?" %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a> · <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></p>
     </div>
     {# Decorative pixel scene (animations in style.css, off under reduced motion). #}
-    <div class="home-scene"><div class="scene-panel" aria-hidden="true">
+    <div class="scene-panel" aria-hidden="true">
       <span class="cloud" style="top:10%"></span>
       <span class="spark" style="left:34%;top:20%"></span>
       <span class="spark" style="right:30%;top:62%"></span>
@@ -36,7 +36,7 @@
       <span class="speech" style="left:calc(50% - 170px);top:24%" lang="hy">Բարև՛</span>
       <img class="woman" src="{% static 'img/pixel-woman.svg' %}" alt="" width="200" height="290">
       <span class="ground"></span>
-    </div>{% include "_motion_button.html" %}</div>
+    </div>
   </div>
 </section>
 
@@ -49,49 +49,26 @@
   </ul>
 </section>
 
-{# ---------- How it grows: what members get, along a branch ---------- #}
-{# The branch draws itself down the page as she scrolls and a cluster opens at each step (living-tree.js). #}
-{# Only the drawing moves, never the text. Without JavaScript or with reduced motion it is simply complete. #}
+{# ---------- What members get ---------- #}
 <section class="section">
   <div class="wrap home-split">
     <div>
-      <span class="kicker">{% translate "How it grows" %}</span>
+      <span class="kicker">{% translate "When you join" %}</span>
       <h2>{% translate "Everything you get, <em>for free</em>" %}</h2>
       <p class="muted">{% translate "Create your account with an email address and a short questionnaire (about 5 minutes). Then everything below opens for you." %}</p>
       <a class="btn primary" href="{% url 'accounts:register' %}">{% translate "Create my account" %} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <ol class="home-branch" data-branch>
-      <li>
-        {% include "learning/_blossom.html" with blossom=blossoms.0 %}
-        <h3>{% translate "Learn" %}</h3>
-        <p>{% translate "Short lessons about life in Armenia, staying safe online and finding work. Read them or listen to them." %}</p>
-      </li>
-      <li>
-        {% include "learning/_blossom.html" with blossom=blossoms.1 %}
-        <h3>{% translate "Quiz" %}</h3>
-        <p>{% translate "Check what you learned after each lesson. Try again as often as you like: we keep your best score." %}</p>
-      </li>
-      <li>
-        {% include "learning/_blossom.html" with blossom=blossoms.2 %}
-        <h3>{% translate "Practise" %}</h3>
-        <p>{% translate "Rehearse real situations in the practice world: the passport office, a first day at work, a shop." %}</p>
-      </li>
-      <li>
-        {% include "learning/_blossom.html" with blossom=blossoms.3 %}
-        <h3>{% translate "Help" %}</h3>
-        <p>{% translate "Paperwork step by step, organisations near you and job openings, checked by our team." %}</p>
-      </li>
-      <li>
-        {% include "learning/_blossom.html" with blossom=blossoms.4 %}
-        <h3>{% translate "A mentor" %}</h3>
-        <p>{% translate "One-to-one support from a professional woman, for your paperwork, your job search or your own business." %}</p>
-      </li>
+    <ol class="home-get">
+      <li><span class="n" aria-hidden="true">01</span><div><h3>{% translate "Learn" %}</h3><p>{% translate "Short lessons about life in Armenia, staying safe online and finding work. Read them or listen to them." %}</p></div><img class="px" src="{% static 'img/icons/learn.svg' %}" alt="" width="24" height="24"></li>
+      <li><span class="n" aria-hidden="true">02</span><div><h3>{% translate "Quiz" %}</h3><p>{% translate "Check what you learned after each lesson. Try again as often as you like: we keep your best score." %}</p></div><img class="px" src="{% static 'img/icons/quiz.svg' %}" alt="" width="24" height="24"></li>
+      <li><span class="n" aria-hidden="true">03</span><div><h3>{% translate "Practise" %}</h3><p>{% translate "Rehearse real situations in the practice world: the passport office, a first day at work, a shop." %}</p></div><img class="px" src="{% static 'img/icons/practise.svg' %}" alt="" width="24" height="24"></li>
+      <li><span class="n" aria-hidden="true">04</span><div><h3>{% translate "Help" %}</h3><p>{% translate "Paperwork step by step, organisations near you and job openings, checked by our team." %}</p></div><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" width="24" height="24"></li>
+      <li><span class="n" aria-hidden="true">05</span><div><h3>{% translate "A mentor" %}</h3><p>{% translate "One-to-one support from a professional woman, for your paperwork, your job search or your own business." %}</p></div><img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" width="24" height="24"></li>
     </ol>
   </div>
 </section>
 
 {# ---------- Learning pathways (topics grouped by category; empty categories are left out) ---------- #}
-{# Native <details>: opens by touch, mouse or keyboard without JavaScript; one panel is open at a time. #}
 {% if pathways %}
 <section class="section home-pathways">
   <div class="wrap">
@@ -99,21 +76,11 @@
       <div><span class="kicker">{% translate "Learning pathways" %}</span><h2>{% translate "What you can learn" %}</h2></div>
       <a class="text-link" href="{% url 'learning:tracks' %}">{% translate "See all pathways" %} <span aria-hidden="true">→</span></a>
     </div>
-    <div class="home-panels">
+    <ul class="home-topics">
       {% for p in pathways %}
-      <details name="pathway"{% if forloop.first %} open{% endif %}>
-        <summary><h3>{{ p.name }}</h3><span class="count">{% blocktranslate count n=p.tracks|length %}{{ n }} topic{% plural %}{{ n }} topics{% endblocktranslate %}</span><span class="sign" aria-hidden="true"></span></summary>
-        <div class="inside">
-          <p>{{ p.description }}</p>
-          <ul>
-            {% for t in p.tracks %}
-            <li><a href="{{ t.get_absolute_url }}"><svg viewBox="-16 -15 32 32" fill="none" width="44" height="44" aria-hidden="true" focusable="false"><g transform="rotate(24) scale(2.5)"><path d="M0 6.5Q-.6 4.5 0 2" stroke="#D9688F" stroke-width=".9"/><path d="M0-6.4C3.6-4 3 .6 0 1.6-3-.6-3.6-4 0-6.4Z" fill="{% if t.lock %}#8F1D49{% else %}#F8D3E1{% endif %}"/><path d="M-1.8.4Q0-1.6 1.8.4L0 4.4Z" fill="#D9688F"/></g></svg><span>{{ t.title }}{% if t.lock %} <small>{% translate "Locked" %}</small>{% endif %}</span></a></li>
-            {% endfor %}
-          </ul>
-        </div>
-      </details>
+      <li><span class="n" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ p.name }}</h3><p>{% for t in p.tracks %}{{ t.title }}{% if not forloop.last %} · {% endif %}{% endfor %}</p></div><span class="muted small">{% blocktranslate count n=p.tracks|length %}{{ n }} topic{% plural %}{{ n }} topics{% endblocktranslate %}</span></li>
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>
 {% endif %}

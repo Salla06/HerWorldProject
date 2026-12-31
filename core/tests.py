@@ -390,29 +390,18 @@ class HomePageTests(TestCase):
         self.assertContains(r, "Life in Armenia: the basics")
         self.assertContains(r, 'href="/en/join/"')
 
-    def test_branch_has_a_growing_blossom_for_each_step(self):  # 30 Dec 2026
-        blossoms = self.client.get("/en/").context["blossoms"]
-        opened = [sum(f["symbol"] == "flower" for f in b) for b in blossoms]
-        self.assertEqual(len(blossoms), 5)
-        self.assertEqual(opened, sorted(opened))
-        self.assertEqual(opened[-1], len(blossoms[-1]))  # full bloom at the last step
-
-    def test_pathway_panels_link_to_their_topics_and_say_what_is_locked(self):
-        r = self.client.get("/en/")
-        for pathway in r.context["pathways"]:
-            self.assertContains(r, f"<h3>{pathway['name']}</h3>")
-            for topic in pathway["tracks"]:
-                self.assertContains(r, f'href="{topic.get_absolute_url()}"')
-        locked = sum(bool(t.lock) for p in r.context["pathways"] for t in p["tracks"])
-        self.assertGreater(locked, 0)
-        self.assertContains(r, "<small>Locked</small>", count=locked)
-        self.assertContains(r, '<details name="pathway" open>', count=1)
-
     def test_survey_figures_are_on_about_and_not_on_the_welcome_page(self):  # owner's request, 30 Dec 2026
         for page, times in (("/en/", 0), ("/en/about/", 1)):
             r = self.client.get(page)
             self.assertContains(r, "<h2>What women told us</h2>", count=times)
             self.assertContains(r, "39<small>/49</small>", count=times)
+
+    def test_cherry_tree_is_only_on_log_in_and_join(self):  # owner's correction, 31 Dec 2026
+        for page, there in (("login/", True), ("join/", True), ("", False), ("about/", False), ("learn/", False)):
+            html = self.client.get("/en/" + page).content.decode()
+            self.assertEqual("img/tree/" in html, there, page)
+            if not there:
+                self.assertNotIn("data-petals", html)
 
     def test_hero_says_who_it_is_for_and_offers_two_ways_in(self):
         html = self.client.get("/en/").content.decode()
@@ -522,14 +511,20 @@ class SimplerSiteTests(TestCase):
         self.assertContains(r, "Get a consultation")
         self.assertContains(r, "Your certificate")
 
-    def test_help_page_has_three_sections_with_jump_buttons(self):
+    def test_help_asks_one_question_and_every_answer_leads_to_a_part(self):
         from core.models import Resource, Vacancy
         Vacancy.objects.create(title="Shop assistant", employer="Kind Shop", url="https://example.org/job")
         self.client.force_login(self.user)
         r = self.client.get("/en/guides/")
-        for anchor in ("paperwork", "help-near-you", "jobs"):
-            self.assertContains(r, f'href="#{anchor}"')
-            self.assertContains(r, f'id="{anchor}"')
+        self.assertContains(r, "What do you need?")
+        html = r.content.decode()
+        answers = re.findall(r'href="#([\w-]+)" data-need="(\w+)"', html)
+        self.assertIn(("need-jobs", "jobs"), answers)
+        self.assertEqual(answers[-1], ("everything", "all"))
+        parts = " ".join(re.findall(r'data-for="([^"]+)"', html)).split()
+        for anchor, need in answers:
+            self.assertEqual(html.count(f'id="{anchor}"'), 1, anchor)
+            self.assertTrue(need == "all" or need in parts, need)
         self.assertContains(r, Resource.objects.filter(is_published=True).first().name)
         self.assertContains(r, "Shop assistant")
         self.assertContains(r, "staff.am")
@@ -545,6 +540,34 @@ class SimplerSiteTests(TestCase):
         r = self.client.get("/en/about/")
         self.assertContains(r, "The people behind HERworld")
         self.assertContains(r, "Madlen")
+
+    def test_team_bio_with_several_lines_is_a_list(self):
+        from core.models import TeamMember
+        TeamMember.objects.create(name="Ani", role="Mentor", bio="Finds partners\r\n\r\nChecks the lessons\n")
+        TeamMember.objects.create(name="Nare", role="Designer", bio="Draws everything")
+        r = self.client.get("/en/about/")
+        self.assertContains(r, "<li>Finds partners</li><li>Checks the lessons</li>", html=True)
+        self.assertContains(r, '<p class="does">Draws everything</p>', html=True)
+
+    def test_team_photo_is_made_small_square_and_without_hidden_data(self):
+        from io import BytesIO
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        from core.models import TeamMember
+        exif = Image.Exif()
+        exif[0x010F] = "PhoneMaker"
+        raw = BytesIO()
+        Image.new("RGB", (1200, 1600), "pink").save(raw, "JPEG", exif=exif)
+        member = TeamMember.objects.create(name="Ani", role="Mentor", photo=SimpleUploadedFile("ani.jpeg", raw.getvalue()))
+        with member.photo.open() as f:
+            image = Image.open(f)
+            self.assertEqual((image.size, image.format, len(image.getexif())), ((800, 800), "JPEG", 0))
+        stored = member.photo.name
+        member.role = "Lead mentor"
+        member.save()  # saving the text again must not store the photo a second time
+        self.assertEqual(member.photo.name, stored)
 
     def test_contact_form_saves_a_message(self):
         r = self.client.post("/en/contact/", {"message": "The quiz is great", "rating": "5", "website": ""})
@@ -711,6 +734,9 @@ class InstagramAndHelpLogoTests(TestCase):
         Resource.objects.filter(pk=first.pk).update(logo="logos/example.png")
         self.assertContains(self.client.get("/en/guides/"), 'src="/media/logos/example.png"', count=1)
 
+    def test_about_hides_the_team_until_there_is_a_profile(self):
+        self.assertNotContains(self.client.get("/en/about/"), "The people behind HERworld")
+
 
 class FooterAndLogoutMessageTests(TestCase):
     """Owner's requests of 31 Dec 2026: Instagram's logo in the footer, a logout message that leaves."""
@@ -781,7 +807,8 @@ class TeamContentTests(TestCase):
         for tel in ("112", "103", "+37499887808"):
             self.assertContains(r, f'href="tel:{tel}"')
         html = r.content.decode()
-        self.assertLess(html.index("Safety and protection</h3>"), html.index("Jobs and training</h3>"))
+        self.assertLess(html.index("Safety and protection</h2>"), html.index("Jobs and training</h2>"))
+        self.assertEqual(html.count('id="need-jobs"'), 1)
 
     def test_the_cv_course_is_open_and_the_final_waits_for_week_five(self):
         self.seed()
@@ -797,6 +824,20 @@ class RichTextTests(SimpleTestCase):
                       rich("Look [here](https://a.example/?x=1&y=2)."))
         self.assertIn("<blockquote><p>One<br>Two</p></blockquote>", rich("> One\n> Two"))
         self.assertIn("<details><summary>Answer</summary>", rich("! Answer\n> Yes"))
+
+    def test_armenian_sentence_is_large_with_its_translation_below(self):
+        self.assertEqual(rich("> «Բարև ձեզ»։ • “Hello.”"),
+                         '<figure class="say"><blockquote lang="hy"><p>«Բարև ձեզ»։</p></blockquote>'
+                         "<figcaption>“Hello.”</figcaption></figure>")
+        self.assertNotIn("<figcaption", rich("> «Բարև ձեզ»։"))
+        self.assertEqual(rich("> «Hello»"), "<blockquote><p>«Hello»</p></blockquote>")
+
+    def test_numbered_lines_become_steps(self):
+        for text in ("1. Write\n2. Send", "- 1. Write\n- 2. Send"):
+            self.assertEqual(rich(text), '<ol class="walk" data-steps><li>Write</li><li>Send</li></ol>')
+        self.assertIn('start="3" style="--from:2"', rich("3. Third\n4. Fourth"))
+        self.assertIn('<span class="say-line" lang="hy">Ե՞րբ</span> <span class="tr">When?</span>', rich("- 1. Ե՞րբ (When?)"))
+        self.assertNotIn("walk", rich("2026 was a good year.\n1. Not a list"))
 
     def test_nothing_typed_becomes_html_or_a_script_link(self):
         out = rich('[x](javascript:alert(1)) <b>\n\n> <script>\n\n[a"b](https://e.example/"onclick=x)')

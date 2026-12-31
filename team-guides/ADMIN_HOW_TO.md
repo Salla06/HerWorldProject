@@ -211,6 +211,8 @@ You can also change the status directly in the list and click Save.
 **Writing tips.** Short sentences. One idea per paragraph. Leave an empty line between paragraphs. You can also use:
 
 - `## ` at the start of a line for a subheading, `- ` for a list.
+- `1. `, `2. `, `3. ` at the start of the lines for steps: they are drawn as a sequence.
+- `> «Բարև ձեզ»։ • “Hello.”` for a sentence to say in Armenian: it is shown large, with the translation below.
 - `[text](https://address)` for a link.
 - `> ` at the start of each line for a framed example.
 - `! Title` on one line, then lines starting with `> `, for an answer that stays hidden until she opens it.
@@ -227,7 +229,7 @@ You can also change the status directly in the list and click Save.
 
 **Vacancies** (All applications, HERworld): job offers with employer, city, languages needed, closing date and the link to apply. Untick Published when a job is closed.
 
-**Team members** (All applications, HERworld): the people shown on the About page, with photo and order.
+**Team members** (All applications, HERworld): the people shown on the About page, with photo and order. In **short bio**, write one task per line: the page shows them as a list. Use a photo where the face is in the middle; the site cuts it to a square and makes it smaller. Publish someone only with their agreement.
 
 ## 12. Surveys and exporting data
 

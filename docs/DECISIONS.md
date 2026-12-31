@@ -17,9 +17,41 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 - **Pass mark:** 75% (6 of 8), as the curriculum asks, as a level of the quizzes only. The courses are Introductory: open
   to everybody, no lock, not counted for a certificate.
 - **Preview:** team accounts open drafts at their normal address, instead of a separate preview page to maintain.
-- **Consequences:** `learning/tree.py` places topics by area; a topic without a place appears under the drawing.
+- **Consequences:** a topic added later must be given one of the four areas; an area without a published topic is hidden.
 - **Approval:** courses, order and Digital confidence: owner, 31 Dec 2026. The four areas come from the owner's curriculum;
   the way they are applied to the current topics is to be confirmed with the pull request.
+
+## 2026-12-31 · The people behind HERworld: one row per person, photos prepared by the site
+
+- **Context:** the owner asked to work on this section and sent the team's slide (portrait, role, what each person does).
+- **Decision:** a wine field with one row per person instead of cards. The existing "short bio" is shown as a list when it
+  has several lines, so no database change. Photos uploaded in the admin become square JPEGs of at most 800 px, without
+  hidden data such as the place where they were taken (`core/photos.py`, Pillow was already installed).
+- **Alternatives:** five narrow columns like the slide (Armenian and Russian do not fit), or details shown on a tap (hides text).
+- **Consequences:** the original photo is not kept on the site. Names, photos and texts are typed in the admin, not
+  stored in this public repository.
+- **Approval:** owner, 31 Dec 2026, who also confirmed that the five teammates agree to appear with photo and full name.
+
+## 2026-12-31 · The cherry tree stays on Log in and Join only
+
+- **Context:** the owner approved the "living tree" on 30 Dec for one step at a time, then found on 31 Dec that the motif
+  was on every page, which was never the wish: the tree was meant for Log in and Join.
+- **Decision:** the changes of PR 32, 33 and 35 are taken back with git revert, so history is kept. No data is touched:
+  those steps had no migration. This replaces the two decisions of 30 Dec about the tree and the learner's Home.
+- **Alternatives:** wait for the new designs (leaves the rejected look online during the pilot).
+- **Consequences:** those pages look as on 30 Dec until new ideas are agreed.
+- **Approval:** requested by the owner, 31 Dec 2026.
+
+## 2026-12-31 · Help sends the whole list and the browser shows one part
+
+- **Context:** part of the redesign. Help had about 40 organisations in equal boxes, some 20 phone screens.
+- **Decision:** the page still contains every part; a small script shows the one she chose. The choice is in the address
+  (`#need-legal`), so a mentor can send a link to one part.
+- **Alternatives:** one page per need from the server (slower on a weak connection, a request for each choice); native
+  `<details>` (the page jumps when one closes above the other).
+- **Consequences:** without JavaScript the full list shows. A paperwork answer appears once a guide is published; until then
+  its notice is under "Migration and documentation". Old anchors `#help-near-you`, `#jobs` and `#paperwork` are gone.
+- **Approval:** direction approved by the owner on 30 Dec 2026; this step is reviewed in its pull request.
 
 ## 2026-12-31 · New design for the HERworld Academy certificate
 

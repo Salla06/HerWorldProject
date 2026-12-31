@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from .photos import web_portrait
+
 
 class TeamMember(models.Model):
     name = models.CharField(_("name"), max_length=120)
@@ -17,6 +19,16 @@ class TeamMember(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        if self.photo and not self.photo._committed:  # a new upload, not yet stored
+            self.photo = web_portrait(self.photo)
+        super().save(*args, **kwargs)
+
+    @property
+    def bio_lines(self):
+        """The bio as separate lines: the About page shows several lines as a list."""
+        return [line.strip() for line in self.bio.splitlines() if line.strip()]
 
     @property
     def initials(self):

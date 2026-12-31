@@ -113,7 +113,7 @@ class QuizRulesTests(TestCase):
         self.assertEqual(rows["civic-basics-quiz"], "done")
         self.assertEqual(path.context["programme_done"], 1)
         self.assertContains(path, "Completed activities: 1 of 3")
-        self.assertNotEqual(path.context["resume"]["next"], self.quiz)
+        self.assertNotEqual(path.context["programme_next"], self.quiz)
 
     def test_retake_never_erases_credit(self):
         self.client.force_login(self.member)
