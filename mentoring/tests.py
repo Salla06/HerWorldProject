@@ -11,8 +11,8 @@ from accounts.models import User
 from surveys.testing import complete_registration
 from certificates.models import Certificate
 from learning.models import Attempt, Track
-from learning.progress import area_progress, certificate_progress, consultation_activities
-from learning.testing import finish_course, finish_one_course_per_area
+from learning.progress import area_progress, certificate_progress, is_consultation_open
+from learning.testing import COURSES, finish_course, finish_half_a_course, finish_one_course_per_area
 
 from .models import MentorRequest
 
@@ -25,21 +25,50 @@ class FinishedLearnerMixin:
                                             display_name="Lusine", application_status=User.Application.ACCEPTED))
         cls.halfway = complete_registration(User.objects.create_user(email="ani@example.com", password="apricot-river-7",
                                                display_name="Ani", application_status=User.Application.ACCEPTED))
-        when = timezone.make_aware(timezone.datetime(2026, 12, 10, 12, 0))
-        for i, activity in enumerate(consultation_activities()):
-            Attempt.objects.create(user=cls.done, activity=activity, completed_at=when + timezone.timedelta(days=i))
-        Attempt.objects.create(user=cls.halfway, activity=consultation_activities().first(), completed_at=when)
+        for slug in COURSES.values():
+            finish_half_a_course(cls.done, slug)
+        finish_half_a_course(cls.halfway, "life-in-armenia")
 
 
 class MentorRequestTests(FinishedLearnerMixin, TestCase):
-    def test_locked_until_the_three_activities_are_done(self):
+    def test_locked_until_half_of_a_course_is_done_in_every_area(self):
         self.client.force_login(self.halfway)
         r = self.client.get("/en/mentor/")
-        self.assertContains(r, "complete these activities to ask for a consultation")
-        self.assertContains(r, "Completed activities: 1 of 3")
-        self.assertContains(r, "Practise a job interview")
+        self.assertContains(r, "do half of one course in each of the four areas")
+        self.assertContains(r, "Areas ready: 1 of 4")
+        self.assertContains(r, "/en/learn/job-interview/")
         self.client.post("/en/mentor/", {"role": "hr"})
         self.assertFalse(MentorRequest.objects.exists())
+
+    def test_what_half_of_a_course_means(self):
+        """5 steps need 3, a course with only scenes needs its scenes, lessons-only topics never count."""
+        rights = list(Track.objects.get(slug="womens-rights").activities.all())
+        for slug in ("life-in-armenia", "job-interview", "a-day-in-herworld"):
+            finish_half_a_course(self.halfway, slug)
+        for step, opened in ((0, False), (1, False), (2, True)):
+            Attempt.objects.create(user=self.halfway, activity=rights[step], completed_at=timezone.now())
+            self.assertIs(is_consultation_open(self.halfway), opened)
+        Attempt.objects.filter(user=self.halfway, activity__track__slug="a-day-in-herworld").delete()
+        self.assertFalse(is_consultation_open(self.halfway))
+        Attempt.objects.filter(user=self.halfway, activity__track__category="practical").delete()
+        finish_course(self.halfway, "useful-apps")
+        self.assertFalse(area_progress(self.halfway)[0]["halfway"])
+
+    def test_steps_of_two_courses_are_not_added_up(self):
+        for slug in ("life-in-armenia", "digital-confidence"):
+            Track.objects.get(slug=slug).activities.create(kind="lesson", title="More", slug=f"{slug}-more")
+        Attempt.objects.filter(user=self.halfway).delete()
+        for slug in ("life-in-armenia", "digital-confidence"):
+            Attempt.objects.create(user=self.halfway, activity=Track.objects.get(slug=slug).activities.first(),
+                                   completed_at=timezone.now())
+        self.assertFalse(area_progress(self.halfway)[0]["halfway"])  # 1 of 3 in each course
+        self.client.force_login(self.halfway)
+        self.assertContains(self.client.get("/en/mentor/"), "1 of 3 done", count=2)
+
+    def test_a_request_already_sent_stays_open_to_her(self):
+        MentorRequest.objects.create(user=self.halfway, topic="teacher", preferred_contact="email")
+        self.client.force_login(self.halfway)
+        self.assertContains(self.client.get("/en/mentor/"), "Update my request")
 
     def test_sending_the_form_stores_the_request_for_the_team(self):
         self.client.force_login(self.done)
@@ -178,9 +207,9 @@ class CertificateTests(TestCase):
         self.claim()
         self.assertFalse(Certificate.objects.exists())
 
-    def test_the_consultation_keeps_its_own_rule(self):
-        for activity in consultation_activities():
-            Attempt.objects.create(user=self.user, activity=activity, completed_at=timezone.now())
+    def test_the_consultation_opens_before_the_certificate(self):
+        for slug in COURSES.values():
+            finish_half_a_course(self.user, slug)
         self.assertContains(self.client.get("/en/mentor/"), 'name="role"', count=3)
         r = self.client.get("/en/certificate/")
         self.assertContains(r, "Ask for a consultation")

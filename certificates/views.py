@@ -48,7 +48,7 @@ def my_certificate(request):
     done, needed = certificate_progress(request.user, areas)
     return render(request, "certificates/mine.html", {
         "cert": cert, "older": mine.exclude(kind=Certificate.Kind.AREAS), "areas": areas, "done": done,
-        "needed": needed, "ready": ready, "form": form, "consultation_open": is_consultation_open(request.user),
+        "needed": needed, "ready": ready, "form": form, "consultation_open": is_consultation_open(request.user, areas),
     })
 
 

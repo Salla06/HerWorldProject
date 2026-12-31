@@ -3,15 +3,17 @@
 Updated 31 Dec 2026 (first courses of the new curriculum; the learner's Home as a street of five houses). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 233
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 244
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
+- 31 Dec 2026: the consultation request opens after half of one course in each of the four areas. To agree with the owner,
+  later: drop the unused column `Activity.counts_for_certificate`.
 - 31 Dec 2026: fixed a page shown without its new styles in a tab opened before an update. Such a tab now loads its next
   page whole (`core/assets.py`, `AssetVersionMiddleware`).
 - 31 Dec 2026: one certificate for the four areas (one finished course in each). The Academy certificate is no longer given;
-  earlier ones stay valid. Waiting for the owner: when the consultation request opens.
+  earlier ones stay valid.
 - 31 Dec 2026: four learning areas, import of private course files and team preview of drafts. The six beginner courses
   are a file outside the repository. To do by the team: import it, check the Armenian and Russian, have the
   documents and business courses read by a specialist, publish, then unpublish Digital confidence. The other 17

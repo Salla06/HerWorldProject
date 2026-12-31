@@ -30,7 +30,7 @@ Status as of 30 Dec 2026. Only protections that exist in the code are described 
 | Account with unconfirmed email | sign-up | nothing beyond the public pages: cannot log in until the code is entered |
 | Account without the questionnaire | sign-up + email code | only the questionnaire, log out, privacy, contact, download or delete her data; not yet shown to the team as an application |
 | Applicant (pending or waitlisted) | sign-up + email code + questionnaire | learning path and lessons for practice; nothing is saved; no other questionnaires, Minecraft booking, mentor request or certificate |
-| Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, own data; certificate after one course in each of the four areas, mentor request once the 3 activities are done |
+| Learner (accepted into the pilot) | team accepts in Pilot applications | learning path, saved progress, surveys, Minecraft booking, own data; certificate after one course in each of the four areas, mentor request after half of one course in each area |
 | Mentor | role set in admin | appears in mentor matching (no admin access by itself) |
 | Facilitator (staff + "Facilitators" group) | superuser | dashboard; view/add/change participants, invite codes, mentoring, referrals, Minecraft sessions, feedback; view progress, survey responses, certificates |
 | Content editor (staff + "Content editors" group) | superuser | dashboard; add/change/delete tracks, activities, questions, import courses, guides, resources, vacancies, team members, surveys |

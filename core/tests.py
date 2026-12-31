@@ -25,7 +25,6 @@ from core.assets import ASSETS, page_version
 from core.models import Feedback
 from core.templatetags.herworld import rich
 from learning.models import Activity, Attempt, Track
-from learning.progress import consultation_activities
 from learning.testing import finish_one_course_per_area
 
 
@@ -156,9 +155,6 @@ class JourneyTests(TestCase):
         self.assertNotContains(r, "Petrosyan")  # public page shows the first name only
         r = self.client.get("/en/certificate/check/HW-FAKE0-FAKE0/")
         self.assertContains(r, "could not find")
-
-    def test_minecraft_activity_does_not_block_the_consultation(self):
-        self.assertFalse(consultation_activities().filter(kind="minecraft").exists())
 
     def test_download_and_delete_my_data(self):
         self.join("e@example.org")

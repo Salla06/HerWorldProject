@@ -21,6 +21,13 @@ def finish_course(user, slug, when=None, right=10):
             "passed_at": when if passed else None})
 
 
+def finish_half_a_course(user, slug):
+    """The first half of a topic's steps, rounded up, in path order."""
+    steps = list(Track.objects.get(slug=slug).activities.exclude(kind=Activity.Kind.MINECRAFT))
+    for activity in steps[:(len(steps) + 1) // 2]:
+        Attempt.objects.update_or_create(user=user, activity=activity, defaults={"completed_at": timezone.now()})
+
+
 def finish_one_course_per_area(user, first_day=None):
     """One course a day, so the last area is finished three days after `first_day`."""
     for day, slug in enumerate(COURSES.values()):

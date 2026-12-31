@@ -131,13 +131,6 @@ class QuizRulesTests(TestCase):
         self.assertContains(r, "until the team accepts you into the pilot")
         self.assertFalse(Attempt.objects.filter(user=pending).exists())
 
-    def test_three_activities_open_the_consultation_and_lessons_do_not(self):
-        path_slugs = {a.slug for a in Activity.objects.filter(counts_for_certificate=True)}
-        self.assertIn("civic-basics-quiz", path_slugs)
-        self.assertIn("interview-practice", path_slugs)
-        self.assertNotIn("armenia-at-a-glance", path_slugs)
-        self.assertNotIn("your-story-with-examples", path_slugs)
-
 
 class SceneRulesTests(TestCase):
     """The project lead's simulation: 4 scenes, only A goes on at the ticket machine, every reply elsewhere."""

@@ -3,13 +3,23 @@
 {% block robots %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 <section class="section">
-  <div class="wrap narrow">
+  <div class="wrap narrow{% if locked %} stack{% endif %}">
     <span class="kicker">{% translate "Your next step" %}</span>
     <h1>{% translate "Ask for a consultation" %}</h1>
     {% if locked %}
-      <div class="notice info">{% translate "With an approved account, complete these activities to ask for a consultation." %}</div>
-      <p>{% blocktranslate with count=done total=needed %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
-      <ul>{% for row in rows %}<li><a href="{{ row.activity.get_absolute_url }}">{{ row.activity.title }}</a>{% if row.done %} ✓ {% translate "Completed" %}{% endif %}</li>{% endfor %}</ul>
+      <div class="notice info">{% translate "With an approved account, do half of one course in each of the four areas to ask for a consultation." %}</div>
+      <p>{% blocktranslate with count=done total=needed %}Areas ready: {{ count }} of {{ total }}{% endblocktranslate %}</p>
+      {% for row in areas %}
+      <section class="panel">
+        <h2 style="font-size:1.3rem">{{ row.name }}</h2>
+        {% if row.halfway %}
+        <p><span class="badge done">✓ {% translate "Half of a course done" %}</span></p>
+        {% else %}
+        <p>{% translate "Choose one of these courses:" %}</p>
+        <ul>{% for c in row.courses %}<li><a href="{{ c.track.get_absolute_url }}">{{ c.track.title }}</a>{% if c.lock %} ({% translate "Locked" %}){% elif c.steps_done %} · {% blocktranslate with done=c.steps_done total=c.steps %}{{ done }} of {{ total }} done{% endblocktranslate %}{% endif %}</li>{% empty %}<li>{% translate "The first course is coming soon." %}</li>{% endfor %}</ul>
+        {% endif %}
+      </section>
+      {% endfor %}
       <a class="btn primary" href="{% url 'learning:path' %}">{% translate "Continue learning" %} <span class="arrow" aria-hidden="true">→</span></a>
     {% else %}
       {% if open_request %}
