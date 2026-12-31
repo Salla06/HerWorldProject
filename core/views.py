@@ -224,7 +224,7 @@ def export_csv(request):
     surveys = {k: Survey.Kind[k.upper()] for k in ("baseline", "endline", "satisfaction")}
     writer.writerow(["participant_id", "cohort", "goals", "language", "email_confirmed", "joined",
                      "activities_completed", "topics_completed", "topics_open", "quizzes_completed",
-                     "quizzes_passed", "quiz_attempts", "certificate", "academy_certificate", "mentor_requests", "referrals",
+                     "quizzes_passed", "quiz_attempts", "certificate", "older_certificate", "mentor_requests", "referrals",
                      "got_interview", "got_job_or_started", "minecraft_sessions_attended",
                      "baseline_mean", "endline_mean", "satisfaction_mean"])
 
@@ -240,13 +240,13 @@ def export_csv(request):
     courses = published_courses()
     for u in learner_accounts().order_by("date_joined"):
         refs = u.referrals.all()
+        valid = u.certificates.filter(is_revoked=False)
         learning = learning_summary(u, courses)
         tries = u.attempts.filter(activity__kind=Activity.Kind.QUIZ).aggregate(n=Sum("tries"))["n"] or 0
         writer.writerow([
             u.public_id, u.cohort, ";".join(u.goal_list), u.preferred_language, int(u.is_email_verified), u.date_joined.date(),
             len(completed_ids(u)), learning["courses_completed"], learning["courses_open"],
-            learning["quizzes_completed"], learning["quizzes_passed"], tries, *[int(u.certificates.filter(is_revoked=False, kind=kind).exists())
-              for kind in (Certificate.Kind.PATHWAY, Certificate.Kind.ACADEMY)],
+            learning["quizzes_completed"], learning["quizzes_passed"], tries, int(valid.filter(kind=Certificate.Kind.AREAS).exists()), int(valid.exclude(kind=Certificate.Kind.AREAS).exists()),
             u.mentor_requests.count(), refs.count(),
             int(refs.filter(outcome__in=["interview", "hired"]).exists()),
             int(refs.filter(outcome="hired").exists()),

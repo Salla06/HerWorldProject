@@ -72,11 +72,11 @@ markup keeps working. Do not use them in new code.
 - Families are combined per script with `unicode-range` (`HW Display`, `HW Text`), so each language
   gets a matching font without extra markup. All fonts are self-hosted under the SIL Open Font
   License (licence files in `static/fonts/`).
-- Certificate (PDF and the preview on My certificate) uses the "Engraved" style chosen by the
+- Certificates given before 31 Dec 2026 (PDF) use the "Engraved" style chosen by the
   project owner on 21 Dec 2026: all Tinos (Noto Serif Armenian for Armenian), title in spaced
   capitals, the name large in wine italic over a thin raspberry line, the sentence in italic.
   Armenian has no italic, so Armenian names stay upright (never browser-slanted).
-- HERworld Academy certificate: the team's own design of 31 Dec 2026, colours included (#FFECFF paper, #B7869C border,
+- Certificate: the team's own design of 31 Dec 2026, colours included (#FFECFF paper, #B7869C border,
   #661235 text). Jost and Noto Sans Armenian, the Armenian name slanted as in the design. These colours and Jost are for
   this certificate only; its card on My certificate shows the same colours with the site's text font.
 - Scale: body 18px / 1.6; h1 42 to 70px; h2 32 to 48px; h3 22px.

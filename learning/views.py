@@ -12,8 +12,8 @@ from surveys.models import Survey
 from .access import lock_for, passed_quiz_ids, visible_activities, visible_tracks
 from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
-from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
-                       programme_activities, record_completion, record_start, tracks_with_progress)
+from .progress import (area_progress, certificate_progress, completed_ids, is_certificate_ready, learning_summary,
+                       record_completion, record_start, tracks_with_progress)
 from .town import SEEN_KEY, build, hall
 
 
@@ -45,7 +45,7 @@ def track_detail(request, slug):
 
 @login_required
 def path(request):
-    """The learner's Home: her topics as a town, her counted activities, mentor and sessions.
+    """The learner's Home: her topics as a town, her four areas, mentor and sessions.
 
     The "Your 5 steps" explainer was removed on 21 Dec 2026 (owner's decision): it repeated in words
     what the progress list and topic cards already show.
@@ -55,7 +55,8 @@ def path(request):
     practise = tracks_with_progress(user, Track.Step.PRACTISE)
 
     mentor_req = MentorRequest.objects.filter(user=user).order_by("-created_at").first()
-    cert_done, cert_needed = certificate_progress(user)
+    areas = area_progress(user)
+    cert_done, cert_needed = certificate_progress(user, areas)
     # "Continue where you left off": the first unfinished track the learner has started,
     # otherwise the first unfinished track in path order (learn tracks before practice).
     unfinished = [t for t in learn + practise if t["next"]]
@@ -64,7 +65,6 @@ def path(request):
                 .select_related("activity")[:3])
     pending_surveys = (Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
                        if user.is_participant else Survey.objects.none())
-    programme = programme_activities(user)
     pathways = pathways_with_progress(learn + practise)
     # The town remembers what she saw last time, so that new lights and newly opened topics show once.
     seen = request.session.get(SEEN_KEY)
@@ -78,11 +78,7 @@ def path(request):
     if now != seen:
         request.session[SEEN_KEY] = now
     return render(request, "learning/path.html", {
-        "programme": programme,
-        "programme_done": sum(1 for row in programme if row["state"] == "done"),
-        # "Continue learning" goes to the first unfinished activity, in path order.
-        "programme_next": next((row["activity"] for row in programme
-                                if row["state"] != "done" and not row["lock"]), None),
+        "areas": areas,
         "summary": learning_summary(user),
         "resume": resume,
         "pathways": pathways,
@@ -94,7 +90,7 @@ def path(request):
         "mentor_request": mentor_req,
         "cert_done": cert_done,
         "cert_needed": cert_needed,
-        "cert_ready": is_certificate_ready(user),
+        "cert_ready": is_certificate_ready(user, areas),
         "upcoming_sessions": upcoming,
         "pending_surveys": pending_surveys,
     })

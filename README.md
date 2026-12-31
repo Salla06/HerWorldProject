@@ -71,8 +71,8 @@ requests, referrals) · `surveys` (baseline / endline / satisfaction) · `certif
 **Levels:** each track has a level (*Levels* in the admin: pass mark, open without an account). To lock a
 track, choose its *quiz to pass first*. The rules are in `learning/access.py`.
 
-A track marked *required for the certificate* must be completed (Minecraft sessions do not count, because
-they depend on attending). A track marked *part of the HERworld Academy certificate* counts for the second certificate. There is no approval step: a learner can
+The certificate asks for one finished course in each of the four learning areas (Minecraft sessions do not count, because
+they depend on attending); see `area_progress` in `learning/progress.py`. There is no approval step: a learner can
 use the whole site once she has confirmed her email with the 6-digit code and answered the registration questionnaire.
 
 ---

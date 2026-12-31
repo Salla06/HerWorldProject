@@ -156,7 +156,7 @@ To create one: **Invite codes**, **+**, choose the cohort name, the number of us
 
 **Mentor requests**
 
-A participant who has finished the 3 activities fills in a short form on the site: she chooses an **HR specialist**, a **social worker** or a **teacher** and can add a message. The request appears here. You reply to her **by email**.
+A participant who has finished the activities marked **opens the consultation** (3 today) fills in a short form on the site: she chooses an **HR specialist**, a **social worker** or a **teacher** and can add a message. The request appears here. You reply to her **by email**.
 
 1. New requests have the status **New** (the dashboard shows how many). The site does not email the team, so check this list regularly.
 2. Open the request and read the specialist she chose and her message. Click the address next to **Reply by email** to write to her from your mailbox.
@@ -253,9 +253,10 @@ You can also change the status directly in the list and click Save.
 
 ## 13. Certificates
 
-- A participant gets her certificate **herself**, on the site, once she is accepted and has completed every activity that counts. She types the full name to print on it.
-- There are **two certificates**. The first is for the activities that count on her path. The **HERworld Academy** one is for the job search course and the women's rights course: she finishes every lesson and quiz and passes the final quiz. The box **part of the HERworld Academy certificate** on a track decides which tracks count.
-- The Academy certificate has two empty lines, Project Lead and Mentor, **to sign by hand** after printing.
+- A participant gets her certificate **herself**, on the site, once she is accepted and has finished **one course in each of the four learning areas**: its lessons and scenes done and its quiz passed. Minecraft sessions are not needed, and a topic with lessons only does not count. She types the full name to print on it.
+- Keep at least one published course with a quiz or scenes in every area, otherwise nobody can finish that area. A course she has finished still counts if you unpublish it later.
+- There is **one certificate** since 31 December 2026. Those given before (HERworld path and HERworld Academy) stay valid with their own text.
+- The certificate has two empty lines, Project Lead and Mentor, **to sign by hand** after printing.
 - Every certificate has a **verification code**. Anyone can check it on the site at the address `/certificate/check/`. The public check page shows **only her first name**.
 - To cancel a certificate given by mistake: **All applications**, **Certificates**, open it, tick **revoked**, Save. It then shows as not valid.
 

@@ -100,9 +100,7 @@ class QuizRulesTests(TestCase):
         r = self.client.get(self.url + "?q=1&restart=1")
         self.assertNotContains(r, "Practice mode.")
         path = self.client.get("/en/my-path/")
-        rows = {row["activity"].slug: row["state"] for row in path.context["programme"]}
-        self.assertEqual(rows["civic-basics-quiz"], "active")
-        self.assertContains(path, "In progress")
+        self.assertContains(path, "Areas finished: 0 of 4")
 
         r = self.finish()
         self.assertContains(r, "Your result is saved.")
@@ -111,11 +109,8 @@ class QuizRulesTests(TestCase):
         self.assertIsNotNone(attempt.completed_at)
 
         path = self.client.get("/en/my-path/")
-        rows = {row["activity"].slug: row["state"] for row in path.context["programme"]}
-        self.assertEqual(rows["civic-basics-quiz"], "done")
-        self.assertEqual(path.context["programme_done"], 1)
-        self.assertContains(path, "Completed activities: 1 of 3")
-        self.assertNotEqual(path.context["programme_next"], self.quiz)
+        self.assertContains(path, "Areas finished: 0 of 4")  # the course also has a lesson to read
+        self.assertNotEqual(path.context["resume"]["next"], self.quiz)
 
     def test_retake_never_erases_credit(self):
         self.client.force_login(self.member)
@@ -134,7 +129,7 @@ class QuizRulesTests(TestCase):
         self.assertContains(r, "until the team accepts you into the pilot")
         self.assertFalse(Attempt.objects.filter(user=pending).exists())
 
-    def test_three_activities_count_and_lessons_do_not(self):
+    def test_three_activities_open_the_consultation_and_lessons_do_not(self):
         path_slugs = {a.slug for a in Activity.objects.filter(counts_for_certificate=True)}
         self.assertIn("civic-basics-quiz", path_slugs)
         self.assertIn("interview-practice", path_slugs)
@@ -220,9 +215,7 @@ class SceneRulesTests(TestCase):
         self.assertContains(r, "Your result is saved.")
         self.assertContains(r, "Check my progress")
         self.assertEqual(Attempt.objects.filter(user=self.member, activity=self.sim).count(), 1)
-        path = self.client.get("/en/my-path/")
-        rows = {row["activity"].slug: row["state"] for row in path.context["programme"]}
-        self.assertEqual(rows["everyday-conversations"], "done")
+        self.assertContains(self.client.get("/en/my-path/"), "Areas finished: 1 of 4")  # Minecraft is not needed
 
     def test_visitor_practises_without_saving(self):
         r = self.finish()

@@ -14,7 +14,7 @@
         <div class="feedback good"><strong>✓ {% translate "Valid certificate" %}</strong><br>
           {% if academy %}{% blocktranslate with name=cert.public_name date=cert.issued_on|date:"d.m.Y" %}{{ name }} completed the HERworld Academy course on {{ date }}.{% endblocktranslate %}{% else %}{% blocktranslate with name=cert.public_name date=cert.issued_on|date:"d.m.Y" %}{{ name }} completed the HERworld programme on {{ date }}.{% endblocktranslate %}{% endif %}</div>
         <p>{% translate "The programme includes:" %}</p>
-        <ul>{% for t in tracks %}<li>{{ t.title }}</li>{% endfor %}</ul>
+        <ul>{% for item in includes %}<li>{{ item }}</li>{% endfor %}</ul>
       {% else %}
         <div class="feedback try"><strong>✗ {% translate "We could not find a valid certificate with this code." %}</strong></div>
       {% endif %}

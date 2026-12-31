@@ -17,16 +17,17 @@ class Certificate(models.Model):
     """Issued by the server, so it cannot be edited. Anyone can check it with its code."""
 
     class Kind(models.TextChoices):
-        # Both exist side by side (owner's decision, 30 Dec 2026).
-        PATHWAY = "pathway", _("HERworld path")
-        ACADEMY = "academy", _("HERworld Academy")
+        AREAS = "areas", _("Four learning areas")
+        # No longer given since 31 Dec 2026 (owner's decision). Those already given stay valid with their own text.
+        PATHWAY = "pathway", _("HERworld path (old)")
+        ACADEMY = "academy", _("HERworld Academy (old)")
 
-    kind = models.CharField(_("certificate"), max_length=10, choices=Kind.choices, default=Kind.PATHWAY)
+    kind = models.CharField(_("certificate"), max_length=10, choices=Kind.choices, default=Kind.AREAS)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="certificates")
     name_on_certificate = models.CharField(_("name on the certificate"), max_length=120)
     name_in_armenian = models.CharField(
         _("name in Armenian letters"), max_length=120, blank=True,
-        help_text=_("For the Armenian half of the Academy certificate. Empty = the name above."))
+        help_text=_("For the Armenian half of the certificate. Empty = the name above."))
     code = models.CharField(_("verification code"), max_length=20, unique=True, default=make_code)
     issued_on = models.DateField(_("issued on"), default=timezone.localdate)
     is_revoked = models.BooleanField(_("revoked"), default=False)

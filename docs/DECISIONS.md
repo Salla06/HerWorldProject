@@ -4,6 +4,20 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · One certificate, for one finished course in each of the four areas
+
+- **Decision (owner):** the certificate asks for the four learning areas instead of three activities. An area is finished with
+  one course. There is one certificate, in the owner's design of 31 Dec; the Academy certificate is no longer given.
+- **What a finished course is (Claude's detail, shown to the owner in the pull request):** lessons and scenes done and every
+  quiz passed. Minecraft is not needed. A topic with lessons only does not count. A finished course still counts once the team
+  unpublishes it. All four areas are always needed.
+- **Certificates already given** stay valid, with the text and design they were given with (`Certificate.kind`).
+- **Alternatives:** every course of every area (about 15 hours, and each new course would move the goal).
+- **Consultation request:** its rule does not change (three activities, marked in the admin) until the owner decides.
+- **Consequences:** `area_progress` in `learning/progress.py` is the only place for the rule. The dashboard's completion figure
+  now counts women who finished the four areas. No column is added or removed; old admin fields have new labels.
+- **Approval:** owner, 31 Dec 2026, for the rule, the single certificate and its text.
+
 ## 2026-12-31 · The learner's Home is a street, generated from the topics
 
 - **Context:** the owner found the learner's Home pale and static, rejected the cherry tree there, and chose "The walk"

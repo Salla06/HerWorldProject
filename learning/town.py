@@ -92,7 +92,7 @@ def building(category, number, state, done, total, before=None):
 
 
 def hall(done, total):
-    """The last building of the street: the certificate. One tall window for each activity that counts."""
+    """The last building of the street: the certificate. One tall window for each area to finish."""
     count = max(1, min(6, total))
     lit = _lit_floors(min(done, total), max(1, total), count) if total else 0
     width, top, height = max(48, count * 11 + 8), 16, 66
