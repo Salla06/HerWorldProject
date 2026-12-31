@@ -119,7 +119,7 @@ and on the footer). Animations stop under `prefers-reduced-motion`. Check every 
 
 ## The living tree (direction approved by the owner, 30 Dec 2026)
 A cherry tree that grows with the learner. It is built one step at a time: step 1 Log in and Join, step 2 the learner's Home,
-step 3 the welcome page.
+step 3 the welcome page, step 4 the questionnaire, quiz results, certificate and account.
 - **Meaning:** a bud = not started, a flower = done. Petals fall only on arrival (Log in, Join) or on a
   success. No blossom on lessons, quizzes, Help, Contact or Privacy. Pixel art stays for the practice world only.
 - **Movement rules:** text being read never moves; no petal crosses a form; movement can always be stopped
@@ -144,6 +144,14 @@ step 3 the welcome page.
   not move, and without JavaScript or with reduced motion it is complete from the start. `stem.svg` stretches to the height
   of the list, so longer languages need no new drawing; `stem-side.svg` is the version under 960px, coming in from the
   left edge. No petals fall on this page. The stop button on the pixel scene stops everything on the page.
+- **Questionnaire** (`templates/surveys/take.html`): under the same tree as Join, without falling petals. Answers 1 to 5 are
+  drawn from a closed bud to full bloom (`surveys/_scale_flower.html`), always with the number; the chosen one is white on
+  wine. The bud beside each question opens when it is answered.
+- **Quiz result:** the flower she keeps (`learning/_pressed_flower.html`), its petals opening one after the other. No
+  falling petals. The same flowers are on her Home and at the top of her account.
+- **Certificate page:** before it is earned, one flower per activity that counts. Once earned, the paper lies on wine
+  under a branch in bloom (`certificates/_award.html`), and petals fall behind it once, when she creates it. The PDFs have
+  no blossom: that needs the owner's agreement.
 - **Stop button:** `templates/_motion_button.html`, one component for every picture that keeps moving.
 - **Files:** `static/img/tree/tree-back|main|front.svg` (original drawings, three layers of one tree, about 60 KB
   compressed together), `static/js/living-tree.js` (petals, stop button, buds; no library), styles under

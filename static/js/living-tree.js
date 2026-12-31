@@ -7,6 +7,7 @@
  *    never blocks the form, and the server checks every answer.
  * 4. Learner's Home: choosing a topic on the tree shows it in the panel below (from 1200px; on
  *    smaller screens topics are plain links), and a topic that has just opened is celebrated once.
+ *    The questionnaire uses the same buds, one per question.
  * 5. Welcome page: the branch beside the five steps is drawn as she scrolls.
  *
  * Nothing moves when the device asks for reduced motion, when the tab is hidden, or when the tree
@@ -146,7 +147,9 @@
     var answers = Array.from(part.querySelectorAll("input[required], select[required]"));
     var goals = Array.from(part.querySelectorAll(".options input"));
     var passwords = Array.from(part.querySelectorAll(".password-wrap input"));
+    var texts = Array.from(part.querySelectorAll("textarea"));
     return answers.every(function (i) { return i.checkValidity(); }) &&
+      texts.every(function (i) { return i.value.trim(); }) &&
       (!goals.length || goals.some(function (i) { return i.checked; })) &&
       (passwords.length < 2 || (passwords[0].value.length >= 8 && passwords[0].value === passwords[1].value));
   }
@@ -217,6 +220,18 @@
     requestAnimationFrame(function () { waiting = false; growBranch(); });
   }
 
+  /* ---- A certificate she has just created: petals fall from its branch, once ---- */
+  function shedForCertificate() {
+    var canvas = document.querySelector("canvas[data-shed]");
+    if (!canvas || still()) return;
+    canvas.removeAttribute("data-shed");
+    [[.1, .3], [.3, .16], [.55, .08]].forEach(function (at, i) {
+      setTimeout(function () {
+        if (canvas.isConnected) canvas.herworldShed(canvas.clientWidth * at[0], canvas.clientHeight * at[1]);
+      }, 500 + i * 500);
+    });
+  }
+
   function setUp() {
     showMotion();
     growBranch();
@@ -224,6 +239,7 @@
     document.querySelectorAll("canvas[data-petals]").forEach(startPetals);
     setPickers();
     celebrate();
+    shedForCertificate();
   }
 
   document.addEventListener("input", function (event) {

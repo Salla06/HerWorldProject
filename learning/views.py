@@ -14,7 +14,7 @@ from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
                        programme_activities, record_completion, record_start, tracks_with_progress)
-from .tree import SEEN_KEY, grow, quiz_flowers
+from .tree import SEEN_KEY, grow, petals, quiz_flowers
 
 
 def track_list(request):
@@ -302,6 +302,7 @@ def _quiz_flow(request, activity):
         if first_unsolved():
             return redirect(f"{activity.get_absolute_url()}?q={first_unsolved()}")
         context.update(_finish_run(request, activity, questions, state, key))
+        context["petals"] = petals(context["score"], total)
         context.update(_unlock_context(request.user, activity))  # this run may have opened a topic
         return _render_activity(request, "learning/quiz.html", context)
 

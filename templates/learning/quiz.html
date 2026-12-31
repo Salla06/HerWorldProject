@@ -20,7 +20,7 @@
       <article class="lesson-card">
         {% include "learning/_lesson_head.html" %}
         <div class="lesson-body">
-        {% if not is_participant %}
+        {% if not is_participant and not finished %}
           <div class="notice info" role="note">{% translate "Practice mode. To save progress, log in to an approved account before you start." %}{% if not user.is_authenticated %} <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">{% translate "Log in" %}</a>{% endif %}</div>
         {% endif %}
 
@@ -38,24 +38,29 @@
           <a class="btn primary" href="?q=1&restart=1">{% translate "Start quiz" %} <span class="arrow" aria-hidden="true">→</span></a>
 
         {% elif finished %}
-          <div class="center">
-            <img class="px" src="{% static 'img/icons/heart.svg' %}" alt="" style="width:4rem;height:4rem;margin-bottom:.5rem" width="24" height="24">
-            <h2>{% translate "Well done!" %}</h2>
-            <p class="lead" style="margin-inline:auto">{% blocktranslate %}You answered all {{ total }} questions correctly.{% endblocktranslate %}</p>
-            <p>{% blocktranslate %}Right on the first try: {{ score }} of {{ total }}.{% endblocktranslate %}</p>
+          {% include "learning/_flower_symbols.html" %}
+          <div class="result">
+            {% include "learning/_pressed_flower.html" %}
+            <div>
+              <h2>{% translate "Well done!" %}</h2>
+              <p class="lead">{% blocktranslate %}You answered all {{ total }} questions correctly.{% endblocktranslate %}</p>
+              <p><strong>{% blocktranslate %}Right on the first try: {{ score }} of {{ total }}.{% endblocktranslate %}</strong></p>
+              <p class="small">{% translate "One petal for each question. A dark petal means right on the first try." %}</p>
+              {% if saved %}<p><span class="badge done">✓ {% translate "Your result is saved." %}</span> <a href="{% url 'learning:path' %}#flowers-title">{% translate "See your flowers" %}</a></p>{% endif %}
+            </div>
+          </div>
+          <div class="stack">
             {% if quiz_passed %}
-              {% for t in unlocks %}<div class="notice info"><strong>{% translate "A new topic is open for you:" %}</strong> <a href="{{ t.get_absolute_url }}">{{ t.title }}</a></div>{% endfor %}
+              {% for t in unlocks %}<p class="opened-here"><strong>{% translate "A new topic is open for you:" %}</strong> <a href="{{ t.get_absolute_url }}">{{ t.title }}</a></p>{% endfor %}
             {% elif unlocks and is_participant %}
               <div class="notice info">{% blocktranslate with percent=activity.pass_percent topic=unlocks.0.title %}To open the topic “{{ topic }}”, get at least {{ percent }}% right on the first try. Read the lesson again and retake the quiz whenever you like.{% endblocktranslate %}</div>
             {% endif %}
-            {% if saved %}
-              <p><span class="badge done">✓ {% translate "Your result is saved." %}</span></p>
-            {% elif user.is_authenticated %}
+            {% if not saved and user.is_authenticated %}
               <div class="notice info">{% translate "Practice complete. This result won't appear in your account until the team accepts you into the pilot." %}</div>
-            {% else %}
+            {% elif not saved %}
               <div class="notice info">{% translate "Practice complete. This result won't appear in your account." %} <a href="{% url 'accounts:register' %}">{% translate "Join for free" %}</a></div>
             {% endif %}
-            <div class="btn-row" style="justify-content:center">
+            <div class="btn-row">
               {% if next_activity %}<a class="btn primary" href="{{ next_activity.get_absolute_url }}">{% translate "Next activity" %} <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
               <a class="btn" href="?q=1&restart=1">↻ {% translate "Retake quiz" %}</a>
               <a class="btn ghost" href="{{ activity.track.get_absolute_url }}">{% translate "Back to lessons" %}</a>

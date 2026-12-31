@@ -1,0 +1,17 @@
+{% load i18n static %}{# A finished certificate under a branch in bloom. Expects `cert`, `academy_cert` (true or false) and `new`. #}
+{# Petals fall once, right after she creates it (living-tree.js), behind the paper so that they never cross its text. #}
+<div class="award">
+  <div class="award-art" aria-hidden="true"><img src="{% static 'img/tree/branch.svg' %}" alt="">{% if new == cert.kind %}<canvas data-petals="once" data-shed></canvas>{% endif %}</div>
+  <div class="cert-paper">
+    <img class="cert-logo" src="{% static 'img/herworld-logo-320.webp' %}" alt="HERworld" width="320" height="220">
+    <p class="cert-head">{% if academy_cert %}{% translate "HERworld Academy" %}{% else %}{% translate "HERworld · Certificate of completion" %}{% endif %}</p>
+    <div class="name">{{ cert.name_on_certificate }}</div>
+    {% if not academy_cert %}<p class="cert-text">{% translate "This certifies that the participant named above has completed HERworld’s citizenship practice, job interview exercises and everyday conversation simulation." %}</p>{% endif %}
+    <p class="meta">{% blocktranslate with date=cert.issued_on|date:"d.m.Y" %}Completed on {{ date }}{% endblocktranslate %} · {% translate "Code" %} <strong>{{ cert.code }}</strong></p>
+    {% if not academy_cert %}<p class="meta">{% translate "Issued by the HERworld project team" %}</p>{% endif %}
+  </div>
+</div>
+<div class="btn-row">
+  <a class="btn primary" href="{% url 'certificates:pdf' cert.code %}" hx-boost="false" target="_blank" rel="noopener">⬇ {% translate "Print or save as PDF" %}<span class="visually-hidden"> ({% translate "opens in a new tab" %})</span></a>
+  <a class="btn" href="{{ cert.get_verify_url }}">{% translate "See the public check page" %}</a>
+</div>

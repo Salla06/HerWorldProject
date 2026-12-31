@@ -15,6 +15,8 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from learning.tree import quiz_flowers
+
 from .decorators import email_needed
 from .emails import send_to_user
 from .forms import DeleteAccountForm, LoginForm, ProfileForm, RegisterForm, VerifyCodeForm
@@ -207,6 +209,8 @@ def account(request):
     user = request.user
     profile_form = ProfileForm(instance=user, prefix="profile")
     password_form = PasswordChangeForm(user, prefix="pw")
+    # Django puts the cursor in this field, which would scroll past her name and flowers.
+    password_form.fields["old_password"].widget.attrs.pop("autofocus", None)
     if request.method == "POST":
         if "save_profile" in request.POST:
             profile_form = ProfileForm(request.POST, instance=user, prefix="profile")
@@ -225,6 +229,7 @@ def account(request):
     return render(request, "accounts/account.html", {
         "profile_form": profile_form,
         "password_form": password_form,
+        "quiz_flowers": quiz_flowers(user),
     })
 
 

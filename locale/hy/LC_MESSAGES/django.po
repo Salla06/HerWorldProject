@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:29+0400\n"
+"POT-Creation-Date: 2026-12-31 00:35+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,7 +166,8 @@ msgid ""
 "Type the same password again, so we are sure there is no typing mistake."
 msgstr "Կրկին մուտքագրեք նույն գաղտնաբառը, որպեսզի համոզվենք, որ սխալ չկա։"
 
-#: accounts/forms.py:55 templates/base.html:59 templates/base.html:87
+#: accounts/forms.py:55 templates/accounts/account.html:13
+#: templates/base.html:59 templates/base.html:87
 msgid "Language"
 msgstr "Լեզու"
 
@@ -197,8 +198,8 @@ msgstr ""
 msgid "I agree"
 msgstr "համաձայն եմ"
 
-#: accounts/forms.py:75 templates/certificates/mine.html:19
-#: templates/certificates/mine.html:54 templates/includes/copy_message.html:13
+#: accounts/forms.py:75 templates/certificates/_award.html:15
+#: templates/includes/copy_message.html:13
 #: templates/includes/instagram_link.html:2 templates/learning/quiz.html:32
 msgid "opens in a new tab"
 msgstr "կբացվի նոր ներդիրում"
@@ -249,7 +250,7 @@ msgstr "Գաղտնաբառը սխալ է։"
 msgid "Learner"
 msgstr ""
 
-#: accounts/models.py:65 templates/learning/path.html:95
+#: accounts/models.py:65 templates/learning/path.html:87
 msgid "Mentor"
 msgstr "Մենթոր"
 
@@ -397,22 +398,22 @@ msgstr ""
 msgid "email confirmation codes"
 msgstr ""
 
-#: accounts/views.py:69
+#: accounts/views.py:71
 msgid ""
 "We could not send the email just now. Please try \"Send me a new code\" in a"
 " minute."
 msgstr ""
 "Այս պահին չհաջողվեց ուղարկել նամակը։ Մեկ րոպեից սեղմեք «Ուղարկել նոր կոդ»։"
 
-#: accounts/views.py:121
+#: accounts/views.py:123
 msgid "Log in with your email and password to confirm your account."
 msgstr "Մուտք գործեք էլ. հասցեով և գաղտնաբառով՝ հաշիվը հաստատելու համար։"
 
-#: accounts/views.py:127
+#: accounts/views.py:129
 msgid "This code no longer works. Ask for a new code below."
 msgstr "Այս կոդն այլևս չի գործում։ Խնդրեք նոր կոդ ստորև։"
 
-#: accounts/views.py:130
+#: accounts/views.py:132
 msgid ""
 "This code is not right, and it is now blocked after too many tries. Ask for "
 "a new code below."
@@ -420,43 +421,43 @@ msgstr ""
 "Կոդը սխալ է, և չափազանց շատ փորձերից հետո այն արգելափակվել է։ Խնդրեք նոր կոդ"
 " ստորև։"
 
-#: accounts/views.py:133
+#: accounts/views.py:135
 msgid "This code is not right. Please check the email and try again."
 msgstr "Կոդը սխալ է։ Ստուգեք նամակը և փորձեք կրկին։"
 
-#: accounts/views.py:141
+#: accounts/views.py:143
 msgid "Your email is confirmed."
 msgstr "Ձեր էլ. հասցեն հաստատված է։"
 
-#: accounts/views.py:157
+#: accounts/views.py:159
 msgid ""
 "We just sent you a code. Please wait a minute before asking for another one."
 msgstr ""
 "Մենք հենց նոր ձեզ կոդ ուղարկեցինք։ Սպասեք մեկ րոպե՝ նորը խնդրելուց առաջ։"
 
-#: accounts/views.py:159
+#: accounts/views.py:161
 msgid "We sent you a new code. Check your inbox and your spam folder."
 msgstr ""
 "Մենք ձեզ նոր կոդ ուղարկեցինք։ Ստուգեք մուտքային նամակները և «Սպամ» "
 "թղթապանակը։"
 
-#: accounts/views.py:161
+#: accounts/views.py:163
 msgid "We could not send the email just now. Please try again in a minute."
 msgstr "Այս պահին չհաջողվեց ուղարկել նամակը։ Փորձեք կրկին մեկ րոպեից։"
 
-#: accounts/views.py:201
+#: accounts/views.py:203
 msgid "You are logged out. See you soon!"
 msgstr "Դուք դուրս եկաք։ Մինչ նոր հանդիպում։"
 
-#: accounts/views.py:215
+#: accounts/views.py:219
 msgid "Your details are saved."
 msgstr "Ձեր տվյալները պահպանված են։"
 
-#: accounts/views.py:223
+#: accounts/views.py:227
 msgid "Your password is changed."
 msgstr "Գաղտնաբառը փոխված է։"
 
-#: accounts/views.py:278
+#: accounts/views.py:283
 msgid "Your account and all your information have been deleted."
 msgstr "Ձեր հաշիվը և ձեր բոլոր տվյալները ջնջված են։"
 
@@ -464,7 +465,7 @@ msgstr "Ձեր հաշիվը և ձեր բոլոր տվյալները ջնջված
 msgid "HERworld path"
 msgstr "HERworld-ի ուղի"
 
-#: certificates/models.py:22 templates/certificates/mine.html:49
+#: certificates/models.py:22 templates/certificates/_award.html:7
 msgid "HERworld Academy"
 msgstr "HERworld ակադեմիա"
 
@@ -501,11 +502,11 @@ msgstr ""
 msgid "certificates"
 msgstr ""
 
-#: certificates/views.py:24
+#: certificates/views.py:25
 msgid "Your full name, as it should appear on the certificate"
 msgstr "Ձեր անուն-ազգանունը, ինչպես պետք է գրվի վկայականում"
 
-#: certificates/views.py:25 certificates/views.py:34
+#: certificates/views.py:26 certificates/views.py:35
 msgid ""
 "Your full name is printed on the PDF. The public check page shows only your "
 "first name."
@@ -513,19 +514,19 @@ msgstr ""
 "Ձեր անունն ու ազգանունը տպվում են PDF-ում։ Հանրային ստուգման էջում երևում է "
 "միայն ձեր անունը։"
 
-#: certificates/views.py:33
+#: certificates/views.py:34
 msgid "Your full name in Latin letters"
 msgstr "Ձեր անուն-ազգանունը լատինատառ"
 
-#: certificates/views.py:37
+#: certificates/views.py:38
 msgid "Your full name in Armenian letters"
 msgstr "Ձեր անուն-ազգանունը հայատառ"
 
-#: certificates/views.py:38
+#: certificates/views.py:39
 msgid "Optional. If you leave it empty, both halves show the name above."
 msgstr "Պարտադիր չէ։ Եթե դատարկ թողնեք, երկու կեսերում էլ կգրվի վերևի անունը։"
 
-#: certificates/views.py:50 certificates/views.py:88
+#: certificates/views.py:67 certificates/views.py:99
 msgid "Congratulations! Your certificate is ready."
 msgstr "Շնորհավորում ենք։ Ձեր վկայականը պատրաստ է։"
 
@@ -1439,7 +1440,7 @@ msgid "Mentor assigned"
 msgstr "Մենթորը նշանակված է"
 
 #: mentoring/models.py:23 templates/learning/_picked_topic.html:10
-#: templates/learning/_topic_state.html:2 templates/learning/path.html:81
+#: templates/learning/_programme.html:7 templates/learning/_topic_state.html:2
 #: templates/learning/quiz.html:37 templates/learning/scenes.html:30
 msgid "Completed"
 msgstr "Ավարտված է"
@@ -1460,7 +1461,7 @@ msgstr ""
 msgid "Telegram"
 msgstr ""
 
-#: mentoring/models.py:30
+#: mentoring/models.py:30 templates/accounts/account.html:12
 msgid "Email"
 msgstr "Էլ. փոստ"
 
@@ -1769,46 +1770,55 @@ msgstr "Կանգնեցնել շարժումը"
 msgid "Start movement"
 msgstr "Միացնել շարժումը"
 
-#: templates/accounts/account.html:2 templates/accounts/account.html:7
+#: templates/accounts/account.html:2 templates/accounts/account.html:9
 #: templates/base.html:50 templates/base.html:79
 msgid "My account"
 msgstr "Իմ հաշիվը"
 
-#: templates/accounts/account.html:13
+#: templates/accounts/account.html:14 templates/accounts/register.html:27
+#: templates/learning/path.html:11
+msgid "Your goals"
+msgstr "Ձեր նպատակները"
+
+#: templates/accounts/account.html:19 templates/learning/path.html:54
+msgid "Your pressed flowers"
+msgstr "Ձեր չորացրած ծաղիկները"
+
+#: templates/accounts/account.html:29
 msgid "My details"
 msgstr "Իմ տվյալները"
 
-#: templates/accounts/account.html:15
+#: templates/accounts/account.html:31
 msgid "Save"
 msgstr "Պահպանել"
 
-#: templates/accounts/account.html:19
+#: templates/accounts/account.html:36
 msgid "Change my password"
 msgstr "Փոխել գաղտնաբառս"
 
-#: templates/accounts/account.html:21
+#: templates/accounts/account.html:38
 msgid "Change password"
 msgstr "Փոխել գաղտնաբառը"
 
-#: templates/accounts/account.html:25
+#: templates/accounts/account.html:42
 msgid "My information"
 msgstr "Իմ տեղեկությունները"
 
-#: templates/accounts/account.html:26
+#: templates/accounts/account.html:43
 msgid "Download everything HERworld keeps about you, or delete your account."
 msgstr ""
 "Ներբեռնեք այն ամենը, ինչ HERworld-ը պահում է ձեր մասին, կամ ջնջեք ձեր "
 "հաշիվը։"
 
-#: templates/accounts/account.html:28
+#: templates/accounts/account.html:45
 msgid "Download my information"
 msgstr "Ներբեռնել իմ տվյալները"
 
-#: templates/accounts/account.html:29 templates/accounts/delete.html:5
+#: templates/accounts/account.html:46 templates/accounts/delete.html:5
 msgid "Delete my account"
 msgstr "Ջնջել իմ հաշիվը"
 
-#: templates/accounts/account.html:34 templates/base.html:52
+#: templates/accounts/account.html:51 templates/base.html:52
 #: templates/base.html:81
 msgid "Log out"
 msgstr "Դուրս գալ"
@@ -2090,10 +2100,6 @@ msgstr ""
 msgid "Your account"
 msgstr "Ձեր հաշիվը"
 
-#: templates/accounts/register.html:27 templates/learning/path.html:11
-msgid "Your goals"
-msgstr "Ձեր նպատակները"
-
 #: templates/accounts/register.html:33
 msgid "Your privacy"
 msgstr "Ձեր գաղտնիությունը"
@@ -2212,12 +2218,12 @@ msgid "Skip to content"
 msgstr "Անցնել բովանդակությանը"
 
 #: templates/base.html:51 templates/base.html:80
-#: templates/certificates/mine.html:2 templates/certificates/mine.html:8
+#: templates/certificates/mine.html:2 templates/certificates/mine.html:9
 msgid "My certificate"
 msgstr "Իմ վկայականը"
 
 #: templates/base.html:57 templates/base.html:84 templates/core/home.html:22
-#: templates/core/home.html:143 templates/learning/quiz.html:56
+#: templates/core/home.html:143 templates/learning/quiz.html:61
 #: templates/learning/scenes.html:52 templates/learning/track_detail.html:17
 msgid "Join for free"
 msgstr "Միանալ անվճար"
@@ -2291,15 +2297,11 @@ msgstr "Կապ մեզ հետ"
 msgid "Privacy: how we use your information"
 msgstr "Գաղտնիություն. ինչպես ենք օգտագործում ձեր տվյալները"
 
-#: templates/certificates/mine.html:7 templates/mentoring/request.html:7
-msgid "Your next step"
-msgstr "Ձեր հաջորդ քայլը"
-
-#: templates/certificates/mine.html:12
+#: templates/certificates/_award.html:7
 msgid "HERworld · Certificate of completion"
 msgstr "HERworld · Ավարտական հավաստագիր"
 
-#: templates/certificates/mine.html:14 templates/certificates/pdf.html:35
+#: templates/certificates/_award.html:9 templates/certificates/pdf.html:35
 msgid ""
 "This certifies that the participant named above has completed HERworld’s "
 "citizenship practice, job interview exercises and everyday conversation "
@@ -2309,30 +2311,32 @@ msgstr ""
 "քաղաքացիության թեստի, աշխատանքի հարցազրույցի և առօրյա զրույցների "
 "վարժանքները։"
 
-#: templates/certificates/mine.html:15 templates/certificates/mine.html:51
-#: templates/certificates/pdf.html:37
+#: templates/certificates/_award.html:10 templates/certificates/pdf.html:37
 #, python-format
 msgid "Completed on %(date)s"
 msgstr "Ավարտի ամսաթիվ՝ %(date)s"
 
-#: templates/certificates/mine.html:15 templates/certificates/mine.html:51
-#: templates/certificates/pdf.html:37
+#: templates/certificates/_award.html:10 templates/certificates/pdf.html:37
 msgid "Code"
 msgstr "Կոդ"
 
-#: templates/certificates/mine.html:16 templates/certificates/pdf.html:37
+#: templates/certificates/_award.html:11 templates/certificates/pdf.html:37
 msgid "Issued by the HERworld project team"
 msgstr "Տրամադրել է HERworld ծրագրի թիմը"
 
-#: templates/certificates/mine.html:19 templates/certificates/mine.html:54
+#: templates/certificates/_award.html:15
 msgid "Print or save as PDF"
 msgstr "Տպել կամ պահպանել PDF ձևաչափով"
 
-#: templates/certificates/mine.html:20 templates/certificates/mine.html:55
+#: templates/certificates/_award.html:16
 msgid "See the public check page"
 msgstr "Բացել ստուգման էջը"
 
-#: templates/certificates/mine.html:22
+#: templates/certificates/mine.html:8 templates/mentoring/request.html:7
+msgid "Your next step"
+msgstr "Ձեր հաջորդ քայլը"
+
+#: templates/certificates/mine.html:12
 msgid ""
 "Employers can check your certificate by scanning the QR code or by entering "
 "the code on our website."
@@ -2340,44 +2344,38 @@ msgstr ""
 "Գործատուները կարող են ստուգել վկայականը՝ սկանավորելով QR կոդը կամ "
 "մուտքագրելով կոդը մեր կայքում։"
 
-#: templates/certificates/mine.html:24 templates/mentoring/request.html:25
+#: templates/certificates/mine.html:14 templates/mentoring/request.html:25
 msgid "Who would you like to speak with?"
 msgstr "Ո՞ւմ հետ կցանկանայիք զրուցել։"
 
-#: templates/certificates/mine.html:25
+#: templates/certificates/mine.html:15
 msgid ""
 "An HR specialist, a social worker or a teacher can help with your next step."
 msgstr ""
 "Մարդկային ռեսուրսների մասնագետը, սոցիալական աշխատողը կամ ուսուցիչը կարող են "
 "օգնել ձեր հաջորդ քայլում։"
 
-#: templates/certificates/mine.html:26 templates/guides/detail.html:34
-#: templates/learning/path.html:99 templates/mentoring/request.html:2
+#: templates/certificates/mine.html:16 templates/guides/detail.html:34
+#: templates/learning/path.html:91 templates/mentoring/request.html:2
 #: templates/mentoring/request.html:8
 msgid "Ask for a consultation"
 msgstr "Խնդրել խորհրդատվություն"
 
-#: templates/certificates/mine.html:29 templates/certificates/mine.html:58
-#: templates/learning/_lesson_head.html:10 templates/learning/quiz.html:67
-#: templates/learning/scenes.html:63
-msgid "Progress"
-msgstr "Առաջընթաց"
-
-#: templates/certificates/mine.html:30 templates/certificates/mine.html:59
+#: templates/certificates/mine.html:19 templates/certificates/mine.html:42
 #: templates/learning/path.html:73 templates/mentoring/request.html:11
 #, python-format
 msgid "Completed activities: %(count)s of %(total)s"
 msgstr "Ավարտված առաջադրանքներ՝ %(count)s/%(total)s"
 
-#: templates/certificates/mine.html:33 templates/certificates/mine.html:62
+#: templates/certificates/mine.html:23 templates/certificates/mine.html:48
 msgid "Congratulations! You can get your certificate."
 msgstr "Շնորհավորում ենք։ Կարող եք ստանալ ձեր վկայականը։"
 
-#: templates/certificates/mine.html:35 templates/certificates/mine.html:64
+#: templates/certificates/mine.html:25 templates/certificates/mine.html:50
 msgid "Create my certificate"
 msgstr "Ստեղծել վկայականը"
 
-#: templates/certificates/mine.html:38 templates/mentoring/request.html:10
+#: templates/certificates/mine.html:28 templates/mentoring/request.html:10
 msgid ""
 "Complete both quizzes and all four scenes with an approved account to unlock"
 " your certificate and ask for a consultation."
@@ -2385,19 +2383,24 @@ msgstr ""
 "Հավաստագիր ստանալու և խորհրդատվություն խնդրելու համար հաստատված հաշվով "
 "ավարտեք երկու թեստն ու բոլոր չորս տեսարանները։"
 
-#: templates/certificates/mine.html:39 templates/mentoring/request.html:12
+#: templates/certificates/mine.html:29 templates/mentoring/request.html:12
 msgid "Continue learning"
 msgstr "Շարունակել ուսուցումը"
 
-#: templates/certificates/mine.html:44
+#: templates/certificates/mine.html:34
 msgid "HERworld Academy certificate"
 msgstr "HERworld ակադեմիայի վկայական"
 
-#: templates/certificates/mine.html:45
+#: templates/certificates/mine.html:35
 msgid "For the job search course and the course on women’s rights."
 msgstr "Աշխատանքի որոնման և կանանց իրավունքների դասընթացների համար։"
 
-#: templates/certificates/mine.html:67
+#: templates/certificates/mine.html:43 templates/learning/_lesson_head.html:10
+#: templates/learning/quiz.html:72 templates/learning/scenes.html:63
+msgid "Progress"
+msgstr "Առաջընթաց"
+
+#: templates/certificates/mine.html:53
 msgid ""
 "With an approved account, finish the lessons and quizzes of these courses "
 "and pass the final quiz:"
@@ -2728,7 +2731,6 @@ msgid "<strong>A certificate</strong> employers can check"
 msgstr "<strong>Վկայական</strong>, որը գործատուները կարող են ստուգել"
 
 #: templates/core/home.html:58
-#| msgid "How to join"
 msgid "How it grows"
 msgstr "Ինչպես է այն աճում"
 
@@ -2765,7 +2767,7 @@ msgstr ""
 "որքան ցանկանում եք․ մենք պահում ենք ձեր լավագույն արդյունքը։"
 
 #: templates/core/home.html:76 templates/learning/_lesson_side.html:19
-#: templates/learning/path.html:112
+#: templates/learning/path.html:104
 msgid "Practise"
 msgstr "Վարժվել"
 
@@ -2817,8 +2819,9 @@ msgid_plural "%(n)s topics"
 msgstr[0] "%(n)s թեմա"
 msgstr[1] "%(n)s թեմա"
 
-#: templates/core/home.html:110 templates/learning/_topic_state.html:2
-#: templates/learning/path.html:81 templates/learning/track_list.html:23
+#: templates/core/home.html:110 templates/learning/_programme.html:7
+#: templates/learning/_topic_state.html:2
+#: templates/learning/track_list.html:23
 msgid "Locked"
 msgstr "Փակ է"
 
@@ -3566,14 +3569,18 @@ msgstr "Շարունակել"
 msgid "Start"
 msgstr "Սկսել"
 
+#: templates/learning/_programme.html:7
+msgid "In progress"
+msgstr "Ընթացքում է"
+
+#: templates/learning/_programme.html:7 templates/learning/_topic_state.html:2
+msgid "Not started"
+msgstr "Դեռ չեք սկսել"
+
 #: templates/learning/_topic_state.html:2
 #, python-format
 msgid "%(done)s of %(total)s done"
 msgstr "%(done)s / %(total)s ավարտված"
-
-#: templates/learning/_topic_state.html:2 templates/learning/path.html:81
-msgid "Not started"
-msgstr "Դեռ չեք սկսել"
 
 #: templates/learning/activity.html:18
 msgid "Listen"
@@ -3692,13 +3699,9 @@ msgstr "Ձեզ համար բաց թեմաներ"
 msgid "Continue where you left off"
 msgstr "Շարունակեք այնտեղից, որտեղ կանգ էիք առել"
 
-#: templates/learning/path.html:41 templates/learning/quiz.html:47
+#: templates/learning/path.html:41 templates/learning/quiz.html:54
 msgid "A new topic is open for you:"
 msgstr "Ձեզ համար բացվել է նոր թեմա՝"
-
-#: templates/learning/path.html:54
-msgid "Your pressed flowers"
-msgstr "Ձեր չորացրած ծաղիկները"
 
 #: templates/learning/path.html:55
 msgid ""
@@ -3725,19 +3728,15 @@ msgstr "Ստանալ վկայականը"
 msgid "See what is left"
 msgstr "Ինչ է մնացել"
 
-#: templates/learning/path.html:81
-msgid "In progress"
-msgstr "Ընթացքում է"
-
-#: templates/learning/path.html:92
+#: templates/learning/path.html:84
 msgid "Get a consultation"
 msgstr "Ստանալ խորհրդատվություն"
 
-#: templates/learning/path.html:94
+#: templates/learning/path.html:86
 msgid "Your request"
 msgstr "Ձեր հարցումը"
 
-#: templates/learning/path.html:97
+#: templates/learning/path.html:89
 msgid ""
 "Get one-to-one help with your CV, an interview, your documents or your "
 "business idea."
@@ -3745,15 +3744,15 @@ msgstr ""
 "Ստացեք անհատական օգնություն ինքնակենսագրության, հարցազրույցի, փաստաթղթերի "
 "կամ բիզնես գաղափարի հարցում։"
 
-#: templates/learning/path.html:99
+#: templates/learning/path.html:91
 msgid "See my request"
 msgstr "Իմ հարցումը"
 
-#: templates/learning/path.html:104
+#: templates/learning/path.html:96
 msgid "Your Minecraft sessions"
 msgstr "Ձեր Minecraft դասընթացները"
 
-#: templates/learning/path.html:111
+#: templates/learning/path.html:103
 msgid ""
 "In a group session, visit our Minecraft centre: an administrative office, "
 "interview preparation and career advising."
@@ -3761,7 +3760,7 @@ msgstr ""
 "Խմբային դասընթացի ժամանակ այցելեք մեր կենտրոնը Minecraft-ում՝ վարչական "
 "գրասենյակ, հարցազրույցի նախապատրաստում և կարիերայի խորհրդատվություն։"
 
-#: templates/learning/path.html:118
+#: templates/learning/path.html:110
 msgid "Answer"
 msgstr "Պատասխանել"
 
@@ -3790,21 +3789,40 @@ msgstr ""
 msgid "Start quiz"
 msgstr "Սկսել թեստը"
 
-#: templates/learning/quiz.html:43 templates/learning/scenes.html:45
+#: templates/learning/quiz.html:45 templates/learning/scenes.html:45
 msgid "Well done!"
 msgstr "Հիանալի է։"
 
-#: templates/learning/quiz.html:44
+#: templates/learning/quiz.html:46
 #, python-format
 msgid "You answered all %(total)s questions correctly."
 msgstr "Ճիշտ եք պատասխանել բոլոր %(total)s հարցերին։"
 
-#: templates/learning/quiz.html:45
+#: templates/learning/quiz.html:47
 #, python-format
 msgid "Right on the first try: %(score)s of %(total)s."
 msgstr "Ճիշտ առաջին փորձից՝ %(score)s / %(total)s։"
 
+#: templates/learning/quiz.html:48
+#| msgid ""
+#| "Each finished quiz leaves a flower, with one petal for every question. A "
+#| "dark petal means right on the first try."
+msgid ""
+"One petal for each question. A dark petal means right on the first try."
+msgstr ""
+"Մեկ թերթիկ՝ յուրաքանչյուր հարցի համար։ Մուգ թերթիկը նշանակում է՝ ճիշտ է "
+"առաջին փորձից։"
+
+#: templates/learning/quiz.html:49 templates/learning/scenes.html:48
+msgid "Your result is saved."
+msgstr "Արդյունքը պահպանված է։"
+
 #: templates/learning/quiz.html:49
+#| msgid "Your pressed flowers"
+msgid "See your flowers"
+msgstr "Տեսնել ձեր ծաղիկները"
+
+#: templates/learning/quiz.html:56
 #, python-format
 msgid ""
 "To open the topic “%(topic)s”, get at least %(percent)s%% right on the first"
@@ -3814,11 +3832,7 @@ msgstr ""
 "առնվազն %(percent)s%%-ին։ Կրկին կարդացեք դասը և վերսկսեք թեստը, երբ "
 "ցանկանաք։"
 
-#: templates/learning/quiz.html:52 templates/learning/scenes.html:48
-msgid "Your result is saved."
-msgstr "Արդյունքը պահպանված է։"
-
-#: templates/learning/quiz.html:54 templates/learning/scenes.html:50
+#: templates/learning/quiz.html:59 templates/learning/scenes.html:50
 msgid ""
 "Practice complete. This result won't appear in your account until the team "
 "accepts you into the pilot."
@@ -3826,60 +3840,60 @@ msgstr ""
 "Փորձնական թեստն ավարտված է։ Այս արդյունքը չի գրանցվի ձեր հաշվում, մինչև թիմը"
 " ձեզ ընդունի փորձնական խմբում։"
 
-#: templates/learning/quiz.html:56 templates/learning/scenes.html:52
+#: templates/learning/quiz.html:61 templates/learning/scenes.html:52
 msgid "Practice complete. This result won't appear in your account."
 msgstr "Փորձնական թեստն ավարտված է։ Այս արդյունքը չի գրանցվի ձեր հաշվում։"
 
-#: templates/learning/quiz.html:59 templates/learning/scenes.html:56
+#: templates/learning/quiz.html:64 templates/learning/scenes.html:56
 msgid "Next activity"
 msgstr "Հաջորդ առաջադրանքը"
 
-#: templates/learning/quiz.html:60
+#: templates/learning/quiz.html:65
 msgid "Retake quiz"
 msgstr "Կրկնել թեստը"
 
-#: templates/learning/quiz.html:61
+#: templates/learning/quiz.html:66
 msgid "Back to lessons"
 msgstr "Վերադառնալ դասերին"
 
-#: templates/learning/quiz.html:66
+#: templates/learning/quiz.html:71 templates/surveys/take.html:26
 #, python-format
 msgid "Question %(n)s of %(total)s"
 msgstr "Հարց %(n)s / %(total)s"
 
-#: templates/learning/quiz.html:72
+#: templates/learning/quiz.html:77
 msgid "Choose an answer first."
 msgstr "Նախ ընտրեք պատասխան։"
 
-#: templates/learning/quiz.html:87
+#: templates/learning/quiz.html:92
 msgid "That's right!"
 msgstr "Ճիշտ է։"
 
-#: templates/learning/quiz.html:87
+#: templates/learning/quiz.html:92
 msgid "Try another answer."
 msgstr "Փորձեք այլ պատասխան։"
 
-#: templates/learning/quiz.html:92
+#: templates/learning/quiz.html:97
 msgid "Check answer"
 msgstr "Ստուգել պատասխանը"
 
-#: templates/learning/quiz.html:97
+#: templates/learning/quiz.html:102
 msgid "Finish quiz"
 msgstr "Ավարտել թեստը"
 
-#: templates/learning/quiz.html:98
+#: templates/learning/quiz.html:103
 msgid "Next question"
 msgstr "Հաջորդ հարցը"
 
-#: templates/learning/quiz.html:100 templates/learning/quiz.html:107
+#: templates/learning/quiz.html:105 templates/learning/quiz.html:112
 msgid "Leave quiz"
 msgstr "Դուրս գալ թեստից"
 
-#: templates/learning/quiz.html:104
+#: templates/learning/quiz.html:109
 msgid "Leave the quiz? Your unfinished answers may be lost."
 msgstr "Դուրս գա՞լ թեստից։ Անավարտ պատասխանները կարող են չպահպանվել։"
 
-#: templates/learning/quiz.html:106
+#: templates/learning/quiz.html:111
 msgid "Keep practising"
 msgstr "Շարունակել վարժանքը"
 
@@ -4021,15 +4035,15 @@ msgstr "Թարմացնել դիմումը"
 msgid "Send my request"
 msgstr "Ուղարկել հարցումը"
 
-#: templates/surveys/take.html:7
+#: templates/surveys/take.html:12
 msgid "Last step of your registration"
 msgstr "Գրանցման վերջին քայլը"
 
-#: templates/surveys/take.html:7
+#: templates/surveys/take.html:12
 msgid "Questionnaire"
 msgstr "Հարցաթերթիկ"
 
-#: templates/surveys/take.html:11
+#: templates/surveys/take.html:16
 msgid ""
 "Please answer every question to finish creating your account. It takes about"
 " 3 minutes."
@@ -4037,11 +4051,11 @@ msgstr ""
 "Հաշվի ստեղծումն ավարտելու համար խնդրում ենք պատասխանել բոլոր հարցերին։ Դա "
 "կտևի մոտ 3 րոպե։"
 
-#: templates/surveys/take.html:12
+#: templates/surveys/take.html:17
 msgid "You can leave a question empty if you prefer not to answer."
 msgstr "Կարող եք հարցը թողնել անպատասխան, եթե չեք ցանկանում պատասխանել։"
 
-#: templates/surveys/take.html:13
+#: templates/surveys/take.html:18
 msgid ""
 "Only the HERworld team can read your answers. Our reports use numbers, never"
 " names."
@@ -4049,15 +4063,15 @@ msgstr ""
 "Ձեր պատասխանները կարող է կարդալ միայն HERworld-ի թիմը։ Մեր զեկույցներում "
 "օգտագործում ենք թվեր, ոչ երբեք անուններ։"
 
-#: templates/surveys/take.html:15
+#: templates/surveys/take.html:20
 msgid "Some questions still need an answer. They are marked below."
 msgstr "Որոշ հարցեր դեռ պատասխանի կարիք ունեն։ Դրանք նշված են ստորև։"
 
-#: templates/surveys/take.html:19
+#: templates/surveys/take.html:31
 msgid "Finish my registration"
 msgstr "Ավարտել գրանցումը"
 
-#: templates/surveys/take.html:19
+#: templates/surveys/take.html:31
 msgid "Send my answers"
 msgstr "Ուղարկել պատասխանները"
 

@@ -56,7 +56,7 @@
   <ul class="pressed">
     {% for f in quiz_flowers %}
     <li>
-      <svg viewBox="-52 -52 104 104" width="140" height="140" aria-hidden="true" focusable="false">{% for p in f.petals %}<use href="#hw-petal" transform="{{ p.transform }}" fill="{% if p.right %}#B83B68{% else %}#fff{% endif %}" stroke="#750A38" stroke-width=".35"/>{% endfor %}<circle r="5" fill="#750A38"/></svg>
+      {% include "learning/_pressed_flower.html" with petals=f.petals %}
       <a href="{{ f.attempt.activity.get_absolute_url }}">{{ f.attempt.activity.title }}</a>
       <span>{% blocktranslate with score=f.attempt.score total=f.attempt.total %}Best result: {{ score }} of {{ total }} right on the first try{% endblocktranslate %}</span>
     </li>
@@ -73,15 +73,7 @@
       <p class="muted">{% blocktranslate with count=programme_done total=programme|length %}Completed activities: {{ count }} of {{ total }}{% endblocktranslate %}</p>
       <a class="btn small {% if cert_ready %}primary{% endif %}" href="{% url 'certificates:mine' %}">{% if cert_ready %}{% translate "Get my certificate" %}{% else %}{% translate "See what is left" %}{% endif %}</a>
     </div>
-    <ol class="programme">
-      {% for row in programme %}{% with a=row.activity %}
-      <li>
-        <svg viewBox="-13 -13 26 26" width="48" height="48" aria-hidden="true" focusable="false">{% if row.state == "done" %}<use href="#hw-flower" fill="#F3C4D8"/>{% else %}<use href="#hw-bud" transform="scale(1.7)" fill="{% if row.lock %}#C9AEBA{% else %}#F3C4D8{% endif %}"/>{% endif %}</svg>
-        <span><a href="{{ a.get_absolute_url }}">{{ a.title }}</a><span class="where">{{ a.track.title }}</span></span>
-        {% if row.state == "done" %}<span class="badge done">✓ {% translate "Completed" %}</span>{% elif row.lock %}<span class="badge todo">{% translate "Locked" %}</span>{% elif row.state == "active" %}<span class="badge active">{% translate "In progress" %}</span>{% else %}<span class="badge todo">{% translate "Not started" %}</span>{% endif %}
-      </li>
-      {% endwith %}{% endfor %}
-    </ol>
+    {% include "learning/_programme.html" %}
   </div>
 </div></section>
 
