@@ -29,6 +29,7 @@
     <h2>{% translate "Who we are" %}</h2>
     <p>{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
   </div>
+  {% if members %}
   <div class="wrap team-part" id="team">
     <h2>{% translate "The people behind HERworld" %}</h2>
     <div class="grid three" style="margin-top:1.5rem">
@@ -40,10 +41,9 @@
         {% if m.location %}<p class="muted small">{{ m.location }}</p>{% endif %}
         <p>{{ m.bio }}</p>
       </div>
-      {% empty %}
-      <p class="muted">{% translate "Team profiles are coming soon." %}</p>
       {% endfor %}
     </div>
   </div>
+  {% endif %}
 </section>
 {% endblock %}

@@ -1,89 +1,105 @@
 {% extends "base.html" %}{% load static i18n %}
 {% comment %}
-  "Help": paperwork guides, help near you and jobs as three sections of one page. They were three
-  tabbed pages until 21 Dec 2026; the owner merged them so a learner only has to scroll. The jump
-  buttons at the top are ordinary #anchors, so they also work without JavaScript.
+  "Help": the emergency numbers stay in view, then one question, "What do you need?". Choosing an
+  answer shows only that part (showNeed in pages.js). Every part is in the page, so without
+  JavaScript the answers are ordinary #anchors to a complete list.
+  data-need = an answer; data-for = the answers a part belongs to.
 {% endcomment %}
 {% block title %}{% translate "Help" %} · HERworld{% endblock %}
 {% block description %}{% translate "Step-by-step guides to documents, residence, work and social support in Armenia, checked by the HERworld team." %}{% endblock %}
 {% block content %}
-<section class="section">
-  <div class="wrap">
+<div class="help" data-needs>
+  <section class="sos" aria-labelledby="sos-title">
+    <div class="wrap">
+      <p id="sos-title">{% translate "In danger now?" %}</p>
+      <ul>
+        <li><a href="tel:112"><strong>112</strong> <span>{% translate "Police and rescue" %}</span></a></li>
+        <li><a href="tel:103"><strong>103</strong> <span>{% translate "Ambulance" %}</span></a></li>
+        <li><a href="tel:+37499887808"><strong>099 887 808</strong> <span>{% translate "Domestic abuse support" %}</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap section">
     <span class="kicker">{% translate "Help" %}</span>
     <h1>{% translate "Help with paperwork, support and work" %}</h1>
-    <nav class="btn-row jump" aria-label="{% translate 'On this page' %}">
-      <a class="btn" href="#paperwork">{% translate "Paperwork" %}</a>
-      <a class="btn" href="#help-near-you">{% translate "Help near you" %}</a>
-      <a class="btn" href="#jobs">{% translate "Jobs" %}</a>
+
+    <nav class="needs" id="needs" aria-labelledby="needs-title">
+      <h2 id="needs-title">{% translate "What do you need?" %}</h2>
+      <ul>
+        {% for n in needs %}<li><a href="#need-{{ n.need }}" data-need="{{ n.need }}">{{ n.label }}</a></li>
+        {% endfor %}<li><a href="#everything" data-need="all">{% translate "Show everything" %}</a></li>
+      </ul>
     </nav>
 
-    <section class="help-part" id="paperwork" aria-labelledby="paperwork-title">
-      <h2 id="paperwork-title">{% translate "Get your paperwork done, step by step" %}</h2>
-      <p class="lead" style="max-width:60ch">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>
-      {% for group, items in groups.items %}
-        <h3 style="margin:2rem 0 1rem">{{ group }}</h3>
+    <div id="everything">
+      {% if groups %}
+      <section class="help-part" id="need-paperwork" data-for="paperwork migration" aria-labelledby="paperwork-title">
+        <h2 id="paperwork-title">{% translate "Get your paperwork done, step by step" %}</h2>
+        <p class="lead">{% translate "Each guide is checked by our team and links to the official source. Rules can change: always check the date at the bottom of the guide." %}</p>
+        {% for group, items in groups.items %}
+        <h3>{{ group }}</h3>
         <ul class="topics">{% for g in items %}
           <li><a class="topic" href="{{ g.get_absolute_url }}"><span class="num"><span class="icon-box" style="width:2.75rem;height:2.75rem"><img class="px" src="{% static 'img/icons/guide.svg' %}" alt="" style="width:1.75rem;height:1.75rem" width="24" height="24"></span></span><span class="title">{{ g.title }}</span><span class="summary">{{ g.summary|truncatewords:25 }}</span><span class="foot"><span>{% translate "Checked on" %} {{ g.last_checked|date:"d.m.Y" }}</span><strong>{% translate "Open" %} →</strong></span></a></li>
         {% endfor %}</ul>
-      {% empty %}
-        <div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon, or ask for a consultation now." %}</div>
-      {% endfor %}
-    </section>
-
-    <section class="help-part" id="help-near-you" aria-labelledby="help-near-you-title">
-      <h2 id="help-near-you-title">{% translate "Organisations that can help" %}</h2>
-      <p class="lead" style="max-width:60ch">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %}</p>
-      <div class="notice"><strong>{% translate "In danger now?" %}</strong> {% translate "Police and rescue" %}: <a href="tel:112"><strong>112</strong></a> · {% translate "Ambulance" %}: <a href="tel:103"><strong>103</strong></a> · {% translate "Domestic abuse support" %}: <a href="tel:+37499887808"><strong>099 887 808</strong></a></div>
-      {% if resource_groups %}<nav class="btn-row" style="margin-top:1.25rem" aria-label="{% translate 'Organisations that can help' %}">
-        {% for group in resource_groups %}<a class="btn small ghost" href="#org-{{ forloop.counter }}">{{ group }}</a>{% endfor %}
-      </nav>{% endif %}
-      {% for group, items in resource_groups.items %}
-        <h3 id="org-{{ forloop.counter }}" style="margin:2rem 0 1rem;scroll-margin-top:1rem">{{ group }}</h3>
-        <div class="grid three">
-          {% for r in items %}
-          <div class="card">
-            <div class="org-head">
-              {% if r.logo %}<img class="org-logo" src="{{ r.logo.url }}" alt="" loading="lazy">{% endif %}
-              <h4>{{ r.name }}</h4>
-            </div>
-            {% if r.city %}<p><span class="chip"><span class="dot" aria-hidden="true"></span>{{ r.city }}</span></p>{% endif %}
-            <p>{{ r.description }}</p>
-            <div class="btn-row">
-              {% if r.url %}<a class="btn small" href="{{ r.url }}" rel="noopener" target="_blank">{% translate "Website" %} ↗</a>{% endif %}
-              {% if r.phone %}<a class="btn small ghost" href="tel:{{ r.tel }}">{{ r.phone }}</a>{% endif %}
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      {% empty %}
-        <div class="notice">{% translate "Our team is preparing this list. Come back soon." %}</div>
-      {% endfor %}
-      {% if resource_groups %}<p class="small muted" style="margin-top:1.5rem">{% translate "Confirm fees, eligibility and availability directly with each service. Logos identify the services and do not mean a partnership with HERworld." %}</p>{% endif %}
-    </section>
-
-    <section class="help-part" id="jobs" aria-labelledby="jobs-title">
-      <h2 id="jobs-title">{% translate "Explore jobs in Armenia" %}</h2>
-      {% if vacancies %}
-        <h3 style="margin:1.5rem 0 1rem">{% translate "Opportunities checked by our team" %}</h3>
-        <div class="grid two">
-          {% for v in vacancies %}
-          <div class="card">
-            <h4>{{ v.title }}</h4>
-            <p class="muted small">{{ v.employer }}{% if v.city %} · {{ v.city }}{% endif %}{% if v.closes_on %} · {% translate "until" %} {{ v.closes_on|date:"d.m.Y" }}{% endif %}</p>
-            {% if v.languages %}<p class="small"><span class="chip"><span class="dot" aria-hidden="true"></span>{{ v.languages }}</span></p>{% endif %}
-            <p>{{ v.description|truncatewords:40 }}</p>
-            <a class="btn small primary" href="{{ v.url }}" rel="noopener" target="_blank">{% translate "See and apply" %} ↗</a>
-          </div>
-          {% endfor %}
-        </div>
+        {% endfor %}
+      </section>
       {% endif %}
-      <h3 style="margin:2rem 0 1rem">{% translate "Job websites" %}</h3>
-      <div class="grid two">
-        <div class="card"><h4>staff.am</h4><p>{% translate "Filter by junior level or by jobs that include training." %}</p><a class="btn small" href="https://staff.am/" rel="noopener" target="_blank">{% translate "View openings" %} ↗</a></div>
-        <div class="card"><h4>job.am</h4><p>{% translate "Browse by industry and city." %}</p><a class="btn small" href="https://job.am/" rel="noopener" target="_blank">{% translate "Browse jobs" %} ↗</a></div>
-      </div>
-      <div class="notice info" style="margin-top:2rem">{% translate "Want help with your CV or an interview? Ask for a consultation from your Home page." %}</div>
-    </section>
+
+      {% for group in organisations %}
+      <section class="help-part" id="need-{{ group.need }}" data-for="{{ group.need }}" aria-labelledby="need-{{ group.need }}-title">
+        <h2 id="need-{{ group.need }}-title">{{ group.label }}</h2>
+        <ul class="orgs">
+          {% for r in group.items %}
+          <li>
+            {% if r.logo %}<img class="org-logo" src="{{ r.logo.url }}" alt="" loading="lazy">{% endif %}
+            <div class="org-text">
+              <h3>{{ r.name }}</h3>
+              {% if r.city %}<p class="muted small">{{ r.city }}</p>{% endif %}
+              <p>{{ r.description }}</p>
+            </div>
+            <div class="org-links">
+              {% if r.phone %}<a class="org-phone" href="tel:{{ r.tel }}">{{ r.phone }}</a>{% endif %}
+              {% if r.url %}<a href="{{ r.url }}" rel="noopener" target="_blank">{% translate "Website" %} ↗<span class="visually-hidden"> {{ r.name }} ({% translate "opens in a new tab" %})</span></a>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if group.need == "migration" and not groups %}<div class="notice">{% translate "Our team is writing and checking the first guides. Come back soon, or ask for a consultation now." %}</div>{% endif %}
+      </section>
+      {% empty %}
+      <div class="notice">{% translate "Our team is preparing this list. Come back soon." %}</div>
+      {% endfor %}
+
+      <section class="help-part" {% if jobs_only_here %}id="need-jobs" {% endif %}data-for="jobs" aria-labelledby="jobs-title">
+        <h2 id="jobs-title">{% translate "Explore jobs in Armenia" %}</h2>
+        {% if vacancies %}
+          <h3>{% translate "Opportunities checked by our team" %}</h3>
+          <ul class="orgs">
+            {% for v in vacancies %}
+            <li>
+              <div class="org-text">
+                <h4>{{ v.title }}</h4>
+                <p class="muted small">{{ v.employer }}{% if v.city %} · {{ v.city }}{% endif %}{% if v.closes_on %} · {% translate "until" %} {{ v.closes_on|date:"d.m.Y" }}{% endif %}{% if v.languages %} · {{ v.languages }}{% endif %}</p>
+                <p>{{ v.description|truncatewords:40 }}</p>
+              </div>
+              <div class="org-links"><a href="{{ v.url }}" rel="noopener" target="_blank">{% translate "See and apply" %} ↗<span class="visually-hidden"> {{ v.title }} ({% translate "opens in a new tab" %})</span></a></div>
+            </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <h3>{% translate "Job websites" %}</h3>
+        <ul class="orgs">
+          <li><div class="org-text"><h4>staff.am</h4><p>{% translate "Filter by junior level or by jobs that include training." %}</p></div><div class="org-links"><a href="https://staff.am/" rel="noopener" target="_blank">{% translate "View openings" %} ↗</a></div></li>
+          <li><div class="org-text"><h4>job.am</h4><p>{% translate "Browse by industry and city." %}</p></div><div class="org-links"><a href="https://job.am/" rel="noopener" target="_blank">{% translate "Browse jobs" %} ↗</a></div></li>
+        </ul>
+        <div class="notice info">{% translate "Want help with your CV or an interview? Ask for a consultation from your Home page." %}</div>
+      </section>
+    </div>
+    <div class="help-end">
+      <p><a href="#needs" data-need-again>{% translate "Choose something else" %}</a></p>
+      {% if organisations %}<p class="small muted">{% translate "Free services for women in Armenia. If something here is out of date, please tell us." %} {% translate "Confirm fees, eligibility and availability directly with each service. Logos identify the services and do not mean a partnership with HERworld." %}</p>{% endif %}
+    </div>
   </div>
-</section>
+</div>
 {% endblock %}

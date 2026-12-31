@@ -209,6 +209,8 @@ def account(request):
     user = request.user
     profile_form = ProfileForm(instance=user, prefix="profile")
     password_form = PasswordChangeForm(user, prefix="pw")
+    # Django puts the cursor in this field, which would scroll past her name.
+    password_form.fields["old_password"].widget.attrs.pop("autofocus", None)
     if request.method == "POST":
         if "save_profile" in request.POST:
             profile_form = ProfileForm(request.POST, instance=user, prefix="profile")
