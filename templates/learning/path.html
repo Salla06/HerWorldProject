@@ -7,7 +7,6 @@
   <div class="wrap town-top">
     <div class="town-hello">
       <h1>{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>
-      {% if user.goals %}<p class="goals">{% translate "Your goals" %}: <strong>{{ user.get_goals_display }}</strong></p>{% endif %}
       {% if user.application_status == "pending" and not user.is_team %}
       <div class="notice info application-status" role="status">
         <strong>{% translate "Your application is with the team" %}</strong><br>
@@ -28,6 +27,7 @@
 </section>
 
 <section class="section-tight"><div class="wrap">
+  {% if user.goals %}<p>{% translate "Your goals" %}: <strong>{{ user.get_goals_display }}</strong></p>{% endif %}
   <details class="all-topics">
     <summary>{% translate "See all topics as a list" %}</summary>
     {% for p in pathways %}

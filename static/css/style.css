@@ -508,7 +508,6 @@ strong, b { font-weight: 700; }
   .home-town { display: flex; flex-direction: column; }
   .home-town > .town-top { display: contents; }
   .town-hello { padding: 1.4rem var(--gutter) 1rem; }
-  .home-town .goals { display: none; } /* the street comes first on a small screen; her goals are in her account */
   .town { order: 1; }
   .doorstep { order: 2; grid-template-columns: 52px 1fr 52px; gap: .6rem; padding: .9rem var(--gutter); border-bottom: 2px solid var(--edge); }
   .doors { grid-column: 1 / -1; grid-row: 1; }
