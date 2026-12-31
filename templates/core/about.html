@@ -26,24 +26,37 @@
       <li>{% translate "Practice is safe: you can make mistakes and try again." %}</li>
       <li>{% translate "Real people (mentors and facilitators) are part of every path." %}</li>
     </ul>
-    <h2>{% translate "Who we are" %}</h2>
-    <p>{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
   </div>
-  <div class="wrap team-part" id="team">
-    <h2>{% translate "The people behind HERworld" %}</h2>
-    <div class="grid three" style="margin-top:1.5rem">
-      {% for m in members %}
-      <div class="card">
-        <div class="avatar-lg">{% if m.photo %}<img src="{{ m.photo.url }}" alt="">{% else %}{{ m.initials }}{% endif %}</div>
-        <h3>{{ m.name }}</h3>
-        <p class="label">{{ m.role }}</p>
-        {% if m.location %}<p class="muted small">{{ m.location }}</p>{% endif %}
-        <p>{{ m.bio }}</p>
-      </div>
-      {% empty %}
-      <p class="muted">{% translate "Team profiles are coming soon." %}</p>
-      {% endfor %}
+</section>
+
+{# One row per person: portrait, name and role, then what she does. The texts come from the admin (Team members). #}
+<section class="section dark team-part" id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{% translate "The people behind HERworld" %}</h2>
+      <p>{% translate "HERworld was created by a team of five, working with partners in Armenia." %}</p>
     </div>
+    {% if members %}
+    <ul class="crew">
+      {% for m in members %}
+      <li>
+        <div class="portrait">{% if m.photo %}<img src="{{ m.photo.url }}" alt="" width="400" height="400" loading="lazy">{% else %}<span aria-hidden="true">{{ m.initials }}</span>{% endif %}</div>
+        <div class="who">
+          <h3>{{ m.name }}</h3>
+          <p class="role">{{ m.role }}</p>
+          {% if m.location %}<p class="small">{{ m.location }}</p>{% endif %}
+        </div>
+        {% if m.bio_lines|length > 1 %}
+        <ul class="does">{% for line in m.bio_lines %}<li>{{ line }}</li>{% endfor %}</ul>
+        {% elif m.bio_lines %}
+        <p class="does">{{ m.bio_lines.0 }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>{% translate "Team profiles are coming soon." %}</p>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

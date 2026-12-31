@@ -223,7 +223,7 @@ You can also change the status directly in the list and click Save.
 
 **Vacancies** (All applications, HERworld): job offers with employer, city, languages needed, closing date and the link to apply. Untick Published when a job is closed.
 
-**Team members** (All applications, HERworld): the people shown on the About page, with photo and order.
+**Team members** (All applications, HERworld): the people shown on the About page, with photo and order. In **short bio**, write one task per line: the page shows them as a list. Use a photo where the face is in the middle; the site cuts it to a square and makes it smaller. Publish someone only with their agreement.
 
 ## 12. Surveys and exporting data
 

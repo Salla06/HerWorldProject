@@ -3,11 +3,13 @@
 Updated 30 Dec 2026 (finalisation before launch). Keep this file current after every significant task.
 
 ## Current state
-Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 214
+Week-1 foundation built; **online since 30 Dec 2026** at https://herworld-3r8y.onrender.com (own web address to connect). The full learner journey works. 220
 automated tests pass. Critical security issues found in the initial assessment are fixed (PR #1,
 merged).
 
 ## Completed
+- 31 Dec 2026: "The people behind HERworld" redesigned on About (pull request, waiting for the owner's review). Still to do:
+  original photos, each person's agreement, then the five profiles in the admin.
 - 30 Dec 2026: "living tree" direction approved by the owner, to be built in steps. Step 1 done: Log in and Join under a
   cherry tree (same questions and rules as before), survey figures removed from the welcome page (kept on About).
   Step 2 done: the learner's Home as a tree of her topics, with the moment a topic opens and a flower per finished quiz.
