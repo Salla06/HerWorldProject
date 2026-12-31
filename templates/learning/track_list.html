@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load static i18n %}
 {# The Learn page for visitors: topics grouped into learning pathways (approved example, 25 Dec 2026). #}
 {% block title %}{% translate "Learning pathways" %} · HERworld{% endblock %}
 {% block description %}{% translate "Free short lessons and everyday practice for women in Armenia: civic life, job interviews, daily conversations." %}{% endblock %}
@@ -9,12 +9,26 @@
     <h1>{% translate "Learning pathways" %}</h1>
     <p class="lead">{% translate "Choose what you need today. You can start anywhere." %}</p>
     <div class="notice info">{% translate "Introductory topics are open to everyone. To go further and save your progress," %} <a href="{% url 'accounts:register' %}">{% translate "create a free account" %}</a>.</div>
+    {# The same picture boxes as on a learner's Home. Here they lead to the topics further down the page. #}
+    {% if pathways %}
+    <ul class="places pathway-places">
+      {% for p in pathways %}
+      <li><a class="place" href="#{{ p.category }}">
+        <span class="place-picture"><img src="{% static 'img/places/' %}{{ p.category }}.png" alt="" width="720" height="340"{% if forloop.counter > 2 %} loading="lazy"{% endif %}></span>
+        <span class="place-text">
+          <strong>{{ p.name }}</strong>
+          <span>{{ p.description }}</span>
+          <span class="place-foot"><span>{% blocktranslate count n=p.tracks|length %}{{ n }} topic{% plural %}{{ n }} topics{% endblocktranslate %}</span><span class="open">{% translate "Open" %} <span aria-hidden="true">↓</span></span></span>
+        </span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     {% for p in pathways %}
-    <section class="pathway" aria-labelledby="pathway-{{ forloop.counter }}">
+    <section class="pathway" id="{{ p.category }}" aria-labelledby="pathway-{{ forloop.counter }}">
       <div>
         <span class="n" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
         <h2 id="pathway-{{ forloop.counter }}">{{ p.name }}</h2>
-        <p class="muted">{{ p.description }}</p>
       </div>
       <div>
         {% for t in p.tracks %}

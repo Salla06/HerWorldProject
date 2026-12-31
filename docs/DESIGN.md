@@ -172,8 +172,20 @@ version, approved as a clickable demo. Only on a learner's pages; any other page
 - Files: `learning/town.py`, `learning/pictures.py`, `templates/learning/_town.html`, `_building.html`, `area.html`,
   `static/js/town.js`, "The town" in `style.css`; the walking figure and the mountain come from `scripts/draw_town.py`.
 
+## The walk (welcome page, owner's choice of 31 Dec 2026)
+The band at the top of the welcome page is one day in the town. Scrolling walks her from her house (morning) to a library,
+an office, a cafe with a mentor, the certificate, and the square in the evening, where the other women are.
+- **Two versions of the same page.** By default the six stops are texts beside still pictures: that is what reduced motion,
+  no JavaScript and a phone held sideways (under 540px high) show. A media query in "The walk" of `style.css` turns them
+  into a stage that stays on the screen. `static/js/walk.js` only reads the scroll position.
+- **Text never moves while it is read:** it fades in once she has arrived and stands on plain sky, never on a house.
+- On phones her house stands just under the first text, however long the language makes it.
+- Houses open with the scroll and close again. The squares at the bottom go to a stop; "Skip the walk" passes it.
+- Drawings: `scripts/draw_walk.py` writes `static/img/walk/` (about 35 KB in all). `GAP` and `FIRST` there match `--gap`
+  in the CSS and `GAP` in the script.
+
 ## Practice world motion
-The pixel scene (`.scene-panel`, home hero, practice cards) has small loops: the woman bobs
+The pixel scene (`.scene-panel`, practice cards) has small loops: the woman bobs
 in two pixel steps, blocks hop, sparkles twinkle, a pixel cloud drifts, the "Բարև" bubble pops in and
 out. Steps timing keeps it pixel-like; only transform and opacity animate. Everything stops under
 `prefers-reduced-motion: reduce`. The scene is decorative (`aria-hidden`).
