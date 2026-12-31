@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 
-from learning.progress import consultation_progress, is_consultation_open
+from learning.progress import area_progress, is_consultation_open
 
 from .forms import ROLES, MentorRequestForm
 from .models import MentorRequest
@@ -13,18 +13,18 @@ from .models import MentorRequest
 def request_mentor(request):
     """Mentor request form on the site (owner's decision, 21 Dec 2026, replacing the Instagram message).
 
-    Unlocked only once she is an accepted participant and has finished the 3 activities marked in the admin. She picks a specialist and may add a short message. The request is stored for the
-    team, who see it in the admin (Mentor requests) and reply by email to her account address. While the
+    Unlocked once she is an accepted participant and has done half of one course in each of the four areas
+    (owner's decision, 31 Dec 2026). A woman whose request is already with the team always reaches it, even
+    if the courses change later. She picks a specialist and may add a short message. The request is stored for the team, who see it in the admin (Mentor requests) and reply by email to her account address. While the
     request is still New she can change it; once a mentor is assigned it is read-only.
     """
-    if not is_consultation_open(request.user):
-        rows = consultation_progress(request.user)
-        return render(request, "mentoring/request.html", {
-            "locked": True, "rows": rows, "done": sum(1 for row in rows if row["done"]), "needed": len(rows)})
-
     open_request = MentorRequest.objects.filter(
         user=request.user, status__in=[MentorRequest.Status.NEW, MentorRequest.Status.MATCHED]
     ).first()
+    areas = area_progress(request.user)
+    if not open_request and not is_consultation_open(request.user, areas):
+        return render(request, "mentoring/request.html", {
+            "locked": True, "areas": areas, "done": sum(1 for row in areas if row["halfway"]), "needed": len(areas)})
     editable = open_request is None or open_request.status == MentorRequest.Status.NEW
     initial = {"role": open_request.topic, "message": open_request.message} if open_request else None
 

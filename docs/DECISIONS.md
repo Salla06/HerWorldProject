@@ -4,6 +4,18 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
 
 ---
 
+## 2026-12-31 · The consultation request opens after half of one course in each of the four areas
+
+- **Decision (owner):** half of one course in each area, about halfway to the certificate. It replaces the three activities.
+- **How half is counted (Claude's detail):** by steps, rounded up. A step is a lesson, a set of scenes or a quiz, so 2 of 4 or
+  3 of 5. A quiz counts once taken to the end, passed or not. A course with one step, such as "A day in HERworld", needs that
+  step. Steps of two courses are not added up. Minecraft and lessons-only topics do not count, as for the certificate.
+- **Alternatives:** half of all the courses in each area, which would be harder than the certificate; after one course.
+- **Consequences:** the rule is `is_consultation_open` in `learning/progress.py`. A request already sent stays open to her. The
+  admin no longer has a box for it. `Activity.counts_for_certificate` is not read any more; the column is kept until the
+  owner agrees to drop it.
+- **Approval:** owner, 31 Dec 2026 (option A).
+
 ## 2026-12-31 · A tab opened before an update reloads by itself
 
 - **Context:** the owner saw the new Home without its styles. `hx-boost` swaps the body and keeps the head, so a tab opened
@@ -26,7 +38,7 @@ Newest first. Each entry: date, decision, context, alternatives, reason, consequ
   unpublishes it. All four areas are always needed.
 - **Certificates already given** stay valid, with the text and design they were given with (`Certificate.kind`).
 - **Alternatives:** every course of every area (about 15 hours, and each new course would move the goal).
-- **Consultation request:** its rule does not change (three activities, marked in the admin) until the owner decides.
+- **Consultation request:** decided separately, see the entry above.
 - **Consequences:** `area_progress` in `learning/progress.py` is the only place for the rule. The dashboard's completion figure
   now counts women who finished the four areas. No column is added or removed; old admin fields have new labels.
 - **Approval:** owner, 31 Dec 2026, for the rule, the single certificate and its text.

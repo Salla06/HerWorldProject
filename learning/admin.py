@@ -113,7 +113,7 @@ class ActivityAdmin(ModelAdmin, TabbedTranslationAdmin):
     fieldsets = (
         (None, {"fields": ("track", "order", "kind", "title", "slug", "intro")}),
         (_("Content"), {"fields": ("body", "notice", "source_label", "source_url", "audio", "video_url", "minutes")}),
-        (_("Settings"), {"fields": ("level", "script", "counts_for_certificate", "is_published")}),
+        (_("Settings"), {"fields": ("level", "script", "is_published")}),
     )
 
     @admin.display(description=_("page"))

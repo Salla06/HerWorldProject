@@ -78,28 +78,43 @@ def _course_finished_at(track, attempts, passed):
     return max(dates)
 
 
+def _steps_done(track, attempts):
+    """(steps done, steps in the course). A step is a lesson, a set of scenes or a quiz; a quiz counts once she
+    has taken it to the end, passed or not, because a woman who does not pass may need the consultation most."""
+    activities = _course_activities(track)
+    done = sum(1 for a in activities if a.id in attempts and attempts[a.id].completed_at)
+    return done, len(activities)
+
+
 def _can_count(activities):
     return any(a.kind in (Activity.Kind.QUIZ, Activity.Kind.SCENARIO) for a in activities)
 
 
 def area_progress(user):
-    """The four areas in order: {"category", "name", "done", "course", "finished_at", "courses"}.
+    """The four areas in order: {"category", "name", "done", "course", "finished_at", "halfway", "courses"}.
 
     `course` is the course that finished the area (the earliest one) and `courses` the published ones
-    she can choose from, each with its lock. A finished course still counts after the team unpublishes
+    she can choose from, each with its lock and steps. `halfway` = at least half of the steps of one course
+    are done, which is what the consultation asks for. A finished course still counts after the team unpublishes
     it, for example when a better one replaces it. All four areas are always asked for, so the team
     keeps at least one course with a quiz or scenes published in each.
     """
     attempts = {a.activity_id: a for a in user.attempts.all()} if user.is_authenticated else {}
     passed = passed_quiz_ids(user)
-    rows = {value: {"category": value, "name": label, "done": False, "course": None, "finished_at": None, "courses": []}
+    rows = {value: {"category": value, "name": label, "done": False, "course": None, "finished_at": None,
+                    "halfway": False, "courses": []}
             for value, label in Track.Category.choices}
     for track in Track.objects.select_related("level", "required_quiz__track").prefetch_related("activities"):
         row = rows.get(track.category)
         if row is None:
             continue
-        if track.is_published and _can_count(_course_activities(track)):
-            row["courses"].append({"track": track, "lock": lock_for(user, track, passed)})
+        if not _can_count(_course_activities(track)):
+            continue
+        steps_done, steps = _steps_done(track, attempts)
+        row["halfway"] = row["halfway"] or 2 * steps_done >= steps
+        if track.is_published:
+            row["courses"].append({"track": track, "lock": lock_for(user, track, passed),
+                                   "steps_done": steps_done, "steps": steps})
         finished_at = _course_finished_at(track, attempts, passed)
         if finished_at and (row["finished_at"] is None or finished_at < row["finished_at"]):
             row.update(done=True, course=track, finished_at=finished_at)
@@ -125,25 +140,14 @@ def completion_date(areas):
     return timezone.localdate(max(dates)) if dates else timezone.localdate()
 
 
-# --- Asking for a consultation: still after the three activities marked in the admin ---
+# --- Asking for a consultation: half of one course in each of the four areas (owner's decision, 31 Dec 2026) ---
 
-def consultation_activities():
-    return Activity.objects.filter(
-        is_published=True, counts_for_certificate=True,
-        track__is_published=True, track__required_for_certificate=True,
-    )
-
-
-def consultation_progress(user):
-    """The activities that open the consultation request, in path order, with whether she did each."""
-    done = completed_ids(user)
-    return [{"activity": a, "done": a.id in done}
-            for a in consultation_activities().select_related("track").order_by("track__order", "track__id", "order", "id")]
-
-
-def is_consultation_open(user):
-    rows = consultation_progress(user)
-    return user.is_authenticated and user.is_participant and bool(rows) and all(row["done"] for row in rows)
+def is_consultation_open(user, areas=None):
+    """Pass `areas` (from area_progress) to query it once."""
+    if not user.is_authenticated or not user.is_participant:
+        return False
+    areas = area_progress(user) if areas is None else areas
+    return all(row["halfway"] for row in areas)
 
 
 def tracks_with_progress(user, step=None):

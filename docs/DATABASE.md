@@ -43,11 +43,11 @@ Deleted once the email is confirmed.
 - **Track**: `title`†, `slug`, `summary`†, `icon`, `step` (learn / practise), `category` (learning area:
   practical / social / economic / empowerment), `level` → Level (required, protected),
   `required_quiz` → Activity (optional; the quiz that opens the topic; protected from deletion; loops refused), `order`,
-  `required_for_certificate` (now: opens the consultation request), `counts_for_academy` (now: listed on old Academy
+  `required_for_certificate` (now: listed on the first certificates' check page only), `counts_for_academy` (now: listed on old Academy
   certificates only), `is_published`.
 - **Activity** → Track: `kind` (lesson / quiz / scenario / minecraft), `title`†, `slug`, `intro`†,
   `body`†, `audio`† (file per language), `video_url`, `minutes`, `script` → Activity (scenario used
-  in a Minecraft session), `level` → Level (optional, a quiz harder or easier than its topic), `counts_for_certificate` (now: opens the consultation request), `notice`† (short message shown before a quiz), `source_label`†,
+  in a Minecraft session), `level` → Level (optional, a quiz harder or easier than its topic), `counts_for_certificate` (not read any more, hidden from the admin), `notice`† (short message shown before a quiz), `source_label`†,
   `source_url` (where the quiz facts come from), `is_published`.
 - **Question** → Activity: `character`†, `character_line` (Armenian), `scene_title`†, `image` (scene picture, `media/scenes/`), `image_alt`†
   (picture description, shown in words while there is no picture), `prompt`†, `explanation`† (shown

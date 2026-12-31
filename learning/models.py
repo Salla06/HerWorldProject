@@ -79,8 +79,9 @@ class Track(models.Model):
     counts_for_academy = models.BooleanField(
         _("listed on old Academy certificates"), default=False,
         help_text=_("Only for the public check page of Academy certificates given before 2027. No new ones are made."))
-    required_for_certificate = models.BooleanField(_("opens the consultation"), default=True,
-        help_text=_("Its marked activities must be done before she can ask for a consultation."))
+    required_for_certificate = models.BooleanField(
+        _("listed on the first certificates"), default=False,
+        help_text=_("Only for the public check page of the first HERworld certificates. No new ones are made."))
     is_published = models.BooleanField(_("published"), default=True)
 
     class Meta:
@@ -157,8 +158,9 @@ class Activity(models.Model):
         limit_choices_to={"kind": "scenario"}, verbose_name=_("scene script"),
         help_text=_("Minecraft sessions only: the website scenario whose dialogue is played in Minecraft."),
     )
-    counts_for_certificate = models.BooleanField(_("opens the consultation"), default=True,
-        help_text=_("Must be done before she can ask for a consultation, if its topic is marked too."))
+    # Not read any more since 31 Dec 2026: the certificate and the consultation go by area (learning/progress.py).
+    # Kept, and hidden from the admin, until the owner agrees to drop the column.
+    counts_for_certificate = models.BooleanField(_("counted for the first certificates"), default=False, editable=False)
     is_published = models.BooleanField(_("published"), default=True)
 
     class Meta:

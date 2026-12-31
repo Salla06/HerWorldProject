@@ -156,7 +156,7 @@ To create one: **Invite codes**, **+**, choose the cohort name, the number of us
 
 **Mentor requests**
 
-A participant who has finished the activities marked **opens the consultation** (3 today) fills in a short form on the site: she chooses an **HR specialist**, a **social worker** or a **teacher** and can add a message. The request appears here. You reply to her **by email**.
+A participant who has done **half of one course in each of the four areas** (for example 2 of its 4 steps) fills in a short form on the site: she chooses an **HR specialist**, a **social worker** or a **teacher** and can add a message. The request appears here. You reply to her **by email**.
 
 1. New requests have the status **New** (the dashboard shows how many). The site does not email the team, so check this list regularly.
 2. Open the request and read the specialist she chose and her message. Click the address next to **Reply by email** to write to her from your mailbox.
