@@ -14,7 +14,6 @@ from .models import Activity, Choice, MinecraftSession, Track
 from .pathways import learning_pathways, pathways_with_progress
 from .progress import (certificate_progress, completed_ids, is_certificate_ready, learning_summary,
                        programme_activities, record_completion, record_start, tracks_with_progress)
-from .tree import SEEN_KEY, grow, quiz_flowers
 
 
 def track_list(request):
@@ -46,7 +45,7 @@ def track_detail(request, slug):
 
 @login_required
 def path(request):
-    """The learner's Home: what to do next, her topics as a tree, her quizzes, certificate, mentor and sessions.
+    """The learner's Home: what to do next, her 3 counted activities, the topics, mentor and certificate.
 
     The "Your 5 steps" explainer was removed on 21 Dec 2026 (owner's decision): it repeated in words
     what the progress list and topic cards already show.
@@ -66,20 +65,15 @@ def path(request):
     pending_surveys = (Survey.objects.filter(is_active=True, open_to_learners=True).exclude(responses__user=user)
                        if user.is_participant else Survey.objects.none())
     programme = programme_activities(user)
-    pathways = pathways_with_progress(learn + practise)
-    request.session[SEEN_KEY] = grow(pathways, request.session.get(SEEN_KEY))
-    rows = [row for p in pathways for row in p["tracks"]]
-    opened = [row for row in rows if row["change"] == "opened"]
     return render(request, "learning/path.html", {
         "programme": programme,
         "programme_done": sum(1 for row in programme if row["state"] == "done"),
+        # "Continue learning" goes to the first unfinished activity, in path order.
+        "programme_next": next((row["activity"] for row in programme
+                                if row["state"] != "done" and not row["lock"]), None),
         "summary": learning_summary(user),
         "resume": resume,
-        "pathways": pathways,
-        "opened": opened,
-        # The topic described under the tree when the page opens.
-        "picked": (opened or [resume] if opened or resume else rows or [None])[0],
-        "quiz_flowers": quiz_flowers(user),
+        "pathways": pathways_with_progress(learn + practise),
         "practise_tracks": practise,
         "mentor_request": mentor_req,
         "cert_done": cert_done,
